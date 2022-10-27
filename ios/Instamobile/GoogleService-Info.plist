@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1099201876026-7p9f7c1ukg55958ck45fc0bn0luilka4.apps.googleusercontent.com</string>
+	<string>414558379157-jdv2fsfr4tnj8ncasrcs1qab872tn1sv.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1099201876026-7p9f7c1ukg55958ck45fc0bn0luilka4</string>
+	<string>com.googleusercontent.apps.414558379157-jdv2fsfr4tnj8ncasrcs1qab872tn1sv</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCDAT-ETk3L-O0dChcl7g0TFMjvpPWMSXU</string>
+	<string>AIzaSyAub-9upJ7leMNFT6mLwLlkzViIfzsCj78</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1099201876026</string>
+	<string>414558379157</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>io.instamobile.rn.ios</string>
+	<string>com.virtualcase.blessapp</string>
 	<key>PROJECT_ID</key>
-	<string>development-69cdc</string>
+	<string>blessapp-dce79</string>
 	<key>STORAGE_BUCKET</key>
-	<string>development-69cdc.appspot.com</string>
+	<string>blessapp-dce79.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1099201876026:ios:ac4227c6438d108c936503</string>
+	<string>1:414558379157:ios:cbe46bd3db2c1f1ce9cf9c</string>
 </dict>
 </plist>
