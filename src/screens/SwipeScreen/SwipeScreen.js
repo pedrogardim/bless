@@ -139,10 +139,6 @@ const SwipeScreen = props => {
   }, [isComputing])
 
   useEffect(() => {
-    console.log('isLoading', isLoading)
-  }, [isLoading])
-
-  useEffect(() => {
     isLoadingRecommendations.current = false
     setHasConsumedRecommendationsStream(false)
     setIsLoading(true)
@@ -349,10 +345,7 @@ const SwipeScreen = props => {
   }
 
   const getMoreRecommendations = async () => {
-    console.log('getMoreRecommendations triggered')
-
     if (isLoadingRecommendations.current || hasConsumedRecommendationsStream) {
-      console.log('hasta aqui 1')
       return
     }
 
@@ -360,12 +353,8 @@ const SwipeScreen = props => {
 
     isLoadingRecommendations.current = true
 
-    console.log('hasta aqui 2')
-
     const data = await swipeTracker.current.fetchRecommendations(user)
     isLoadingRecommendations.current = false
-
-    console.log('data', data)
 
     if (data?.length) {
       setRecommendations(data)
