@@ -81,7 +81,8 @@ const SwipeScreen = props => {
         )
       }
     })
-    return EventRegister.removeEventListener('get_current_position_failed')
+    return () =>
+      EventRegister.removeEventListener('get_current_position_failed')
   }, [])
 
   useEffect(() => {
@@ -136,6 +137,10 @@ const SwipeScreen = props => {
       getMoreRecommendations()
     }
   }, [isComputing])
+
+  useEffect(() => {
+    console.log('isLoading', isLoading)
+  }, [isLoading])
 
   useEffect(() => {
     isLoadingRecommendations.current = false
@@ -344,7 +349,10 @@ const SwipeScreen = props => {
   }
 
   const getMoreRecommendations = async () => {
+    console.log('getMoreRecommendations triggered')
+
     if (isLoadingRecommendations.current || hasConsumedRecommendationsStream) {
+      console.log('hasta aqui 1')
       return
     }
 
@@ -352,8 +360,12 @@ const SwipeScreen = props => {
 
     isLoadingRecommendations.current = true
 
+    console.log('hasta aqui 2')
+
     const data = await swipeTracker.current.fetchRecommendations(user)
     isLoadingRecommendations.current = false
+
+    console.log('data', data)
 
     if (data?.length) {
       setRecommendations(data)
@@ -486,11 +498,11 @@ const SwipeScreen = props => {
           )}
 
           <ActivityModal
-            loading={
+            loading={Boolean(
               isFocused &&
-              (isComputing || isLoading) &&
-              !hasConsumedRecommendationsStream
-            }
+                (isComputing || isLoading) &&
+                !hasConsumedRecommendationsStream,
+            )}
             title={localized('Please wait')}
             size={'large'}
             activityColor={'white'}
