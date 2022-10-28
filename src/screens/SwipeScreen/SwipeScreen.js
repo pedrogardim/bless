@@ -81,7 +81,8 @@ const SwipeScreen = props => {
         )
       }
     })
-    return EventRegister.removeEventListener('get_current_position_failed')
+    return () =>
+      EventRegister.removeEventListener('get_current_position_failed')
   }, [])
 
   useEffect(() => {
@@ -486,11 +487,11 @@ const SwipeScreen = props => {
           )}
 
           <ActivityModal
-            loading={
+            loading={Boolean(
               isFocused &&
-              (isComputing || isLoading) &&
-              !hasConsumedRecommendationsStream
-            }
+                (isComputing || isLoading) &&
+                !hasConsumedRecommendationsStream,
+            )}
             title={localized('Please wait')}
             size={'large'}
             activityColor={'white'}
