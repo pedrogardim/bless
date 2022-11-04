@@ -367,7 +367,7 @@ const MyProfileScreen = props => {
               </View>
               <View style={styles.textView}>
                 <Text style={styles.textLabel}>
-                  {localized('Upgrade Account')}
+                  {localized('Upgrade account')}
                 </Text>
               </View>
             </TouchableOpacity>

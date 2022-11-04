@@ -71,9 +71,7 @@ const ConversationsScreen = props => {
 
   const emptyStateConfig = {
     title: localized('No Conversations'),
-    description: localized(
-      'Start chatting with the people you matched. Your conversations will show up here.',
-    ),
+    description: localized('Start chatting with the people you matched'),
     buttonName: localized('Start swiping'),
     onPress: onEmptyStatePress,
   }

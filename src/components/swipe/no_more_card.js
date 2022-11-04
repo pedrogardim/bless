@@ -30,13 +30,13 @@ const NoMoreCard = ({ user }) => {
 
       {canComputeRecommendations ? (
         <Text style={styles.empty_state_text_style}>
-          {localized("There's no one new around you.")}
+          {localized("There's no one new around you")}
         </Text>
       ) : (
         <View style={{ width: '75%', alignItems: 'center' }}>
           <Text style={[styles.empty_state_text_style]}>
             {localized(
-              'Please complete your dating profile to view recommendations.',
+              'Please complete your dating profile to view recommendations',
             )}
           </Text>
         </View>
