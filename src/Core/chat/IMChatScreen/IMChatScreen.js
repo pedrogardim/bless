@@ -225,7 +225,6 @@ const IMChatScreen = props => {
     return true
   }, [navigation])
 
-
   const onSettingsPress = useCallback(() => {
     if (channel?.admins && channel?.admins?.includes(currentUser?.id)) {
       adminGroupSettingsActionSheetRef.current.show()
@@ -518,7 +517,7 @@ const IMChatScreen = props => {
       },
       error => {
         setUploadProgress(0)
-        alert(localized('Oops! An error has occurred. Please try again.'))
+        alert(localized('An error has occured'))
         console.log(error)
       },
     )

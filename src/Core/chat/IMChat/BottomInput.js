@@ -175,7 +175,7 @@ function BottomInput(props) {
               inputRef={textInputRef}
               initialValue={''}
               clearInput={clearInput}
-              placeholder={localized('Start typing...')}
+              placeholder={localized('Start typing')}
               onChange={onChangeText}
               onPressOut={onTextPressOut}
               editable={!isAudioRecorderVisible}
