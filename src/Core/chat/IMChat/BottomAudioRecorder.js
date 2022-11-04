@@ -39,21 +39,21 @@ function BottomAudioRecorder(props) {
 
   const cancelButton = {
     id: 'Cancel',
-    title: 'Cancel',
+    title: localized('Cancel'),
     disabled: isLoading,
     onPress: () => onRecordStop(),
   }
 
   const sendButton = {
     id: 'Send',
-    title: 'Send',
+    title: localized('Send'),
     disabled: false,
     onPress: () => onRecordSend(),
   }
 
   const recordButton = {
     id: 'Record',
-    title: 'Record',
+    title: localized('Record'),
     disabled: false,
     onPress: () => onRecordStart(),
   }
