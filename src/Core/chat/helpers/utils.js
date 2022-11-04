@@ -3,13 +3,13 @@ const formatMessage = (message, localized) => {
 
   if (mime) {
     if (mime.includes('video')) {
-      return localized('Someone sent a video.')
+      return localized('Someone sent a video')
     } else if (mime.includes('audio')) {
-      return localized('Someone sent an audio.')
+      return localized('Someone sent an audio')
     } else if (mime.includes('image')) {
-      return localized('Someone sent a photo.')
+      return localized('Someone sent a photo')
     } else if (mime.includes('file')) {
-      return localized('Someone sent a file.')
+      return localized('Someone sent a file')
     }
   }
   if (message?.content && message?.content?.length > 0) {

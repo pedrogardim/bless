@@ -95,17 +95,10 @@ function IMChat(props) {
   const REPLY = localized('Reply')
   const DELETE = localized('Delete')
 
-  const mediaThreadItemSheetOptions = [
-    CANCEL,
-  ]
+  const mediaThreadItemSheetOptions = [CANCEL]
 
-  const inBoundThreadItemSheetOptions = [
-    REPLY,
-  ]
-  const outBoundThreadItemSheetOptions = [
-    REPLY,
-    DELETE,
-  ]
+  const inBoundThreadItemSheetOptions = [REPLY]
+  const outBoundThreadItemSheetOptions = [REPLY, DELETE]
 
   useEffect(() => {
     setTimeout(() => {
@@ -248,12 +241,12 @@ function IMChat(props) {
       if (index == 0) {
         actionCallback = onUserBlockPress
         message = localized(
-          "Are you sure you want to block this user? You won't see their messages again.",
+          "Are you sure you want to block this user? You won't see their messages again",
         )
       } else if (index == 1) {
         actionCallback = onUserReportPress
         message = localized(
-          "Are you sure you want to report this user? You won't see their messages again.",
+          "Are you sure you want to report this user? You won't see their messages again",
         )
       }
       Alert.alert(localized('Are you sure?'), message, [
@@ -321,14 +314,12 @@ function IMChat(props) {
         return onReplyPress(index)
       }
 
-
       if (index === outBoundThreadItemSheetOptions.indexOf(DELETE)) {
         return onDeleteThreadItem && onDeleteThreadItem(temporaryInReplyToItem)
       }
     },
     [onDeleteThreadItem, onReplyPress],
   )
-
 
   const onThreadItemActionSheetDone = useCallback(
     index => {
@@ -342,7 +333,6 @@ function IMChat(props) {
     },
     [threadItemActionSheet.inBound, handleInBoundThreadItemActionSheet],
   )
-
 
   const onReactionPress = async reaction => {
     // this was a reaction on the reactions tray, coming after a long press + one tap
