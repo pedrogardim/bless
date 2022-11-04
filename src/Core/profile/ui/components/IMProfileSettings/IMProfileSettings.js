@@ -81,13 +81,6 @@ function IMProfileSettings(props) {
           form: config.userSettingsFields,
           screenTitle: localized('User Settings'),
         })}
-        {renderSettingsType({
-          type: 'Contact Us',
-          routeName: 'ContactUs',
-          form: config.contactUsFields,
-          phone: config.contactUsPhoneNumber,
-          screenTitle: localized('Contact Us'),
-        })}
         {renderSettingsType({ type: 'Logout' })}
       </View>
     </View>

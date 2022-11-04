@@ -93,13 +93,6 @@ const MyProfileScreen = props => {
     })
   }
 
-  const contact = () => {
-    props.navigation.navigate('ContactUs', {
-      form: config.contactUsFields,
-      screenTitle: localized('Contact us'),
-    })
-  }
-
   const blocked = () => {
     props.navigation.navigate('BlockedUsers')
   }
@@ -385,22 +378,6 @@ const MyProfileScreen = props => {
               </View>
               <View style={styles.textView}>
                 <Text style={styles.textLabel}>{localized('Settings')}</Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.optionView} onPress={contact}>
-              <View style={styles.iconView}>
-                <Image
-                  style={{
-                    width: 25,
-                    height: 25,
-                    tintColor: '#88e398',
-                    resizeMode: 'cover',
-                  }}
-                  source={theme.icons.callIcon}
-                />
-              </View>
-              <View style={styles.textView}>
-                <Text style={styles.textLabel}>{localized('Contact Us')}</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity style={styles.optionView} onPress={blocked}>
