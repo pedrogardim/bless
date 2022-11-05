@@ -1,4 +1,4 @@
-package io.instamobile.videoplayer;
+package com.virtualcase.blessapp.videoplayer;
 
 import android.app.Activity;
 import android.content.Intent;

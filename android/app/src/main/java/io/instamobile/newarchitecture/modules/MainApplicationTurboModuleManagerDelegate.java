@@ -1,4 +1,4 @@
-package io.instamobile.newarchitecture.modules;
+package com.virtualcase.blessapp.newarchitecture.modules;
 import com.facebook.jni.HybridData;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.ReactPackageTurboModuleManagerDelegate;
