@@ -1,4 +1,4 @@
-package io.instamobile;
+package com.virtualcase.blessapp;
 
 import android.content.Intent;
 import android.os.Bundle;
