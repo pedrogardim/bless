@@ -6,7 +6,6 @@ import { NavigationContainer } from '@react-navigation/native'
 import {
   IMEditProfileScreen,
   IMUserSettingsScreen,
-  IMContactUsScreen,
   IMBlockedUsersScreen,
 } from '../Core/profile'
 import { IMChatScreen } from '../Core/chat'
@@ -94,11 +93,6 @@ const MyProfileStack = () => {
         options={{ headerBackTitle: 'Back' }}
         name="Settings"
         component={IMUserSettingsScreen}
-      />
-      <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
-        name="ContactUs"
-        component={IMContactUsScreen}
       />
       <Stack.Screen
         options={{ headerBackTitle: 'Back' }}
