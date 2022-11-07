@@ -5,10 +5,10 @@ const VERTICAL_SPACING_BASE = 4
 
 const icons = {
   playButton: require('../assets/icons/play-button.png'),
-  logo: require('../assets/images/fire-icon.png'),
+  logo: require('../assets/images/BlessAppIcon.png'),
   userAvatar: require('../assets/images/default-avatar.jpg'),
   backArrow: require('../assets/icons/arrow-back-icon.png'),
-  fireIcon: require('../assets/images/fire-icon.png'),
+  fireIcon: require('../assets/images/BlessFireIcon.png'),
   userProfile: require('../assets/images/person-filled-icon.png'),
   conversations: require('../assets/images/chat-filled-icon.png'),
   BackgroundLayer: require('../assets/images/layerson2.png'),
@@ -46,7 +46,7 @@ const icons = {
   starFilled: require('../assets/images/star-filled-icon2.png'),
   crossFilled: require('../assets/images/cross-filled-icon.png'),
   blockedUser: require('../assets/icons/blocked-user-64.png'),
-  Logo: require('../assets/images/Logo.png'),
+  Logo: require('../assets/images/BlessLogo.png'),
   BackgroundLayer: require('../assets/images/layerson2.png'),
   Dislike: require('../assets/images/dislike.png'),
   SuperLike: require('../assets/images/super_like.png'),
