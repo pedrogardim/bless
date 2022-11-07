@@ -1,4 +1,4 @@
-package io.instamobile;
+package com.virtualcase.blessapp;
 
 import android.os.Bundle;
 import com.facebook.react.ReactActivity;

@@ -27,7 +27,7 @@ export const ConfigProvider = ({ children }) => {
       ),
       walkthroughScreens: [
         {
-          icon: require('../assets/images/fire-icon.png'),
+          icon: require('../assets/images/BlessFireIcon.png'),
           title: localized('Get a Date'),
           description: localized(
             'Swipe right to get a match with people you like from your area',
