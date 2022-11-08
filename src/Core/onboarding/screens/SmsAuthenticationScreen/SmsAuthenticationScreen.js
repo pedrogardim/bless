@@ -233,7 +233,6 @@ const SmsAuthenticationScreen = props => {
       })
   }
 
-
   const onPressSend = async () => {
     if (phoneRef.current.isValidNumber()) {
       const userValidPhoneNumber = phoneRef.current.getValue()
@@ -470,10 +469,16 @@ const SmsAuthenticationScreen = props => {
           </>
         )}
         {config.isGoogleAuthEnabled && (
-          <IMGoogleSignInButton
-            containerStyle={styles.googleButtonStyle}
-            onPress={onGoogleButtonPress}
-          />
+          <Button
+            containerStyle={styles.googleContainer}
+            style={styles.googleText}
+            onPress={onGoogleButtonPress}>
+            <Image
+              source={require('../../../../assets/icons/googlebutton.png')}
+              style={styles.googleIcon}
+            />
+            {localized('Login With Google')}
+          </Button>
         )}
         {config.isAppleAuthEnabled && appleAuth.isSupported && (
           <AppleButton
