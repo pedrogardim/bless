@@ -110,6 +110,10 @@ const AuthOptionsScreen = props => {
     })
   }
 
+  const onSmsButtonPress = () => {
+    navigation.navigate('Sms', { isSigningUp })
+  }
+
   return (
     <View style={styles.container}>
       {appleAuth.isSupported && (
@@ -140,8 +144,7 @@ const AuthOptionsScreen = props => {
       <Button
         containerStyle={styles.smsButtonContainer}
         style={styles.smsText}
-        /* onPress={} */
-      >
+        onPress={onSmsButtonPress}>
         {localized('Login With Sms')}
       </Button>
 
