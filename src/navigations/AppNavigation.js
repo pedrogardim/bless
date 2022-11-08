@@ -47,7 +47,7 @@ const LoginStack = () => {
                 tintColor: theme.colors[appearance].primaryForeground,
               }}
               iconSource={theme.icons.backArrow}
-              onPress={() => navigation.navigate('Welcome')}
+              onPress={() => navigation.goBack()}
             />
           ),
           title: null,
@@ -56,7 +56,28 @@ const LoginStack = () => {
       />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />
-      <Stack.Screen name="Sms" component={SmsAuthenticationScreen} />
+      <Stack.Screen
+        name="Sms"
+        component={SmsAuthenticationScreen}
+        options={({ navigation }) => ({
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+          title: null,
+          headerStyle: {
+            backgroundColor: theme.colors[appearance].primaryBackground,
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 0,
+          },
+        })}
+      />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
     </Stack.Navigator>
   )
