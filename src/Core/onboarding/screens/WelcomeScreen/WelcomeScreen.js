@@ -114,29 +114,12 @@ const WelcomeScreen = props => {
           }
         />
       </View>
-      <Text style={styles.title}>
+      {/* <Text style={styles.title}>
         {title ? title : config.onboardingConfig.welcomeTitle}
       </Text>
       <Text style={styles.caption}>
         {caption ? caption : config.onboardingConfig.welcomeCaption}
-      </Text>
-      <Button
-        containerStyle={styles.loginContainer}
-        style={styles.loginText}
-        onPress={() => {
-          config.isSMSAuthEnabled
-            ? navigation.navigate('LoginStack', {
-                screen: 'Sms',
-                params: {
-                  isSigningUp: false,
-                },
-              })
-            : navigation.navigate('LoginStack', {
-                screen: 'Login',
-              })
-        }}>
-        {localized('Log In')}
-      </Button>
+      </Text> */}
       <Button
         containerStyle={styles.signupContainer}
         style={styles.signupText}
@@ -153,6 +136,23 @@ const WelcomeScreen = props => {
               })
         }}>
         {localized('Sign Up')}
+      </Button>
+      <Button
+        containerStyle={styles.loginContainer}
+        style={styles.loginText}
+        onPress={() => {
+          config.isSMSAuthEnabled
+            ? navigation.navigate('LoginStack', {
+                screen: 'Sms',
+                params: {
+                  isSigningUp: false,
+                },
+              })
+            : navigation.navigate('LoginStack', {
+                screen: 'Login',
+              })
+        }}>
+        {localized('Log In')}
       </Button>
     </View>
   )
