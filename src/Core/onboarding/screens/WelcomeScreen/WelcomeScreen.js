@@ -124,16 +124,12 @@ const WelcomeScreen = props => {
         containerStyle={styles.signupContainer}
         style={styles.signupText}
         onPress={() => {
-          config.isSMSAuthEnabled
-            ? navigation.navigate('LoginStack', {
-                screen: 'Sms',
-                params: {
-                  isSigningUp: true,
-                },
-              })
-            : navigation.navigate('LoginStack', {
-                screen: 'Signup',
-              })
+          navigation.navigate('LoginStack', {
+            screen: 'AuthOptions',
+            params: {
+              isSigningUp: true,
+            },
+          })
         }}>
         {localized('Sign Up')}
       </Button>
@@ -141,16 +137,12 @@ const WelcomeScreen = props => {
         containerStyle={styles.loginContainer}
         style={styles.loginText}
         onPress={() => {
-          config.isSMSAuthEnabled
-            ? navigation.navigate('LoginStack', {
-                screen: 'Sms',
-                params: {
-                  isSigningUp: false,
-                },
-              })
-            : navigation.navigate('LoginStack', {
-                screen: 'Login',
-              })
+          navigation.navigate('LoginStack', {
+            screen: 'AuthOptions',
+            params: {
+              isSigningUp: false,
+            },
+          })
         }}>
         {localized('Log In')}
       </Button>

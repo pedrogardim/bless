@@ -15,6 +15,7 @@ import MyProfileScreen from '../screens/MyProfileScreen/MyProfileScreen'
 import AddProfilePictureScreen from '../screens/AddProfilePictureScreen'
 import {
   LoadScreen,
+  AuthOptionsScreen,
   LoginScreen,
   ResetPasswordScreen,
   SignupScreen,
@@ -28,14 +29,55 @@ import { TNTouchableIcon } from '../Core/truly-native'
 const Stack = createStackNavigator()
 
 const LoginStack = () => {
+  const { theme, appearance } = useTheme()
   return (
-    <Stack.Navigator
-      initialRouteName="Welcome"
-      screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Welcome" component={WelcomeScreen} />
+    <Stack.Navigator initialRouteName="Welcome">
+      <Stack.Screen
+        name="Welcome"
+        component={WelcomeScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AuthOptions"
+        component={AuthOptionsScreen}
+        options={({ navigation }) => ({
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+          title: null,
+          headerTransparent: true,
+        })}
+      />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />
-      <Stack.Screen name="Sms" component={SmsAuthenticationScreen} />
+      <Stack.Screen
+        name="Sms"
+        component={SmsAuthenticationScreen}
+        options={({ navigation }) => ({
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+          title: null,
+          headerStyle: {
+            backgroundColor: theme.colors[appearance].primaryBackground,
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 0,
+          },
+        })}
+      />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
     </Stack.Navigator>
   )

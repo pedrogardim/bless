@@ -222,6 +222,9 @@
   "Send":"Enviar",
   "Yes":"Sim",
  "Are you sure you want to block this user? You won't see their messages again":"Tem certeza que quer bloquear este usuário? Você não verá as mensagens dele depois disto",
- "Are you sure you want to report this user? You won't see their messages again":"Tem certeza que quer reportar este usuário? Você não verá as mensagens dele depois disto"
+ "Are you sure you want to report this user? You won't see their messages again":"Tem certeza que quer reportar este usuário? Você não verá as mensagens dele depois disto",
+ "We will send you a SMS code to confirm your number":"Te enviaremos um código por SMS para confirmar o seu número.",
+ "Your code":"Seu código"
+
 
 }
