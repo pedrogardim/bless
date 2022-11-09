@@ -41,68 +41,6 @@ const LoginStack = () => {
   )
 }
 
-const MyProfileStack = () => {
-  const { theme, appearance } = useTheme()
-
-  return (
-    <Stack.Navigator
-      initialRouteName="MyProfile"
-      screenOptions={{ headerTitleAlign: 'center' }}>
-      <Stack.Screen
-        name="MyProfile"
-        options={({ navigation }) => ({
-          headerTitle: () => (
-            <TNTouchableIcon
-              imageStyle={{ tintColor: '#d1d7df' }}
-              iconSource={theme.icons.fireIcon}
-              onPress={() => navigation.navigate('Swipe')}
-            />
-          ),
-          headerRight: () => (
-            <TNTouchableIcon
-              imageStyle={{ tintColor: '#d1d7df' }}
-              iconSource={theme.icons.conversations}
-              onPress={() => {
-                //navigation.pop();
-                navigation.navigate('Matches')
-              }}
-            />
-          ),
-          headerLeft: () => (
-            <TNTouchableIcon
-              imageStyle={{
-                tintColor: theme.colors[appearance].primaryForeground,
-              }}
-              iconSource={theme.icons.userProfile}
-            />
-          ),
-          headerStyle: {
-            backgroundColor: theme.colors[appearance].primaryBackground,
-            borderBottomWidth: 0,
-          },
-          headerTintColor: theme.colors[appearance].primaryText,
-        })}
-        component={MyProfileScreen}
-      />
-      <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
-        name="AccountDetails"
-        component={IMEditProfileScreen}
-      />
-      <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
-        name="Settings"
-        component={IMUserSettingsScreen}
-      />
-      <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
-        name="BlockedUsers"
-        component={IMBlockedUsersScreen}
-      />
-    </Stack.Navigator>
-  )
-}
-
 const ConversationsStack = () => {
   return (
     <Stack.Navigator
@@ -197,16 +135,64 @@ const DrawerStack = () => {
       />
 
       <Stack.Screen
-        options={{ headerShown: false }}
+        options={({ navigation }) => ({
+          /* headerShown: false, */
+          gestureDirection: 'horizontal-inverted',
+          headerTitle: () => (
+            <TNTouchableIcon
+              imageStyle={{ tintColor: '#d1d7df' }}
+              iconSource={theme.icons.fireIcon}
+              onPress={() => navigation.navigate('Swipe')}
+            />
+          ),
+          headerRight: () => (
+            <TNTouchableIcon
+              imageStyle={{ tintColor: '#d1d7df' }}
+              iconSource={theme.icons.conversations}
+              onPress={() => navigation.navigate('Matches')}
+            />
+          ),
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.userProfile}
+              onPress={() => {
+                //navigation.pop();
+                navigation.navigate('MyProfileStack')
+              }}
+            />
+          ),
+          headerStyle: {
+            backgroundColor: theme.colors[appearance].primaryBackground,
+            borderBottomWidth: 0,
+          },
+          headerTintColor: theme.colors[appearance].primaryText,
+        })}
         name="MyProfileStack"
-        component={MyProfileStack}
+        component={MyProfileScreen}
+      />
+      <Stack.Screen
+        options={{ headerBackTitle: 'Back' }}
+        name="AccountDetails"
+        component={IMEditProfileScreen}
+      />
+      <Stack.Screen
+        options={{ headerBackTitle: 'Back' }}
+        name="Settings"
+        component={IMUserSettingsScreen}
+      />
+      <Stack.Screen
+        options={{ headerBackTitle: 'Back' }}
+        name="BlockedUsers"
+        component={IMBlockedUsersScreen}
       />
 
       <Stack.Screen
         name="AddProfilePicture"
         component={AddProfilePictureScreen}
       />
-      <Stack.Screen name="AccountDetails" component={IMEditProfileScreen} />
     </Stack.Navigator>
   )
 }
