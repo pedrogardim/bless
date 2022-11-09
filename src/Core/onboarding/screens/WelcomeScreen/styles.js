@@ -39,7 +39,7 @@ const dynamicStyles = (theme, colorScheme) => {
       textAlign: 'center',
       color: colorSet.secondaryText,
     },
-    loginContainer: {
+    signupContainer: {
       width: '70%',
       backgroundColor: colorSet.primaryForeground,
       borderRadius: 25,
@@ -49,10 +49,10 @@ const dynamicStyles = (theme, colorScheme) => {
       justifyContent: 'center',
       height: 48,
     },
-    loginText: {
+    signupText: {
       color: colorSet.primaryBackground,
     },
-    signupContainer: {
+    loginContainer: {
       justifyContent: 'center',
       width: '70%',
       backgroundColor: colorSet.primaryBackground,
@@ -64,7 +64,7 @@ const dynamicStyles = (theme, colorScheme) => {
       alignSelf: 'center',
       height: 45,
     },
-    signupText: {
+    loginText: {
       color: colorSet.primaryForeground,
     },
     dismissButton: {
