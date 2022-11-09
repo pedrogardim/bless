@@ -10,21 +10,14 @@ import {
   StatusBar,
   SafeAreaView,
 } from 'react-native'
-import Swiper from 'react-native-swiper'
 import { useTheme, useTranslations } from 'dopenative'
-import { firebase } from '../../Core/api/firebase/config'
-import { storageAPI } from '../../Core/media'
-import ImagePicker from 'react-native-image-crop-picker'
-import ActionSheet from 'react-native-actionsheet'
-import FastImage from 'react-native-fast-image'
-import ActivityModal from '../../components/ActivityModal'
 import { logout } from '../../Core/onboarding/redux/auth'
-import { setUserData } from '../../Core/onboarding/redux/auth'
-import { TNProfilePictureSelector } from '../../Core/truly-native'
 import dynamicStyles from './styles'
 import { useIap } from '../../Core/inAppPurchase/context'
 import { useConfig } from '../../config'
 import { useAuth } from '../../Core/onboarding/hooks/useAuth'
+
+import PhotoSelector from '../../components/PhotoSelector'
 
 const MyProfileScreen = props => {
   const { localized } = useTranslations()
@@ -33,46 +26,12 @@ const MyProfileScreen = props => {
   const config = useConfig()
   const authManager = useAuth()
 
-  const [loading, setLoading] = useState(false)
-  const [myphotos, setMyphotos] = useState([])
   const { setSubscriptionVisible } = useIap()
-  const photoDialogActionSheetRef = useRef(null)
-  const photoUploadDialogActionSheetRef = useRef(null)
 
   const dispatch = useDispatch()
   const currentUser = useSelector(state => state.auth.user)
 
   var selectedItemIndex = -1
-
-  const updatePhotos = photos => {
-    let myUpdatePhotos = []
-    let pphotos = photos ? [...photos] : []
-    let temp = []
-
-    pphotos.push({ add: true })
-    pphotos.map((item, index) => {
-      temp.push(item)
-
-      if (index % 6 == 5) {
-        myUpdatePhotos.push(temp)
-        temp = []
-      } else if (item && item.add) {
-        myUpdatePhotos.push(temp)
-        temp = []
-      }
-    })
-
-    setMyphotos(myUpdatePhotos)
-    selectedItemIndex = -1
-  }
-
-  useEffect(() => {
-    if (currentUser) {
-      updatePhotos(currentUser.photos)
-    }
-
-    StatusBar.setHidden(false)
-  }, [])
 
   const detail = () => {
     props.navigation.navigate('AccountDetails', {
@@ -103,135 +62,6 @@ const MyProfileScreen = props => {
     props.navigation.navigate('LoadScreen')
   }
 
-  const onSelectAddPhoto = () => {
-    photoUploadDialogActionSheetRef.current.show()
-  }
-
-  const onPhotoUploadDialogDone = index => {
-    if (index == 0) {
-      onLaunchCamera()
-    }
-
-    if (index == 1) {
-      onOpenPhotos()
-    }
-  }
-
-  const updateUserPhotos = uri => {
-    const { photos } = currentUser
-    let pphotos = photos ? photos : []
-
-    pphotos.push(uri)
-
-    const data = {
-      photos: pphotos,
-    }
-
-    updateUserInfo(data)
-    updatePhotos(pphotos)
-  }
-
-  const onLaunchCamera = () => {
-    ImagePicker.openCamera({
-      cropping: false,
-    }).then(image => {
-      startUpload(image, updateUserPhotos)
-    })
-  }
-
-  const onOpenPhotos = () => {
-    ImagePicker.openPicker({
-      cropping: false,
-    })
-      .then(image => {
-        startUpload(image, updateUserPhotos)
-      })
-      .catch(error => {
-        console.log(error)
-        setTimeout(() => {
-          alert(
-            localized(
-              'An errord occurred while loading image. Please try again.',
-            ),
-          )
-        }, 1000)
-      })
-  }
-
-  const startUpload = (source, updateUserData) => {
-    setLoading(true)
-
-    if (!source) {
-      updateUserData(null)
-      return
-    }
-
-    storageAPI
-      .processAndUploadMediaFile(source)
-      .then(({ downloadURL }) => {
-        if (downloadURL) {
-          updateUserData(downloadURL)
-        } else {
-          // an error occurred
-          setLoading(false)
-        }
-      })
-      .catch(error => {
-        console.log(error)
-        setLoading(false)
-      })
-  }
-
-  const updateUserInfo = data => {
-    const userRef = firebase.firestore().collection('users').doc(currentUser.id)
-
-    const tempUser = currentUser
-    // optimistically update the UI
-    dispatch(setUserData({ user: { ...currentUser, ...data } }))
-    userRef
-      .update(data)
-      .then(() => {
-        setLoading(false)
-      })
-      .catch(error => {
-        const { message } = error
-        setLoading(false)
-        dispatch(setUserData({ user: { ...tempUser } }))
-        console.log('upload error', error)
-      })
-  }
-
-  const updateProfilePictureURL = file => {
-    startUpload(file, uri => updateUserInfo({ profilePictureURL: uri }))
-  }
-
-  const onSelectDelPhoto = index => {
-    selectedItemIndex = index
-    photoDialogActionSheetRef.current.show()
-  }
-
-  const onPhotoDialogDone = actionSheetActionIndex => {
-    const { photos } = currentUser
-
-    if (selectedItemIndex == -1 || selectedItemIndex >= photos.length) {
-      return
-    }
-
-    if (actionSheetActionIndex == 0) {
-      if (photos) {
-        photos.splice(selectedItemIndex, 1)
-      }
-
-      updateUserInfo({ photos })
-      updatePhotos(photos)
-    }
-
-    if (actionSheetActionIndex == 2) {
-      const photoToUpdate = photos[selectedItemIndex]
-      updateUserInfo({ profilePictureURL: photoToUpdate })
-    }
-  }
-
   const { firstName, lastName, profilePictureURL } = currentUser
   const userLastName = currentUser && lastName ? lastName : ' '
   const userfirstName = currentUser && firstName ? firstName : ' '
@@ -241,92 +71,18 @@ const MyProfileScreen = props => {
       <SafeAreaView style={styles.safeAreaContainer}>
         <View style={styles.MainContainer}>
           <ScrollView style={styles.body}>
-            <View style={styles.profilePictureContainer}>
+            {/* <View style={styles.profilePictureContainer}>
               <TNProfilePictureSelector
                 setProfilePictureFile={updateProfilePictureURL}
                 profilePictureURL={profilePictureURL}
               />
-            </View>
+            </View> */}
             <View style={styles.nameView}>
               <Text style={styles.name}>
                 {userfirstName + ' ' + userLastName}
               </Text>
             </View>
-            <View
-              style={[
-                styles.myphotosView,
-                myphotos[0] && myphotos[0].length <= 3
-                  ? { height: 158 }
-                  : { height: 268 },
-              ]}>
-              <View style={styles.itemView}>
-                <Text style={styles.photoTitleLabel}>
-                  {localized('My Photos')}
-                </Text>
-              </View>
-              <Swiper
-                removeClippedSubviews={false}
-                showsButtons={false}
-                loop={false}
-                paginationStyle={{ top: -230, left: null, right: 0 }}
-                dot={<View style={styles.inactiveDot} />}
-                activeDot={
-                  <View
-                    style={{
-                      backgroundColor: '#db6470',
-                      width: 8,
-                      height: 8,
-                      borderRadius: 4,
-                      marginLeft: 3,
-                      marginRight: 3,
-                      marginTop: 3,
-                      marginBottom: 3,
-                    }}
-                  />
-                }>
-                {myphotos.map((photos, i) => (
-                  <View key={'photos' + i} style={styles.slide}>
-                    <View style={styles.slideActivity}>
-                      <FlatList
-                        horizontal={false}
-                        numColumns={3}
-                        data={photos}
-                        scrollEnabled={false}
-                        renderItem={({ item, index }) =>
-                          item.add ? (
-                            <TouchableOpacity
-                              key={'item' + index}
-                              style={[
-                                styles.myphotosItemView,
-                                {
-                                  backgroundColor:
-                                    theme.colors[appearance].primaryForeground,
-                                },
-                              ]}
-                              onPress={onSelectAddPhoto}>
-                              <Image
-                                style={styles.icon}
-                                source={theme.icons.cameraFilled}
-                              />
-                            </TouchableOpacity>
-                          ) : (
-                            <TouchableOpacity
-                              key={'item' + index}
-                              style={styles.myphotosItemView}
-                              onPress={() => onSelectDelPhoto(i * 6 + index)}>
-                              <FastImage
-                                style={{ width: '100%', height: '100%' }}
-                                source={{ uri: item }}
-                              />
-                            </TouchableOpacity>
-                          )
-                        }
-                      />
-                    </View>
-                  </View>
-                ))}
-              </Swiper>
-            </View>
+            <PhotoSelector />
             <TouchableOpacity style={styles.optionView} onPress={detail}>
               <View style={styles.iconView}>
                 <Image
@@ -402,39 +158,6 @@ const MyProfileScreen = props => {
               <Text style={styles.textLabel}>{localized('Logout')}</Text>
             </TouchableOpacity>
           </ScrollView>
-          <ActionSheet
-            ref={photoDialogActionSheetRef}
-            title={localized('Photo Dialog')}
-            options={[
-              localized('Remove Photo'),
-              localized('Cancel'),
-              localized('Make Profile Picture'),
-            ]}
-            cancelButtonIndex={1}
-            destructiveButtonIndex={0}
-            onPress={onPhotoDialogDone}
-          />
-          <ActionSheet
-            ref={photoUploadDialogActionSheetRef}
-            title={localized('Photo Upload')}
-            options={[
-              localized('Launch Camera'),
-              localized('Open Photo Gallery'),
-              localized('Cancel'),
-            ]}
-            cancelButtonIndex={2}
-            onPress={onPhotoUploadDialogDone}
-          />
-          <ActivityModal
-            loading={loading}
-            title={localized('Please wait')}
-            size={'large'}
-            activityColor={'white'}
-            titleColor={'white'}
-            activityWrapperStyle={{
-              backgroundColor: '#404040',
-            }}
-          />
         </View>
       </SafeAreaView>
     </View>
