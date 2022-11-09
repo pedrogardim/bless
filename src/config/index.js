@@ -19,7 +19,7 @@ export const ConfigProvider = ({ children }) => {
     appIdentifier: 'rn-dating-android',
     facebookIdentifier: '285315185217069',
     webClientId:
-      '525472070731-mg8m3q8v9vp1port7nkbq9le65hp917t.apps.googleusercontent.com',
+      '414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com',
     onboardingConfig: {
       welcomeTitle: localized('Find your soul mate'),
       welcomeCaption: localized(
@@ -109,6 +109,71 @@ export const ConfigProvider = ({ children }) => {
         key: 'password',
         placeholder: 'Password',
         autoCapitalize: 'none',
+      },
+    ],
+    onboardingSteps: [
+      {
+        title: localized('Welcome to Bless'),
+        type: 'conditions',
+        texts: [
+          {
+            title: 'Lorem Ipsum 1',
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+          },
+          {
+            title: 'Lorem Ipsum 2',
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+          },
+          {
+            title: 'Lorem Ipsum 3',
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+          },
+          {
+            title: 'Lorem Ipsum 4',
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+          },
+        ],
+        button: localized('Accept'),
+        key: 'conditions',
+      },
+      {
+        title: localized('My name is'),
+        type: 'text',
+        editable: true,
+        regex: regexForNames,
+        key: 'name',
+        placeholder: localized('Name'),
+      },
+      {
+        title: localized('Birthday'),
+        type: 'date',
+        editable: true,
+        key: 'birthday',
+      },
+      {
+        title: localized('I am'),
+        type: 'gender',
+        options: ['male', 'female'],
+        key: 'gender',
+      },
+      {
+        title: localized('Vivo em'),
+        type: 'text',
+        editable: true,
+        regex: regexForNames,
+        key: 'place',
+      },
+      {
+        title: localized('Photo Upload'),
+        type: 'photo',
+        key: 'photos',
+      },
+      {
+        title: localized('How would you describe your faith?'),
+        type: 'text',
+        editable: true,
+        regex: regexForNames,
+        key: 'faithdescription',
       },
     ],
     privacyPolicyLink: 'https://www.instamobile.io/privacy-policy/',

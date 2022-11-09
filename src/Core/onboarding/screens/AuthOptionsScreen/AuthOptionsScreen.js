@@ -14,8 +14,7 @@ import dynamicStyles from './styles'
 import { useOnboardingConfig } from '../../hooks/useOnboardingConfig'
 import { useAuth } from '../../hooks/useAuth'
 
-const AuthOptionsScreen = props => {
-  const { navigation, route } = props
+const AuthOptionsScreen = ({ navigation, route }) => {
   const { isSigningUp } = route.params
 
   const { localized } = useTranslations()
@@ -44,7 +43,12 @@ const AuthOptionsScreen = props => {
         Keyboard.dismiss()
         navigation.reset({
           index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
+          routes: [
+            {
+              name: response.accountCreated ? 'Onboarding' : 'MainStack',
+              params: { user },
+            },
+          ],
         })
       } else {
         setLoading(false)
@@ -64,12 +68,18 @@ const AuthOptionsScreen = props => {
     setLoading(true)
     authManager.loginOrSignUpWithGoogle(config).then(response => {
       if (response?.user) {
+        console.log(response)
         const user = response.user
         dispatch(setUserData({ user }))
         Keyboard.dismiss()
         navigation.reset({
           index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
+          routes: [
+            {
+              name: response.accountCreated ? 'Onboarding' : 'MainStack',
+              params: { user },
+            },
+          ],
         })
       } else {
         setLoading(false)
@@ -94,7 +104,12 @@ const AuthOptionsScreen = props => {
         Keyboard.dismiss()
         navigation.reset({
           index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
+          routes: [
+            {
+              name: response.accountCreated ? 'Onboarding' : 'MainStack',
+              params: { user },
+            },
+          ],
         })
       } else {
         setLoading(false)

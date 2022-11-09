@@ -69,6 +69,7 @@ const icons = {
   textBoederImgReceive: require('../assets/images/textBorderImg2.png'),
   starFilled: require('../assets/images/star-filled-icon2.png'),
   crossFilled: require('../assets/images/cross-filled-icon.png'),
+  add: require('../assets/icons/add.png'),
 }
 
 const lightColors = {
