@@ -52,7 +52,12 @@ const LoginStack = () => {
             />
           ),
           title: null,
-          headerTransparent: true,
+          headerStyle: {
+            backgroundColor: theme.colors[appearance].primaryBackground,
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 0,
+          },
         })}
       />
       <Stack.Screen
