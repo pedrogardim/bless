@@ -37,13 +37,8 @@ const codeInputCellCount = 6
 
 const SmsAuthenticationScreen = props => {
   const { navigation, route } = props
-  const {
-    isSigningUp,
-    isConfirmSignUpCode,
-    isConfirmResetPasswordCode,
-    email,
-    userInfo,
-  } = route.params
+  const { isSigningUp, isConfirmSignUpCode, isConfirmResetPasswordCode } =
+    route.params
 
   const { localized } = useTranslations()
   const { theme, appearance } = useTheme()
@@ -90,81 +85,6 @@ const SmsAuthenticationScreen = props => {
       setCountriesPickerData(phoneRef.current.getPickerData())
     }
   }, [phoneRef])
-
-  const onFBButtonPress = () => {
-    setLoading(true)
-    authManager.loginOrSignUpWithFacebook(config).then(response => {
-      if (response?.user) {
-        const user = response.user
-        dispatch(setUserData({ user }))
-        Keyboard.dismiss()
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
-        })
-      } else {
-        setLoading(false)
-        Alert.alert(
-          '',
-          localizedErrorMessage(response.error, localized),
-          [{ text: localized('OK') }],
-          {
-            cancelable: false,
-          },
-        )
-      }
-    })
-  }
-
-  const onGoogleButtonPress = () => {
-    setLoading(true)
-    authManager.loginOrSignUpWithGoogle(config).then(response => {
-      if (response?.user) {
-        const user = response.user
-        dispatch(setUserData({ user }))
-        Keyboard.dismiss()
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
-        })
-      } else {
-        setLoading(false)
-        Alert.alert(
-          '',
-          localizedErrorMessage(response.error, localized),
-          [{ text: localized('OK') }],
-          {
-            cancelable: false,
-          },
-        )
-      }
-    })
-  }
-
-  const onAppleButtonPress = async () => {
-    setLoading(true)
-    authManager.loginOrSignUpWithApple(config).then(response => {
-      if (response?.user) {
-        const user = response.user
-        dispatch(setUserData({ user }))
-        Keyboard.dismiss()
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'MainStack', params: { user } }],
-        })
-      } else {
-        setLoading(false)
-        Alert.alert(
-          '',
-          localizedErrorMessage(response.error, localized),
-          [{ text: localized('OK') }],
-          {
-            cancelable: false,
-          },
-        )
-      }
-    })
-  }
 
   const signInWithPhoneNumber = userValidPhoneNumber => {
     setLoading(true)
@@ -281,7 +201,7 @@ const SmsAuthenticationScreen = props => {
   const onFinishCheckingCode = newCode => {
     setLoading(true)
     if (isSigningUp) {
-      signUpWithPhoneNumber(newCode)
+      //signUpWithPhoneNumber(newCode)
       return
     }
 
@@ -308,13 +228,6 @@ const SmsAuthenticationScreen = props => {
     }
   }
 
-  const onChangeInputFields = (text, key) => {
-    setInputFields(prevFields => ({
-      ...prevFields,
-      [key]: text,
-    }))
-  }
-
   const selectCountry = country => {
     phoneRef.current.selectCountry(country.iso2)
   }
@@ -334,6 +247,7 @@ const SmsAuthenticationScreen = props => {
           textProps={{
             placeholder: localized('Phone number'),
             placeholderTextColor: '#aaaaaa',
+            autoFocus: true,
           }}
         />
         {countriesPickerData && (
@@ -347,6 +261,14 @@ const SmsAuthenticationScreen = props => {
             onCancel={onPressCancelContryModalPicker}
           />
         )}
+        <Text
+          style={{
+            color: theme.colors[appearance].primaryText,
+            marginLeft: 32,
+            marginTop: 32,
+          }}>
+          {localized('We will send you a SMS code to confirm your number')}
+        </Text>
         <Button
           containerStyle={styles.sendContainer}
           style={styles.sendText}
@@ -378,6 +300,7 @@ const SmsAuthenticationScreen = props => {
     return (
       <View style={styles.codeFieldContainer}>
         <CodeField
+          autoFocus
           ref={myCodeInput}
           {...codeInputProps}
           value={codeInputValue}
@@ -391,121 +314,18 @@ const SmsAuthenticationScreen = props => {
     )
   }
 
-  const renderInputField = (field, index) => {
-    return (
-      <TextInput
-        key={index?.toString()}
-        style={styles.InputContainer}
-        placeholder={field.placeholder}
-        placeholderTextColor="#aaaaaa"
-        onChangeText={text => onChangeInputFields(text, field.key)}
-        value={inputFields[field.key]}
-        underlineColorAndroid="transparent"
-      />
-    )
-  }
-
-  const renderAsSignUpState = () => {
-    return (
-      <>
-        <Text style={styles.title}>{localized('Create new account')}</Text>
-        {!isConfirmSignUpCode && (
-          <TNProfilePictureSelector
-            setProfilePictureFile={setProfilePictureFile}
-          />
-        )}
-        {!isConfirmSignUpCode && config.smsSignupFields.map(renderInputField)}
-        {isPhoneVisible ? renderPhoneInput() : renderCodeInput()}
-        {isConfirmSignUpCode && (
-          <Text style={styles.orTextStyle}>
-            {localized('Please check your e-mail for a confirmation code.')}
-          </Text>
-        )}
-        {!isConfirmSignUpCode && (
-          <>
-            <Text style={styles.orTextStyle}> {localized('OR')}</Text>
-            <Button
-              containerStyle={styles.signWithEmailContainer}
-              onPress={() => navigation.navigate('Signup')}>
-              {localized('Sign up with E-mail')}
-            </Button>
-          </>
-        )}
-      </>
-    )
-  }
-
-  const renderAsLoginState = () => {
-    const appleButtonStyle = config.isAppleAuthEnabled
-      ? {
-          dark: AppleButton?.Style?.WHITE,
-          light: AppleButton?.Style?.BLACK,
-          'no-preference': AppleButton?.Style?.WHITE,
-        }
-      : {}
-
-    return (
-      <>
-        {isConfirmResetPasswordCode ? (
-          <Text style={styles.title}>{localized('Reset Password')}</Text>
-        ) : (
-          <Text style={styles.title}>{localized('Sign In')}</Text>
-        )}
-        {isPhoneVisible ? renderPhoneInput() : renderCodeInput()}
-        {isConfirmResetPasswordCode && (
-          <Text style={styles.orTextStyle}>
-            {localized('Please check your e-mail for a confirmation code.')}
-          </Text>
-        )}
-        {config.isFacebookAuthEnabled && (
-          <>
-            <Text style={styles.orTextStyle}> {localized('OR')}</Text>
-            <Button
-              containerStyle={styles.facebookContainer}
-              style={styles.facebookText}
-              onPress={() => onFBButtonPress()}>
-              {localized('Login With Facebook')}
-            </Button>
-          </>
-        )}
-        {config.isGoogleAuthEnabled && (
-          <IMGoogleSignInButton onPress={onGoogleButtonPress} />
-        )}
-        {config.isAppleAuthEnabled && appleAuth.isSupported && (
-          <AppleButton
-            cornerRadius={25}
-            style={styles.appleButtonContainer}
-            buttonStyle={appleButtonStyle[appearance]}
-            buttonType={AppleButton.Type.SIGN_IN}
-            onPress={() => onAppleButtonPress()}
-          />
-        )}
-        <Button
-          containerStyle={styles.signWithEmailContainer}
-          onPress={() => navigation.navigate('Login')}>
-          {localized('Sign in with E-mail')}
-        </Button>
-      </>
-    )
-  }
-
   return (
     <View style={styles.container}>
       <KeyboardAwareScrollView
-        style={{ flex: 1, width: '100%' }}
-        keyboardShouldPersistTaps="always">
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image style={styles.backArrowStyle} source={theme.icons.backArrow} />
-        </TouchableOpacity>
-        {isSigningUp && renderAsSignUpState()}
-        {!isSigningUp && renderAsLoginState()}
-        {isSigningUp && (
-          <TermsOfUseView
-            tosLink={config.tosLink}
-            privacyPolicyLink={config.privacyPolicyLink}
-            style={styles.tos}
-          />
-        )}
+        style={{
+          flex: 1,
+          width: '100%',
+        }}>
+        <Text style={styles.title}>
+          {localized(isPhoneVisible ? 'Your phone' : 'Your code')}
+        </Text>
+
+        {isPhoneVisible ? renderPhoneInput() : renderCodeInput()}
       </KeyboardAwareScrollView>
       {loading && <TNActivityIndicator />}
     </View>
