@@ -155,7 +155,6 @@ const logout = user => {
   authAPI.logout()
 }
 
-
 const loginOrSignUpWithApple = appConfig => {
   return new Promise(async (resolve, _reject) => {
     try {
@@ -377,13 +376,12 @@ const registerWithPhoneNumber = (
   })
 }
 
-
 const handleSuccessfulLogin = (user, accountCreated) => {
   // After a successful login, we fetch & store the device token for push notifications, location, online status, etc.
   // we don't wait for fetching & updating the location or push token, for performance reasons (especially on Android)
   fetchAndStoreExtraInfoUponLogin(user, accountCreated)
   return new Promise(resolve => {
-    resolve({ user: { ...user } })
+    resolve({ user: { ...user }, accountCreated })
   })
 }
 
