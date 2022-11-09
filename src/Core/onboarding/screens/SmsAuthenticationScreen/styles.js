@@ -130,6 +130,7 @@ const dynamicStyles = (theme, colorScheme) => {
       color: '#ffffff',
       fontSize: 14,
     },
+
     signWithEmailContainer: {
       marginTop: 20,
     },
