@@ -215,10 +215,7 @@ const LoginScreen = props => {
           </>
         )}
         {config.isGoogleAuthEnabled && (
-          <IMGoogleSignInButton
-            containerStyle={styles.googleButtonStyle}
-            onPress={onGoogleButtonPress}
-          />
+          <IMGoogleSignInButton onPress={onGoogleButtonPress} />
         )}
         {config.isAppleAuthEnabled && appleAuth.isSupported && (
           <AppleButton

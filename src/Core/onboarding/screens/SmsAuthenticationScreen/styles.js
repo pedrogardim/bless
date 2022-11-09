@@ -120,12 +120,6 @@ const dynamicStyles = (theme, colorScheme) => {
       alignSelf: 'center',
       padding: 10,
     },
-    googleButtonStyle: {
-      alignSelf: 'center',
-      marginTop: 15,
-      padding: 5,
-      elevation: 0,
-    },
     appleButtonContainer: {
       width: '70%',
       height: 40,
