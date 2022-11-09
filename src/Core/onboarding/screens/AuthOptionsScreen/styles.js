@@ -10,8 +10,9 @@ const dynamicStyles = (theme, colorScheme) => {
     container: {
       flex: 1,
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: 'flex-start',
       backgroundColor: colorSet.primaryBackground,
+      flexDirection: 'column',
     },
     title: {
       fontSize: 30,

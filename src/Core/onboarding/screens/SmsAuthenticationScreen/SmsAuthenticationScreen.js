@@ -86,7 +86,25 @@ const SmsAuthenticationScreen = props => {
     }
   }, [phoneRef])
 
-  const signInWithPhoneNumber = userValidPhoneNumber => {
+  const onPressSend = async () => {
+    if (phoneRef.current.isValidNumber()) {
+      const userValidPhoneNumber = phoneRef.current.getValue()
+      setLoading(true)
+      setPhoneNumber(userValidPhoneNumber)
+      validatePhoneNumber(userValidPhoneNumber)
+    } else {
+      Alert.alert(
+        '',
+        localized('Please enter a valid phone number.'),
+        [{ text: localized('OK') }],
+        {
+          cancelable: false,
+        },
+      )
+    }
+  }
+
+  const validatePhoneNumber = userValidPhoneNumber => {
     setLoading(true)
     authManager.sendSMSToPhoneNumber(userValidPhoneNumber).then(response => {
       setLoading(false)
@@ -109,21 +127,36 @@ const SmsAuthenticationScreen = props => {
     })
   }
 
-  const trimFields = fields => {
-    var trimmedFields = {}
-    Object.keys(fields).forEach(key => {
-      if (fields[key]) {
-        trimmedFields[key] = fields[key].trim()
+  const onFinishCheckingCode = newCode =>
+    isSigningUp
+      ? signUpWithPhoneNumber(newCode)
+      : signInWithPhoneNumber(newCode)
+
+  const signInWithPhoneNumber = smsCode => {
+    authManager.loginWithSMSCode(smsCode, verificationId).then(response => {
+      if (response.error) {
+        setLoading(false)
+        Alert.alert(
+          '',
+          localizedErrorMessage(response.error, localized),
+          [{ text: localized('OK') }],
+          { cancelable: false },
+        )
+      } else {
+        const user = response.user
+        dispatch(setUserData({ user }))
+        Keyboard.dismiss()
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'MainStack', params: { user } }],
+        })
       }
     })
-    return trimmedFields
   }
 
   const signUpWithPhoneNumber = smsCode => {
     const userDetails = {
-      ...trimFields(inputFields),
       phone: phoneNumber?.trim(),
-      photoFile: profilePictureFile,
     }
     authManager
       .registerWithPhoneNumber(
@@ -147,47 +180,10 @@ const SmsAuthenticationScreen = props => {
           Keyboard.dismiss()
           navigation.reset({
             index: 0,
-            routes: [{ name: 'MainStack', params: { user } }],
+            routes: [{ name: 'Onboarding', params: { user } }],
           })
         }
       })
-  }
-
-  const onPressSend = async () => {
-    if (phoneRef.current.isValidNumber()) {
-      const userValidPhoneNumber = phoneRef.current.getValue()
-      setLoading(true)
-      setPhoneNumber(userValidPhoneNumber)
-      if (isSigningUp) {
-        const { error } = await authManager.validateUsernameFieldIfNeeded(
-          trimFields(inputFields),
-          config,
-        )
-
-        if (error) {
-          Alert.alert(
-            '',
-            localized(error),
-            [{ text: localized('OK'), onPress: () => setLoading(false) }],
-            {
-              cancelable: false,
-            },
-          )
-          return
-        }
-      }
-
-      signInWithPhoneNumber(userValidPhoneNumber)
-    } else {
-      Alert.alert(
-        '',
-        localized('Please enter a valid phone number.'),
-        [{ text: localized('OK') }],
-        {
-          cancelable: false,
-        },
-      )
-    }
   }
 
   const onPressFlag = () => {
@@ -196,36 +192,6 @@ const SmsAuthenticationScreen = props => {
 
   const onPressCancelContryModalPicker = () => {
     setCountryModalVisible(false)
-  }
-
-  const onFinishCheckingCode = newCode => {
-    setLoading(true)
-    if (isSigningUp) {
-      //signUpWithPhoneNumber(newCode)
-      return
-    }
-
-    if (!isSigningUp) {
-      authManager.loginWithSMSCode(newCode, verificationId).then(response => {
-        if (response.error) {
-          setLoading(false)
-          Alert.alert(
-            '',
-            localizedErrorMessage(response.error, localized),
-            [{ text: localized('OK') }],
-            { cancelable: false },
-          )
-        } else {
-          const user = response.user
-          dispatch(setUserData({ user }))
-          Keyboard.dismiss()
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'MainStack', params: { user } }],
-          })
-        }
-      })
-    }
   }
 
   const selectCountry = country => {
