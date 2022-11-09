@@ -1,14 +1,22 @@
 import React from 'react'
-import { Image, TouchableOpacity } from 'react-native'
+import { Image } from 'react-native'
+import Button from 'react-native-button'
+import { useTranslations } from 'dopenative'
+
 import styles from './styles'
 
-export default function IMGoogleSignInButton({ containerStyle, onPress }) {
+export default function IMGoogleSignInButton({ onPress }) {
+  const { localized } = useTranslations()
   return (
-    <TouchableOpacity onPress={onPress} style={containerStyle}>
+    <Button
+      containerStyle={styles.googleContainer}
+      style={styles.googleText}
+      onPress={onPress}>
       <Image
         source={require('../../../../assets/icons/googlebutton.png')}
-        style={styles.image}
+        style={styles.googleIcon}
       />
-    </TouchableOpacity>
+      {localized('Login With Google')}
+    </Button>
   )
 }
