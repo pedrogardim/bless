@@ -417,7 +417,7 @@ const IMChatScreen = props => {
       return channel.otherParticipants.map(participant => {
         return {
           participantId: participant.id || participant.userID,
-          profilePictureURL: participant.profilePictureURL,
+          profilePictureURL: participant.photos[0],
           profilePictureKey: participant.profilePictureKey,
         }
       })
