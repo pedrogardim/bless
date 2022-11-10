@@ -6,8 +6,7 @@ const mockData = {
   stripeCustomerID: 'addddvvd',
   phone: dummyPhoneNumber,
   email: 'redacted@example.com',
-  firstName: 'Jane',
-  lastName: 'Doe',
+  name: 'Jane',
   profilePictureURL:
     'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
 }

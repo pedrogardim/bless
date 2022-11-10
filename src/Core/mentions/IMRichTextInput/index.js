@@ -196,7 +196,7 @@ function IMRichTextInput(props) {
       adjMentIndexes,
     )
     mentionKeys.forEach(key => {
-      remStr = `@${mentionsMap.current.get(key).username} ${remStr}`
+      remStr = `@${mentionsMap.current.get(key).name} ${remStr}`
     })
 
     return {
@@ -216,20 +216,19 @@ function IMRichTextInput(props) {
       menIndex.current,
     )
 
-    const username =
-      user.username || `${user.firstName ?? ''} ${user.lastName ?? ''}`
+    const name = user.name ?? ''
 
-    const decoratedUsername = `@${username}`
-    const text = `${initialStr}${decoratedUsername} ${remStr}`
+    const decoratedName = `@${name}`
+    const text = `${initialStr}${decoratedName} ${remStr}`
     //'@[__display__](__id__)' ///find this trigger parsing from react-mentions
 
     //set the mentions in the map.
     const menStartIndex = initialStr.length
-    const menEndIndex = menStartIndex + (decoratedUsername.length - 1)
+    const menEndIndex = menStartIndex + (decoratedName.length - 1)
 
     mentionsMap.current.set([menStartIndex, menEndIndex], {
       id: user.id,
-      username,
+      name,
     })
 
     // update remaining mentions indexes
@@ -304,8 +303,8 @@ function IMRichTextInput(props) {
       lastIndex = end + 1
       newFormattedText.push(initialStr)
       const formattedMention = formatMentionNode(
-        // `${men.username}`,
-        `@${men.username}`,
+        // `${men.name}`,
+        `@${men.name}`,
         `${start}-${men.id}-${end}`,
       )
       newFormattedText.push(formattedMention)
@@ -327,9 +326,7 @@ function IMRichTextInput(props) {
       const initialStr = start === 1 ? '' : input.substring(lastIndex, start)
       lastIndex = end + 1
       newFormattedText = newFormattedText.concat(initialStr)
-      newFormattedText = newFormattedText.concat(
-        `@[${men.username}](id:${men.id})`,
-      )
+      newFormattedText = newFormattedText.concat(`@[${men.name}](id:${men.id})`)
       if (
         EU.isKeysAreSame(EU.getLastKeyInMap(mentionsMap.current), [start, end])
       ) {
@@ -456,7 +453,7 @@ function IMRichTextInput(props) {
     // selection,
 
     checkForMention(text, selectionCopy)
-    // const text = `${initialStr} @[${user.username}](id:${user.id}) ${remStr}`; //'@[__display__](__id__)' ///find this trigger parsing from react-mentions
+    // const text = `${initialStr} @[${user.name}](id:${user.id}) ${remStr}`; //'@[__display__](__id__)' ///find this trigger parsing from react-mentions
 
     sendMessageToFooter(text)
   }
@@ -472,7 +469,6 @@ function IMRichTextInput(props) {
       placeholder={props?.placeholder}
       inputText={inputText}
       numberOfLines={props.numberOfLines}
-      onFocus={props.onFocus}
       // selection={selection}
       clearTextOnFocus={clearTextOnFocus}
       toggleEditor={props.onBlur}

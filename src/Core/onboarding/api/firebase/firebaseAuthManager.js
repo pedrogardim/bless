@@ -16,28 +16,6 @@ import { ErrorCode } from '../../api/ErrorCode'
 const defaultProfilePhotoURL =
   'https://www.iosapptemplates.com/wp-content/uploads/2019/06/empty-avatar.jpg'
 
-const validateUsernameFieldIfNeeded = (inputFields, appConfig) => {
-  return new Promise((resolve, reject) => {
-    const usernamePattern = /^[aA-zZ]\w{3,29}$/
-
-    if (!appConfig.isUsernameFieldEnabled) {
-      resolve({ success: true })
-    }
-    if (
-      appConfig.isUsernameFieldEnabled &&
-      !inputFields?.hasOwnProperty('username')
-    ) {
-      return resolve({ error: 'Invalid username' })
-    }
-
-    if (!usernamePattern.test(inputFields.username)) {
-      return resolve({ error: 'Invalid username' })
-    }
-
-    resolve({ success: true })
-  })
-}
-
 const loginWithEmailAndPassword = (email, password) => {
   return new Promise(function (resolve, _reject) {
     authAPI.loginWithEmailAndPassword(email, password).then(response => {
@@ -454,7 +432,6 @@ const deleteUser = (userID, callback) => {
 }
 
 const authManager = {
-  validateUsernameFieldIfNeeded,
   retrievePersistedAuthUser,
   loginWithEmailAndPassword,
   sendPasswordResetEmail,
