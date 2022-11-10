@@ -10,19 +10,20 @@ const dynamicStyles = (theme, colorScheme) => {
     container: {
       flex: 1,
       alignItems: 'center',
-      justifyContent: 'flex-start',
+      justifyContent: 'center',
       backgroundColor: colorSet.primaryBackground,
-      flexDirection: 'column',
     },
     title: {
       fontSize: 30,
       fontWeight: 'bold',
       color: colorSet.primaryForeground,
       marginTop: 25,
-      marginBottom: 50,
+      marginBottom: 0,
       alignSelf: 'stretch',
       textAlign: 'left',
       marginLeft: 35,
+      position: 'absolute',
+      top: 0,
     },
     sendContainer: {
       width: '70%',
@@ -143,16 +144,10 @@ const dynamicStyles = (theme, colorScheme) => {
       width: 16,
       marginRight: 4,
     },
-    googleButtonStyle: {
-      alignSelf: 'center',
-      marginTop: 15,
-      padding: 5,
-      elevation: 0,
-    },
     appleButtonContainer: {
       width: '70%',
       height: 40,
-      marginTop: 16,
+      marginTop: 0,
       alignSelf: 'center',
     },
     facebookText: {
