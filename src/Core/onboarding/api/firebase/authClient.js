@@ -67,7 +67,7 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
     username,
     password,
     phone,
-    profilePictureURL,
+    photos,
     location,
     signUpLocation,
   } = userDetails
@@ -93,7 +93,7 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
           lastName: lastName || '',
           username: (username || '')?.toLowerCase(),
           phone: phone || '',
-          profilePictureURL,
+          photos,
           location: location || '',
           signUpLocation: signUpLocation || '',
           appIdentifier,
@@ -193,7 +193,7 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
             firstName: first_name || given_name || socialAuthType || '',
             lastName: last_name || family_name || 'User',
             phone: phoneNumber || '',
-            profilePictureURL: photoURL || defaultProfilePhotoURL,
+            photos: [photoURL || defaultProfilePhotoURL],
             userID: uid,
             appIdentifier,
             createdAt: timestamp,
@@ -355,7 +355,7 @@ export const registerWithPhoneNumber = (
     lastName,
     username,
     phone,
-    profilePictureURL,
+    photos,
     location,
     signUpLocation,
   } = userDetails
@@ -385,7 +385,7 @@ export const registerWithPhoneNumber = (
           lastName: lastName || '',
           username: (username || '')?.toLowerCase(),
           phone,
-          profilePictureURL,
+          photos,
           location: location || '',
           signUpLocation: signUpLocation || '',
           appIdentifier,
@@ -405,20 +405,6 @@ export const registerWithPhoneNumber = (
           errorCode = ErrorCode.emailInUse
         }
         resolve({ error: errorCode })
-      })
-  })
-}
-
-export const updateProfilePhoto = (userID, profilePictureURL) => {
-  return new Promise((resolve, _reject) => {
-    usersRef
-      .doc(userID)
-      .update({ profilePictureURL: profilePictureURL })
-      .then(() => {
-        resolve({ success: true })
-      })
-      .catch(error => {
-        resolve({ error: error })
       })
   })
 }

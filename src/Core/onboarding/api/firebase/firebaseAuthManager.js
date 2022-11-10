@@ -62,41 +62,6 @@ const createAccountWithEmailAndPassword = (userDetails, appConfig) => {
         .then(async response => {
           if (response.error) {
             resolve({ error: response.error })
-          } else {
-            // We created the user succesfully, time to upload the profile photo and update the users table with the correct URL
-            let user = response.user
-            if (photoFile) {
-              storageAPI.processAndUploadMediaFile(photoFile).then(response => {
-                if (response.error) {
-                  // if account gets created, but photo upload fails, we still log the user in
-                  resolve({
-                    nonCriticalError: response.error,
-                    user: {
-                      ...user,
-                      profilePictureURL: defaultProfilePhotoURL,
-                    },
-                  })
-                } else {
-                  authAPI
-                    .updateProfilePhoto(user.id, response.downloadURL)
-                    .then(_result => {
-                      resolve({
-                        user: {
-                          ...user,
-                          profilePictureURL: response.downloadURL,
-                        },
-                      })
-                    })
-                }
-              })
-            } else {
-              resolve({
-                user: {
-                  ...response.user,
-                  profilePictureURL: defaultProfilePhotoURL,
-                },
-              })
-            }
           }
         })
     })
@@ -105,7 +70,7 @@ const createAccountWithEmailAndPassword = (userDetails, appConfig) => {
   return new Promise(function (resolve, _reject) {
     const userData = {
       ...userDetails,
-      profilePictureURL: defaultProfilePhotoURL,
+      photos: [defaultProfilePhotoURL],
     }
     accountCreationTask(userData).then(response => {
       if (response.error) {
@@ -306,7 +271,6 @@ const registerWithPhoneNumber = (
   verificationID,
   appIdentifier,
 ) => {
-  const { photoFile } = userDetails
   const accountCreationTask = userData => {
     return new Promise(function (resolve, _reject) {
       authAPI
@@ -319,41 +283,6 @@ const registerWithPhoneNumber = (
         .then(response => {
           if (response.error) {
             resolve({ error: response.error })
-          } else {
-            // We created the user succesfully, time to upload the profile photo and update the users table with the correct URL
-            let user = response.user
-            if (photoFile) {
-              storageAPI.processAndUploadMediaFile(photoFile).then(response => {
-                if (response.error) {
-                  // if account gets created, but photo upload fails, we still log the user in
-                  resolve({
-                    nonCriticalError: response.error,
-                    user: {
-                      ...user,
-                      profilePictureURL: defaultProfilePhotoURL,
-                    },
-                  })
-                } else {
-                  authAPI
-                    .updateProfilePhoto(user.id, response.downloadURL)
-                    .then(_res => {
-                      resolve({
-                        user: {
-                          ...user,
-                          profilePictureURL: response.downloadURL,
-                        },
-                      })
-                    })
-                }
-              })
-            } else {
-              resolve({
-                user: {
-                  ...response.user,
-                  profilePictureURL: defaultProfilePhotoURL,
-                },
-              })
-            }
           }
         })
     })
@@ -362,7 +291,6 @@ const registerWithPhoneNumber = (
   return new Promise(function (resolve, _reject) {
     const userData = {
       ...userDetails,
-      profilePictureURL: defaultProfilePhotoURL,
     }
     accountCreationTask(userData).then(response => {
       if (response.error) {

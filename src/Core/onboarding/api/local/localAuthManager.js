@@ -24,7 +24,7 @@ const loginWithEmailAndPassword = (email, password) => {
     //   email,
     //   firstName,
     //   lastName,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -42,7 +42,7 @@ const loginWithEmailAndPassword = (email, password) => {
  *     email,
  *     firstName,
  *     lastName,
- *     profilePictureURL,
+ *     photos,
  *     ...
  *  };
  * @appConfig - config containing details of he app
@@ -71,7 +71,7 @@ const createAccountWithEmailAndPassword = (userDetails, appConfig) => {
     //   email,
     //   firstName,
     //   lastName,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -104,7 +104,7 @@ const loginOrSignUpWithFacebook = appConfig => {
     //   email,
     //   firstName,
     //   lastName,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -138,7 +138,7 @@ const loginOrSignUpWithApple = () => {
     //   email,
     //   firstName,
     //   lastName,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -171,7 +171,7 @@ const loginWithSMSCode = () => {
     //   email,
     //   firstName,
     //   lastName,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }

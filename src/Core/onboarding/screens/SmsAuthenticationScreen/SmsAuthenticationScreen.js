@@ -22,7 +22,6 @@ import appleAuth, {
   AppleButton,
 } from '@invertase/react-native-apple-authentication'
 import TNActivityIndicator from '../../../truly-native/TNActivityIndicator'
-import TNProfilePictureSelector from '../../../truly-native/TNProfilePictureSelector/TNProfilePictureSelector'
 import CountriesModalPicker from '../../../truly-native/CountriesModalPicker/CountriesModalPicker'
 import { setUserData } from '../../redux/auth'
 import { useDispatch } from 'react-redux'
