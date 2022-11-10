@@ -4,8 +4,8 @@ const AWARE_CAN_UNDO_SWIPE = 'AWARE_CAN_UNDO_SWIPE'
 
 export const isDatingProfileCompleteForUser = user => {
   return (
-    user.profilePictureURL &&
-    user.profilePictureURL.length > 0 &&
+    user.photos &&
+    user.photos.length > 0 &&
     user.age &&
     user.bio &&
     user.school &&
