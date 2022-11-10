@@ -12,7 +12,6 @@ import { IMChatScreen } from '../Core/chat'
 import ConversationsScreen from '../screens/ConversationsScreen/ConversationsScreen'
 import SwipeScreen from '../screens/SwipeScreen/SwipeScreen'
 import MyProfileScreen from '../screens/MyProfileScreen/MyProfileScreen'
-import AddProfilePictureScreen from '../screens/AddProfilePictureScreen'
 import {
   LoadScreen,
   AuthOptionsScreen,
@@ -240,11 +239,6 @@ const DrawerStack = () => {
         options={{ headerBackTitle: 'Back' }}
         name="BlockedUsers"
         component={IMBlockedUsersScreen}
-      />
-
-      <Stack.Screen
-        name="AddProfilePicture"
-        component={AddProfilePictureScreen}
       />
     </Stack.Navigator>
   )
