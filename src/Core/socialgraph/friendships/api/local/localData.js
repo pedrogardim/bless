@@ -20,8 +20,9 @@ export const mockFriend1 = {
     latitude: 6.5825046,
     longitude: 3.398943,
   },
-  profilePictureURL:
+  photos: [
     'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
+  ],
   pushKitToken: '',
   pushToken:
     'e9TCmaB9lSI:APA91bH3DONtE1-MBHThyhwV66FYbEoYe3OhuGCg-XFGTJ8y4LatWHXqv9rW2Qo4PIGGKPx3GBMSAHG2QphYlo82inhYmEZG9cxdNIArnHxtwNeJjrl-Ie9krpvhGy4zKl4yIds8pi-t',
@@ -41,8 +42,9 @@ const mockFriend2 = {
   userID: 'advvwdv2v2v22v1qaa',
   email: 'redacted@example.com',
   firstName: 'Dele',
-  profilePictureURL:
+  photos: [
     'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
+  ],
   isOnline: false,
 }
 
@@ -54,8 +56,9 @@ const mockFriend3 = {
 
   lastName: 'Rex',
 
-  profilePictureURL:
+  photos: [
     'http://2.bp.blogspot.com/-qRbQOVe3Y1o/UAWBHxJKSBI/AAAAAAAAKNY/fqFSYEtaTss/s1920/yellow-sports-car-wallpaper.jpg',
+  ],
   isOnline: false,
   userID: 'advvwdv2v2v22v1qaa1',
 }
@@ -66,8 +69,9 @@ const mockFriend4 = {
   firstName: 'Daniel',
   id: 'advvwdv2v2v22v1qaa11',
   lastName: 'Rex',
-  profilePictureURL:
+  photos: [
     'https://101clipart.com/wp-content/uploads/08/Children%20Walking%20Clipart%2012.jpg',
+  ],
   userID: 'advvwdv2v2v22v1qaa1',
 }
 
@@ -77,8 +81,9 @@ const mockFriend5 = {
   firstName: 'Paul',
   id: 'advvwdv2v2v22v1qa3a11',
   lastName: 'Rex',
-  profilePictureURL:
+  photos: [
     'https://image.shutterstock.com/image-photo/image-450w-425716696.jpg',
+  ],
   userID: 'advvwdv2v2v22v1qaa1',
 }
 
