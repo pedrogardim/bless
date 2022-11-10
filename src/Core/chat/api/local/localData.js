@@ -27,8 +27,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v',
         username: 'John Doe',
-        profilePictureURL:
+        photos: [
           'http://2.bp.blogspot.com/-qRbQOVe3Y1o/UAWBHxJKSBI/AAAAAAAAKNY/fqFSYEtaTss/s1920/yellow-sports-car-wallpaper.jpg',
+        ],
       },
     ],
     participantProfilePictureURLs: [], // array of string
@@ -55,8 +56,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v1',
         username: 'Jane Doe',
-        profilePictureURL:
+        photos: [
           'http://cdn.home-designing.com/wp-content/uploads/2011/12/annkos-work-space1.jpg',
+        ],
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
@@ -66,8 +68,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v',
         username: 'John Doe',
-        profilePictureURL:
+        photos: [
           'http://cdn.home-designing.com/wp-content/uploads/2017/07/sunny-home-work-space.jpg',
+        ],
       },
     ],
     participantProfilePictureURLs: [], // array of string
@@ -95,8 +98,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v1',
         username: 'Jane Doe',
-        profilePictureURL:
+        photos: [
           'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
+        ],
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
@@ -104,8 +108,9 @@ export const mockChannelsData = [
         firstName: 'John',
         id: 'advvwdv2v2v22v',
         lastName: 'Doe',
-        profilePictureURL:
+        photos: [
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
+        ],
         userId: 'advvwdv2v2v22v',
         username: 'John Doe',
       },
@@ -152,8 +157,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v1',
         username: 'Jane Doe',
-        profilePictureURL:
+        photos: [
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
+        ],
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
@@ -163,8 +169,9 @@ export const mockChannelsData = [
         lastName: 'Doe',
         userId: 'advvwdv2v2v22v',
         username: 'John Doe',
-        profilePictureURL:
+        photos: [
           'http://www.luckygoldenretriever.com/wp-content/uploads/2016/12/Cleaning_Your_Dogs_Ears.jpg',
+        ],
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
@@ -174,8 +181,9 @@ export const mockChannelsData = [
         lastName: 'Sly',
         userId: 'advvwdv2v2v22vs',
         username: 'John Doe',
-        profilePictureURL:
+        photos: [
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
+        ],
       },
     ],
     participantProfilePictureURLs: [], // array of string

@@ -8,8 +8,9 @@ const mockData = {
   email: 'jane@doe.com',
   firstName: 'Jane',
   lastName: 'Doe',
-  profilePictureURL:
+  photos: [
     'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
+  ],
 }
 
 export { mockData }
