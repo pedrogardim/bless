@@ -136,10 +136,8 @@ const AuthOptionsScreen = ({ navigation, route }) => {
       </Text>
       <View
         style={{
-          flex: 1,
-          justifyContent: 'center',
           width: '100%',
-          flexDirection: 'column',
+          justifyContent: 'center',
         }}>
         {appleAuth.isSupported && (
           <AppleButton
