@@ -17,7 +17,7 @@ export const ConfigProvider = ({ children }) => {
     isFacebookAuthEnabled: true,
     forgotPasswordEnabled: true,
     appIdentifier: 'rn-dating-android',
-    facebookIdentifier: '285315185217069',
+    facebookIdentifier: '694630401831865',
     webClientId:
       '414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com',
     onboardingConfig: {
