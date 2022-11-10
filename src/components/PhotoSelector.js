@@ -21,7 +21,6 @@ import { storageAPI } from '../Core/media'
 import ActionSheet from 'react-native-actionsheet'
 import ActivityModal from './ActivityModal'
 import { setUserData } from '../Core/onboarding/redux/auth'
-import { TNProfilePictureSelector } from '../Core/truly-native'
 
 const PhotoSelector = props => {
   const { localized } = useTranslations()
