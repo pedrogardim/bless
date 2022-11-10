@@ -29,7 +29,7 @@ export default function IMMentionListItem(props) {
       <View style={styles.mentionPhotoContainer}>
         <View style={styles.mentionPhoto}>
           <FastImage
-            source={{ uri: user.profilePictureURL }}
+            source={{ uri: user.photos[0] }}
             style={[styles.mentionPhoto]}
           />
         </View>

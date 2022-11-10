@@ -38,7 +38,7 @@ function StoryItem(props) {
       <View style={[styles.imageContainer, imageContainerStyle]}>
         <FastImage
           style={[styles.image, imageStyle]}
-          source={{ uri: item.profilePictureURL || defaultAvatar }}
+          source={{ uri: item.photos[0] || defaultAvatar }}
         />
         {showOnlineIndicator && <View style={styles.isOnlineIndicator} />}
       </View>
