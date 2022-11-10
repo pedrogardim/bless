@@ -1,9 +1,3 @@
+import { createUser, updateUser, getUserByID } from './api/firebase/userClient'
 
-import {
-  createUser,
-  updateUser,
-  getUserByID,
-  updateProfilePhoto,
-} from './api/firebase/userClient'
-
-export { createUser, updateUser, getUserByID, updateProfilePhoto }
+export { createUser, updateUser, getUserByID }

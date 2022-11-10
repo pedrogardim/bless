@@ -28,13 +28,3 @@ export const getUserByID = async userID => {
     return null
   }
 }
-
-export const updateProfilePhoto = async (userID, profilePictureURL) => {
-  try {
-    await usersRef.doc(userID).update({ profilePictureURL: profilePictureURL })
-    return { success: true }
-  } catch (error) {
-    console.log(error)
-    return { error: error }
-  }
-}
