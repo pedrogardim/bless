@@ -59,7 +59,6 @@ function IMChatHomeComponent(props) {
                   storyItemContainerStyle={styles.userImageContainer}
                   data={friends}
                   displayVerifiedBadge={false}
-                  displayLastName={false}
                   showOnlineIndicator={true}
                 />
               )}

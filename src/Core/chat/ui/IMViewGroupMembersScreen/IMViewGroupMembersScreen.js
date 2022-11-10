@@ -66,9 +66,7 @@ const IMViewGroupMembersScreen = props => {
             imageStyle={styles.photo}
             participants={[item]}
           />
-          <Text style={styles.name}>
-            {item?.firstName + ' ' + item?.lastName}
-          </Text>
+          <Text style={styles.name}>{item?.name}</Text>
         </View>
         <View style={styles.addFlexContainer}>
           {channel?.admins?.includes(item?.id) && (
@@ -88,8 +86,8 @@ const IMViewGroupMembersScreen = props => {
         ...channel?.admins,
         channel?.participants[selectedMemberRef.current]?.id,
       ],
-      content: `${currentUser?.firstName ?? 'Someone'} added ${
-        channel?.participants[selectedMemberRef.current]?.firstName
+      content: `${currentUser?.name ?? 'Someone'} added ${
+        channel?.participants[selectedMemberRef.current]?.name
       } as a group admin.`,
     }
     let response = await updateGroup(channelID, currentUser?.id, data)
@@ -97,7 +95,7 @@ const IMViewGroupMembersScreen = props => {
       setChannel({ ...channel, ...data })
     }
     setLoading(false)
-  }, [channel, currentUser?.firstName, currentUser?.id, updateGroup])
+  }, [channel, currentUser?.name, currentUser?.id, updateGroup])
 
   const onRemoveAdmin = useCallback(async () => {
     const channelID = channel.channelID || channel?.id
@@ -106,8 +104,8 @@ const IMViewGroupMembersScreen = props => {
       admins: channel?.admins.filter(
         item => item !== channel?.participants[selectedMemberRef.current]?.id,
       ),
-      content: `${currentUser?.firstName ?? 'Someone'} removed ${
-        channel?.participants[selectedMemberRef.current]?.firstName
+      content: `${currentUser?.name ?? 'Someone'} removed ${
+        channel?.participants[selectedMemberRef.current]?.name
       } as a group admin.`,
     }
     console.log(data)
@@ -116,7 +114,7 @@ const IMViewGroupMembersScreen = props => {
       setChannel({ ...channel, ...data })
     }
     setLoading(false)
-  }, [channel, currentUser?.firstName, currentUser?.id, updateGroup])
+  }, [channel, currentUser?.name, currentUser?.id, updateGroup])
 
   const onMakeAdminActionDone = useCallback(
     index => {
@@ -124,7 +122,7 @@ const IMViewGroupMembersScreen = props => {
         Alert.alert(
           localized('Add group admin'),
           localized('As a group admin, "') +
-            channel?.participants[selectedMemberRef.current]?.firstName +
+            channel?.participants[selectedMemberRef.current]?.name +
             localized(
               ' " will be able to manage who can join and customise the conversation',
             ),
@@ -152,7 +150,7 @@ const IMViewGroupMembersScreen = props => {
         Alert.alert(
           localized('Remove from being a group admin?'),
           '"' +
-            channel?.participants[selectedMemberRef.current]?.firstName +
+            channel?.participants[selectedMemberRef.current]?.name +
             localized(
               '" will no longer be able to manage who can join and customise this conversation.',
             ),
@@ -191,15 +189,15 @@ const IMViewGroupMembersScreen = props => {
     let response = await leaveGroup(
       channelID,
       channel?.participants[selectedMemberRef.current]?.id,
-      `${currentUser?.firstName ?? 'Someone'} removed ${
-        channel?.participants[selectedMemberRef.current]?.firstName
+      `${currentUser?.name ?? 'Someone'} removed ${
+        channel?.participants[selectedMemberRef.current]?.name
       } from group.`,
     )
     if (response.success) {
       setChannel({ ...channel, ...data })
     }
     setLoading(false)
-  }, [channel, currentUser?.firstName, currentUser?.id, leaveGroup])
+  }, [channel, currentUser?.name, currentUser?.id, leaveGroup])
 
   return (
     <View style={styles.container}>

@@ -59,13 +59,13 @@ function IMConversationView(props) {
                 styles.message,
                 !getIsRead() && styles.unReadmessage,
               ]}
-              usernameStyle={[
+              nameStyle={[
                 styles.message,
                 !getIsRead() && styles.unReadmessage,
               ]}>
               {formatMessage(item?.content, localized) || ' '}
             </IMRichTextView>
-              {' • '}
+            {' • '}
             <Text
               numberOfLines={1}
               ellipsizeMode={'middle'}

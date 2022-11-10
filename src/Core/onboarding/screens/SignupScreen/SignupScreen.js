@@ -58,19 +58,6 @@ const SignupScreen = props => {
   }
 
   const onRegister = async () => {
-    const { error: usernameError } =
-      await authManager.validateUsernameFieldIfNeeded(inputFields, config)
-    if (usernameError) {
-      Alert.alert('', localized(usernameError), [{ text: localized('OK') }], {
-        cancelable: false,
-      })
-      setInputFields(prevFields => ({
-        ...prevFields,
-        password: '',
-      }))
-      return
-    }
-
     if (!validateEmail(inputFields?.email?.trim())) {
       Alert.alert(
         '',
@@ -123,9 +110,6 @@ const SignupScreen = props => {
       ...trimFields(inputFields),
       photoFile: profilePictureFile,
       appIdentifier: config.appIdentifier,
-    }
-    if (userDetails.username) {
-      userDetails.username = userDetails.username?.toLowerCase()
     }
 
     authManager

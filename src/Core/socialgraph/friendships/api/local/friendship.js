@@ -27,10 +27,9 @@ export const subscribeToInboundFriendships = (userId, callback) => {
   //   badgeCount: 0,
   //   createdAt: 'September 28, 2020 at 5:06:17 AM UTC+1',
   //   email: 'b@b.com',
-  //   firstName: 'John',
+  //   name: 'John Doe',
   //   id: '1313e2vv2v',
   //   isOnline: true,
-  //   lastName: 'Doe',
   //   lastOnlineTimestamp: 'September 28, 2020 at 5:06:31 AM UTC+1',
   // };
   // return ref object that will be used o unsubscribe from this listener
@@ -57,10 +56,9 @@ export const subscribeToOutboundFriendships = (userId, callback) => {
   //   badgeCount: 0,
   //   createdAt: 'September 28, 2020 at 5:06:17 AM UTC+1',
   //   email: 'b@b.com',
-  //   firstName: 'John',
+  //   name: 'John Doe',
   //   id: '1313e2vv2v',
   //   isOnline: true,
-  //   lastName: 'Doe',
   //   lastOnlineTimestamp: 'September 28, 2020 at 5:06:31 AM UTC+1',
   // };
   // return ref object that will be used o unsubscribe from this listener

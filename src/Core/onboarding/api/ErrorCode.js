@@ -3,7 +3,6 @@ export const ErrorCode = {
   badEmailFormat: 'badEmailFormat',
   emailInUse: 'emailInUse',
   phoneInUse: 'phoneInUse',
-  usernameInUse: 'usernameInUse',
   invalidPassword: 'invalidPassword',
   noUser: 'noUser',
   rateLimited: 'rateLimited',
@@ -34,8 +33,6 @@ export const localizedErrorMessage = (errorCode, localized) => {
       return localized(
         'The phone number is already registered. Please try to log in instead of signing up.',
       )
-    case ErrorCode.usernameInUse:
-      return localized('The username is already taken')
     case ErrorCode.invalidPassword:
       return localized('The given password is invalid')
     case ErrorCode.noUser:

@@ -8,7 +8,7 @@ export default function IMRichTextView(props) {
     children,
     onHashTagPress,
     defaultTextStyle,
-    usernameStyle,
+    nameStyle,
     hashTagStyle,
     phoneStyle,
     emailStyle,
@@ -36,7 +36,7 @@ export default function IMRichTextView(props) {
     let pattern = /@\[([^\]]+?)\]\(id:([^\]]+?)\)/gim
     let match = pattern.exec(user)
     const userInfo = {
-      firstName: match[1],
+      name: match[1],
       userID: match[2],
       id: match[2],
     }
@@ -68,7 +68,7 @@ export default function IMRichTextView(props) {
         },
         {
           pattern: /@\[([^\]]+?)\]\(id:([^\]]+?)\)/gim,
-          style: [styles.username, usernameStyle],
+          style: [styles.name, nameStyle],
           onPress: props.onUserPress && onUserPress,
           renderText,
         },

@@ -43,6 +43,7 @@ const OnboardingScreen = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false)
 
   const toNextScreen = ({ screen, index, navigation }) => {
+    console.log(config.onboardingSteps.length, index + 1)
     config.onboardingSteps.length === index + 1
       ? onRegister()
       : navigation.navigate(config.onboardingSteps[index + 1].key)

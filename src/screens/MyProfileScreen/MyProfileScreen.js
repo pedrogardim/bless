@@ -62,9 +62,7 @@ const MyProfileScreen = props => {
     props.navigation.navigate('LoadScreen')
   }
 
-  const { firstName, lastName, profilePictureURL } = currentUser
-  const userLastName = currentUser && lastName ? lastName : ' '
-  const userfirstName = currentUser && firstName ? firstName : ' '
+  const { name, profilePictureURL } = currentUser
 
   return (
     <View style={styles.MainContainer}>
@@ -78,9 +76,7 @@ const MyProfileScreen = props => {
               />
             </View> */}
             <View style={styles.nameView}>
-              <Text style={styles.name}>
-                {userfirstName + ' ' + userLastName}
-              </Text>
+              <Text style={styles.name}>{name}</Text>
             </View>
             <PhotoSelector />
             <TouchableOpacity style={styles.optionView} onPress={detail}>
