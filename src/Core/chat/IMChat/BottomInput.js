@@ -153,11 +153,6 @@ function BottomInput(props) {
         <View style={[styles.progressBar, { width: `${uploadProgress}%` }]} />
         <View style={styles.inputBar}>
           <TouchableOpacity
-            onPress={onAddDocPress}
-            style={styles.inputIconContainer}>
-            <Image style={styles.inputIcon} source={assets.newDocument} />
-          </TouchableOpacity>
-          <TouchableOpacity
             onPress={onAddMediaPress}
             style={styles.inputIconContainer}>
             <Image style={styles.inputIcon} source={assets.cameraFilled} />
