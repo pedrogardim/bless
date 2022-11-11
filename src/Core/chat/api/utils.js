@@ -42,7 +42,7 @@ export const getMessageObject = (
   inReplyToStory = false,
   story = null,
 ) => {
-  const { profilePictureURL, profilePictureKey } = sender
+  const { profilePictureKey } = sender
   const userID = sender.id
   const timestamp = getUnixTimeStamp()
 
@@ -54,7 +54,7 @@ export const getMessageObject = (
     createdAt: timestamp,
     senderName: sender.name,
     senderID: userID,
-    senderProfilePictureURL: profilePictureURL,
+    senderProfilePictureURL: sender.photos[0],
     url: downloadURL,
     inReplyToItem: inReplyToItem,
     inReplyToStory,

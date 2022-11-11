@@ -35,12 +35,12 @@ const ChatIconView = props => {
           style={styles.multiParticipation}>
           <FastImage
             style={[styles.multiPaticipationIcon, styles.bottomIcon]}
-            source={{ uri: props.participants[0].profilePictureURL }}
+            source={{ uri: props.participants[0].photos[0] }}
           />
           <View style={styles.middleIcon} />
           <FastImage
             style={[styles.multiPaticipationIcon, styles.topIcon]}
-            source={{ uri: props.participants[1].profilePictureURL }}
+            source={{ uri: props.participants[1].photos[0] }}
           />
         </TouchableOpacity>
       )}

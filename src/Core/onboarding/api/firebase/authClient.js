@@ -42,7 +42,7 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
     name,
     password,
     phone,
-    profilePictureURL,
+    photos,
     location,
     signUpLocation,
   } = userDetails
@@ -59,7 +59,7 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
           email,
           name: name || '',
           phone: phone || '',
-          profilePictureURL,
+          photos,
           location: location || '',
           signUpLocation: signUpLocation || '',
           appIdentifier,
@@ -161,7 +161,7 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
               last_name || family_name || 'User'
             }`,
             phone: phoneNumber || '',
-            profilePictureURL: photoURL || defaultProfilePhotoURL,
+            photos: [photoURL || defaultProfilePhotoURL],
             userID: uid,
             appIdentifier,
             createdAt: timestamp,
@@ -318,8 +318,13 @@ export const registerWithPhoneNumber = (
   verificationID,
   appIdentifier,
 ) => {
-  const { name, phone, profilePictureURL, location, signUpLocation } =
-    userDetails
+  const {
+    name,
+    phone,
+    photos,
+    location,
+    signUpLocation,
+  } = userDetails
   const credential = auth.PhoneAuthProvider.credential(verificationID, smsCode)
   return new Promise(function (resolve, _reject) {
     auth()
@@ -338,7 +343,7 @@ export const registerWithPhoneNumber = (
           userID: uid, // legacy reasons
           name: name,
           phone,
-          profilePictureURL,
+          photos,
           location: location || '',
           signUpLocation: signUpLocation || '',
           appIdentifier,
@@ -358,20 +363,6 @@ export const registerWithPhoneNumber = (
           errorCode = ErrorCode.emailInUse
         }
         resolve({ error: errorCode })
-      })
-  })
-}
-
-export const updateProfilePhoto = (userID, profilePictureURL) => {
-  return new Promise((resolve, _reject) => {
-    usersRef
-      .doc(userID)
-      .update({ profilePictureURL: profilePictureURL })
-      .then(() => {
-        resolve({ success: true })
-      })
-      .catch(error => {
-        resolve({ error: error })
       })
   })
 }

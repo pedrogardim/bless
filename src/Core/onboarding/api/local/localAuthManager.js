@@ -23,7 +23,7 @@ const loginWithEmailAndPassword = (email, password) => {
     //   phone,
     //   email,
     //   name,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -39,8 +39,14 @@ const loginWithEmailAndPassword = (email, password) => {
  *     stripeCustomerID,
  *     phone,
  *     email,
+<<<<<<< src/Core/onboarding/api/local/localAuthManager.js
+ *     firstName,
+ *     lastName,
+ *     photos,
+=======
  *     name,
  *     profilePictureURL,
+>>>>>>> src/Core/onboarding/api/local/localAuthManager.js
  *     ...
  *  };
  * @appConfig - config containing details of he app
@@ -68,7 +74,7 @@ const createAccountWithEmailAndPassword = (userDetails, appConfig) => {
     //   phone,
     //   email,
     //   name,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -100,7 +106,7 @@ const loginOrSignUpWithFacebook = appConfig => {
     //   phone,
     //   email,
     //   name,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -133,7 +139,7 @@ const loginOrSignUpWithApple = () => {
     //   phone,
     //   email,
     //   name,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }
@@ -165,7 +171,7 @@ const loginWithSMSCode = () => {
     //   phone,
     //   email,
     //   name,
-    //   profilePictureURL,
+    //   photos,
     // };
   })
 }

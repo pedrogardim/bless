@@ -5,6 +5,7 @@ import FacePileCircleItem from './FacePileCircleItem'
 import dynamicStyles from './styles'
 
 export function renderFacePile(faces = [], numFaces) {
+  console.log(faces)
   const entities = [...faces.reverse()]
   if (!entities.length)
     return {
@@ -12,7 +13,7 @@ export function renderFacePile(faces = [], numFaces) {
       overflow: 0,
     }
 
-  const facesWithImageUrls = entities.filter(e => e.profilePictureURL)
+  const facesWithImageUrls = entities.filter(e => e.photos[0])
   if (!facesWithImageUrls.length)
     return {
       facesToRender: [],
@@ -76,7 +77,7 @@ export default function FacePile(props) {
 
   const renderFace = (face, index) => {
     const { circleStyle, imageStyle, circleSize, offset } = props
-    if (face && !face.profilePictureURL) return null
+    if (face && !face.photos[0]) return null
 
     return (
       <FacePileCircleItem

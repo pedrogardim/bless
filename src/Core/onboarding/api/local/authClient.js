@@ -14,8 +14,13 @@ import { mockData } from './localData'
  *    stripeCustomerID,
  *    phone,
  *    email,
+<<<<<<< src/Core/onboarding/api/local/authClient.js
+ *    name,
+ *    photos,
+=======
  *    name,
  *    profilePictureURL,
+>>>>>>> src/Core/onboarding/api/local/authClient.js
  *  };
  * @param {function} resolve this callback get invoked after the auth state of the user has been determined
  */
@@ -80,7 +85,7 @@ const signInWithCredential = (authManager, credential, appIdentifier) => {
     name,
     password,
     phone,
-    profilePictureURL,
+    photos,
     location,
     signUpLocation,
   }
@@ -226,7 +231,7 @@ export const loginWithSMSCode = (smsCode, verificationID) => {
  * {
     name,
     phone,
-    profilePictureURL,
+    photos,
     location,
     signUpLocation,
   }
@@ -253,9 +258,9 @@ export const registerWithPhoneNumber = (
  * Update profile picture
  *
  * @param {String} userID user id of current user
- * @param {String} profilePictureURL profile picture of current user
+ * @param {String} photos profile picture of current user
  */
-export const updateProfilePhoto = (userID, profilePictureURL) => {
+export const updateProfilePhoto = (userID, photo) => {
   // return a promise
   return new Promise((resolve, _reject) => {
     // update profile picture

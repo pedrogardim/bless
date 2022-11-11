@@ -459,7 +459,7 @@ const SwipeScreen = props => {
   const renderNewMatch = () => {
     return (
       <NewMatch
-        url={currentMatchData?.profilePictureURL}
+        url={currentMatchData?.photos[0]}
         onSendMessage={() => handleNewMatchButtonTap('Matches')}
         onKeepSwiping={() => handleNewMatchButtonTap(null)}
       />

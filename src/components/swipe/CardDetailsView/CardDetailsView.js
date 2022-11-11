@@ -33,9 +33,7 @@ const CardDetailsView = props => {
   const [tappedImageIndex, setTappedImageIndex] = useState(null)
   const [photosUpdated, setPhotosUpdated] = useState(false)
   const [swiperDotWidth, setSwiperDotWidth] = useState(null)
-  const [myPhotos] = useState(
-    props.instagramPhotos || [props.profilePictureURL],
-  )
+  const [myPhotos] = useState(props.instagramPhotos || [props.mainPictureURL])
   const [instagramPhotos, setInstagramPhotos] = useState(
     props.instagramPhotos || [],
   )
@@ -282,7 +280,7 @@ CardDetailsView.propTypes = {
   age: PropTypes.string,
   school: PropTypes.string,
   distance: PropTypes.string,
-  profilePictureURL: PropTypes.string,
+  mainPictureURL: PropTypes.string,
   instagramPhotos: PropTypes.array,
   bio: PropTypes.string,
   isDone: PropTypes.bool,

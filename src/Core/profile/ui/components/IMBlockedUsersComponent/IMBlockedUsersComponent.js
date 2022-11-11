@@ -21,9 +21,7 @@ const IMBlockedUsersComponent = props => {
     'https://www.iosapptemplates.com/wp-content/uploads/2019/06/empty-avatar.jpg'
 
   const renderItemView = ({ item }) => {
-    const profilePicture = item.user?.profilePictureURL
-      ? item.user?.profilePictureURL
-      : defaultProfilePhotoURL
+    const profilePicture = item.user?.photos[0] || defaultProfilePhotoURL
     return (
       <View style={styles.listItem}>
         <Image source={{ uri: profilePicture }} style={styles.profilePicture} />

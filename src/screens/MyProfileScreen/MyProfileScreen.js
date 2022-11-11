@@ -62,19 +62,12 @@ const MyProfileScreen = props => {
     props.navigation.navigate('LoadScreen')
   }
 
-  const { name, profilePictureURL } = currentUser
-
+  const { name } = currentUser
   return (
     <View style={styles.MainContainer}>
       <SafeAreaView style={styles.safeAreaContainer}>
         <View style={styles.MainContainer}>
           <ScrollView style={styles.body}>
-            {/* <View style={styles.profilePictureContainer}>
-              <TNProfilePictureSelector
-                setProfilePictureFile={updateProfilePictureURL}
-                profilePictureURL={profilePictureURL}
-              />
-            </View> */}
             <View style={styles.nameView}>
               <Text style={styles.name}>{name}</Text>
             </View>

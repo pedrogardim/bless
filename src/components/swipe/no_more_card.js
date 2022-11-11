@@ -9,23 +9,21 @@ const defaultAvatar =
   'https://www.iosapptemplates.com/wp-content/uploads/2019/06/empty-avatar.jpg'
 
 const NoMoreCard = ({ user }) => {
+  const { photos } = user
   const { localized } = useTranslations()
   const canComputeRecommendations = React.useMemo(() => {
-    const { name, email, phone, profilePictureURL } = user
+    const { name, email, phone, photos } = user
     return (
       name && name.length > 0 && (email || phone) && profilePictureURL
       // &&
-      // profilePictureURL != defaultAvatar // Uncomment this line if you don't want users with no avatar show up in the recommendations
+      // photos[0] != defaultAvatar // Uncomment this line if you don't want users with no avatar show up in the recommendations
     )
   }, [user])
 
   return (
     <View style={styles.container}>
-      {user.profilePictureURL && (
-        <FastImage
-          source={{ uri: user.profilePictureURL }}
-          style={styles.user_pic_style}
-        />
+      {photos[0] && (
+        <FastImage source={{ uri: photos[0] }} style={styles.user_pic_style} />
       )}
 
       {canComputeRecommendations ? (
@@ -45,11 +43,10 @@ const NoMoreCard = ({ user }) => {
   )
 }
 
-NoMoreCard.propTypes = {
+/* NoMoreCard.propTypes = {
   isProfileComplete: PropTypes.bool,
-  profilePictureURL: PropTypes.string,
   url: PropTypes.string,
-}
+} */
 
 const styles = StyleSheet.create({
   container: {
