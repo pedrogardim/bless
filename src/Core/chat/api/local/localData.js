@@ -13,20 +13,18 @@ export const mockChannelsData = [
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'janedoe@yahoo.com',
-        firstName: 'Jane',
+        name: 'Jane Doe',
         id: 'advvwdv2v2v22v1',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v1',
-        username: 'Jane Doe',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'johndoe@yahoo.com',
-        firstName: 'John',
+        name: 'John Doe',
         id: 'advvwdv2v2v22v',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v',
-        username: 'John Doe',
         profilePictureURL:
           'http://2.bp.blogspot.com/-qRbQOVe3Y1o/UAWBHxJKSBI/AAAAAAAAKNY/fqFSYEtaTss/s1920/yellow-sports-car-wallpaper.jpg',
       },
@@ -50,22 +48,19 @@ export const mockChannelsData = [
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'janedoe@yahoo.com',
-        firstName: 'Jane',
+        name: 'Jane Doe',
         id: 'advvwdv2v2v22v1',
-        lastName: 'Doe',
         userId: 'advvwdv2v2v22v1',
-        username: 'Jane Doe',
         profilePictureURL:
           'http://cdn.home-designing.com/wp-content/uploads/2011/12/annkos-work-space1.jpg',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'johndoe@yahoo.com',
-        firstName: 'John',
+        name: 'John Doe',
         id: 'advvwdv2v2v22v',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v',
-        username: 'John Doe',
         profilePictureURL:
           'http://cdn.home-designing.com/wp-content/uploads/2017/07/sunny-home-work-space.jpg',
       },
@@ -90,42 +85,36 @@ export const mockChannelsData = [
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'janedoe@yahoo.com',
-        firstName: 'Jane',
+        name: 'Jane Doe',
         id: 'advvwdv2v2v22v1',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v1',
-        username: 'Jane Doe',
         profilePictureURL:
           'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'johndoe@yahoo.com',
-        firstName: 'John',
+        name: 'John Doe',
         id: 'advvwdv2v2v22v',
-        lastName: 'Doe',
+
         profilePictureURL:
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
         userId: 'advvwdv2v2v22v',
-        username: 'John Doe',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'shanesly@yahoo.com',
-        firstName: 'Shane',
+        name: 'Shane Sly',
         id: 'advvwdv2v2v22vs',
-        lastName: 'Sly',
         userId: 'advvwdv2v2v22vs',
-        username: 'John Doe',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'duckhat@yahoo.com',
-        firstName: 'Duck',
+        name: 'Duck Hat',
         id: 'advvwdv2v2v2r1',
-        lastName: 'Hat',
         userId: 'advvwdv2v2v2r1',
-        username: 'Duck Hat',
       },
     ],
     participantProfilePictureURLs: [], // array of string
@@ -147,33 +136,29 @@ export const mockChannelsData = [
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'janedoe@yahoo.com',
-        firstName: 'Jane',
+        name: 'Jane Doe',
         id: 'advvwdv2v2v22v1',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v1',
-        username: 'Jane Doe',
         profilePictureURL:
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'johndoe@yahoo.com',
-        firstName: 'John',
+        name: 'John Doe',
         id: 'advvwdv2v2v22v',
-        lastName: 'Doe',
+
         userId: 'advvwdv2v2v22v',
-        username: 'John Doe',
         profilePictureURL:
           'http://www.luckygoldenretriever.com/wp-content/uploads/2016/12/Cleaning_Your_Dogs_Ears.jpg',
       },
       {
         createdAt: '2020-10-01T11:53:44.598Z',
         email: 'shanesly@yahoo.com',
-        firstName: 'Shane',
+        name: 'Shane Sky',
         id: 'advvwdv2v2v22vs',
-        lastName: 'Sly',
         userId: 'advvwdv2v2v22vs',
-        username: 'John Doe',
         profilePictureURL:
           'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
       },
@@ -204,14 +189,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'John',
+    recipientName: 'John Doe',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Doe ',
     recipientProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: 'advvwdv2v2v22v',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
     url: '',
@@ -236,14 +219,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'Dele',
+    recipientName: 'Dele Ali',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Ali',
     recipientProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: '113311313',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
     url: '',
@@ -267,14 +248,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'John',
+    recipientName: 'John Doe',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Doe ',
     recipientProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: 'advvwdv2v2v22v',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
     url: '',
@@ -298,14 +277,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'John',
+    recipientName: 'John Doe',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Doe ',
     recipientProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: 'advvwdv2v2v22v',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
     url: '',
@@ -329,14 +306,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'Dele',
+    recipientName: 'Dele Ali',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Ali',
     recipientProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: '113311313',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
     url: '',
@@ -360,14 +335,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'John',
+    recipientName: 'John Doe',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Doe ',
     recipientProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: 'advvwdv2v2v22v',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
     url: '',
@@ -391,14 +364,12 @@ export const mockThread = [
       },
     ],
     readUserIDs: '',
-    recipientFirstName: 'Dele',
+    recipientName: 'Dele Ali',
     recipientID: 'advvwdv2v2v22v1',
-    recipientLastName: 'Ali',
     recipientProfilePictureURL:
       'https://media4.popsugar-assets.com/files/2015/03/18/748/n/1922398/960e8117_2015_0223_Popsugar_Fitness_0384.jpg_.xxxlarge_2x.jpg',
-    senderFirstName: 'Jane',
+    senderName: 'Jane Doe',
     senderID: '113311313',
-    senderLastName: 'Doe',
     senderProfilePictureURL:
       'https://static2.thethingsimages.com/wordpress/wp-content/uploads/2020/05/15-Sickest-Concept-Cars-In-2020-1.jpg',
     url: '',

@@ -22,16 +22,7 @@ const IMUserProfileComponent = props => {
 
   const [profilePicture, setProfilePicture] = useState(profilePictureURL)
 
-  const displayName = () => {
-    const { firstName, lastName, fullname } = currentUser
-    if (
-      (firstName && firstName.length > 0) ||
-      (lastName && lastName.length > 0)
-    ) {
-      return firstName + ' ' + lastName
-    }
-    return fullname || ''
-  }
+  const displayName = () => currentUser.name
 
   const setProfilePictureFile = async photoFile => {
     console.log('++ photoFile', photoFile)
@@ -91,7 +82,7 @@ const IMUserProfileComponent = props => {
               profilePictureURL={profilePicture}
             />
           </View>
-          <Text style={styles.userName}>{displayName()}</Text>
+          <Text style={styles.name}>{displayName()}</Text>
           {menuItems.map((menuItem, index) => {
             return renderMenuItem(menuItem, index)
           })}

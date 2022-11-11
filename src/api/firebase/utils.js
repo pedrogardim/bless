@@ -9,8 +9,7 @@ export const filteredNonFriendshipsFromUsers = (
   if (keyword && keyword.length > 0) {
     filteredUsers = users.filter(user => {
       return (
-        user.firstName &&
-        user.firstName.toLowerCase().indexOf(keyword.toLowerCase()) >= 0
+        user.name && user.name.toLowerCase().indexOf(keyword.toLowerCase()) >= 0
       )
     })
   }

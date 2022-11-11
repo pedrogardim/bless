@@ -14,8 +14,7 @@ import { mockData } from './localData'
  *    stripeCustomerID,
  *    phone,
  *    email,
- *    firstName,
- *    lastName,
+ *    name,
  *    profilePictureURL,
  *  };
  * @param {function} resolve this callback get invoked after the auth state of the user has been determined
@@ -78,8 +77,7 @@ const signInWithCredential = (authManager, credential, appIdentifier) => {
  * @param {object} [userDetails] user details
  * {
     email,
-    firstName,
-    lastName,
+    name,
     password,
     phone,
     profilePictureURL,
@@ -226,8 +224,7 @@ export const loginWithSMSCode = (smsCode, verificationID) => {
  * @param {String} userDetails an object containing user details
  * userDetails:
  * {
-    firstName,
-    lastName,
+    name,
     phone,
     profilePictureURL,
     location,

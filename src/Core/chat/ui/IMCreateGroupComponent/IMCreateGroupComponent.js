@@ -31,7 +31,7 @@ function IMCreateGroupComponent(props) {
           imageStyle={styles.photo}
           participants={[item]}
         />
-        <Text style={styles.name}>{item.firstName}</Text>
+        <Text style={styles.name}>{item.name}</Text>
       </View>
       <View style={styles.addFlexContainer}>
         {item.checked && (

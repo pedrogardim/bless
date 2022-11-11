@@ -11,9 +11,9 @@ const defaultAvatar =
 const NoMoreCard = ({ user }) => {
   const { localized } = useTranslations()
   const canComputeRecommendations = React.useMemo(() => {
-    const { firstName, email, phone, profilePictureURL } = user
+    const { name, email, phone, profilePictureURL } = user
     return (
-      firstName && firstName.length > 0 && (email || phone) && profilePictureURL
+      name && name.length > 0 && (email || phone) && profilePictureURL
       // &&
       // profilePictureURL != defaultAvatar // Uncomment this line if you don't want users with no avatar show up in the recommendations
     )
