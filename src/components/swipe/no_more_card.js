@@ -14,7 +14,7 @@ const NoMoreCard = ({ user }) => {
   const canComputeRecommendations = React.useMemo(() => {
     const { name, email, phone, photos } = user
     return (
-      name && name.length > 0 && (email || phone) && profilePictureURL
+      name && name.length > 0 && (email || phone) && photos[0]
       // &&
       // photos[0] != defaultAvatar // Uncomment this line if you don't want users with no avatar show up in the recommendations
     )
@@ -22,7 +22,7 @@ const NoMoreCard = ({ user }) => {
 
   return (
     <View style={styles.container}>
-      {photos[0] && (
+      {photos && photos[0] && (
         <FastImage source={{ uri: photos[0] }} style={styles.user_pic_style} />
       )}
 
