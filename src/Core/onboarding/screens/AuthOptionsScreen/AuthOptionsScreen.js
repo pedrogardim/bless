@@ -13,6 +13,7 @@ import TermsOfUseView from '../../components/TermsOfUseView'
 import dynamicStyles from './styles'
 import { useOnboardingConfig } from '../../hooks/useOnboardingConfig'
 import { useAuth } from '../../hooks/useAuth'
+import auth from '@react-native-firebase/auth'
 
 const AuthOptionsScreen = ({ navigation, route }) => {
   const { isSigningUp } = route.params
@@ -36,39 +37,44 @@ const AuthOptionsScreen = ({ navigation, route }) => {
 
   const onFBButtonPress = () => {
     setLoading(true)
-    authManager.loginOrSignUpWithFacebook(config).then(response => {
-      if (response?.user) {
-        const user = response.user
-        dispatch(setUserData({ user }))
-        Keyboard.dismiss()
-        navigation.reset({
-          index: 0,
-          routes: [
+    authManager
+      .loginOrSignUpWithFacebook(config, isSigningUp)
+      .then(response => {
+        if (response?.user) {
+          const user = response.user
+          dispatch(setUserData({ user }))
+          Keyboard.dismiss()
+          navigation.reset({
+            index: 0,
+            routes: [
+              {
+                name: response.accountCreated
+                  ? isSigningUp
+                    ? 'Onboarding'
+                    : 'AccountNotFound'
+                  : 'MainStack',
+                params: { user },
+              },
+            ],
+          })
+        } else {
+          setLoading(false)
+          Alert.alert(
+            '',
+            localizedErrorMessage(response.error, localized),
+            [{ text: localized('OK') }],
             {
-              name: response.accountCreated ? 'Onboarding' : 'MainStack',
-              params: { user },
+              cancelable: false,
             },
-          ],
-        })
-      } else {
-        setLoading(false)
-        Alert.alert(
-          '',
-          localizedErrorMessage(response.error, localized),
-          [{ text: localized('OK') }],
-          {
-            cancelable: false,
-          },
-        )
-      }
-    })
+          )
+        }
+      })
   }
 
   const onGoogleButtonPress = () => {
     setLoading(true)
-    authManager.loginOrSignUpWithGoogle(config).then(response => {
+    authManager.loginOrSignUpWithGoogle(config, isSigningUp).then(response => {
       if (response?.user) {
-        console.log(response)
         const user = response.user
         dispatch(setUserData({ user }))
         Keyboard.dismiss()
@@ -76,7 +82,11 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           index: 0,
           routes: [
             {
-              name: response.accountCreated ? 'Onboarding' : 'MainStack',
+              name: response.accountCreated
+                ? isSigningUp
+                  ? 'Onboarding'
+                  : 'AccountNotFound'
+                : 'MainStack',
               params: { user },
             },
           ],
@@ -97,7 +107,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
 
   const onAppleButtonPress = async () => {
     setLoading(true)
-    authManager.loginOrSignUpWithApple(config).then(response => {
+    authManager.loginOrSignUpWithApple(config, isSigningUp).then(response => {
       if (response?.user) {
         const user = response.user
         dispatch(setUserData({ user }))
@@ -106,7 +116,11 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           index: 0,
           routes: [
             {
-              name: response.accountCreated ? 'Onboarding' : 'MainStack',
+              name: response.accountCreated
+                ? isSigningUp
+                  ? 'Onboarding'
+                  : 'AccountNotFound'
+                : 'MainStack',
               params: { user },
             },
           ],
