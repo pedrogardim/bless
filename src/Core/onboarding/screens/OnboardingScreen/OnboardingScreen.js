@@ -43,6 +43,7 @@ const OnboardingScreen = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false)
 
   const toNextScreen = ({ screen, index, navigation }) => {
+    console.log(config.onboardingSteps.length, index + 1)
     config.onboardingSteps.length === index + 1
       ? onRegister()
       : navigation.navigate(config.onboardingSteps[index + 1].key)
@@ -58,6 +59,14 @@ const OnboardingScreen = ({ navigation, route }) => {
       .update(inputFields)
       .then(() => {
         setLoading(false)
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'MainStack',
+            },
+          ],
+        })
       })
       .catch(error => {
         const { message } = error

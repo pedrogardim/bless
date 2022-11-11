@@ -172,13 +172,10 @@ function ThreadItem(props) {
             <Image style={styles.inReplyToIcon} source={assets.reply} />
             <Text style={styles.inReplyToHeaderText}>
               {isMine
-                ? localized('You replied to ') +
-                  (inReplyToItem.senderFirstName ||
-                    inReplyToItem.senderLastName)
-                : (item.senderFirstName || item.senderLastName) +
+                ? localized('You replied to ') + inReplyToItem.senderName
+                : item.senderName +
                   localized(' replied to ') +
-                  (inReplyToItem.senderFirstName ||
-                    inReplyToItem.senderLastName)}
+                  inReplyToItem.senderName}
             </Text>
           </View>
           <View style={styles.inReplyToItemBubbleView}>
@@ -226,7 +223,7 @@ function ThreadItem(props) {
       if (py <= 0) {
         reactionsPosition = py * -1 + WINDOW_HEIGHT * 0.05
       } else if (py - WINDOW_HEIGHT * 0.2 < WINDOW_HEIGHT * 0.05) {
-        reactionsPosition = py - (WINDOW_HEIGHT * 0.07)
+        reactionsPosition = py - WINDOW_HEIGHT * 0.07
       } else {
         reactionsPosition = py - WINDOW_HEIGHT * 0.2
       }

@@ -14,10 +14,6 @@ export default function IMMentionListItem(props) {
 
   const { item: user } = props
 
-  const fullname = `${user.firstName && user.firstName} ${
-    user.lastName && user.lastName
-  }`
-
   return (
     <TouchableOpacity
       activeOpacity={0.8}
@@ -35,7 +31,7 @@ export default function IMMentionListItem(props) {
         </View>
       </View>
       <View style={styles.mentionNameContainer}>
-        <Text style={styles.mentionName}>{fullname}</Text>
+        <Text style={styles.mentionName}>{user.name}</Text>
       </View>
     </TouchableOpacity>
   )

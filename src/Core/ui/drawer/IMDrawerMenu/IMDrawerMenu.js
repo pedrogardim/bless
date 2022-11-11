@@ -77,9 +77,7 @@ const IMDrawerMenu = props => {
               defaultProfilePhotoURL,
           }}
         />
-        <Text style={[styles.info, props.nameStyle]}>
-          {currentUser.firstName} {currentUser.lastName}
-        </Text>
+        <Text style={[styles.info, props.nameStyle]}>{currentUser.name}</Text>
         <Text style={[styles.email, props.emailStyle]}>
           {currentUser.email}
         </Text>

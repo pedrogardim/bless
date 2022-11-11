@@ -24,8 +24,7 @@ const CardDetailsView = props => {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
 
-  const [firstName] = useState(props.firstName || '')
-  const [lastName] = useState(props.lastName || '')
+  const [name] = useState(props.name || '')
   const [age] = useState(props.age || '')
   const [school] = useState(props.school || 'UCLA')
   const [distance] = useState(props.distance || '')
@@ -161,9 +160,7 @@ const CardDetailsView = props => {
           <Image style={styles.backIcon} source={theme.icons.arrowdownIcon} />
         </TouchableOpacity>
         <View style={styles.titleView}>
-          <Text style={styles.nameText}>
-            {firstName} {lastName}
-          </Text>
+          <Text style={styles.nameText}>{name}</Text>
           <Text style={styles.ageText}>{age}</Text>
         </View>
         <View style={styles.captionView}>
@@ -279,7 +276,7 @@ const CardDetailsView = props => {
 }
 
 CardDetailsView.propTypes = {
-  firstName: PropTypes.string,
+  name: PropTypes.string,
   age: PropTypes.string,
   school: PropTypes.string,
   distance: PropTypes.string,

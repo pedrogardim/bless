@@ -15,7 +15,6 @@ function TNStoriesTray(props) {
     userItemShouldOpenCamera,
     storyItemContainerStyle,
     userStoryTitle,
-    displayLastName,
     showOnlineIndicator,
     displayVerifiedBadge,
   } = props
@@ -30,7 +29,7 @@ function TNStoriesTray(props) {
     return (
       <TNStoryItem
         onPress={onStoryItemPress}
-        item={{ ...item, lastName: displayLastName ? item.lastName : ' ' }}
+        item={{ ...item }}
         index={index}
         title={true}
         showOnlineIndicator={showOnlineIndicator && item?.isOnline}
@@ -58,7 +57,7 @@ function TNStoriesTray(props) {
             title={true}
             displayVerifiedBadge={displayVerifiedBadge}
             index={0}
-            item={{ ...user, firstName: userStoryTitle, lastName: '' }}
+            item={{ ...user, name: userStoryTitle }}
           />
         ) : null
       }

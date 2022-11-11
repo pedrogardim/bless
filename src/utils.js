@@ -9,7 +9,7 @@ export const isDatingProfileCompleteForUser = user => {
     user.age &&
     user.bio &&
     user.school &&
-    user.firstName
+    user.name
   )
 }
 

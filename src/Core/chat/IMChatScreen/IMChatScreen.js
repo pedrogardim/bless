@@ -157,11 +157,7 @@ const IMChatScreen = props => {
     var title = channel?.name
     var isGroupChat = channel?.otherParticipants?.length > 1
     if (!title && channel?.otherParticipants?.length > 0) {
-      title =
-        channel.otherParticipants[0]?.fullName ||
-        channel.otherParticipants[0]?.firstName +
-          ' ' +
-          channel.otherParticipants[0]?.lastName
+      title = channel.otherParticipants[0]?.name
     }
 
     navigation.setOptions({
@@ -248,9 +244,7 @@ const IMChatScreen = props => {
       const data = {
         ...channel,
         name: text,
-        content: `${
-          currentUser?.firstName ?? 'Someone'
-        } has renamed the group.`,
+        content: `${currentUser?.name ?? 'Someone'} has renamed the group.`,
       }
       await updateGroup(channelID, currentUser?.id, data)
       setChannel(data)
@@ -318,7 +312,7 @@ const IMChatScreen = props => {
     await leaveGroup(
       channel?.id,
       currentUser?.id,
-      `${currentUser?.firstName ?? 'Someone'} has left the group.`,
+      `${currentUser?.name ?? 'Someone'} has left the group.`,
     )
     navigation.goBack(null)
   }, [leaveGroup, navigation, channel, currentUser?.id])

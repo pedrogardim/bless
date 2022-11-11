@@ -7,7 +7,7 @@ import { mockData } from './localData'
 /**
  * A method that logs the user into his account
  * Parameters
- * @username - The user's username
+ * @name - The user's name
  * @password - The user's password
  *
  * returns a promise that resolves to user data
@@ -22,8 +22,7 @@ const loginWithEmailAndPassword = (email, password) => {
     //   stripeCustomerID,
     //   phone,
     //   email,
-    //   firstName,
-    //   lastName,
+    //   name,
     //   photos,
     // };
   })
@@ -40,9 +39,14 @@ const loginWithEmailAndPassword = (email, password) => {
  *     stripeCustomerID,
  *     phone,
  *     email,
+<<<<<<< src/Core/onboarding/api/local/localAuthManager.js
  *     firstName,
  *     lastName,
  *     photos,
+=======
+ *     name,
+ *     profilePictureURL,
+>>>>>>> src/Core/onboarding/api/local/localAuthManager.js
  *     ...
  *  };
  * @appConfig - config containing details of he app
@@ -69,8 +73,7 @@ const createAccountWithEmailAndPassword = (userDetails, appConfig) => {
     //   stripeCustomerID,
     //   phone,
     //   email,
-    //   firstName,
-    //   lastName,
+    //   name,
     //   photos,
     // };
   })
@@ -102,8 +105,7 @@ const loginOrSignUpWithFacebook = appConfig => {
     //   stripeCustomerID,
     //   phone,
     //   email,
-    //   firstName,
-    //   lastName,
+    //   name,
     //   photos,
     // };
   })
@@ -136,8 +138,7 @@ const loginOrSignUpWithApple = () => {
     //   stripeCustomerID,
     //   phone,
     //   email,
-    //   firstName,
-    //   lastName,
+    //   name,
     //   photos,
     // };
   })
@@ -169,8 +170,7 @@ const loginWithSMSCode = () => {
     //   stripeCustomerID,
     //   phone,
     //   email,
-    //   firstName,
-    //   lastName,
+    //   name,
     //   photos,
     // };
   })
@@ -186,15 +186,6 @@ const logout = () => {}
 const retrievePersistedAuthUser = () => {
   return new Promise(resolve => {
     resolve(null)
-  })
-}
-
-const validateUsernameFieldIfNeeded = (inputFields, appConfig) => {
-  return new Promise((resolve, reject) => {
-    resolve({ success: true })
-
-    // Error format:
-    // resolve({ error: localized('Invalid username') });
   })
 }
 
@@ -216,7 +207,6 @@ const localAuthManager = {
   sendPasswordResetEmail,
   logout,
   retrievePersistedAuthUser,
-  validateUsernameFieldIfNeeded,
   deleteUser,
 }
 

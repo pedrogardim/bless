@@ -40,7 +40,7 @@ const dynamicStyles = (theme, appearance) => {
       width: 27,
       height: 27,
     },
-    userName: {
+    name: {
       marginTop: 5,
       color: colorSet.primaryText,
       fontSize: 17,

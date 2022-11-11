@@ -139,7 +139,7 @@ const Deck = props => {
         <TinderCard
           key={'TinderCard' + item.id}
           url={item.photos && item.photos[0]}
-          name={item.firstName}
+          name={item.name}
           age={item.age}
           school={item.school}
           distance={item.distance}
@@ -156,8 +156,7 @@ const Deck = props => {
         <CardDetailsView
           key={'CardDetail' + item.id}
           mainPictureURL={item.photos[0]}
-          firstName={item.firstName}
-          lastName={item.lastName}
+          name={item.name}
           age={item.age}
           school={item.school}
           distance={item.distance}

@@ -25,7 +25,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb285315185217069</string>
+				<string>fb694630401831865</string>
 			</array>
 		</dict>
 		<dict>
@@ -40,9 +40,9 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>FacebookAppID</key>
-	<string>285315185217069</string>
+	<string>694630401831865</string>
 	<key>FacebookDisplayName</key>
-	<string>cfrnds</string>
+	<string>Bless</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
