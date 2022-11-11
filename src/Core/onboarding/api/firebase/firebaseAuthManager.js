@@ -98,7 +98,7 @@ const logout = user => {
   authAPI.logout()
 }
 
-const loginOrSignUpWithApple = appConfig => {
+const loginOrSignUpWithApple = (appConfig, isSigningUp) => {
   return new Promise(async (resolve, _reject) => {
     try {
       const appleAuthRequestResponse = await appleAuth.performRequest({
@@ -112,7 +112,12 @@ const loginOrSignUpWithApple = appConfig => {
       const { identityToken, nonce } = appleAuthRequestResponse
 
       authAPI
-        .loginWithApple(identityToken, nonce, appConfig.appIdentifier)
+        .loginWithApple(
+          identityToken,
+          nonce,
+          appConfig.appIdentifier,
+          isSigningUp,
+        )
         .then(async response => {
           if (response?.user) {
             const newResponse = {
@@ -139,7 +144,7 @@ const loginOrSignUpWithApple = appConfig => {
   })
 }
 
-const loginOrSignUpWithGoogle = appConfig => {
+const loginOrSignUpWithGoogle = (appConfig, isSigningUp) => {
   GoogleSignin.configure({
     webClientId: appConfig.webClientId,
   })
@@ -147,7 +152,7 @@ const loginOrSignUpWithGoogle = appConfig => {
     try {
       const { idToken } = await GoogleSignin.signIn()
       authAPI
-        .loginWithGoogle(idToken, appConfig.appIdentifier)
+        .loginWithGoogle(idToken, appConfig.appIdentifier, isSigningUp)
         .then(async response => {
           if (response?.user) {
             const newResponse = {
@@ -176,7 +181,7 @@ const loginOrSignUpWithGoogle = appConfig => {
   })
 }
 
-const loginOrSignUpWithFacebook = appConfig => {
+const loginOrSignUpWithFacebook = (appConfig, isSigningUp) => {
   Facebook.initializeAsync(appConfig.facebookIdentifier)
 
   return new Promise(async (resolve, _reject) => {
@@ -191,7 +196,7 @@ const loginOrSignUpWithFacebook = appConfig => {
         // const response = await fetch(`https://graph.facebook.com/me?access_token=${token}`);
         // Alert.alert('Logged in!', `Hi ${(await response.json()).name}!`);
         authAPI
-          .loginWithFacebook(token, appConfig.appIdentifier)
+          .loginWithFacebook(token, appConfig.appIdentifier, isSigningUp)
           .then(async response => {
             if (response?.user) {
               const newResponse = {
