@@ -36,35 +36,10 @@ export const sendPasswordResetEmail = email => {
   auth().sendPasswordResetEmail(email)
 }
 
-export const checkUniqueUsername = username => {
-  return new Promise(resolve => {
-    if (!username) {
-      resolve()
-    }
-    usersRef
-      .where('username', '==', username?.toLowerCase())
-      .get()
-      .then(querySnapshot => {
-        if (querySnapshot?.docs.length <= 0) {
-          // doesn't exist
-          resolve({ isUnique: true })
-        } else {
-          // does exist
-          resolve({ taken: true })
-        }
-      })
-      .catch(error => {
-        reject(error)
-      })
-  })
-}
-
 export const registerWithEmail = (userDetails, appIdentifier) => {
   const {
     email,
-    firstName,
-    lastName,
-    username,
+    name,
     password,
     phone,
     profilePictureURL,
@@ -75,13 +50,6 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
     auth()
       .createUserWithEmailAndPassword(email, password)
       .then(async response => {
-        const usernameResponse = await checkUniqueUsername(username)
-
-        if (usernameResponse?.taken) {
-          auth().currentUser.delete()
-          return resolve({ error: ErrorCode.usernameInUse })
-        }
-
         const timestamp = getUnixTimeStamp()
         const uid = response.user.uid
 
@@ -89,9 +57,7 @@ export const registerWithEmail = (userDetails, appIdentifier) => {
           id: uid,
           userID: uid, // legacy reasons
           email,
-          firstName: firstName || '',
-          lastName: lastName || '',
-          username: (username || '')?.toLowerCase(),
+          name: name || '',
           phone: phone || '',
           profilePictureURL,
           location: location || '',
@@ -179,6 +145,7 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
       .signInWithCredential(credential)
       .then(response => {
         const isNewUser = response.additionalUserInfo.isNewUser
+        console.log('isNewUser', isNewUser)
         const { first_name, last_name, family_name, given_name } =
           response.additionalUserInfo.profile
         const { uid, email, phoneNumber, photoURL } = response.user
@@ -190,8 +157,9 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
           const userData = {
             id: uid,
             email: email || '',
-            firstName: first_name || given_name || socialAuthType || '',
-            lastName: last_name || family_name || 'User',
+            name: `${first_name || given_name || socialAuthType || ''} ${
+              last_name || family_name || 'User'
+            }`,
             phone: phoneNumber || '',
             profilePictureURL: photoURL || defaultProfilePhotoURL,
             userID: uid,
@@ -350,15 +318,8 @@ export const registerWithPhoneNumber = (
   verificationID,
   appIdentifier,
 ) => {
-  const {
-    firstName,
-    lastName,
-    username,
-    phone,
-    profilePictureURL,
-    location,
-    signUpLocation,
-  } = userDetails
+  const { name, phone, profilePictureURL, location, signUpLocation } =
+    userDetails
   const credential = auth.PhoneAuthProvider.credential(verificationID, smsCode)
   return new Promise(function (resolve, _reject) {
     auth()
@@ -369,21 +330,13 @@ export const registerWithPhoneNumber = (
           auth().currentUser.delete()
           return resolve({ error: ErrorCode.phoneInUse })
         }
-        const usernameResponse = await checkUniqueUsername(username)
-
-        if (usernameResponse?.taken) {
-          auth().currentUser.delete()
-          return resolve({ error: ErrorCode.usernameInUse })
-        }
 
         const timestamp = getUnixTimeStamp()
         const uid = response.user.uid
         const data = {
           id: uid,
           userID: uid, // legacy reasons
-          firstName: firstName || '',
-          lastName: lastName || '',
-          username: (username || '')?.toLowerCase(),
+          name: name,
           phone,
           profilePictureURL,
           location: location || '',

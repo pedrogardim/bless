@@ -27,7 +27,6 @@ function StoryItem(props) {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
 
-  const lastName = item.lastName || ''
   return (
     <TouchableOpacity
       key={index}
@@ -44,19 +43,13 @@ function StoryItem(props) {
       </View>
       {title && (
         <View style={styles.verifiedContainer}>
-          <Text
-            style={[
-              styles.text,
-              textStyle,
-            ]}>{`${item.firstName} ${lastName}`}</Text>
-          {displayVerifiedBadge &&
-            item.isVerified &&
-            (item.username !== 'My Story' || item.username !== 'Add Story') && (
-              <FastImage
-                style={styles.verifiedIcon}
-                source={require('../../../../assets/icons/verified.png')}
-              />
-            )}
+          <Text style={[styles.text, textStyle]}>{item.name}</Text>
+          {displayVerifiedBadge && item.isVerified && (
+            <FastImage
+              style={styles.verifiedIcon}
+              source={require('../../../../assets/icons/verified.png')}
+            />
+          )}
         </View>
       )}
     </TouchableOpacity>

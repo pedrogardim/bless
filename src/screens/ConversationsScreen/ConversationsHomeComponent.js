@@ -33,7 +33,6 @@ function ConversationsHomeComponent(props) {
         onStoryItemPress={onMatchUserItemPress}
         storyItemContainerStyle={styles.userImageContainer}
         data={inactiveConversations}
-        displayLastName={false}
         showOnlineIndicator={true}
       />
     )

@@ -22,14 +22,7 @@ const IMFriendItem = memo(props => {
     ? localized(FriendshipConstants.localizedFollowActionTitle(item.type))
     : localized(FriendshipConstants.localizedActionTitle(item.type))
 
-  var name = 'No name'
-  if (user.firstName && user.lastName) {
-    name = user.firstName + ' ' + user.lastName
-  } else if (user.fullname) {
-    name = user.fullname
-  } else if (user.firstName) {
-    name = user.firstName
-  }
+  var name = user.name
 
   const renderActions = (displayActions, actionTitle) => {
     if (displayActions) {

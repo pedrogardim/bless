@@ -58,7 +58,7 @@ function BottomInput(props) {
       return
     }
     const formattedUsers = participants.map(user => {
-      const name = `${user.firstName} ${user.lastName}`
+      const name = user.name
       const id = user.id || user.userID
 
       return { id, name, ...user }
@@ -135,7 +135,7 @@ function BottomInput(props) {
             <Text style={styles.replyingToHeaderText}>
               {localized('Replying to')}{' '}
               <Text style={styles.replyingToNameText}>
-                {inReplyToItem.senderFirstName || inReplyToItem.senderLastName}
+                {inReplyToItem.senderName}
               </Text>
             </Text>
             <IMRichTextView
