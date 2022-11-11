@@ -26,9 +26,7 @@ const IMBlockedUsersComponent = props => {
       <View style={styles.listItem}>
         <Image source={{ uri: profilePicture }} style={styles.profilePicture} />
         <View style={styles.centerItem}>
-          <Text style={styles.text}>
-            {item.user?.firstName} {item.user?.lastName}
-          </Text>
+          <Text style={styles.text}>{item.user?.name}</Text>
           <Text style={styles.text}>{item.user?.email}</Text>
         </View>
         <TouchableOpacity

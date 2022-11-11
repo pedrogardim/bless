@@ -17,7 +17,7 @@ export const ConfigProvider = ({ children }) => {
     isFacebookAuthEnabled: true,
     forgotPasswordEnabled: true,
     appIdentifier: 'rn-dating-android',
-    facebookIdentifier: '285315185217069',
+    facebookIdentifier: '694630401831865',
     webClientId:
       '414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com',
     onboardingConfig: {
@@ -55,62 +55,6 @@ export const ConfigProvider = ({ children }) => {
       ],
     },
     tosLink: 'https://www.instamobile.io/eula-instachatty/',
-    isUsernameFieldEnabled: false,
-    smsSignupFields: [
-      {
-        displayName: localized('First Name'),
-        type: 'ascii-capable',
-        editable: true,
-        regex: regexForNames,
-        key: 'firstName',
-        placeholder: 'First Name',
-      },
-      {
-        displayName: localized('Last Name'),
-        type: 'ascii-capable',
-        editable: true,
-        regex: regexForNames,
-        key: 'lastName',
-        placeholder: 'Last Name',
-      },
-    ],
-    signupFields: [
-      {
-        displayName: localized('First Name'),
-        type: 'ascii-capable',
-        editable: true,
-        regex: regexForNames,
-        key: 'firstName',
-        placeholder: 'First Name',
-      },
-      {
-        displayName: localized('Last Name'),
-        type: 'ascii-capable',
-        editable: true,
-        regex: regexForNames,
-        key: 'lastName',
-        placeholder: 'Last Name',
-      },
-      {
-        displayName: localized('E-mail Address'),
-        type: 'email-address',
-        editable: true,
-        regex: regexForNames,
-        key: 'email',
-        placeholder: 'E-mail Address',
-        autoCapitalize: 'none',
-      },
-      {
-        displayName: localized('Password'),
-        type: 'default',
-        secureTextEntry: true,
-        editable: true,
-        regex: regexForNames,
-        key: 'password',
-        placeholder: 'Password',
-        autoCapitalize: 'none',
-      },
-    ],
     onboardingSteps: [
       {
         title: localized('Welcome to Bless'),
@@ -183,20 +127,12 @@ export const ConfigProvider = ({ children }) => {
           title: localized('PUBLIC PROFILE'),
           fields: [
             {
-              displayName: localized('First Name'),
+              displayName: localized('Your name'),
               type: 'text',
               editable: true,
               regex: regexForNames,
-              key: 'firstName',
-              placeholder: 'Your first name',
-            },
-            {
-              displayName: localized('Last Name'),
-              type: 'text',
-              editable: true,
-              regex: regexForNames,
-              key: 'lastName',
-              placeholder: localized('Your last name'),
+              key: 'name',
+              placeholder: localized('Your name'),
             },
             {
               displayName: localized('Age'),

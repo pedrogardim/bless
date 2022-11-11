@@ -29,14 +29,12 @@ const ConversationsScreen = props => {
   }
 
   const renderCardDetailModal = () => {
-    const { photos, firstName, lastName, age, school, distance, bio } =
-      selectedUser
+    const { photos, name, age, school, distance, bio } = selectedUser
 
     return (
       <CardDetailsView
         mainPictureURL={photos[0]}
-        firstName={firstName}
-        lastName={lastName}
+        name={name}
         age={age}
         school={school}
         distance={distance}

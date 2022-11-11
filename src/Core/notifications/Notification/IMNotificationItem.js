@@ -34,7 +34,7 @@ const IMNotificationItem = memo(props => {
         <View style={styles.notificationLabelContainer}>
           <Text style={styles.description}>
             {/* <Text style={[styles.description, styles.name]}>
-              {`${item.metadata.outBound.firstName} `}
+              {`${item.metadata.outBound.name} `}
             </Text> */}
             {item.body}
           </Text>
