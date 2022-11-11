@@ -138,7 +138,7 @@ const Deck = props => {
       return (
         <TinderCard
           key={'TinderCard' + item.id}
-          url={item.profilePictureURL}
+          url={item.photos && item.photos[0]}
           name={item.name}
           age={item.age}
           school={item.school}
@@ -155,14 +155,14 @@ const Deck = props => {
       item && (
         <CardDetailsView
           key={'CardDetail' + item.id}
-          profilePictureURL={item.profilePictureURL}
+          mainPictureURL={item.photos[0]}
           name={item.name}
           age={item.age}
           school={item.school}
           distance={item.distance}
           bio={item.bio}
           instagramPhotos={
-            item?.photos?.length > 0 ? item.photos : [item.profilePictureURL]
+            item?.photos?.length > 0 ? item.photos : [item.photos[0]]
           }
           setShowMode={setShowMode}
           onSwipeTop={onSuperLikePressed}

@@ -19,7 +19,7 @@ export default function FacePileCircleItem(props) {
           },
           imageStyle,
         ]}
-        source={{ uri: face.profilePictureURL }}
+        source={{ uri: face.photos[0] }}
       />
     </Animated.View>
   )

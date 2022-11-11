@@ -18,15 +18,15 @@ const IMConversationIconView = props => {
 
   let firstUri =
     participants.length > 0 &&
-    participants[0].profilePictureURL &&
-    participants[0].profilePictureURL.length > 0
-      ? participants[0].profilePictureURL
+    participants[0].photos[0] &&
+    participants[0].photos[0].length > 0
+      ? participants[0].photos[0]
       : defaultAvatar
   let secondUri =
     participants.length > 1 &&
-    participants[1].profilePictureURL &&
-    participants[1].profilePictureURL.length > 0
-      ? participants[1].profilePictureURL
+    participants[1].photos[0] &&
+    participants[1].photos[0].length > 0
+      ? participants[1].photos[0]
       : defaultAvatar
 
   const onImageError = () => {

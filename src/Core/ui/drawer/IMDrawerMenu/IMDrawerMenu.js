@@ -73,7 +73,7 @@ const IMDrawerMenu = props => {
           source={{
             uri:
               currentUser.photoURI ||
-              currentUser.profilePictureURL ||
+              currentUser.photos[0] ||
               defaultProfilePhotoURL,
           }}
         />

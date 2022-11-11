@@ -14,7 +14,6 @@ import { useDispatch } from 'react-redux'
 import { useTheme, useTranslations } from 'dopenative'
 import dynamicStyles from './styles'
 import TNActivityIndicator from '../../../truly-native/TNActivityIndicator'
-import TNProfilePictureSelector from '../../../truly-native/TNProfilePictureSelector/TNProfilePictureSelector'
 import { setUserData } from '../../redux/auth'
 import { localizedErrorMessage } from '../../api/ErrorCode'
 import TermsOfUseView from '../../components/TermsOfUseView'
@@ -184,9 +183,6 @@ const SignupScreen = props => {
           <Image style={styles.backArrowStyle} source={theme.icons.backArrow} />
         </TouchableOpacity>
         <Text style={styles.title}>{localized('Create new account')}</Text>
-        <TNProfilePictureSelector
-          setProfilePictureFile={setProfilePictureFile}
-        />
         {renderSignupWithEmail()}
         {config.isSMSAuthEnabled && (
           <>

@@ -7,7 +7,7 @@ import { firebase } from '../Core/api/firebase/config'
 
 const AvatorView = props => {
   const { theme, appearance } = useTheme()
-  const [profilePictureURL, setProfilePictureURL] = useState('')
+  const [mainPictureURL, setMainPicture] = useState('')
   const usersUnsubscribe = useRef(null)
 
   const usersRef = firebase.firestore().collection('users')
@@ -16,7 +16,7 @@ const AvatorView = props => {
   useEffect(() => {
     usersUnsubscribe.current = userRef.onSnapshot(user => {
       if (user.exists) {
-        setProfilePictureURL(user.data().profilePictureURL)
+        setMainPicture(user.data().photos[0])
       }
     })
 
@@ -27,10 +27,7 @@ const AvatorView = props => {
 
   return (
     <View style={[styles.container, props.style]}>
-      <FastImage
-        style={styles.profileIcon}
-        source={{ uri: profilePictureURL }}
-      />
+      <FastImage style={styles.profileIcon} source={{ uri: mainPictureURL }} />
       <View
         style={[
           styles.onlineView,

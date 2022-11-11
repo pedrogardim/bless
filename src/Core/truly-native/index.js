@@ -1,5 +1,4 @@
 export { default as TNTouchableIcon } from './TNTouchableIcon/TNTouchableIcon'
-export { default as TNProfilePictureSelector } from './TNProfilePictureSelector/TNProfilePictureSelector'
 export { default as TNMediaViewerModal } from './TNMediaViewerModal/TNMediaViewerModal'
 export { default as TNNumberPicker } from './TNNumberPicker/TNNumberPicker'
 export { default as TNEmptyStateView } from './TNEmptyStateView'
