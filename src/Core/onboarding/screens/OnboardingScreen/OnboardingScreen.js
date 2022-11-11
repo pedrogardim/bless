@@ -58,6 +58,14 @@ const OnboardingScreen = ({ navigation, route }) => {
       .update(inputFields)
       .then(() => {
         setLoading(false)
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'MainStack',
+            },
+          ],
+        })
       })
       .catch(error => {
         const { message } = error
