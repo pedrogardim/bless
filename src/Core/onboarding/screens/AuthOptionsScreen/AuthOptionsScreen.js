@@ -13,7 +13,6 @@ import TermsOfUseView from '../../components/TermsOfUseView'
 import dynamicStyles from './styles'
 import { useOnboardingConfig } from '../../hooks/useOnboardingConfig'
 import { useAuth } from '../../hooks/useAuth'
-import auth from '@react-native-firebase/auth'
 
 const AuthOptionsScreen = ({ navigation, route }) => {
   const { isSigningUp } = route.params
