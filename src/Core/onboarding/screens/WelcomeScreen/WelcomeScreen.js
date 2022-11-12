@@ -57,7 +57,14 @@ const WelcomeScreen = props => {
     authManager
       .retrievePersistedAuthUser(config)
       .then(response => {
+        console.log(response)
         if (response?.user) {
+          /* if (!response.user.name) {
+            console.log('logout triggered')
+            authManager.logout(response.user)
+            tryToLoginFirst()
+            return
+          } */
           const user = response.user
           dispatch(
             setUserData({
