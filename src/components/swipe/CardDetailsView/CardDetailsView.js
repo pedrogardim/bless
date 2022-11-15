@@ -25,7 +25,7 @@ const CardDetailsView = props => {
   const styles = dynamicStyles(theme, appearance)
 
   const [name] = useState(props.name || '')
-  const [age] = useState(props.age || '')
+  const [age] = useState(props.birthday || '')
   const [school] = useState(props.school || 'UCLA')
   const [distance] = useState(props.distance || '')
   const [bio] = useState(props.bio || '')
@@ -56,6 +56,11 @@ const CardDetailsView = props => {
       setInstagramPhotos(myphotos)
       setPhotosUpdated(true)
     }
+  }
+
+  const birthdayToYearAge = timestamp => {
+    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
+    return Math.abs(age.getUTCFullYear() - 1970)
   }
 
   useEffect(() => {
@@ -161,7 +166,7 @@ const CardDetailsView = props => {
         </TouchableOpacity>
         <View style={styles.titleView}>
           <Text style={styles.nameText}>{name}</Text>
-          <Text style={styles.ageText}>{age}</Text>
+          <Text style={styles.ageText}>{birthdayToYearAge(age)}</Text>
         </View>
         <View style={styles.captionView}>
           <View style={styles.itemView}>
