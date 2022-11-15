@@ -15,6 +15,7 @@ import MyProfileScreen from '../screens/MyProfileScreen/MyProfileScreen'
 import {
   LoadScreen,
   AuthOptionsScreen,
+  AccountNotFoundScreeen,
   LoginScreen,
   ResetPasswordScreen,
   SignupScreen,
@@ -63,6 +64,28 @@ const LoginStack = () => {
         name="Onboarding"
         component={OnboardingScreen}
         options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="AccountNotFound"
+        component={AccountNotFoundScreeen}
+        options={({ navigation }) => ({
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+          title: null,
+          headerStyle: {
+            backgroundColor: theme.colors[appearance].primaryBackground,
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 0,
+          },
+        })}
       />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />

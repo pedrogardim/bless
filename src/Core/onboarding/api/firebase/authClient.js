@@ -37,15 +37,8 @@ export const sendPasswordResetEmail = email => {
 }
 
 export const registerWithEmail = (userDetails, appIdentifier) => {
-  const {
-    email,
-    name,
-    password,
-    phone,
-    photos,
-    location,
-    signUpLocation,
-  } = userDetails
+  const { email, name, password, phone, photos, location, signUpLocation } =
+    userDetails
   return new Promise(function (resolve, _reject) {
     auth()
       .createUserWithEmailAndPassword(email, password)
@@ -139,13 +132,17 @@ export const loginWithEmailAndPassword = async (email, password) => {
   })
 }
 
-const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
+const signInWithCredential = (
+  credential,
+  appIdentifier,
+  socialAuthType,
+  isSigningUp,
+) => {
   return new Promise((resolve, _reject) => {
     auth()
       .signInWithCredential(credential)
       .then(response => {
         const isNewUser = response.additionalUserInfo.isNewUser
-        console.log('isNewUser', isNewUser)
         const { first_name, last_name, family_name, given_name } =
           response.additionalUserInfo.profile
         const { uid, email, phoneNumber, photoURL } = response.user
@@ -167,15 +164,22 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
             createdAt: timestamp,
             ...(socialAuthType ? { socialAuthType } : {}),
           }
-          usersRef
-            .doc(uid)
-            .set(userData)
-            .then(() => {
-              resolve({
-                user: { ...userData, id: uid, userID: uid },
-                accountCreated: true,
+          if (isSigningUp) {
+            usersRef
+              .doc(uid)
+              .set(userData)
+              .then(() => {
+                resolve({
+                  user: { ...userData, id: uid, userID: uid },
+                  accountCreated: true,
+                })
               })
+          } else {
+            resolve({
+              user: { ...userData, id: uid, userID: uid },
+              accountCreated: true,
             })
+          }
         }
         usersRef
           .doc(uid)
@@ -195,40 +199,53 @@ const signInWithCredential = (credential, appIdentifier, socialAuthType) => {
   })
 }
 
-export const loginWithApple = (identityToken, nonce, appIdentifier) => {
+export const loginWithApple = (
+  identityToken,
+  nonce,
+  appIdentifier,
+  isSigningUp,
+) => {
   const appleCredential = auth.AppleAuthProvider.credential(
     identityToken,
     nonce,
   )
 
   return new Promise((resolve, _reject) => {
-    signInWithCredential(appleCredential, appIdentifier, 'Apple').then(
-      response => {
-        resolve(response)
-      },
-    )
+    signInWithCredential(
+      appleCredential,
+      appIdentifier,
+      'Apple',
+      isSigningUp,
+    ).then(response => {
+      resolve(response)
+    })
   })
 }
 
-export const loginWithFacebook = (accessToken, appIdentifier) => {
+export const loginWithFacebook = (accessToken, appIdentifier, isSigningUp) => {
   const credential = auth.FacebookAuthProvider.credential(accessToken)
 
   return new Promise((resolve, _reject) => {
-    signInWithCredential(credential, appIdentifier, 'Facebook').then(
+    signInWithCredential(
+      credential,
+      appIdentifier,
+      'Facebook',
+      isSigningUp,
+    ).then(response => {
+      resolve(response)
+    })
+  })
+}
+
+export const loginWithGoogle = (idToken, appIdentifier, isSigningUp) => {
+  const credential = auth.GoogleAuthProvider.credential(idToken)
+
+  return new Promise((resolve, _reject) => {
+    signInWithCredential(credential, appIdentifier, 'Google', isSigningUp).then(
       response => {
         resolve(response)
       },
     )
-  })
-}
-
-export const loginWithGoogle = (idToken, appIdentifier) => {
-  const credential = auth.GoogleAuthProvider.credential(idToken)
-
-  return new Promise((resolve, _reject) => {
-    signInWithCredential(credential, appIdentifier, 'Google').then(response => {
-      resolve(response)
-    })
   })
 }
 
@@ -318,13 +335,7 @@ export const registerWithPhoneNumber = (
   verificationID,
   appIdentifier,
 ) => {
-  const {
-    name,
-    phone,
-    photos,
-    location,
-    signUpLocation,
-  } = userDetails
+  const { name, phone, photos, location, signUpLocation } = userDetails
   const credential = auth.PhoneAuthProvider.credential(verificationID, smsCode)
   return new Promise(function (resolve, _reject) {
     auth()
