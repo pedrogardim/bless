@@ -134,18 +134,6 @@ const OnboardingScreen = ({ navigation, route }) => {
         </>
       ) : screen.type === 'date' ? (
         <>
-          {/* <Button
-            containerStyle={styles.secondaryButtonContainer}
-            style={styles.secondaryButtonText}
-            onPress={() => setDatePickerOpen(true)}>
-            {inputFields[screen.key]
-              ? inputFields[screen.key].getDate() +
-                '/' +
-                (inputFields[screen.key].getMonth() + 1) +
-                '/' +
-                inputFields[screen.key].getFullYear()
-              : localized('Birthday')}
-          </Button> */}
           <TextInput
             autoFocus
             key={index?.toString()}
