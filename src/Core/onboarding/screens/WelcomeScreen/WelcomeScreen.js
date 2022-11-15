@@ -57,6 +57,7 @@ const WelcomeScreen = props => {
     authManager
       .retrievePersistedAuthUser(config)
       .then(response => {
+        console.log(response)
         if (response?.user) {
           const user = response.user
           dispatch(

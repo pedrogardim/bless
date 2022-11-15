@@ -3,6 +3,7 @@ export { default as WalkthroughScreen } from './screens/WalkthroughScreen/Walkth
 export { default as WelcomeScreen } from './screens/WelcomeScreen/WelcomeScreen'
 export { default as AuthOptionsScreen } from './screens/AuthOptionsScreen/AuthOptionsScreen'
 export { default as OnboardingScreen } from './screens/OnboardingScreen/OnboardingScreen'
+export { default as AccountNotFoundScreeen } from './screens/AccountNotFoundScreen/AccountNotFoundScreen'
 export { default as SignupScreen } from './screens/SignupScreen/SignupScreen'
 export { default as LoginScreen } from './screens/LoginScreen/LoginScreen'
 export { default as SmsAuthenticationScreen } from './screens/SmsAuthenticationScreen/SmsAuthenticationScreen'
