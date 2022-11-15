@@ -143,8 +143,6 @@ const signInWithCredential = (
       .signInWithCredential(credential)
       .then(response => {
         const isNewUser = response.additionalUserInfo.isNewUser
-        console.log('isNewUser', isNewUser)
-        console.log('isSigningUp', isSigningUp)
         const { first_name, last_name, family_name, given_name } =
           response.additionalUserInfo.profile
         const { uid, email, phoneNumber, photoURL } = response.user
