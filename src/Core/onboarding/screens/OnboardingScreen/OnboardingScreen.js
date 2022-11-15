@@ -208,27 +208,28 @@ const OnboardingScreen = ({ navigation, route }) => {
       : renderInputScreen(props)
 
   return (
-    <Stack.Navigator
-      initialRouteName="conditions"
-      screenOptions={({ navigation }) => ({
-        headerLeft: () => (
-          <TNTouchableIcon
-            imageStyle={{
-              tintColor: theme.colors[appearance].primaryForeground,
-            }}
-            iconSource={theme.icons.backArrow}
-            onPress={() => navigation.goBack()}
-          />
-        ),
-        title: null,
-        headerStyle: {
-          elevation: 0,
-          shadowOpacity: 0,
-          borderBottomWidth: 0,
-        },
-      })}>
+    <Stack.Navigator initialRouteName="conditions">
       {config.onboardingSteps.map((screen, index) => (
-        <Stack.Screen name={screen.key}>
+        <Stack.Screen
+          name={screen.key}
+          options={({ navigation }) => ({
+            headerLeft: () =>
+              screen.key !== 'conditions' && (
+                <TNTouchableIcon
+                  imageStyle={{
+                    tintColor: theme.colors[appearance].primaryForeground,
+                  }}
+                  iconSource={theme.icons.backArrow}
+                  onPress={() => navigation.goBack()}
+                />
+              ),
+            title: null,
+            headerStyle: {
+              elevation: 0,
+              shadowOpacity: 0,
+              borderBottomWidth: 0,
+            },
+          })}>
           {props => renderScreen({ ...props, screen, index })}
         </Stack.Screen>
       ))}

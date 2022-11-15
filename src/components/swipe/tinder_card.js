@@ -14,9 +14,14 @@ import { size } from '../../helpers/devices'
 import * as Statics from '../../helpers/statics'
 
 const TinderCard = props => {
-  const { url, name, age, school, distance } = props
+  const { url, name, birthday, school, distance } = props
 
   const { theme } = useTheme()
+
+  const birthdayToYearAge = timestamp => {
+    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
+    return Math.abs(age.getUTCFullYear() - 1970)
+  }
 
   return (
     <View style={[styles.container, styles.cardStyle]}>
@@ -26,7 +31,8 @@ const TinderCard = props => {
           source={theme.icons.BackgroundLayer}>
           <View style={styles.userDetailContainer}>
             <Text style={styles.name_style}>
-              {name ? name : ' '}, {age ? age : ' '}
+              {name ? name : ' '},{' '}
+              {birthday ? birthdayToYearAge(birthday) : ' '}
             </Text>
             <View style={styles.txtBox}>
               <Image style={styles.icon} source={theme.icons.schoolIcon} />
