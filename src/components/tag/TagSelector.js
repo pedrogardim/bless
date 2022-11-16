@@ -4,13 +4,16 @@ import { useTheme } from 'dopenative'
 import PropTypes from 'prop-types'
 import Tag from './Tag'
 
-const TagSelector = props => {
+const TagSelector = ({ values, onChange, initialSelection }) => {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
 
-  const { values, onChange } = props
+  const [selection, setSelection] = useState(initialSelection || [])
 
-  const [selection, setSelection] = useState(props.selection || [])
+  const onTagPress = tag =>
+    setSelection(prev =>
+      prev.includes(tag) ? prev.filter(e => e !== tag) : [...prev, tag],
+    )
 
   useEffect(() => {
     onChange && onChange(selection)
@@ -18,17 +21,13 @@ const TagSelector = props => {
 
   return (
     <ScrollView
-      style={[styles.container, props.style]}
-      contentContainerStyle={[styles.container, props.contentContainerStyle]}>
+      style={[styles.container]}
+      contentContainerStyle={[styles.container]}>
       {values.map(tag => (
         <Tag
           label={tag}
           selected={selection.includes(tag)}
-          onPress={() =>
-            setSelection(prev =>
-              prev.includes(tag) ? prev.filter(e => e !== tag) : [...prev, tag],
-            )
-          }
+          onPress={() => onTagPress(tag)}
         />
       ))}
     </ScrollView>
@@ -36,19 +35,18 @@ const TagSelector = props => {
 }
 
 TagSelector.propTypes = {
-  style: PropTypes.object,
-  contentContainerStyle: PropTypes.object,
   values: PropTypes.array.isRequired,
   onChange: PropTypes.func,
+  initialSelections: PropTypes.array,
 }
 
 const dynamicStyles = (theme, appearance) => {
-  const colorSet = theme.colors[appearance]
   return new StyleSheet.create({
     container: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       width: '100%',
+      flex: 1,
     },
   })
 }
