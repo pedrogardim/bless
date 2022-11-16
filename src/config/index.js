@@ -274,6 +274,16 @@ export const ConfigProvider = ({ children }) => {
           title: '',
           fields: [
             {
+              displayName: localized('Blocked Users'),
+              type: 'button',
+              key: 'blockedusers',
+            },
+          ],
+        },
+        {
+          title: '',
+          fields: [
+            {
               displayName: localized('Save'),
               type: 'button',
               key: 'savebutton',

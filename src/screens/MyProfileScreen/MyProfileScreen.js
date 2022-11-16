@@ -52,10 +52,6 @@ const MyProfileScreen = props => {
     })
   }
 
-  const blocked = () => {
-    props.navigation.navigate('BlockedUsers')
-  }
-
   const onLogout = () => {
     authManager?.logout(currentUser)
     dispatch(logout())
@@ -123,24 +119,6 @@ const MyProfileScreen = props => {
               </View>
               <View style={styles.textView}>
                 <Text style={styles.textLabel}>{localized('Settings')}</Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.optionView} onPress={blocked}>
-              <View style={styles.iconView}>
-                <Image
-                  style={{
-                    width: 25,
-                    height: 25,
-                    tintColor: '#9a91c4',
-                    resizeMode: 'cover',
-                  }}
-                  source={theme.icons.blockedUser}
-                />
-              </View>
-              <View style={styles.textView}>
-                <Text style={styles.textLabel}>
-                  {localized('Blocked Users')}
-                </Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity style={styles.logoutView} onPress={onLogout}>

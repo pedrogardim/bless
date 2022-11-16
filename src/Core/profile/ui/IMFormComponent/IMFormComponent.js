@@ -69,7 +69,13 @@ function IMFormComponent(props) {
         key={index}
         onPress={() => onFormButtonPress(buttonField)}
         style={[styles.settingsTypeContainer, styles.appSettingsSaveContainer]}>
-        <Text style={styles.settingsType}>{buttonField.displayName}</Text>
+        <Text
+          style={[
+            styles.settingsType,
+            buttonField.key !== 'savebutton' && styles.text,
+          ]}>
+          {buttonField.displayName}
+        </Text>
       </TouchableOpacity>
     )
   }
@@ -127,9 +133,14 @@ function IMFormComponent(props) {
   const renderSection = section => {
     return (
       <View key={section.title}>
-        <View style={styles.settingsTitleContainer}>
+        <View
+          style={{
+            ...styles.settingsTitleContainer,
+            height: !section.title ? 32 : 55,
+          }}>
           <Text style={styles.settingsTitle}>{section.title}</Text>
         </View>
+
         <View style={styles.contentContainer}>
           {section.fields.map((field, index) =>
             renderField(field, index, section.fields.length),
