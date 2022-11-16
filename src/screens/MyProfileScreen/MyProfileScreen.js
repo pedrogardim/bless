@@ -9,6 +9,7 @@ import {
   Image,
   StatusBar,
   SafeAreaView,
+  TouchableHighlight,
 } from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
 import { logout } from '../../Core/onboarding/redux/auth'
@@ -17,7 +18,7 @@ import { useIap } from '../../Core/inAppPurchase/context'
 import { useConfig } from '../../config'
 import { useAuth } from '../../Core/onboarding/hooks/useAuth'
 
-import PhotoSelector from '../../components/PhotoSelector'
+import Swiper from 'react-native-swiper'
 
 const MyProfileScreen = props => {
   const { localized } = useTranslations()
@@ -58,69 +59,67 @@ const MyProfileScreen = props => {
     props.navigation.navigate('LoadScreen')
   }
 
-  const { name } = currentUser
+  const birthdayToYearAge = timestamp => {
+    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
+    return Math.abs(age.getUTCFullYear() - 1970)
+  }
+
+  const { name, photos, birthday } = currentUser
   return (
     <View style={styles.MainContainer}>
       <SafeAreaView style={styles.safeAreaContainer}>
         <View style={styles.MainContainer}>
           <ScrollView style={styles.body}>
-            <View style={styles.nameView}>
-              <Text style={styles.name}>{name}</Text>
+            <View style={styles.imageBlock}>
+              <TouchableHighlight
+                style={styles.imageContainer}
+                onPress={detail}>
+                <Image
+                  style={[styles.image, { opacity: photos[0] ? 1 : 0.3 }]}
+                  source={
+                    photos[0] ? { uri: photos[0] } : theme.icons.userAvatar
+                  }
+                  resizeMode="cover"
+                />
+              </TouchableHighlight>
+
+              <TouchableOpacity style={styles.editButton} onPress={detail}>
+                <Image style={styles.editIcon} source={theme.icons.edit} />
+              </TouchableOpacity>
             </View>
-            <PhotoSelector />
-            <TouchableOpacity style={styles.optionView} onPress={detail}>
-              <View style={styles.iconView}>
-                <Image
-                  style={{
-                    width: 25,
-                    height: 25,
-                    tintColor: '#687cf0',
-                    resizeMode: 'cover',
-                  }}
-                  source={theme.icons.account}
-                />
-              </View>
-              <View style={styles.textView}>
-                <Text style={styles.textLabel}>
-                  {localized('Account Details')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.optionView}
-              onPress={onUpgradeAccount}>
-              <View style={styles.iconView}>
-                <Image
-                  style={{
-                    width: 25,
-                    height: 25,
-                    resizeMode: 'cover',
-                  }}
-                  source={theme.icons.vip}
-                />
-              </View>
-              <View style={styles.textView}>
-                <Text style={styles.textLabel}>
-                  {localized('Upgrade account')}
-                </Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.optionView} onPress={setting}>
-              <View style={styles.iconView}>
-                <Image
-                  style={{
-                    width: 25,
-                    height: 25,
-                    tintColor: '#9a91c4',
-                    resizeMode: 'cover',
-                  }}
-                  source={theme.icons.setting}
-                />
-              </View>
-              <View style={styles.textView}>
+            <View style={styles.nameView}>
+              <Text style={styles.name}>
+                {name}, {birthdayToYearAge(birthday)}
+              </Text>
+            </View>
+            <View style={styles.optionView}>
+              <View style={styles.buttonContainer}>
+                <TouchableOpacity style={styles.button} onPress={setting}>
+                  <Image
+                    style={styles.buttonIcon}
+                    source={theme.icons.setting}
+                  />
+                </TouchableOpacity>
                 <Text style={styles.textLabel}>{localized('Settings')}</Text>
               </View>
-            </TouchableOpacity>
+              <View style={styles.buttonContainer}>
+                <TouchableOpacity style={styles.button} onPress={detail}>
+                  <Image
+                    style={styles.buttonIcon}
+                    source={theme.icons.account}
+                  />
+                </TouchableOpacity>
+                <Text style={styles.textLabel}>{localized('Profile')}</Text>
+              </View>
+            </View>
+            <Swiper showsButtons={true}>
+              {config.subscriptionSlideContents.map(e => (
+                <View style={styles.slide} title={<Text>e.title</Text>}>
+                  <Text style={styles.slideTitle}>{e.title}</Text>
+                  <Text style={styles.slideText}>{e.description}</Text>
+                </View>
+              ))}
+            </Swiper>
             <TouchableOpacity style={styles.logoutView} onPress={onLogout}>
               <Text style={styles.textLabel}>{localized('Logout')}</Text>
             </TouchableOpacity>
