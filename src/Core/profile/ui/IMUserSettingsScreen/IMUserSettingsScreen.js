@@ -77,7 +77,11 @@ export default function IMUserSettingsScreen(props) {
   }
 
   const onFormButtonPress = buttonField => {
-    onFormSubmit()
+    buttonField.key === 'savebutton'
+      ? onFormSubmit()
+      : buttonField.key === 'blockedusers'
+      ? navigation.navigate('BlockedUsers')
+      : ''
   }
 
   return (
