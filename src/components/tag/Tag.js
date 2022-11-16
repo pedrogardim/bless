@@ -3,11 +3,9 @@ import { StyleSheet, View, TouchableOpacity, Text } from 'react-native'
 import { useTheme } from 'dopenative'
 import PropTypes from 'prop-types'
 
-const Tag = props => {
+const Tag = ({ label, selected, onPress }) => {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
-
-  const { label, selected, onPress } = props
 
   return (
     <TouchableOpacity onPress={onPress && onPress} disabled={!onPress}>
