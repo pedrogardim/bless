@@ -341,14 +341,16 @@ export const ConfigProvider = ({ children }) => {
       {
         title: localized('Go VIP'),
         description: localized(
-          'When you subscribe, you get unlimited daily swipes, undo actions, VIP badge and more.',
+          'When you subscribe, you get unlimited daily swipes, undo actions, VIP badge and more',
         ),
         src: require('../assets/images/fencing.png'),
+        icon: theme.icons.bolt,
       },
       {
         title: localized('Undo Actions'),
-        description: localized('Get undo swipe actions when you subscribe.'),
+        description: localized('Get undo swipe actions when you subscribe'),
         src: require('../assets/images/vip_1.png'),
+        icon: theme.icons.undo,
       },
       {
         title: localized('Vip Badge'),
@@ -356,13 +358,15 @@ export const ConfigProvider = ({ children }) => {
           'Stand out with vip badge amongst other swipes when you subscribe',
         ),
         src: require('../assets/images/vip_2.png'),
+        icon: theme.icons.verified,
       },
       {
         title: localized('Enjoy Unlimited Access'),
         description: localized(
-          'Get unlimited app access and more features to come.',
+          'Get unlimited app access and more features to come',
         ),
         src: require('../assets/images/vip-pass.png'),
+        icon: theme.icons.awesome,
       },
     ],
     contactUsPhoneNumber: '+16504859694',
