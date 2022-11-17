@@ -1,24 +1,18 @@
-import React, { useRef, useState, useEffect } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
+import React from 'react'
+import { useSelector } from 'react-redux'
 import {
   View,
-  ScrollView,
   Text,
   TouchableOpacity,
-  FlatList,
   Image,
-  StatusBar,
   SafeAreaView,
   TouchableHighlight,
 } from 'react-native'
 import Button from 'react-native-button'
 import { useTheme, useTranslations } from 'dopenative'
-import { logout } from '../../Core/onboarding/redux/auth'
 import dynamicStyles from './styles'
 import { useIap } from '../../Core/inAppPurchase/context'
 import { useConfig } from '../../config'
-import { useAuth } from '../../Core/onboarding/hooks/useAuth'
-
 import Swiper from 'react-native-swiper'
 
 const MyProfileScreen = props => {
@@ -26,14 +20,10 @@ const MyProfileScreen = props => {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
   const config = useConfig()
-  const authManager = useAuth()
 
   const { setSubscriptionVisible } = useIap()
 
-  const dispatch = useDispatch()
   const currentUser = useSelector(state => state.auth.user)
-
-  var selectedItemIndex = -1
 
   const detail = () => {
     props.navigation.navigate('AccountDetails', {
@@ -52,12 +42,6 @@ const MyProfileScreen = props => {
       form: config.userSettingsFields,
       screenTitle: localized('Settings'),
     })
-  }
-
-  const onLogout = () => {
-    authManager?.logout(currentUser)
-    dispatch(logout())
-    props.navigation.navigate('LoadScreen')
   }
 
   const birthdayToYearAge = timestamp => {
