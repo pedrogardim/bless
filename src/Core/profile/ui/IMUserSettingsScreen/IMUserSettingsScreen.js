@@ -3,10 +3,11 @@ import { BackHandler } from 'react-native'
 import { useDispatch } from 'react-redux'
 import { useFocusEffect } from '@react-navigation/core'
 import { useTheme, useTranslations } from 'dopenative'
-import { setUserData } from '../../../onboarding/redux/auth'
+import { setUserData, logout } from '../../../onboarding/redux/auth'
 import { updateUser } from '../../../users'
 import IMFormComponent from '../IMFormComponent/IMFormComponent'
 import { useCurrentUser } from '../../../onboarding'
+import { useAuth } from '../../../onboarding/hooks/useAuth'
 
 export default function IMUserSettingsScreen(props) {
   const { navigation, route } = props
@@ -16,6 +17,7 @@ export default function IMUserSettingsScreen(props) {
   const { theme, appearance } = useTheme()
   const currentUser = useCurrentUser()
   const dispatch = useDispatch()
+  const authManager = useAuth()
 
   const form = route.params.form
   const initialValuesDict = currentUser.settings || {}
@@ -72,6 +74,12 @@ export default function IMUserSettingsScreen(props) {
     navigation.goBack()
   }
 
+  const onLogout = () => {
+    authManager?.logout(currentUser)
+    dispatch(logout())
+    navigation.navigate('LoadScreen')
+  }
+
   const onFormChange = alteredFormDict => {
     setAlteredFormDict(alteredFormDict)
   }
@@ -81,6 +89,8 @@ export default function IMUserSettingsScreen(props) {
       ? onFormSubmit()
       : buttonField.key === 'blockedusers'
       ? navigation.navigate('BlockedUsers')
+      : 'logout'
+      ? onLogout()
       : ''
   }
 

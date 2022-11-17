@@ -274,9 +274,9 @@ export const ConfigProvider = ({ children }) => {
           title: '',
           fields: [
             {
-              displayName: localized('Blocked Users'),
+              displayName: localized('Save'),
               type: 'button',
-              key: 'blockedusers',
+              key: 'savebutton',
             },
           ],
         },
@@ -284,9 +284,19 @@ export const ConfigProvider = ({ children }) => {
           title: '',
           fields: [
             {
-              displayName: localized('Save'),
+              displayName: localized('Logout'),
               type: 'button',
-              key: 'savebutton',
+              key: 'logout',
+            },
+          ],
+        },
+        {
+          title: '',
+          fields: [
+            {
+              displayName: localized('Blocked Users'),
+              type: 'button',
+              key: 'blockedusers',
             },
           ],
         },
