@@ -11,6 +11,7 @@ import {
   SafeAreaView,
   TouchableHighlight,
 } from 'react-native'
+import Button from 'react-native-button'
 import { useTheme, useTranslations } from 'dopenative'
 import { logout } from '../../Core/onboarding/redux/auth'
 import dynamicStyles from './styles'
@@ -69,20 +70,19 @@ const MyProfileScreen = props => {
     <View style={styles.MainContainer}>
       <SafeAreaView style={styles.safeAreaContainer}>
         <View style={styles.MainContainer}>
-          <ScrollView style={styles.body}>
+          <View style={[styles.container, styles.profilePicContainer]}>
             <View style={styles.imageBlock}>
               <TouchableHighlight
                 style={styles.imageContainer}
                 onPress={detail}>
                 <Image
-                  style={[styles.image, { opacity: photos[0] ? 1 : 0.3 }]}
+                  style={[styles.image]}
                   source={
                     photos[0] ? { uri: photos[0] } : theme.icons.userAvatar
                   }
                   resizeMode="cover"
                 />
               </TouchableHighlight>
-
               <TouchableOpacity style={styles.editButton} onPress={detail}>
                 <Image style={styles.editIcon} source={theme.icons.edit} />
               </TouchableOpacity>
@@ -92,6 +92,8 @@ const MyProfileScreen = props => {
                 {name}, {birthdayToYearAge(birthday)}
               </Text>
             </View>
+          </View>
+          <View style={[styles.section, styles.buttonsContainer]}>
             <View style={styles.optionView}>
               <View style={styles.buttonContainer}>
                 <TouchableOpacity style={styles.button} onPress={setting}>
@@ -106,24 +108,38 @@ const MyProfileScreen = props => {
                 <TouchableOpacity style={styles.button} onPress={detail}>
                   <Image
                     style={styles.buttonIcon}
-                    source={theme.icons.account}
+                    source={theme.icons.userProfile}
                   />
                 </TouchableOpacity>
                 <Text style={styles.textLabel}>{localized('Profile')}</Text>
               </View>
             </View>
-            <Swiper showsButtons={true}>
+          </View>
+          <View style={[styles.container, styles.premiumContainer]}>
+            <Swiper
+              showsButtons={false}
+              loop={true}
+              autoplayTimeout={4}
+              autoplay
+              activeDot={<View style={styles.activeDot} />}>
               {config.subscriptionSlideContents.map(e => (
-                <View style={styles.slide} title={<Text>e.title</Text>}>
-                  <Text style={styles.slideTitle}>{e.title}</Text>
+                <View style={styles.slide}>
+                  <View style={styles.slideTitleContainer}>
+                    <Image style={styles.slideIcon} source={e.icon} />
+                    <Text style={styles.slideTitle}>{e.title}</Text>
+                  </View>
+
                   <Text style={styles.slideText}>{e.description}</Text>
                 </View>
               ))}
             </Swiper>
-            <TouchableOpacity style={styles.logoutView} onPress={onLogout}>
-              <Text style={styles.textLabel}>{localized('Logout')}</Text>
-            </TouchableOpacity>
-          </ScrollView>
+            <Button
+              containerStyle={styles.secondaryButtonContainer}
+              style={styles.secondaryButtonText}
+              onPress={onUpgradeAccount}>
+              {localized('Upgrade to Bless Pro')}
+            </Button>
+          </View>
         </View>
       </SafeAreaView>
     </View>
