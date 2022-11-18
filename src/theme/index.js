@@ -51,6 +51,7 @@ const icons = {
   BackgroundLayer: require('../assets/images/layerson2.png'),
   tick: require('../assets/icons/tick.png'),
   add: require('../assets/icons/add.png'),
+  expandMore: require('../assets/icons/expand-more.png'),
   edit: require('../assets/icons/edit.png'),
   verified: require('../assets/icons/verified_outline.png'),
   awesome: require('../assets/icons/awesome.png'),
