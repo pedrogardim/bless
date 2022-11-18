@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useCallback, useState, useEffect } from 'react'
+import { createStackNavigator } from '@react-navigation/stack'
 import {
   BackHandler,
   Alert,
@@ -16,22 +17,23 @@ import { useTheme, useTranslations } from 'dopenative'
 import TextButton from 'react-native-button'
 import { useFocusEffect } from '@react-navigation/core'
 import { updateUser } from '../../../users'
-import IMFormComponent from '../IMFormComponent/IMFormComponent'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import { setUserData } from '../../../onboarding/redux/auth'
 import { useAuth } from '../../../onboarding/hooks/useAuth'
-import {
-  ErrorCode,
-  localizedErrorMessage,
-} from '../../../onboarding/api/ErrorCode'
 import dynamicStyles from './styles'
 import { useCurrentUser } from '../../../onboarding'
+import { TNTouchableIcon } from '../../../../Core/truly-native'
+
+import BasicProfileScreen from './BasicProfileScreen'
+
+const Stack = createStackNavigator()
 
 export default function IMEditProfileScreen(props) {
-  const { navigation, route } = props
+  const { route } = props
+  const parentNavigation = props.navigation
+
   const { theme, appearance } = useTheme()
   const { localized } = useTranslations()
-  const authManager = useAuth()
 
   let screenTitle = route.params.screenTitle
 
@@ -48,28 +50,16 @@ export default function IMEditProfileScreen(props) {
   const onComplete = route.params.onComplete
 
   const [formData, setFormData] = useState(
-    (({ faithdescription, bio }) => ({ faithdescription, bio }))(currentUser),
+    (({ faithdescription, bio, name, place, birthday, height, photos }) => ({
+      faithdescription,
+      bio,
+      name,
+      place,
+      birthday,
+      height,
+      photos,
+    }))(currentUser),
   )
-
-  useEffect(() => {
-    console.log(formData)
-  }, [formData])
-
-  useLayoutEffect(() => {
-    const colorSet = theme.colors[appearance]
-    navigation.setOptions({
-      headerTitle: screenTitle,
-      headerRight: () => (
-        <TextButton style={{ marginRight: 12 }} onPress={onFormSubmit}>
-          {localized('Done')}
-        </TextButton>
-      ),
-      headerStyle: {
-        backgroundColor: colorSet.primaryBackground,
-      },
-      headerTintColor: colorSet.primaryText,
-    })
-  }, [formData])
 
   useFocusEffect(
     useCallback(() => {
@@ -105,13 +95,13 @@ export default function IMEditProfileScreen(props) {
     setFormData(prev => ({ ...prev, [key]: value }))
   }
 
-  const ProfileButton = ({}) => (
+  const ProfileButton = ({ navigation }) => (
     <TouchableHighlight
       style={styles.profileButtonContainer}
-      onPress={() => alert('Pressed!')}>
+      onPress={() => navigation.navigate('BasicProfile')}>
       <View style={{ flex: 1 }}>
         <Image
-          source={{ uri: currentUser.photos[0] }}
+          source={{ uri: formData.photos[0] }}
           resizeMode="cover"
           blurRadius={1}
           style={styles.profileButtonImg}
@@ -119,10 +109,10 @@ export default function IMEditProfileScreen(props) {
         <View style={styles.profileButtonFrontLayer}>
           <View style={styles.profileButtonTextCont}>
             <Text style={[{ fontSize: 24 }, styles.profileButtonText]}>
-              {currentUser.name}, {birthdayToYearAge(currentUser.birthday)}
+              {formData.name}, {birthdayToYearAge(formData.birthday)}
             </Text>
             <Text style={[{ fontSize: 16 }, styles.profileButtonText]}>
-              {currentUser.place}
+              {formData.place}
             </Text>
           </View>
           <Image
@@ -137,19 +127,19 @@ export default function IMEditProfileScreen(props) {
   const renderFormTextInput = ({
     title,
     placeholder,
-    id,
+    key,
     multiline,
     maxLength,
   }) => (
-    <View>
+    <View key={key}>
       <View style={styles.settingsTitleContainer}>
         <Text style={styles.settingsTitle}>{title}</Text>
       </View>
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.text}
-          onChangeText={text => onFormChange(id, text)}
-          value={formData[id]}
+          onChangeText={text => onFormChange(key, text)}
+          value={formData[key]}
           multiline={multiline}
           maxLength={maxLength}
           placeholder={placeholder}
@@ -179,50 +169,99 @@ export default function IMEditProfileScreen(props) {
     </View>
   )
 
+  const EditProfileScreen = ({ navigation, route }) => {
+    return (
+      <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
+          <KeyboardAwareScrollView
+            style={styles.container}
+            contentContainerStyle={{ paddingBottom: 64 }}>
+            <ProfileButton navigation={navigation} />
+            {renderFormTextInput({
+              key: 'faithdescription',
+              maxLength: 60,
+              placeholder: 'Evangélico, acredito em Deus',
+              title: 'Minha fé',
+            })}
+            {renderFormTextInput({
+              key: 'bio',
+              multiline: true,
+              maxLength: 150,
+              placeholder: 'Diga algo sobre você...',
+              title: 'Bio',
+            })}
+            <FormButton
+              text={
+                'Biodjnfj, sfdsojfnsj, kdnfksjdnfksd, nfskjdnfksndfjkdsbighjb, snmfodkajbvodjfn, kdfbjosvdfsdfknf vffdsogsdmgosmfjosn'
+              }
+              title={'Sobre mim'}
+            />
+            <FormButton
+              text={
+                'Biodjnfjsfdsojfnsjkdnfksjdnfksdnfskjdnfksndfjkdsbighjbsnmfodkajbvodjfnkdfbjosvdknf vfjosn'
+              }
+              title={'Interesses'}
+            />
+            <Button
+              containerStyle={styles.buttonContainer}
+              style={styles.buttonText}
+              onPress={onFormSubmit}>
+              {localized('Done')}
+            </Button>
+          </KeyboardAwareScrollView>
+        </SafeAreaView>
+      </View>
+    )
+  }
+
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={styles.container}>
-        <KeyboardAwareScrollView style={styles.container}>
-          <ProfileButton />
-          {renderFormTextInput({
-            id: 'faithdescription',
-            key: 'faithdescription',
-            maxLength: 60,
-            placeholder: 'Evangélico, acredito em Deus',
-            title: 'Minha fé',
-          })}
-          {renderFormTextInput({
-            id: 'bio',
-            key: 'bio',
-            multiline: true,
-            maxLength: 150,
-            placeholder: 'Diga algo sobre você...',
-            title: 'Bio',
-          })}
-
-          <FormButton
-            text={
-              'Biodjnfj, sfdsojfnsj, kdnfksjdnfksd, nfskjdnfksndfjkdsbighjb, snmfodkajbvodjfn, kdfbjosvdfsdfknf vffdsogsdmgosmfjosn'
-            }
-            title={'Sobre mim'}
-          />
-          <FormButton
-            text={
-              'Biodjnfjsfdsojfnsjkdnfksjdnfksdnfskjdnfksndfjkdsbighjbsnmfodkajbvodjfnkdfbjosvdknf vfjosn'
-            }
-            title={'Interesses'}
-          />
-
-          {/* index < totalLen - 1 && <View style={styles.divider} /> */}
-
-          <Button
-            containerStyle={styles.buttonContainer}
-            style={styles.buttonText}
-            onPress={onFormSubmit}>
+    <Stack.Navigator
+      initialRouteName="EditProfile"
+      screenOptions={{
+        headerRight: () => (
+          <TextButton style={{ marginRight: 12 }} onPress={onFormSubmit}>
             {localized('Done')}
-          </Button>
-        </KeyboardAwareScrollView>
-      </SafeAreaView>
-    </View>
+          </TextButton>
+        ),
+      }}>
+      <Stack.Screen
+        name="EditProfile"
+        component={EditProfileScreen}
+        options={{
+          title: 'Editar Perfil',
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => parentNavigation.goBack()}
+            />
+          ),
+        }}
+      />
+      <Stack.Screen
+        name="BasicProfile"
+        options={({ navigation }) => ({
+          title: 'Perfil Básico',
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+        })}>
+        {props => (
+          <BasicProfileScreen
+            formData={formData}
+            onFormChange={onFormChange}
+            {...props}
+          />
+        )}
+      </Stack.Screen>
+    </Stack.Navigator>
   )
 }
