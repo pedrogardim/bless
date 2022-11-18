@@ -249,7 +249,7 @@ const DrawerStack = () => {
         component={MyProfileScreen}
       />
       <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
+        options={{ headerShown: false }}
         name="AccountDetails"
         component={IMEditProfileScreen}
       />
