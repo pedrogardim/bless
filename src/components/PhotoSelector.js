@@ -176,7 +176,7 @@ const PhotoSelector = props => {
   }
 
   return (
-    <View style={[styles.myphotosView, { height: 268 }]}>
+    <View style={styles.myphotosView}>
       {/* <View style={styles.itemView}>
         <Text style={styles.photoTitleLabel}>{localized('My Photos')}</Text>
       </View> */}
@@ -253,7 +253,6 @@ const dynamicStyles = (theme, appearance) => {
       width: '100%',
       paddingHorizontal: 12,
       marginTop: 20,
-      marginBottom: 15,
     },
     itemView: {
       width: '100%',
