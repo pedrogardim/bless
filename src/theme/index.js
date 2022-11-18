@@ -8,6 +8,7 @@ const icons = {
   logo: require('../assets/images/BlessAppIcon.png'),
   userAvatar: require('../assets/images/default-avatar.jpg'),
   backArrow: require('../assets/icons/arrow-back-icon.png'),
+  forwardArrow: require('../assets/icons/arrow-forward-icon.png'),
   fireIcon: require('../assets/images/BlessFireIcon.png'),
   userProfile: require('../assets/images/person-filled-icon.png'),
   conversations: require('../assets/images/chat-filled-icon.png'),
