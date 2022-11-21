@@ -1,0 +1,41 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/FallingSky.otf",
+      "sha1": "203e6e565d3a766aa6f88805d18b4aea5dbd4e63"
+    },
+    {
+      "path": "src/assets/fonts/FallingSkyBd.otf",
+      "sha1": "38947df03db1e07ae52d9ffe796fafc6c1dbd28a"
+    },
+    {
+      "path": "src/assets/fonts/FallingSkyCond.otf",
+      "sha1": "2b16418392bb41bb502a7f7518fc6bf7b9ab6414"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-Bold.ttf",
+      "sha1": "4a3e972684bdb3a9e713b9601a208df30a1e9067"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-ExtraLight.ttf",
+      "sha1": "5665cb2ac703174139120c0e93512973a30492a9"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-Light.ttf",
+      "sha1": "f894b10386357e900844513e235dc044c5f5f8c3"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-Medium.ttf",
+      "sha1": "9652bc327bc775ca835457d335e4e3cde71c302d"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-Regular.ttf",
+      "sha1": "1edf6daa858014a28a567798858cc5ce684274f3"
+    },
+    {
+      "path": "src/assets/fonts/Oswald-SemiBold.ttf",
+      "sha1": "37df5ce34353964c386235cbb8231140d08d9c89"
+    }
+  ]
+}
