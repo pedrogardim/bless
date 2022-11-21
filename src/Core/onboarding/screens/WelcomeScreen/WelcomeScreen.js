@@ -115,12 +115,12 @@ const WelcomeScreen = props => {
           }
         />
       </View>
-      {/* <Text style={styles.title}>
+     <Text style={styles.title}>
         {title ? title : config.onboardingConfig.welcomeTitle}
       </Text>
-      <Text style={styles.caption}>
-        {caption ? caption : config.onboardingConfig.welcomeCaption}
-      </Text> */}
+      <Text style={styles.welcomeText}>
+        {caption ? caption : config.onboardingConfig.welcomeSignUp}
+      </Text>
       <Button
         containerStyle={styles.signupContainer}
         style={styles.signupText}
@@ -134,6 +134,11 @@ const WelcomeScreen = props => {
         }}>
         {localized('Sign Up')}
       </Button>
+
+      <Text style={styles.welcomeText}>
+        {config.onboardingConfig.welcomeLogin}
+      </Text> 
+
       <Button
         containerStyle={styles.loginContainer}
         style={styles.loginText}

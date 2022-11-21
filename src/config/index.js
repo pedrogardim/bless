@@ -21,9 +21,15 @@ export const ConfigProvider = ({ children }) => {
     webClientId:
       '414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com',
     onboardingConfig: {
-      welcomeTitle: localized('Find your soul mate'),
+      welcomeTitle: localized('Welcome to Bless'),
       welcomeCaption: localized(
         'Match and chat with people you like from your area',
+      ),
+      welcomeSignUp: localized(
+        'Is your first time here?',
+      ),
+      welcomeLogin: localized(
+        '...or do login',
       ),
       walkthroughScreens: [
         {
