@@ -1,5 +1,5 @@
 import React, { useCallback, useLayoutEffect, useState } from 'react'
-import { BackHandler } from 'react-native'
+import { BackHandler, Alert } from 'react-native'
 import { useDispatch } from 'react-redux'
 import { useFocusEffect } from '@react-navigation/core'
 import { useTheme, useTranslations } from 'dopenative'
@@ -80,6 +80,59 @@ export default function IMUserSettingsScreen(props) {
     navigation.navigate('LoadScreen')
   }
 
+  const onDeletePrompt = () => {
+    Alert.alert(
+      localized('Confirmation'),
+      localized(
+        'Are you sure you want to remove your account? This will delete all your data and the action is not reversible.',
+      ),
+      [
+        {
+          text: localized('Cancel'),
+        },
+        {
+          text: localized('Yes'),
+          onPress: onDeleteAccount,
+        },
+      ],
+      {
+        cancelable: false,
+      },
+    )
+  }
+
+  const onDeleteAccount = () => {
+    authManager.deleteUser(currentUser?.id, response => {
+      if (response.success) {
+        Alert.alert(
+          localized('Success'),
+          localized('Successfully deleted account'),
+        )
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'LoadScreen',
+            },
+          ],
+        })
+
+        return
+      }
+      if (response.error === ErrorCode.requiresRecentLogin) {
+        Alert.alert(
+          localized(localized('Error')),
+          localized(localizedErrorMessage(response.error, localized)),
+        )
+        return
+      }
+      Alert.alert(
+        localized(localized('Error')),
+        localized(localized('We were not able to delete your account')),
+      )
+    })
+  }
+
   const onFormChange = alteredFormDict => {
     setAlteredFormDict(alteredFormDict)
   }
@@ -89,8 +142,10 @@ export default function IMUserSettingsScreen(props) {
       ? onFormSubmit()
       : buttonField.key === 'blockedusers'
       ? navigation.navigate('BlockedUsers')
-      : 'logout'
+      : buttonField.key === 'logout'
       ? onLogout()
+      : buttonField.key === 'deleteaccount'
+      ? onDeletePrompt()
       : ''
   }
 
