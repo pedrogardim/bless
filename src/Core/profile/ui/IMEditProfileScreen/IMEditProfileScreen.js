@@ -1,8 +1,7 @@
-import React, { useLayoutEffect, useCallback, useState, useEffect } from 'react'
+import React, { useCallback, useState } from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
 import {
   BackHandler,
-  Alert,
   View,
   Text,
   TextInput,
@@ -19,12 +18,13 @@ import { useFocusEffect } from '@react-navigation/core'
 import { updateUser } from '../../../users'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import { setUserData } from '../../../onboarding/redux/auth'
-import { useAuth } from '../../../onboarding/hooks/useAuth'
 import dynamicStyles from './styles'
 import { useCurrentUser } from '../../../onboarding'
 import { TNTouchableIcon } from '../../../../Core/truly-native'
 
 import BasicProfileScreen from './BasicProfileScreen'
+import MoreAboutMeScreen from './MoreAboutMeScreen'
+import InterestsScreen from './InterestsScreen'
 
 const Stack = createStackNavigator()
 
@@ -35,8 +35,6 @@ export default function IMEditProfileScreen(props) {
   const { theme, appearance } = useTheme()
   const { localized } = useTranslations()
 
-  let screenTitle = route.params.screenTitle
-
   const birthdayToYearAge = timestamp => {
     const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
     return Math.abs(age.getUTCFullYear() - 1970)
@@ -46,11 +44,10 @@ export default function IMEditProfileScreen(props) {
   const dispatch = useDispatch()
   const styles = dynamicStyles(theme, appearance)
 
-  const form = route.params.form
   const onComplete = route.params.onComplete
 
   const [formData, setFormData] = useState(
-    (({ faithdescription, bio, name, place, birthday, height, photos }) => ({
+    (({
       faithdescription,
       bio,
       name,
@@ -58,6 +55,18 @@ export default function IMEditProfileScreen(props) {
       birthday,
       height,
       photos,
+      moreAboutMe,
+      interests,
+    }) => ({
+      faithdescription,
+      bio,
+      name,
+      place,
+      birthday,
+      height,
+      photos,
+      moreAboutMe,
+      interests,
     }))(currentUser),
   )
 
@@ -85,7 +94,7 @@ export default function IMEditProfileScreen(props) {
     const newUser = { ...currentUser, ...formData }
     await updateUser(currentUser.id, newUser)
     dispatch(setUserData({ user: newUser }))
-    navigation.goBack()
+    parentNavigation.goBack()
     if (onComplete) {
       onComplete()
     }
@@ -158,7 +167,10 @@ export default function IMEditProfileScreen(props) {
       <TouchableOpacity
         style={[styles.inputContainer, styles.formButton]}
         onPress={onPress}>
-        <Text style={styles.text} numberOfLines={3} ellipsizeMode="tail">
+        <Text
+          style={styles.formButtonText}
+          numberOfLines={3}
+          ellipsizeMode="tail">
           {text}
         </Text>
         <Image
@@ -180,27 +192,44 @@ export default function IMEditProfileScreen(props) {
             {renderFormTextInput({
               key: 'faithdescription',
               maxLength: 60,
-              placeholder: 'Evangélico, acredito em Deus',
-              title: 'Minha fé',
+              placeholder: localized('Evangelical, God is Love 🙌'),
+              title: localized('My faith'),
             })}
             {renderFormTextInput({
               key: 'bio',
               multiline: true,
               maxLength: 150,
-              placeholder: 'Diga algo sobre você...',
-              title: 'Bio',
+              placeholder: localized('Say something about you'),
+              title: localized('Bio'),
+            })}
+            {renderFormTextInput({
+              key: 'job',
+              maxLength: 60,
+              placeholder: localized('Company, occupation'),
+              title: localized('Job'),
             })}
             <FormButton
               text={
-                'Biodjnfj, sfdsojfnsj, kdnfksjdnfksd, nfskjdnfksndfjkdsbighjb, snmfodkajbvodjfn, kdfbjosvdfsdfknf vffdsogsdmgosmfjosn'
+                formData.interests
+                  ? Object.values(formData.interests)
+                      .map(e => localized(e))
+                      .join(', ')
+                  : ''
               }
-              title={'Sobre mim'}
+              onPress={() => navigation.navigate('Interests')}
+              title={localized('My interests')}
             />
             <FormButton
               text={
-                'Biodjnfjsfdsojfnsjkdnfksjdnfksdnfskjdnfksndfjkdsbighjbsnmfodkajbvodjfnkdfbjosvdknf vfjosn'
+                formData.moreAboutMe
+                  ? Object.values(formData.moreAboutMe)
+                      .flat(1)
+                      .map(e => localized(e))
+                      .join(', ')
+                  : ''
               }
-              title={'Interesses'}
+              title={localized('More about me')}
+              onPress={() => navigation.navigate('MoreAboutMe')}
             />
             <Button
               containerStyle={styles.buttonContainer}
@@ -228,7 +257,7 @@ export default function IMEditProfileScreen(props) {
         name="EditProfile"
         component={EditProfileScreen}
         options={{
-          title: 'Editar Perfil',
+          title: localized('Editar Perfil'),
           headerLeft: () => (
             <TNTouchableIcon
               imageStyle={{
@@ -243,7 +272,7 @@ export default function IMEditProfileScreen(props) {
       <Stack.Screen
         name="BasicProfile"
         options={({ navigation }) => ({
-          title: 'Perfil Básico',
+          title: localized('Basic Profile'),
           headerLeft: () => (
             <TNTouchableIcon
               imageStyle={{
@@ -258,6 +287,50 @@ export default function IMEditProfileScreen(props) {
           <BasicProfileScreen
             formData={formData}
             onFormChange={onFormChange}
+            {...props}
+          />
+        )}
+      </Stack.Screen>
+      <Stack.Screen
+        name="MoreAboutMe"
+        options={({ navigation }) => ({
+          title: 'Mais sobre mim',
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+        })}>
+        {props => (
+          <MoreAboutMeScreen
+            formData={formData}
+            setFormData={setFormData}
+            {...props}
+          />
+        )}
+      </Stack.Screen>
+      <Stack.Screen
+        name="Interests"
+        options={({ navigation }) => ({
+          title: localized('My interests'),
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+        })}>
+        {props => (
+          <InterestsScreen
+            formData={formData}
+            setFormData={setFormData}
             {...props}
           />
         )}
