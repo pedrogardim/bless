@@ -29,7 +29,7 @@ export const ConfigProvider = ({ children }) => {
         'Is your first time here?',
       ),
       welcomeLogin: localized(
-        '...or do login',
+        'or do login',
       ),
       walkthroughScreens: [
         {
