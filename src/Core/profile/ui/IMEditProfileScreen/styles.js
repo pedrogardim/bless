@@ -61,7 +61,6 @@ const styles = (theme, colorScheme) => {
       paddingVertical: 12,
       flexDirection: 'row',
       paddingHorizontal: 16,
-      width: '100%',
       borderTopWidth: 1,
       borderBottomWidth: 1,
       borderColor: colorSet.hairline,
@@ -76,6 +75,13 @@ const styles = (theme, colorScheme) => {
     formButton: {
       minHeight: 50,
       justifyContent: 'space-between',
+    },
+    formButtonText: {
+      color: colorSet.primaryForeground,
+      fontSize: 14,
+      height: '100%',
+      flex: 1,
+      fontWeight: '500',
     },
     formButtonIcon: {
       height: 16,
@@ -105,6 +111,28 @@ const styles = (theme, colorScheme) => {
       color: theme.colors[colorScheme].red,
       fontWeight: 'bold',
     },
+    searchInputContainer: {
+      flexDirection: 'row',
+      height: 42,
+      borderWidth: 1,
+      borderColor: colorSet.grey6,
+      backgroundColor: colorSet.primaryBackground,
+      paddingLeft: 20,
+      color: colorSet.primaryText,
+      alignSelf: 'stretch',
+      marginTop: 8,
+      alignItems: 'center',
+      borderRadius: 25,
+      marginHorizontal: 8,
+    },
+
+    searchInputIcon: {
+      height: 16,
+      width: 16,
+      tintColor: colorSet.grey9,
+      marginRight: 8,
+    },
+    searchInput: { flex: 1 },
   })
 }
 
