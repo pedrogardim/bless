@@ -25,12 +25,8 @@ export const ConfigProvider = ({ children }) => {
       welcomeCaption: localized(
         'Match and chat with people you like from your area',
       ),
-      welcomeSignUp: localized(
-        'Is your first time here?',
-      ),
-      welcomeLogin: localized(
-        'or do login',
-      ),
+      welcomeSignUp: localized('Is your first time here?'),
+      welcomeLogin: localized('or do login'),
       walkthroughScreens: [
         {
           icon: require('../assets/images/BlessFireIcon.png'),
@@ -280,6 +276,16 @@ export const ConfigProvider = ({ children }) => {
           title: '',
           fields: [
             {
+              displayName: localized('Blocked Users'),
+              type: 'button',
+              key: 'blockedusers',
+            },
+          ],
+        },
+        {
+          title: '',
+          fields: [
+            {
               displayName: localized('Save'),
               type: 'button',
               key: 'savebutton',
@@ -300,9 +306,9 @@ export const ConfigProvider = ({ children }) => {
           title: '',
           fields: [
             {
-              displayName: localized('Blocked Users'),
+              displayName: localized('Delete account'),
               type: 'button',
-              key: 'blockedusers',
+              key: 'deleteaccount',
             },
           ],
         },
