@@ -24,6 +24,7 @@ import { TNTouchableIcon } from '../../../../Core/truly-native'
 
 import BasicProfileScreen from './BasicProfileScreen'
 import MoreAboutMeScreen from './MoreAboutMeScreen'
+import InterestsScreen from './InterestsScreen'
 
 const Stack = createStackNavigator()
 
@@ -55,6 +56,7 @@ export default function IMEditProfileScreen(props) {
       height,
       photos,
       moreAboutMe,
+      interests,
     }) => ({
       faithdescription,
       bio,
@@ -64,6 +66,7 @@ export default function IMEditProfileScreen(props) {
       height,
       photos,
       moreAboutMe,
+      interests,
     }))(currentUser),
   )
 
@@ -164,7 +167,10 @@ export default function IMEditProfileScreen(props) {
       <TouchableOpacity
         style={[styles.inputContainer, styles.formButton]}
         onPress={onPress}>
-        <Text style={styles.text} numberOfLines={3} ellipsizeMode="tail">
+        <Text
+          style={styles.formButtonText}
+          numberOfLines={3}
+          ellipsizeMode="tail">
           {text}
         </Text>
         <Image
@@ -204,9 +210,14 @@ export default function IMEditProfileScreen(props) {
             })}
             <FormButton
               text={
-                'Biodjnfjsfdsojfnsjkdnfksjdnfksdnfskjdnfksndfjkdsbighjbsnmfodkajbvodjfnkdfbjosvdknf vfjosn'
+                formData.interests
+                  ? Object.values(formData.interests)
+                      .map(e => localized(e))
+                      .join(', ')
+                  : ''
               }
-              title={localized('Interests')}
+              onPress={() => navigation.navigate('Interests')}
+              title={localized('My interests')}
             />
             <FormButton
               text={
@@ -296,6 +307,28 @@ export default function IMEditProfileScreen(props) {
         })}>
         {props => (
           <MoreAboutMeScreen
+            formData={formData}
+            setFormData={setFormData}
+            {...props}
+          />
+        )}
+      </Stack.Screen>
+      <Stack.Screen
+        name="Interests"
+        options={({ navigation }) => ({
+          title: localized('My interests'),
+          headerLeft: () => (
+            <TNTouchableIcon
+              imageStyle={{
+                tintColor: theme.colors[appearance].primaryForeground,
+              }}
+              iconSource={theme.icons.backArrow}
+              onPress={() => navigation.goBack()}
+            />
+          ),
+        })}>
+        {props => (
+          <InterestsScreen
             formData={formData}
             setFormData={setFormData}
             {...props}
