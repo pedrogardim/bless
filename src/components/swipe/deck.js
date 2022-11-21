@@ -137,12 +137,8 @@ const Deck = props => {
     if (item) {
       return (
         <TinderCard
-          key={'TinderCard' + item.id}
-          url={item.photos && item.photos[0]}
-          name={item.name}
-          birthday={item.birthday}
-          school={item.school}
-          distance={item.distance}
+          key={item.id}
+          user={item}
           setShowMode={setShowMode}
           undoSwipe={undoSwipe}
         />

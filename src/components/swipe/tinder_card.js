@@ -9,14 +9,15 @@ import {
 } from 'react-native'
 import { ifIphoneX } from 'react-native-iphone-x-helper'
 import FastImage from 'react-native-fast-image'
-import { useTheme } from 'dopenative'
+import { useTheme, useTranslations } from 'dopenative'
 import { size } from '../../helpers/devices'
 import * as Statics from '../../helpers/statics'
 
-const TinderCard = props => {
-  const { url, name, birthday, school, distance } = props
-
+const TinderCard = ({ user, undoSwipe }) => {
+  const { localized } = useTranslations()
   const { theme } = useTheme()
+
+  const { name, birthday, place, faithdescription, photos, distance } = user
 
   const birthdayToYearAge = timestamp => {
     const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
@@ -25,7 +26,7 @@ const TinderCard = props => {
 
   return (
     <View style={[styles.container, styles.cardStyle]}>
-      <FastImage source={{ uri: url }} style={styles.news_image_style}>
+      <FastImage source={{ uri: photos[0] }} style={styles.news_image_style}>
         <ImageBackground
           style={styles.name_info_container}
           source={theme.icons.BackgroundLayer}>
@@ -35,19 +36,27 @@ const TinderCard = props => {
               {birthday ? birthdayToYearAge(birthday) : ' '}
             </Text>
             <View style={styles.txtBox}>
-              <Image style={styles.icon} source={theme.icons.schoolIcon} />
-              <Text style={styles.label}>{school ? school : ' '}</Text>
+              <Image style={styles.icon} source={theme.icons.cross} />
+              <Text style={styles.label}>
+                {faithdescription ? `"${faithdescription}"` : ' '}
+              </Text>
             </View>
             {distance && (
               <View style={styles.txtBox}>
                 <Image style={styles.icon} source={theme.icons.markerIcon} />
-                <Text style={styles.label}>{distance}</Text>
+                <Text style={styles.label}>
+                  {place}
+                  {', '}
+                  {localized('distance_prefix') +
+                    localized(distance) +
+                    localized('distance_suffix')}
+                </Text>
               </View>
             )}
           </View>
           <View style={styles.undoIconContainer}>
             <TouchableOpacity
-              onPress={props.undoSwipe}
+              onPress={undoSwipe}
               style={styles.roundUndoIconContainer}>
               <Image style={styles.icon} source={theme.icons.undo} />
             </TouchableOpacity>
@@ -135,6 +144,7 @@ const styles = StyleSheet.create({
     width: size(20),
     height: size(20),
     tintColor: 'white',
+    resizeMode: 'contain',
   },
   label: {
     paddingLeft: size(10),
