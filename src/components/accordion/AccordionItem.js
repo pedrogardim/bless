@@ -20,7 +20,7 @@ const AccordionItem = ({ children, title, secondaryText, open, onPress }) => {
     outputRange: ['0deg', '180deg'],
   })
 
-  const childHeight = 300
+  const childHeight = 180
 
   useEffect(() => {
     open ? expand() : shrink()
