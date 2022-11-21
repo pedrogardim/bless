@@ -1,32 +1,11 @@
-import React, { useLayoutEffect, useCallback, useState, useEffect } from 'react'
-import { createStackNavigator } from '@react-navigation/stack'
-import {
-  BackHandler,
-  Alert,
-  View,
-  Text,
-  TextInput,
-  TouchableHighlight,
-  TouchableOpacity,
-  Image,
-  SafeAreaView,
-} from 'react-native'
-import Button from 'react-native-button'
-import { useDispatch } from 'react-redux'
+import React, { useState } from 'react'
+import { View, Text, TextInput, SafeAreaView } from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
-import TextButton from 'react-native-button'
-import { useFocusEffect } from '@react-navigation/core'
-import { updateUser } from '../../../users'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
-import { setUserData } from '../../../onboarding/redux/auth'
-import { useAuth } from '../../../onboarding/hooks/useAuth'
 import dynamicStyles from './styles'
-import { useCurrentUser } from '../../../onboarding'
 
 import DatePicker from 'react-native-date-picker'
 import PhotoSelector from '../../../../components/PhotoSelector'
-
-import { TNTouchableIcon } from '../../../../Core/truly-native'
 
 export default function BasicProfileScreen({
   route,
@@ -36,7 +15,6 @@ export default function BasicProfileScreen({
 }) {
   const { theme, appearance } = useTheme()
   const { localized } = useTranslations()
-  const authManager = useAuth()
 
   const styles = dynamicStyles(theme, appearance)
 
@@ -59,10 +37,7 @@ export default function BasicProfileScreen({
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.text}
-          onChangeText={t => {
-            onFormChange(key, fn ? fn(t) : t)
-            //console.log(key, fn ? fn(t) : t, typeof t, formData[key])
-          }}
+          onChangeText={t => onFormChange(key, fn ? fn(t) : t)}
           value={formData[key]}
           multiline={multiline}
           maxLength={maxLength}
@@ -133,30 +108,28 @@ export default function BasicProfileScreen({
           {renderFormTextInput({
             key: 'name',
             maxLength: 24,
-            placeholder: 'Meu nome',
-            title: 'Nome',
+            placeholder: localized('My name is'),
+            title: localized('Nome'),
           })}
           {renderFormDateTextInput({
-            title: 'Data de nascimento',
+            title: localized('Data de nascimento'),
             key: 'birthday',
           })}
           {renderFormTextInput({
             key: 'place',
             maxLength: 24,
-            placeholder: 'Cidade, estado, bairro...',
-            title: 'Sou de',
+            placeholder: localized('City, state, neighborhood'),
+            title: localized('I live in'),
           })}
           {renderFormTextInput({
             key: 'height',
             maxLength: 3,
-            placeholder: 'Minha altura',
+            placeholder: localized('My height'),
             keyboardType: 'number-pad',
-            title: 'Altura',
+            title: localized('Height'),
             suffix: 'cm',
             fn: x => (parseInt(x) > 230 ? '230' : x),
           })}
-
-          {/* index < totalLen - 1 && <View style={styles.divider} /> */}
         </KeyboardAwareScrollView>
       </SafeAreaView>
     </View>
