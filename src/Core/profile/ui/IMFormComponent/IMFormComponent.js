@@ -174,7 +174,9 @@ function IMFormComponent(props) {
 
   return (
     <View style={styles.container}>
-      <KeyboardAwareScrollView style={styles.container}>
+      <KeyboardAwareScrollView
+        style={styles.container}
+        contentContainerStyle={{ paddingBottom: 64 }}>
         {form.sections.map(section => renderSection(section))}
       </KeyboardAwareScrollView>
     </View>
