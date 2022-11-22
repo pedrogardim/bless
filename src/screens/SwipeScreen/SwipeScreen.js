@@ -492,7 +492,6 @@ const SwipeScreen = props => {
                 (isComputing || isLoading) &&
                 !hasConsumedRecommendationsStream,
             )}
-            title={localized('Please wait')}
             size={'large'}
             activityColor={'white'}
             titleColor={'white'}
