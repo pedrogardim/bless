@@ -24,3 +24,9 @@ export const getUserAwareCanUndoAsync = async () => {
     return false
   }
 }
+
+export const birthdayToYearAge = date => {
+  const timestamp = date.getTime ? date.getTime() : date.seconds * 1000
+  const age = new Date(new Date().getTime() - timestamp)
+  return Math.abs(age.getUTCFullYear() - 1970)
+}
