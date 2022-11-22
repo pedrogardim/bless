@@ -1,9 +1,16 @@
 import React, { useState } from 'react'
-import { View, Text, TextInput, SafeAreaView } from 'react-native'
+import {
+  View,
+  Text,
+  TextInput,
+  SafeAreaView,
+  TouchableOpacity,
+} from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import dynamicStyles from './styles'
 
+import ActionSheet from 'react-native-actionsheet'
 import DatePicker from 'react-native-date-picker'
 import PhotoSelector from '../../../../components/PhotoSelector'
 
@@ -96,6 +103,29 @@ export default function BasicProfileScreen({
     )
   }
 
+  const renderSelectField = ({ title, options, key }) => {
+    const actionSheetRef = React.createRef()
+    return (
+      <View key={key}>
+        <View style={styles.settingsTitleContainer}>
+          <Text style={styles.settingsTitle}>{title}</Text>
+        </View>
+        <TouchableOpacity
+          style={styles.inputContainer}
+          onPress={() => actionSheetRef.current.show()}>
+          <Text style={styles.text}>{localized(formData[key])}</Text>
+          <ActionSheet
+            ref={actionSheetRef}
+            title={title}
+            options={[...options.map(e => localized(e)), localized('Cancel')]}
+            cancelButtonIndex={options.length}
+            onPress={i => i < options.length && onFormChange(key, options[i])}
+          />
+        </TouchableOpacity>
+      </View>
+    )
+  }
+
   return (
     <View style={styles.container}>
       <SafeAreaView style={styles.container}>
@@ -120,6 +150,11 @@ export default function BasicProfileScreen({
             maxLength: 24,
             placeholder: localized('City, state, neighborhood'),
             title: localized('I live in'),
+          })}
+          {renderSelectField({
+            key: 'gender',
+            options: ['male', 'female'],
+            title: localized('I am'),
           })}
           {renderFormTextInput({
             key: 'height',
