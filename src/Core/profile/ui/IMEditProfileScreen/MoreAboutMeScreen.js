@@ -8,7 +8,7 @@ import TagSelector from '../../../../components/tag/TagSelector'
 
 import { userDataLists } from '../../../../config/lists'
 
-export default function BasicProfileScreen({ formData, setFormData }) {
+export default function MoreAboutMeScreen({ formData, setFormData }) {
   const { theme, appearance } = useTheme()
   const { localized } = useTranslations()
 
