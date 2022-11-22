@@ -46,7 +46,7 @@ const FormTextInput = ({
       <View style={styles.inputContainer}>
         <TextInput
           key={id + 'input'}
-          style={styles.text}
+          style={[styles.text, multiline && { height: 'auto' }]}
           onChangeText={text => onFormChange(id, text)}
           value={formData[id]}
           multiline={multiline}
