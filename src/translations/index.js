@@ -3,8 +3,8 @@ import * as fr from './fr.json'
 import * as pt from './pt.json'
 
 export default {
-  'pt-BR': pt,
-  en,
-  /*fr,
-  'fr-US': fr, */
+  en: pt,
+  es: pt,
+  fr: pt,
+  pt: pt,
 }
