@@ -57,6 +57,7 @@ const icons = {
   awesome: require('../assets/icons/awesome.png'),
   bolt: require('../assets/icons/bolt.png'),
   undo: require('../assets/icons/undo.png'),
+  cross: require('../assets/icons/cross.png'),
 }
 
 const lightColors = {
