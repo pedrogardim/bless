@@ -13,10 +13,10 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		171D270A276E6AC2009996E7 /* SwiftHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 171D2709276E6AC2009996E7 /* SwiftHeader.swift */; };
 		171D270C276E6B2D009996E7 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 171D270B276E6B2D009996E7 /* GoogleService-Info.plist */; };
-		27E141583D92485881359600 /* (null) in Resources */ = {isa = PBXBuildFile; };
+		27E141583D92485881359600 /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		3C9FC3D53342409AA1701E0B /* FallingSky.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0A2C8F4A04F44644B59F0A4A /* FallingSky.otf */; };
 		462CC8C3237D4C9C97A5E7A6 /* FallingSkyCond.otf in Resources */ = {isa = PBXBuildFile; fileRef = FB85B1D9C2EC4C439E958DBF /* FallingSkyCond.otf */; };
-		4B226E1EC59C4F2AB1B73741 /* (null) in Resources */ = {isa = PBXBuildFile; };
+		4B226E1EC59C4F2AB1B73741 /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		6761D3BE27A2A6C40080B7FC /* Oswald-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6761D3BD27A2A6C30080B7FC /* Oswald-Bold.ttf */; };
 		6761D3C027A2A6F90080B7FC /* Oswald-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6761D3BF27A2A6F90080B7FC /* Oswald-Regular.ttf */; };
 		7086F01F4D484989A6239279 /* Oswald-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2BC6DB39BDB14378ADB1F6B2 /* Oswald-Medium.ttf */; };
@@ -40,7 +40,7 @@
 		13DEEDCDB756CB8DF2B7CC3E /* Pods-Bless.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Bless.debug.xcconfig"; path = "Target Support Files/Pods-Bless/Pods-Bless.debug.xcconfig"; sourceTree = "<group>"; };
 		171D2709276E6AC2009996E7 /* SwiftHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftHeader.swift; sourceTree = "<group>"; };
 		171D270B276E6B2D009996E7 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		171D270D276EE35E009996E7 /* Instamobile.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Instamobile.entitlements; sourceTree = "<group>"; };
+		171D270D276EE35E009996E7 /* Bless.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Bless.entitlements; sourceTree = "<group>"; };
 		2BC6DB39BDB14378ADB1F6B2 /* Oswald-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Oswald-Medium.ttf"; path = "../src/assets/fonts/Oswald-Medium.ttf"; sourceTree = "<group>"; };
 		4416BCD08F56ABC30B01A6FD /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Bless/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		474206BC806C149FC0C25E45 /* libPods-Bless.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Bless.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -92,7 +92,7 @@
 		13B07FAE1A68108700A75B9A /* Bless */ = {
 			isa = PBXGroup;
 			children = (
-				171D270D276EE35E009996E7 /* Instamobile.entitlements */,
+				171D270D276EE35E009996E7 /* Bless.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -196,7 +196,7 @@
 			dependencies = (
 			);
 			name = Bless;
-			productName = Instamobile;
+			productName = Bless;
 			productReference = 13B07F961A680F5B00A75B9A /* Bless.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -239,13 +239,13 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				171D270C276E6B2D009996E7 /* GoogleService-Info.plist in Resources */,
-				27E141583D92485881359600 /* (null) in Resources */,
+				27E141583D92485881359600 /* BuildFile in Resources */,
 				6761D3BE27A2A6C40080B7FC /* Oswald-Bold.ttf in Resources */,
 				0361C1CA36784741A65712FC /* Oswald-ExtraLight.ttf in Resources */,
 				C9F14267D5B047DBB34B8ED6 /* Oswald-Light.ttf in Resources */,
 				7086F01F4D484989A6239279 /* Oswald-Medium.ttf in Resources */,
 				6761D3C027A2A6F90080B7FC /* Oswald-Regular.ttf in Resources */,
-				4B226E1EC59C4F2AB1B73741 /* (null) in Resources */,
+				4B226E1EC59C4F2AB1B73741 /* BuildFile in Resources */,
 				8A1CA211932448ED8E230115 /* Oswald-SemiBold.ttf in Resources */,
 				3C9FC3D53342409AA1701E0B /* FallingSky.otf in Resources */,
 				B4818F04837E4A0B9B6890CE /* FallingSkyBd.otf in Resources */,
@@ -381,7 +381,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Instamobile/Instamobile.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Bless/Bless.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
@@ -412,7 +412,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Instamobile/Instamobile.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Bless/Bless.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = "$(SRCROOT)/Bless/Info.plist";
