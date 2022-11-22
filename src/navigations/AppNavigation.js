@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 import { useTheme } from 'dopenative'
 import { NavigationContainer } from '@react-navigation/native'
 import {
-  IMEditProfileScreen,
+  EditProfileStack,
   IMUserSettingsScreen,
   IMBlockedUsersScreen,
 } from '../Core/profile'
@@ -251,7 +251,7 @@ const DrawerStack = () => {
       <Stack.Screen
         options={{ headerShown: false }}
         name="AccountDetails"
-        component={IMEditProfileScreen}
+        component={EditProfileStack}
       />
       <Stack.Screen
         options={{ headerBackTitle: 'Back' }}
