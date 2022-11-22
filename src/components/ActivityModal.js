@@ -8,8 +8,6 @@ const ActivityModal = ({
   activityWrapperStyle,
   size,
   opacity = 0.4,
-  title = '',
-  titleColor,
 }) => {
   return (
     <Modal transparent={true} animationType={'none'} visible={loading}>
@@ -25,9 +23,6 @@ const ActivityModal = ({
             size={size}
             color={activityColor}
           />
-          <Text style={[styles.title, { color: titleColor }]} numberOfLines={1}>
-            {title}
-          </Text>
         </View>
       </View>
     </Modal>

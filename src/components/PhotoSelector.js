@@ -234,7 +234,6 @@ const PhotoSelector = props => {
       />
       <ActivityModal
         loading={loading}
-        title={localized('Please wait')}
         size={'large'}
         activityColor={'white'}
         titleColor={'white'}
