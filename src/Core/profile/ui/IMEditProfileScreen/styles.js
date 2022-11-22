@@ -71,6 +71,8 @@ const styles = (theme, colorScheme) => {
       color: colorSet.primaryText,
       height: '100%',
       flex: 1,
+      paddingVertical: 0,
+      height: 18,
     },
     formButton: {
       minHeight: 50,
