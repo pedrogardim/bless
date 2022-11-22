@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1210"
+   LastUpgradeVersion = "1320"
    version = "1.3">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "Instamobile.app"
-               BlueprintName = "Instamobile"
-               ReferencedContainer = "container:Instamobile.xcodeproj">
+               BuildableName = "Bless.app"
+               BlueprintName = "Bless"
+               ReferencedContainer = "container:Bless.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -35,7 +35,7 @@
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
                BuildableName = "InstamobileTests.xctest"
                BlueprintName = "InstamobileTests"
-               ReferencedContainer = "container:Instamobile.xcodeproj">
+               ReferencedContainer = "container:Bless.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "Instamobile.app"
-            BlueprintName = "Instamobile"
-            ReferencedContainer = "container:Instamobile.xcodeproj">
+            BuildableName = "Bless.app"
+            BlueprintName = "Bless"
+            ReferencedContainer = "container:Bless.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "Instamobile.app"
-            BlueprintName = "Instamobile"
-            ReferencedContainer = "container:Instamobile.xcodeproj">
+            BuildableName = "Bless.app"
+            BlueprintName = "Bless"
+            ReferencedContainer = "container:Bless.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
