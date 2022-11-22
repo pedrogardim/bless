@@ -13,6 +13,7 @@ import { useTheme, useTranslations } from 'dopenative'
 import dynamicStyles from './styles'
 import { useIap } from '../../Core/inAppPurchase/context'
 import { useConfig } from '../../config'
+import { birthdayToYearAge } from '../../utils'
 import Swiper from 'react-native-swiper'
 
 const MyProfileScreen = props => {
@@ -42,11 +43,6 @@ const MyProfileScreen = props => {
       form: config.userSettingsFields,
       screenTitle: localized('Settings'),
     })
-  }
-
-  const birthdayToYearAge = timestamp => {
-    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
-    return Math.abs(age.getUTCFullYear() - 1970)
   }
 
   const { name, photos, birthday } = currentUser
