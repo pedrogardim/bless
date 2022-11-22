@@ -34,6 +34,17 @@ const WelcomeScreen = props => {
     tryToLoginFirst()
   }, [])
 
+  const isUserComplete = user => {
+    return (
+      user.name &&
+      user.birthday &&
+      user.gender &&
+      user.photos &&
+      user.photos[0] &&
+      user.faithdescription
+    )
+  }
+
   const handleInitialNotification = async () => {
     const userID = currentUser?.id || currentUser?.userID
     const intialNotification = await messaging().getInitialNotification()
@@ -68,7 +79,12 @@ const WelcomeScreen = props => {
           Keyboard.dismiss()
           navigation.reset({
             index: 0,
-            routes: [{ name: 'MainStack', params: { user } }],
+            routes: [
+              {
+                name: isUserComplete(user) ? 'MainStack' : 'Onboarding',
+                params: { user },
+              },
+            ],
           })
           handleInitialNotification()
           return
@@ -115,7 +131,7 @@ const WelcomeScreen = props => {
           }
         />
       </View>
-     <Text style={styles.title}>
+      <Text style={styles.title}>
         {title ? title : config.onboardingConfig.welcomeTitle}
       </Text>
       <Text style={styles.welcomeText}>
@@ -137,7 +153,7 @@ const WelcomeScreen = props => {
 
       <Text style={styles.welcomeText}>
         {config.onboardingConfig.welcomeLogin}
-      </Text> 
+      </Text>
 
       <Button
         containerStyle={styles.loginContainer}
