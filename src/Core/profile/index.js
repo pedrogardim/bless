@@ -1,4 +1,4 @@
-export { default as IMEditProfileScreen } from './ui/IMEditProfileScreen/IMEditProfileScreen'
+export { default as EditProfileStack } from './ui/IMEditProfileScreen/EditProfileStack'
 export { default as IMUserSettingsScreen } from './ui/IMUserSettingsScreen/IMUserSettingsScreen'
 export { default as IMUserProfileComponent } from './ui/components/IMUserProfileComponent/IMUserProfileComponent'
 export { default as IMProfileSettingsScreen } from './ui/IMProfileSettingsScreen/IMProfileSettingsScreen'
