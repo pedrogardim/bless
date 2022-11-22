@@ -142,35 +142,29 @@ export default EditProfileScreen = ({
           contentContainerStyle={{ paddingBottom: 64 }}>
           <ProfileButton navigation={navigation} formData={formData} />
           <FormTextInput
-            {...{
-              id: 'faithdescription',
-              maxLength: 60,
-              placeholder: localized('Evangelical, God is Love 🙌'),
-              title: localized('My faith'),
-              onFormChange,
-              formData,
-            }}
+            id="faithdescription"
+            maxLength={60}
+            placeholder={localized('Evangelical, God is Love 🙌')}
+            title={localized('My faith')}
+            onFormChange={onFormChange}
+            formData={formData}
           />
           <FormTextInput
-            {...{
-              id: 'bio',
-              multiline: true,
-              maxLength: 150,
-              placeholder: localized('Say something about you'),
-              title: localized('Bio'),
-              onFormChange,
-              formData,
-            }}
+            id="bio"
+            multiline
+            maxLength={150}
+            placeholder={localized('Say something about you')}
+            title={localized('Bio')}
+            onFormChange={onFormChange}
+            formData={formData}
           />
           <FormTextInput
-            {...{
-              id: 'job',
-              maxLength: 60,
-              placeholder: localized('Company, occupation'),
-              title: localized('Job'),
-              onFormChange,
-              formData,
-            }}
+            id="job"
+            maxLength={60}
+            placeholder={localized('Company, occupation')}
+            title={localized('Job')}
+            onFormChange={onFormChange}
+            formData={formData}
           />
           <FormButton
             text={

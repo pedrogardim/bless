@@ -51,8 +51,9 @@ export default function EditProfileStack(props) {
       height,
       photos,
       gender,
-      moreAboutMe = [],
-      interests = [],
+      moreAboutMe,
+      interests,
+      job,
     }) => ({
       faithdescription,
       bio,
@@ -64,6 +65,7 @@ export default function EditProfileStack(props) {
       gender,
       moreAboutMe,
       interests,
+      job,
     }))(currentUser),
   )
 
@@ -89,6 +91,9 @@ export default function EditProfileStack(props) {
 
   const onFormSubmit = async () => {
     const newUser = { ...currentUser, ...formData }
+    Object.keys(newUser).forEach(key =>
+      newUser[key] === undefined ? delete newUser[key] : {},
+    )
     await updateUser(currentUser.id, newUser)
     dispatch(setUserData({ user: newUser }))
     parentNavigation.goBack()
