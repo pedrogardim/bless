@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import {
   View,
-  Text,
   TouchableOpacity,
   FlatList,
   Image,
@@ -12,26 +11,21 @@ import {
 } from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
 import FastImage from 'react-native-fast-image'
-import PropTypes from 'prop-types'
 import ImagePicker from 'react-native-image-crop-picker'
-import Swiper from 'react-native-swiper'
-
 import { firebase } from '../Core/api/firebase/config'
 import { storageAPI } from '../Core/media'
 import ActionSheet from 'react-native-actionsheet'
 import ActivityModal from './ActivityModal'
 import { setUserData } from '../Core/onboarding/redux/auth'
 
-const PhotoSelector = props => {
+const PhotoSelector = ({ onboarding, onChangeInputFields }) => {
   const { localized } = useTranslations()
   const { theme, appearance } = useTheme()
-  const styles = dynamicStyles(theme, appearance)
+  const styles = dynamicStyles(theme, appearance, onboarding)
   const currentUser = useSelector(state => state.auth.user)
 
   const [myphotos, setMyphotos] = useState([])
   const [loading, setLoading] = useState(false)
-
-  const { onboarding, onChangeInputFields } = props
 
   const photoDialogActionSheetRef = useRef(null)
   const photoUploadDialogActionSheetRef = useRef(null)
@@ -177,10 +171,6 @@ const PhotoSelector = props => {
 
   return (
     <View style={styles.myphotosView}>
-      {/* <View style={styles.itemView}>
-        <Text style={styles.photoTitleLabel}>{localized('My Photos')}</Text>
-      </View> */}
-
       <View style={styles.slide}>
         <FlatList
           horizontal={false}
@@ -245,7 +235,7 @@ const PhotoSelector = props => {
     </View>
   )
 }
-const dynamicStyles = (theme, appearance) => {
+const dynamicStyles = (theme, appearance, onboarding) => {
   const width = Dimensions.get('window').width
 
   return new StyleSheet.create({
@@ -253,6 +243,7 @@ const dynamicStyles = (theme, appearance) => {
       width: '100%',
       paddingHorizontal: 12,
       marginTop: 20,
+      minHeight: onboarding && width * 0.7,
     },
     itemView: {
       width: '100%',
@@ -263,7 +254,6 @@ const dynamicStyles = (theme, appearance) => {
       alignItems: 'flex-end',
       marginBottom: 11,
     },
-
     slide: {
       flex: 1,
       justifyContent: 'center',
