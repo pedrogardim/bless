@@ -52,11 +52,20 @@ const OnboardingScreen = ({ navigation, route }) => {
   const onRegister = async () => {
     const userRef = firebase.firestore().collection('users').doc(currentUser.id)
     const tempUser = currentUser
+
+    const userSettings = {
+      distance_radius: "unlimited",
+      gender_preference: inputFields.gender === "male" ? "female" : "male",
+      show_me: true,
+    };
+
+    const dataToChange = { ...inputFields, settings: userSettings }
+
     setLoading(true)
     // optimistically update the UI
-    dispatch(setUserData({ user: { ...currentUser, ...inputFields } }))
+    dispatch(setUserData({ user: { ...currentUser, ...dataToChange } }))
     userRef
-      .update(inputFields)
+      .update(dataToChange)
       .then(() => {
         setLoading(false)
         navigation.reset({
@@ -145,10 +154,10 @@ const OnboardingScreen = ({ navigation, route }) => {
             value={
               inputFields[screen.key]
                 ? inputFields[screen.key].getDate() +
-                  '/' +
-                  (inputFields[screen.key].getMonth() + 1) +
-                  '/' +
-                  inputFields[screen.key].getFullYear()
+                '/' +
+                (inputFields[screen.key].getMonth() + 1) +
+                '/' +
+                inputFields[screen.key].getFullYear()
                 : ''
             }
             underlineColorAndroid="transparent"
