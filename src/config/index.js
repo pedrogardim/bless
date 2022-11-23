@@ -68,11 +68,11 @@ export const ConfigProvider = ({ children }) => {
           },
           {
             title: 'Respeito e honestidade',
-            text: 'Como cristãos, devemos sempre buscar refletir o amor que Ele nos mostrou, já seja em pessoa, ou online.',
+            text: 'Como cristãos, devemos sempre buscar refletir o amor que Ele nos mostrou, seja em pessoa, ou online.',
           },
           {
             title: 'Seja você mesmo',
-            text: 'É importante que os seus dados, como foto e idade, correspondam fielmente com quem você é.',
+            text: 'É importante que os seus dados, como foto e idade, correspondam fielmente a quem você é.',
           },
 
         ],
