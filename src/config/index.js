@@ -212,19 +212,6 @@ export const ConfigProvider = ({ children }) => {
               value: 'Unlimited',
             },
             {
-              displayName: localized('Gender'),
-              type: 'select',
-              options: ['female', 'male', 'none'],
-              displayOptions: [
-                localized('Female'),
-                localized('Male'),
-                localized('None'),
-              ],
-              editable: true,
-              key: 'gender',
-              value: 'None',
-            },
-            {
               displayName: localized('Gender Preference'),
               type: 'select',
               options: ['female', 'male', 'all'],
