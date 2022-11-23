@@ -23,11 +23,13 @@ const dynamicStyles = (theme, colorScheme) => {
       display: 'flex',
       flexDirection: 'row',
       flexWrap: 'wrap',
+      alignItems: 'center',
     },
     tickIcon: {
-      height: 32,
-      width: 32,
-      marginRight: 16,
+      height: 20,
+      width: 20,
+      marginRight: 8,
+      tintColor: colorSet.grey6
     },
     flexWrap: {
       width: '100%',
@@ -42,6 +44,9 @@ const dynamicStyles = (theme, colorScheme) => {
       alignSelf: 'stretch',
       textAlign: 'left',
       marginLeft: 35,
+    },
+    text: {
+      marginLeft: 30,
     },
     subTitle: {
       fontSize: 20,

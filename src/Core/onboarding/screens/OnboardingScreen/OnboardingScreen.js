@@ -86,7 +86,7 @@ const OnboardingScreen = ({ navigation, route }) => {
           <Image style={styles.tickIcon} source={theme.icons.tick} />
           <Text style={styles.subTitle}>{e.title}</Text>
           <View style={styles.flexWrap} />
-          <Text>{e.text}</Text>
+          <Text style={styles.text}>{e.text}</Text>
         </View>
       ))}
       <Button
