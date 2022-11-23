@@ -41,7 +41,8 @@ const WelcomeScreen = props => {
       user.gender &&
       user.photos &&
       user.photos[0] &&
-      user.faithdescription
+      user.faithdescription &&
+      user.settings
     )
   }
 
