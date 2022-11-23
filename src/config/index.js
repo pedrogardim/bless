@@ -63,21 +63,18 @@ export const ConfigProvider = ({ children }) => {
         type: 'conditions',
         texts: [
           {
-            title: 'Lorem Ipsum 1',
-            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+            title: 'Comunidade Bless',
+            text: 'Buscamos ser uma benção na Igreja brasileira, conectando cristãos de diferentes denominações, mas com os mesmos valores.',
           },
           {
-            title: 'Lorem Ipsum 2',
-            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+            title: 'Respeito e honestidade',
+            text: 'Como cristãos, devemos sempre buscar refletir o amor que Ele nos mostrou, seja em pessoa, ou online.',
           },
           {
-            title: 'Lorem Ipsum 3',
-            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
+            title: 'Seja você mesmo',
+            text: 'É importante que os seus dados, como foto e idade, correspondam fielmente a quem você é.',
           },
-          {
-            title: 'Lorem Ipsum 4',
-            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In quis tortor ex. Aliquam erat volutpat leo sem faucibus felis.',
-          },
+
         ],
         button: localized('Accept'),
         key: 'conditions',
