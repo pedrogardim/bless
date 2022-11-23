@@ -51,7 +51,14 @@ const dynamicStyles = (theme, colorScheme) => {
       textAlign: 'left',
       lineHeight: 32,
     },
-
+    fieldDescriptionText: {
+      color: colorSet.grey9,
+    },
+    fieldDescriptionContainer: {
+      width: '80%',
+      marginTop: 8,
+      alignSelf: 'center'
+    },
     sendContainer: {
       width: '70%',
       backgroundColor: colorSet.primaryForeground,

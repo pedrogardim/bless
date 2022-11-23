@@ -178,6 +178,7 @@ const OnboardingScreen = ({ navigation, route }) => {
       ) : (
         <></>
       )}
+      {screen.description && <View style={styles.fieldDescriptionContainer}><Text style={styles.fieldDescriptionText}>{screen.description}</Text></View>}
       <Button
         disabled={!inputFields[screen.key]}
         containerStyle={{
