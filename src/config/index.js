@@ -108,6 +108,8 @@ export const ConfigProvider = ({ children }) => {
         editable: true,
         regex: regexForNames,
         key: 'place',
+        placeholder: 'São Paulo, Salvador',
+        description: 'Cidade onde você vive'
       },
       {
         title: localized('Photo Upload'),
@@ -120,6 +122,8 @@ export const ConfigProvider = ({ children }) => {
         editable: true,
         regex: regexForNames,
         key: 'faithdescription',
+        description: 'Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.',
+        placeholder: 'Eu amo Jesus, Pentecostal 🙌'
       },
     ],
     privacyPolicyLink: 'https://www.instamobile.io/privacy-policy/',
