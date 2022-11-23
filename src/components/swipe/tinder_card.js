@@ -11,6 +11,7 @@ import { ifIphoneX } from 'react-native-iphone-x-helper'
 import FastImage from 'react-native-fast-image'
 import { useTheme, useTranslations } from 'dopenative'
 import { size } from '../../helpers/devices'
+import { birthdayToYearAge } from '../../utils'
 import * as Statics from '../../helpers/statics'
 
 const TinderCard = ({ user, undoSwipe }) => {
@@ -18,11 +19,6 @@ const TinderCard = ({ user, undoSwipe }) => {
   const { theme } = useTheme()
 
   const { name, birthday, place, faithdescription, photos, distance } = user
-
-  const birthdayToYearAge = timestamp => {
-    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
-    return Math.abs(age.getUTCFullYear() - 1970)
-  }
 
   return (
     <View style={[styles.container, styles.cardStyle]}>

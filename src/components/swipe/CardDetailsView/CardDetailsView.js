@@ -16,6 +16,7 @@ import { useTheme, useTranslations } from 'dopenative'
 import { DEVICE_WIDTH } from '../../../helpers/statics'
 import BottomTabBar from '../bottom_tab_bar'
 import dynamicStyles from './styles'
+import { birthdayToYearAge } from '../../../utils'
 
 const HIT_SLOP = { top: 15, left: 15, right: 15, bottom: 15 }
 
@@ -56,11 +57,6 @@ const CardDetailsView = props => {
       setInstagramPhotos(myphotos)
       setPhotosUpdated(true)
     }
-  }
-
-  const birthdayToYearAge = timestamp => {
-    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
-    return Math.abs(age.getUTCFullYear() - 1970)
   }
 
   useEffect(() => {

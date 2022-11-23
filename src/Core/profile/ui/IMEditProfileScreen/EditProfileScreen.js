@@ -1,7 +1,5 @@
-import React, { useCallback, useState } from 'react'
-import { createStackNavigator } from '@react-navigation/stack'
+import React from 'react'
 import {
-  BackHandler,
   View,
   Text,
   TextInput,
@@ -11,20 +9,11 @@ import {
   SafeAreaView,
 } from 'react-native'
 import Button from 'react-native-button'
-import { useDispatch } from 'react-redux'
 import { useTheme, useTranslations } from 'dopenative'
-import TextButton from 'react-native-button'
-import { useFocusEffect } from '@react-navigation/core'
-import { updateUser } from '../../../users'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
-import { setUserData } from '../../../onboarding/redux/auth'
 import dynamicStyles from './styles'
-import { useCurrentUser } from '../../../onboarding'
-import { TNTouchableIcon } from '../../../truly-native'
 
-import BasicProfileScreen from './BasicProfileScreen'
-import MoreAboutMeScreen from './MoreAboutMeScreen'
-import InterestsScreen from './InterestsScreen'
+import { birthdayToYearAge } from '../../../../utils'
 
 const FormTextInput = ({
   title,
@@ -64,10 +53,6 @@ const ProfileButton = ({ navigation, formData }) => {
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
 
-  const birthdayToYearAge = timestamp => {
-    const age = new Date(new Date().getTime() - timestamp.seconds * 1000)
-    return Math.abs(age.getUTCFullYear() - 1970)
-  }
   return (
     <TouchableHighlight
       style={styles.profileButtonContainer}
