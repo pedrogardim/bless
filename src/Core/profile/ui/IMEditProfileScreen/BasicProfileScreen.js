@@ -52,6 +52,8 @@ export default function BasicProfileScreen({
           keyboardType={keyboardType}
           placeholderTextColor={styles.placeholderTextColor}
           underlineColorAndroid="transparent"
+          autoCorrect={false}
+          spellCheck={false}
         />
         {suffix && <Text style={[styles.text, { flex: 0 }]}>{suffix}</Text>}
       </View>
@@ -77,10 +79,10 @@ export default function BasicProfileScreen({
             value={
               date
                 ? date.getDate() +
-                  '/' +
-                  (date.getMonth() + 1) +
-                  '/' +
-                  date.getFullYear()
+                '/' +
+                (date.getMonth() + 1) +
+                '/' +
+                date.getFullYear()
                 : ''
             }
           />

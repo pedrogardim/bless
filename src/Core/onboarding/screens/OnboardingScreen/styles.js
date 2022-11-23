@@ -23,11 +23,13 @@ const dynamicStyles = (theme, colorScheme) => {
       display: 'flex',
       flexDirection: 'row',
       flexWrap: 'wrap',
+      alignItems: 'center',
     },
     tickIcon: {
-      height: 32,
-      width: 32,
-      marginRight: 16,
+      height: 20,
+      width: 20,
+      marginRight: 8,
+      tintColor: colorSet.grey6
     },
     flexWrap: {
       width: '100%',
@@ -43,6 +45,9 @@ const dynamicStyles = (theme, colorScheme) => {
       textAlign: 'left',
       marginLeft: 35,
     },
+    text: {
+      marginLeft: 30,
+    },
     subTitle: {
       fontSize: 20,
       fontWeight: 'bold',
@@ -51,7 +56,14 @@ const dynamicStyles = (theme, colorScheme) => {
       textAlign: 'left',
       lineHeight: 32,
     },
-
+    fieldDescriptionText: {
+      color: colorSet.grey9,
+    },
+    fieldDescriptionContainer: {
+      width: '80%',
+      marginTop: 8,
+      alignSelf: 'center'
+    },
     sendContainer: {
       width: '70%',
       backgroundColor: colorSet.primaryForeground,

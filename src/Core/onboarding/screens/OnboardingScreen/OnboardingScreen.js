@@ -95,7 +95,7 @@ const OnboardingScreen = ({ navigation, route }) => {
           <Image style={styles.tickIcon} source={theme.icons.tick} />
           <Text style={styles.subTitle}>{e.title}</Text>
           <View style={styles.flexWrap} />
-          <Text>{e.text}</Text>
+          <Text style={styles.text}>{e.text}</Text>
         </View>
       ))}
       <Button
@@ -121,6 +121,8 @@ const OnboardingScreen = ({ navigation, route }) => {
           onChangeText={text => onChangeInputFields(text, screen.key)}
           value={inputFields[screen.key]}
           underlineColorAndroid="transparent"
+          autoCorrect={false}
+          spellCheck={false}
         />
       ) : screen.type === 'gender' ? (
         <>
@@ -185,6 +187,7 @@ const OnboardingScreen = ({ navigation, route }) => {
       ) : (
         <></>
       )}
+      {screen.description && <View style={styles.fieldDescriptionContainer}><Text style={styles.fieldDescriptionText}>{screen.description}</Text></View>}
       <Button
         disabled={!inputFields[screen.key]}
         containerStyle={{
