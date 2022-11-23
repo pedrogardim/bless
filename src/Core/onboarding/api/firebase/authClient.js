@@ -158,7 +158,7 @@ const signInWithCredential = (
               last_name || family_name || 'User'
             }`,
             phone: phoneNumber || '',
-            photos: [photoURL || defaultProfilePhotoURL],
+            photos: [],
             userID: uid,
             appIdentifier,
             createdAt: timestamp,
