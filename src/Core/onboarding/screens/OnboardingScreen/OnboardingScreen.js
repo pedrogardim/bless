@@ -112,6 +112,8 @@ const OnboardingScreen = ({ navigation, route }) => {
           onChangeText={text => onChangeInputFields(text, screen.key)}
           value={inputFields[screen.key]}
           underlineColorAndroid="transparent"
+          autoCorrect={false}
+          spellCheck={false}
         />
       ) : screen.type === 'gender' ? (
         <>
@@ -145,10 +147,10 @@ const OnboardingScreen = ({ navigation, route }) => {
             value={
               inputFields[screen.key]
                 ? inputFields[screen.key].getDate() +
-                  '/' +
-                  (inputFields[screen.key].getMonth() + 1) +
-                  '/' +
-                  inputFields[screen.key].getFullYear()
+                '/' +
+                (inputFields[screen.key].getMonth() + 1) +
+                '/' +
+                inputFields[screen.key].getFullYear()
                 : ''
             }
             underlineColorAndroid="transparent"
