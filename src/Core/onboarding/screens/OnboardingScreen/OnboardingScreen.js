@@ -168,8 +168,8 @@ const OnboardingScreen = ({ navigation, route }) => {
             modal
             open={datePickerOpen}
             locale={'pt'}
-            date={
-              inputFields[screen.key] ||
+            date={(inputFields[screen.key] && inputFields[screen.key].seconds ? new Date(inputFields[screen.key] * 1000)
+              : inputFields[screen.key]) ||
               new Date(new Date().setFullYear(new Date().getFullYear() - 18))
             }
             mode="date"

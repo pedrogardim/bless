@@ -8,6 +8,10 @@ import { updateUser } from '../../../users'
 import IMFormComponent from '../IMFormComponent/IMFormComponent'
 import { useCurrentUser } from '../../../onboarding'
 import { useAuth } from '../../../onboarding/hooks/useAuth'
+import {
+  ErrorCode,
+  localizedErrorMessage,
+} from '../../../onboarding/api/ErrorCode'
 
 export default function IMUserSettingsScreen(props) {
   const { navigation, route } = props
@@ -124,6 +128,7 @@ export default function IMUserSettingsScreen(props) {
           localized(localized('Error')),
           localized(localizedErrorMessage(response.error, localized)),
         )
+        console.log(response)
         return
       }
       Alert.alert(
@@ -141,12 +146,12 @@ export default function IMUserSettingsScreen(props) {
     buttonField.key === 'savebutton'
       ? onFormSubmit()
       : buttonField.key === 'blockedusers'
-      ? navigation.navigate('BlockedUsers')
-      : buttonField.key === 'logout'
-      ? onLogout()
-      : buttonField.key === 'deleteaccount'
-      ? onDeletePrompt()
-      : ''
+        ? navigation.navigate('BlockedUsers')
+        : buttonField.key === 'logout'
+          ? onLogout()
+          : buttonField.key === 'deleteaccount'
+            ? onDeletePrompt()
+            : ''
   }
 
   return (

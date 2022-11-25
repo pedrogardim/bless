@@ -13,7 +13,7 @@ export function renderFacePile(faces = [], numFaces) {
       overflow: 0,
     }
 
-  const facesWithImageUrls = entities.filter(e => e.photos[0])
+  const facesWithImageUrls = entities.filter(e => e.profilePictureURL)
   if (!facesWithImageUrls.length)
     return {
       facesToRender: [],
@@ -77,7 +77,7 @@ export default function FacePile(props) {
 
   const renderFace = (face, index) => {
     const { circleStyle, imageStyle, circleSize, offset } = props
-    if (face && !face.photos[0]) return null
+    if (face && !face.profilePictureURL) return null
 
     return (
       <FacePileCircleItem
