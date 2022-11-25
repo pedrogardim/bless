@@ -20,7 +20,7 @@ const NewMatch = props => {
         containerStyle={styles.button}
         style={styles.label}
         onPress={onSendMessage}>
-        {'SEND A MESSAGE'}
+        {localized('SEND A MESSAGE')}
       </Button>
       <TouchableOpacity style={styles.detailBtn} onPress={onKeepSwiping}>
         <Text style={styles.label}>{localized('KEEP SWIPING')}</Text>
