@@ -11,7 +11,7 @@ export default function CustomTextInput(props) {
     onChange,
     handleSelectionChange,
     numberOfLines = null,
-    onFocus = () => {},
+    onFocus = () => { },
   } = props
   const inputRef = useRef()
 
@@ -31,7 +31,6 @@ export default function CustomTextInput(props) {
         numberOfLines={numberOfLines}
         clearTextOnFocus={formattedText.length === 0}
         onBlur={props.toggleEditor}
-        onFocus={props.onFocus}
         onChangeText={onChange}
         onSelectionChange={handleSelectionChange}
         editable={props.editable}
@@ -44,11 +43,11 @@ export default function CustomTextInput(props) {
           </Text>
         )}
       </TextInput>
-      {formattedText === '' && Platform.OS === 'ios' && (
+      {/* formattedText === '' && Platform.OS === 'ios' && (
         <Text style={[styles.placeholderText, editorStyles.placeholderText]}>
           {placeholder}
         </Text>
-      )}
+      ) */}
     </View>
   )
 }
