@@ -34,7 +34,7 @@ const TinderCard = ({ user, undoSwipe }) => {
             <View style={styles.txtBox}>
               <Image style={styles.icon} source={theme.icons.cross} />
               <Text style={styles.label}>
-                {faithdescription ? `"${faithdescription}"` : ' '}
+                {faithdescription && faithdescription}
               </Text>
             </View>
             {distance && (
@@ -44,7 +44,7 @@ const TinderCard = ({ user, undoSwipe }) => {
                   {place}
                   {', '}
                   {localized('distance_prefix') +
-                    localized(distance) +
+                    localized(JSON.stringify(distance)) +
                     localized('distance_suffix')}
                 </Text>
               </View>
