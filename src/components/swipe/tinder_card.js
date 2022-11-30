@@ -44,7 +44,7 @@ const TinderCard = ({ user, undoSwipe }) => {
                   {place}
                   {', '}
                   {localized('distance_prefix') +
-                    localized(JSON.stringify(distance)) +
+                    (isNaN(distance) ? localized(distance) : distance) +
                     localized('distance_suffix')}
                 </Text>
               </View>
