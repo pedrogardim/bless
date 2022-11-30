@@ -30,28 +30,28 @@ export const ConfigProvider = ({ children }) => {
       walkthroughScreens: [
         {
           icon: require('../assets/images/BlessFireIcon.png'),
-          title: localized('Get a Date'),
+          title: localized('Comunidade Bless'),
           description: localized(
-            'Swipe right to get a match with people you like from your area',
+            'Conheça alguém com os mesmos valores que os seus, perto de você',
           ),
         },
         {
           icon: require('../assets/images/chat.png'),
-          title: localized('Private Messages'),
-          description: localized('Chat privately with people you match'),
+          title: localized('Se expresse!'),
+          description: localized('Monte um perfil baseado em sua fé e gostos para que outros possam te conhecer'),
         },
         {
-          icon: require('../assets/images/instagram.png'),
-          title: localized('Send Photos and Videos'),
+          icon: require('../assets/images/chat-2.png'),
+          title: localized('Converse!'),
           description: localized(
-            'Have fun with your matches by sending photos and videos to each other',
+            'Bata um papo com as pessoas que você encontrar',
           ),
         },
         {
-          icon: require('../assets/images/notification.png'),
-          title: localized('Get Notified'),
+          icon: require('../assets/icons/cross.png'),
+          title: localized('Encontro Cristão'),
           description: localized(
-            'Receive notifications when you get new messages and matches',
+            'Nunca foi tão fácil encontrar aquela pessoa que você sempre buscou',
           ),
         },
       ],
