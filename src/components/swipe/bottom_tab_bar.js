@@ -23,7 +23,7 @@ const BottomTabBar = props => {
       toValue: 1,
       duration: 300,
       easing: Easing.easeOutBack,
-    }).start(() => {})
+    }).start(() => { })
     props.onDislikePressed()
   }
 
@@ -33,7 +33,7 @@ const BottomTabBar = props => {
       toValue: 1,
       duration: 300,
       easing: Easing.easeOutBack,
-    }).start(() => {})
+    }).start(() => { })
     props.onSuperLikePressed()
   }
 
@@ -43,7 +43,7 @@ const BottomTabBar = props => {
       toValue: 1,
       duration: 300,
       easing: Easing.easeOutBack,
-    }).start(() => {})
+    }).start(() => { })
     props.onLikePressed()
   }
 
@@ -82,7 +82,7 @@ const BottomTabBar = props => {
 
   return (
     <View style={[styles.container, props.containerStyle]}>
-      <TouchableWithoutFeedback onPress={onDislikePress}>
+      <TouchableWithoutFeedback onPress={onDislikePress} disabled={props.isBlocked}>
         <Animated.View
           style={[
             styles.button_container,
@@ -91,20 +91,20 @@ const BottomTabBar = props => {
           ]}>
           <Image
             source={theme.icons.crossFilled}
-            style={[styles.large_icon, { tintColor: '#e8315b' }]}
+            style={[styles.large_icon, { tintColor: props.isBlocked ? 'darkgray' : '#e8315b' }]}
           />
         </Animated.View>
       </TouchableWithoutFeedback>
-      <TouchableWithoutFeedback onPress={onSuperLikePress}>
+      <TouchableWithoutFeedback onPress={onSuperLikePress} disabled={props.isBlocked}>
         <Animated.View style={[styles.button_container, getCardStyle3()]}>
-          <Image source={theme.icons.starFilled} style={styles.small_icon} />
+          <Image source={theme.icons.starFilled} style={[styles.small_icon, props.isBlocked && { tintColor: 'darkgray' }]} />
         </Animated.View>
       </TouchableWithoutFeedback>
-      <TouchableWithoutFeedback onPress={onLikePress}>
+      <TouchableWithoutFeedback onPress={onLikePress} disabled={props.isBlocked}>
         <Animated.View style={[styles.button_container, getCardStyle4()]}>
           <Image
             source={theme.icons.Like}
-            style={[styles.large_icon, { tintColor: '#44d48c' }]}
+            style={[styles.large_icon, { tintColor: props.isBlocked ? 'darkgray' : '#44d48c' }]}
           />
         </Animated.View>
       </TouchableWithoutFeedback>
