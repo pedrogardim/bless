@@ -1,9 +1,10 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import { View, Text, StyleSheet, Dimensions, Modal, Alert } from 'react-native'
 import { useSelector } from 'react-redux'
 import Swiper from 'react-native-deck-swiper'
 import { useTranslations } from 'dopenative'
 import TinderCard from './tinder_card'
+import AdCard from './ad_card'
 import BottomTabBar from './bottom_tab_bar'
 import CardDetailsView from './CardDetailsView/CardDetailsView'
 
@@ -28,6 +29,8 @@ const Deck = props => {
   const { localized } = useTranslations()
   const isPlanActive = useSelector(state => state.inAppPurchase.isPlanActive)
 
+  const [isBlocked, setIsBlocked] = useState(false)
+
   const useSwiper = useRef(null)
   const hasActivePlan = useRef(false)
   const currentDeckIndex = useRef(0)
@@ -50,8 +53,8 @@ const Deck = props => {
 
   const handleSwipe = (type, index) => {
     const currentDeckItem = data[index]
-
     currentDeckIndex.current = index
+    if (data[index].adCard) return;
 
     if (canUserSwipe || hasActivePlan.current) {
       onSwipe(type, currentDeckItem)
@@ -79,7 +82,7 @@ const Deck = props => {
 
   const onTapCard = index => {
     currentDeckIndex.current = index
-    setShowMode(1)
+    !isBlocked && setShowMode(1)
   }
 
   const undoSwipe = () => {
@@ -133,16 +136,21 @@ const Deck = props => {
     )
   }
 
-  const renderCard = item => {
+  const renderCard = (item, index) => {
     if (item) {
-      return (
+      return item.adCard ?
+        <AdCard
+          setIsBlocked={setIsBlocked}
+          isFocused={currentDeckIndex.current + 1 === index}
+          index={index} />
+        :
         <TinderCard
           key={item.id}
           user={item}
           setShowMode={setShowMode}
           undoSwipe={undoSwipe}
         />
-      )
+
     }
   }
 
@@ -183,6 +191,7 @@ const Deck = props => {
     return (
       <View style={styles.bottomTabBarContainer}>
         <BottomTabBar
+          isBlocked={isBlocked}
           onDislikePressed={onDislikePressed}
           onSuperLikePressed={onSuperLikePressed}
           onLikePressed={onLikePressed}
@@ -204,12 +213,13 @@ const Deck = props => {
           ref={useSwiper}
           animateCardOpacity={true}
           containerStyle={styles.swiperContainer}
+          horizontalSwipe={!isBlocked}
+          verticalSwipe={!isBlocked}
           cards={data}
           renderCard={renderCard}
           cardIndex={0}
           backgroundColor="white"
           stackSize={2}
-          verticalSwipe={true}
           infinite={false}
           showSecondCard={true}
           animateOverlayLabelsOpacity={true}
