@@ -1,5 +1,6 @@
 import React, { useCallback, useLayoutEffect, useState } from 'react'
 import { BackHandler, Alert } from 'react-native'
+import TextButton from 'react-native-button'
 import { useDispatch } from 'react-redux'
 import { useFocusEffect } from '@react-navigation/core'
 import { useTheme, useTranslations } from 'dopenative'
@@ -37,6 +38,11 @@ export default function IMUserSettingsScreen(props) {
         backgroundColor: colorSet.primaryBackground,
       },
       headerTintColor: colorSet.primaryText,
+      headerRight: () => (
+        <TextButton style={{ marginRight: 12 }} onPress={onFormSubmit}>
+          {localized('Done')}
+        </TextButton>
+      ),
     })
   }, [])
 
