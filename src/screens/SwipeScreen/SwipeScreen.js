@@ -357,7 +357,7 @@ const SwipeScreen = props => {
     isLoadingRecommendations.current = false
 
     //insert ads cards
-    data.forEach((e, i) => (i) % 4 === 3 && data.splice(i, 0, { id: Math.random(), adCard: true, index: i }))
+    //data.forEach((e, i) => (i) % 4 === 3 && data.splice(i, 0, { id: Math.random(), adCard: true, index: i }))
 
     if (data?.length) {
       setRecommendations(data)
