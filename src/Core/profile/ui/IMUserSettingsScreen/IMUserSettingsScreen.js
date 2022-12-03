@@ -52,7 +52,7 @@ export default function IMUserSettingsScreen(props) {
         </TextButton>
       ),
     })
-  }, [])
+  }, [formData])
 
   useFocusEffect(
     useCallback(() => {
@@ -147,18 +147,6 @@ export default function IMUserSettingsScreen(props) {
 
   const onFormChange = (key, value) => {
     setFormData(prev => ({ ...prev, [key]: value }))
-  }
-
-  const onFormButtonPress = buttonField => {
-    buttonField.key === 'savebutton'
-      ? onFormSubmit()
-      : buttonField.key === 'blockedusers'
-        ? navigation.navigate('BlockedUsers')
-        : buttonField.key === 'logout'
-          ? onLogout()
-          : buttonField.key === 'deleteaccount'
-            ? onDeletePrompt()
-            : ''
   }
 
   const FormSection = ({ title, children }) =>
