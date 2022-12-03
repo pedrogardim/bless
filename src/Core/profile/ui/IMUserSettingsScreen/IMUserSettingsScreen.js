@@ -3,6 +3,7 @@ import { BackHandler, Alert, View, Text, Switch, TouchableOpacity } from 'react-
 import TextButton from 'react-native-button'
 import ActionSheet from 'react-native-actionsheet'
 import Button from 'react-native-button'
+import Slider from 'react-native-slider'
 import { useDispatch } from 'react-redux'
 import { useFocusEffect } from '@react-navigation/core'
 import { useTheme, useTranslations } from 'dopenative'
@@ -186,19 +187,20 @@ export default function IMUserSettingsScreen(props) {
       />
     </View>
 
-  const FormSelect = ({ label, id, options }) => {
+  const FormSelect = ({ label, id, options, displayOptions }) => {
+    const opt = displayOptions || options
     const actionSheetRef = React.createRef()
     return (
       <TouchableOpacity
         onPress={() => actionSheetRef.current.show()}
         style={[styles.settingsTypeContainer, styles.appSettingsTypeContainer]}>
         <Text style={styles.text}>{label}</Text>
-        <Text style={styles.text}>{localized(formData[id])}</Text>
+        <Text style={styles.text}>{localized(opt[options.indexOf(formData[id])])}</Text>
         <ActionSheet
           ref={actionSheetRef}
           title={label}
-          options={[...options.map(e => localized(e)), localized('Cancel')]}
-          cancelButtonIndex={options.length}
+          options={[...opt.map(e => localized(e)), localized('Cancel')]}
+          cancelButtonIndex={opt.length}
           onPress={i => i < options.length && onFormChange(id, options[i])}
         />
       </TouchableOpacity>
@@ -228,6 +230,19 @@ export default function IMUserSettingsScreen(props) {
         <FormSection title={localized('DISCOVERY')}>
           <FormSwitch label={localized('Show me on Bless')} id={'show_me'} />
           <FormSelect label={localized('Gender Preference')} id={'gender_preference'} options={['male', 'female', 'all']} />
+          <FormSelect
+            label={localized('Distance Radius')}
+            id={'distance_radius'}
+            options={['5', '10', '15', '25', '50', '100', 'unlimited']}
+            displayOptions={[
+              localized('5 km'),
+              localized('10 km'),
+              localized('15 km'),
+              localized('25 km'),
+              localized('50 km'),
+              localized('100 km'),
+              localized('Unlimited'),
+            ]} />
         </FormSection>
         <FormSection title={localized('PUSH NOTIFICATIONS')} >
           <FormSwitch label={localized('New matches')} id={'push_new_matches_enabled'} />
