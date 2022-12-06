@@ -315,6 +315,7 @@ export const ConfigProvider = ({ children }) => {
             },
             {
               displayName: localized('E-mail us'),
+              //value: 'redacted@example.com',
               type: 'text',
               editable: false,
               key: 'email',
