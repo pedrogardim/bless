@@ -1,7 +1,7 @@
 import { createStackNavigator } from '@react-navigation/stack'
 import React from 'react'
 import { useSelector } from 'react-redux'
-import { useTheme } from 'dopenative'
+import { useTheme, useTranslations } from 'dopenative'
 import { NavigationContainer } from '@react-navigation/native'
 import {
   EditProfileStack,
@@ -133,6 +133,8 @@ const doNotShowHeaderOption = {
 
 const DrawerStack = () => {
   const { theme, appearance } = useTheme()
+  const { localized } = useTranslations()
+
   return (
     <Stack.Navigator
       screenOptions={{ headerTitleAlign: 'center', headerMode: 'float' }}
@@ -254,12 +256,12 @@ const DrawerStack = () => {
         component={EditProfileStack}
       />
       <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
+        options={{ headerBackTitle: localized('Back') }}
         name="Settings"
         component={IMUserSettingsScreen}
       />
       <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
+        options={{ headerBackTitle: localized('Back') }}
         name="BlockedUsers"
         component={IMBlockedUsersScreen}
       />
@@ -269,6 +271,7 @@ const DrawerStack = () => {
 
 const MainStackNavigator = () => {
   useNotificationOpenedApp()
+  const { localized } = useTranslations()
   return (
     <Stack.Navigator
       screenOptions={{ headerMode: 'float' }}
@@ -279,7 +282,7 @@ const MainStackNavigator = () => {
         component={DrawerStack}
       />
       <Stack.Screen
-        options={{ headerBackTitle: 'Back' }}
+        options={{ headerBackTitle: localized('Back') }}
         name="PersonalChat"
         component={IMChatScreen}
       />
