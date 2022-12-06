@@ -1,0 +1,31 @@
+[
+    {
+        "name": "Brazil (Brasil)",
+        "iso2": "br",
+        "dialCode": "55",
+        "priority": 0,
+        "areaCodes": null
+    },
+    {
+        "name": "Angola",
+        "iso2": "ao",
+        "dialCode": "244",
+        "priority": 0,
+        "areaCodes": null
+    },
+    
+    {
+        "name": "Mozambique (Moçambique)",
+        "iso2": "mz",
+        "dialCode": "258",
+        "priority": 0,
+        "areaCodes": null
+    },
+    {
+        "name": "Portugal",
+        "iso2": "pt",
+        "dialCode": "351",
+        "priority": 0,
+        "areaCodes": null
+    }
+]

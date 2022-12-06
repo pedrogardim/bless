@@ -205,10 +205,11 @@ const SmsAuthenticationScreen = props => {
           flagStyle={styles.flagStyle}
           textStyle={styles.phoneInputTextStyle}
           ref={phoneRef}
-          initialCountry={'us'}
+          initialCountry={'br'}
           onPressFlag={onPressFlag}
           offset={10}
           allowZeroAfterCountryCode
+          countriesList={require('../../../../config/SMScountries.json')}
           textProps={{
             placeholder: localized('Phone number'),
             placeholderTextColor: '#aaaaaa',
