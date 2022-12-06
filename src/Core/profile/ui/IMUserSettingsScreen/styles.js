@@ -63,6 +63,19 @@ const dynamicStyles = (theme, colorScheme) => {
       height: 45,
       backgroundColor: colorSet.primaryBackground,
     },
+    buttonContainer: {
+      width: '70%',
+      backgroundColor: colorSet.primaryForeground,
+      borderRadius: 25,
+      padding: 10,
+      marginTop: 32,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      height: 48,
+    },
+    buttonText: {
+      color: colorSet.primaryBackground,
+    },
     placeholderTextColor: {
       color: colorSet.hairline,
     },
