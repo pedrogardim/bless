@@ -2,7 +2,6 @@ import { Platform } from 'react-native'
 import * as _ from 'lodash'
 import * as FileSystem from 'expo-file-system'
 import { createThumbnail } from 'react-native-create-thumbnail'
-import { RNFFmpeg } from 'react-native-ffmpeg'
 import ImageResizer from 'react-native-image-resizer'
 import uuidv4 from 'uuidv4'
 
@@ -39,37 +38,19 @@ const compressVideo = async sourceUri => {
   FileSystem.getInfoAsync(sourceUri).then(fileInfo => {
     console.log(
       'compressing video of initial size ' +
-        fileInfo.size / (1024 * 1024) +
-        'M',
+      fileInfo.size / (1024 * 1024) +
+      'M',
     )
     console.log(sourceUri)
   })
 
   await ensureDirExists(BASE_DIR)
 
-  // On iOS, videos are already compressed, so we just return the original
-  if (Platform.OS === 'ios') {
-    return new Promise(resolve => {
-      console.log("no compression needed, as it's iOS")
-      resolve(sourceUri)
-    })
-  }
-
-  const processedUri = `${BASE_DIR}${uuidv4()}.mp4`
   return new Promise(resolve => {
-    RNFFmpeg.execute(`-i ${sourceUri} -c:v mpeg4 ${processedUri}`).then(
-      result => {
-        FileSystem.getInfoAsync(processedUri).then(fileInfo => {
-          console.log(
-            'compressed video to size ' + fileInfo.size / (1024 * 1024) + 'M',
-          )
-          console.log(processedUri)
-        })
-
-        resolve(processedUri)
-      },
-    )
+    console.log("no compression needed, as it's iOS")
+    resolve(sourceUri)
   })
+
 }
 
 const createThumbnailFromVideo = videoUri => {
