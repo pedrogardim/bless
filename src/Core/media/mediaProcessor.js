@@ -47,9 +47,35 @@ const compressVideo = async sourceUri => {
   await ensureDirExists(BASE_DIR)
 
   return new Promise(resolve => {
-    console.log("no compression needed, as it's iOS")
     resolve(sourceUri)
   })
+
+  //TODO: Compressão de video para android desativada devido confito de libs ao copilar
+  //lib: react-native-ffmpeg
+
+  // On iOS, videos are already compressed, so we just return the original
+  /*  if (Platform.OS === 'ios') {
+     return new Promise(resolve => {
+       console.log("no compression needed, as it's iOS")
+       resolve(sourceUri)
+     })
+   }
+ 
+   const processedUri = `${BASE_DIR}${uuidv4()}.mp4`
+   return new Promise(resolve => {
+     RNFFmpeg.execute(`-i ${sourceUri} -c:v mpeg4 ${processedUri}`).then(
+       result => {
+         FileSystem.getInfoAsync(processedUri).then(fileInfo => {
+           console.log(
+             'compressed video to size ' + fileInfo.size / (1024 * 1024) + 'M',
+           )
+           console.log(processedUri)
+         })
+ 
+         resolve(processedUri)
+       },
+     )
+   }) */
 
 }
 
