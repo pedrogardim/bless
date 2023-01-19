@@ -70,6 +70,7 @@ const retrievePersistedAuthUser = () => {
     authAPI.retrievePersistedAuthUser().then(user => {
       if (user) {
         handleSuccessfulLogin(user, false).then(res => {
+          //resolve(null)
           // Persisted login successful, push token stored, login credential persisted, so we log the user in.
           resolve({
             user: res.user,

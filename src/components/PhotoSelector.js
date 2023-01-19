@@ -18,7 +18,7 @@ import ActionSheet from 'react-native-actionsheet'
 import ActivityModal from './ActivityModal'
 import { setUserData } from '../Core/onboarding/redux/auth'
 
-const PhotoSelector = ({ onboarding, onChangeInputFields }) => {
+const PhotoSelector = ({ onboarding, onChange }) => {
   const { localized } = useTranslations()
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance, onboarding)

@@ -17,56 +17,71 @@ function InputScreen({
   onChangeInputFields,
 }) {
   const [datePickerOpen, setDatePickerOpen] = useState(true)
+
+  const [errorMessage, setErrorMessage] = useState(null)
   const [hasBeenEdited, setHasBeenEdited] = useState(false)
 
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
   const { localized } = useTranslations()
 
-  const { key } = screen
+  const { key, type } = screen
 
-  let content = null
-
-  const isFieldValid = () => {
-    if (!value) return false
+  const checkValidity = () => {
+    let errorMessage = null
+    if (!value) {
+      errorMessage = localized('This field cannot be empty')
+      return { isValid: !errorMessage, error: errorMessage }
+    }
     if (key === 'name' || key === 'place') {
-      return /^[a-zA-Z '.-]{3,25}$/.test(value)
+      if (value.length < 3) {
+        errorMessage = localized(`The ${key} you inserted is too short`)
+      }
+      if (value.length >= 25) {
+        errorMessage = localized(`The ${key} you inserted is too long`)
+      }
     }
     if (key === 'faithdescription') {
-      return /^.{1,35}$/.test(value)
+      if (value.length <= 3) {
+        errorMessage = localized('The description you inserted is too short')
+      }
+      if (value.length > 40) {
+        errorMessage = localized('The description you inserted is too long')
+      }
     }
-    if (key === 'photos') {
-      return value.length > 0
+    if (key === 'photos' && value.length === 0) {
+      errorMessage = localized('Please, choose at least one photo')
     }
     if (key === 'birthday') {
-      return (
-        value <= new Date(new Date().setFullYear(new Date().getFullYear() - 18))
-      )
+      let isUnder18 =
+        value > new Date(new Date().setFullYear(new Date().getFullYear() - 18))
+      if (isUnder18)
+        errorMessage = localized('Only users over 18 can use Bless')
     }
-    return true
+    return { isValid: !errorMessage, error: errorMessage }
   }
 
   const handleButtonPress = () => {
-    if (isFieldValid()) toNextScreen({ screen, index, navigation })
-    else {
-      setHasBeenEdited(true)
-    }
+    const { isValid, error } = checkValidity()
+
+    if (isValid) toNextScreen({ screen, index, navigation })
+    else setErrorMessage(error)
   }
 
   const handleInputChange = value => {
+    setErrorMessage(null)
     onChangeInputFields(key, value)
-    if (screen.type === 'text' && value.length < 4) return
-    setHasBeenEdited(true)
   }
 
-  if (screen.type === 'text')
+  let content = null
+
+  if (type === 'text')
     content = (
       <TextInput
         autoFocus
         style={styles.InputContainer}
         placeholder={screen.placeholder}
         placeholderTextColor="#aaaaaa"
-        secureTextEntry={screen.secureTextEntry}
         onBlur={() => setHasBeenEdited(true)}
         onChangeText={handleInputChange}
         value={value}
@@ -76,7 +91,7 @@ function InputScreen({
       />
     )
 
-  if (screen.type === 'gender')
+  if (type === 'gender')
     content = ['male', 'female'].map(gender => (
       <Button
         containerStyle={
@@ -94,7 +109,7 @@ function InputScreen({
       </Button>
     ))
 
-  if (screen.type === 'date')
+  if (type === 'date')
     content = (
       <>
         <TextInput
@@ -135,7 +150,7 @@ function InputScreen({
       </>
     )
 
-  if (screen.type === 'photo')
+  if (type === 'photo')
     content = <PhotoSelector onboarding onChange={handleInputChange} />
 
   return (
@@ -147,21 +162,23 @@ function InputScreen({
           <Text style={styles.fieldDescriptionText}>{screen.description}</Text>
         </View>
       )}
-      {!isFieldValid() && hasBeenEdited && screen.invalidText && (
+      {errorMessage && (
         <View style={styles.fieldDescriptionContainer}>
-          <Text style={styles.invalidText}>{screen.invalidText}</Text>
+          <Text style={styles.invalidText}>{errorMessage}</Text>
         </View>
       )}
       <Button
-        //disabled={!isFieldValid(key)}
+        //disabled={!checkValidity(key)}
         containerStyle={{
-          ...(isFieldValid(key)
+          ...(checkValidity().isValid
             ? styles.buttonContainer
             : styles.unselectedButtonContainer),
           marginTop: 32,
         }}
         style={
-          isFieldValid(key) ? styles.buttonText : styles.unselectedButtonText
+          checkValidity().isValid
+            ? styles.buttonText
+            : styles.unselectedButtonText
         }
         onPress={handleButtonPress}>
         {localized('Next')}
