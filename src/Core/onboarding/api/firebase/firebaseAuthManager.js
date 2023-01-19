@@ -271,6 +271,7 @@ const registerWithPhoneNumber = (
           if (response.error) {
             resolve({ error: response.error })
           }
+          resolve(response)
         })
     })
   }
