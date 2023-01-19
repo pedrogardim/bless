@@ -178,8 +178,9 @@ const signInWithCredential = (
               accountCreated: true,
             })
           }
-        }
-        usersRef
+        } else {
+
+          usersRef
           .doc(uid)
           .get()
           .then(document => {
@@ -189,6 +190,7 @@ const signInWithCredential = (
               accountCreated: false,
             })
           })
+        }
       })
       .catch(_error => {
         console.log(_error)
