@@ -89,7 +89,7 @@ const IMDrawerMenu = props => {
         </View>
         <View style={styles.footer}>
           <Text style={styles.textFooter}>
-            {localized('Made by Instamobile')}
+            {localized('Made by BlessApp')}
           </Text>
         </View>
       </View>
