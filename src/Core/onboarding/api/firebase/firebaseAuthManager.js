@@ -174,8 +174,12 @@ const loginOrSignUpWithGoogle = (appConfig, isSigningUp) => {
         })
     } catch (error) {
       console.log(error)
+      const cancelledByUser = error.code === '-5'
       resolve({
-        error: ErrorCode.googleSigninFailed,
+        error:
+          ErrorCode[
+            cancelledByUser ? 'googleSigninCancelled' : 'googleSigninFailed'
+          ],
       })
     }
   })
