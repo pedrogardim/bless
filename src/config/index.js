@@ -11,7 +11,7 @@ export const ConfigProvider = ({ children }) => {
   const { theme } = useTheme()
   const { localized } = useTranslations()
   const config = {
-    isSMSAuthEnabled: true,
+    isSMSAuthEnabled: false,
     isGoogleAuthEnabled: true,
     isAppleAuthEnabled: true,
     isFacebookAuthEnabled: true,

@@ -5,7 +5,6 @@ export { default as AuthOptionsScreen } from './screens/AuthOptionsScreen/AuthOp
 export { default as OnboardingScreen } from './screens/OnboardingScreen/OnboardingScreen'
 export { default as AccountNotFoundScreeen } from './screens/AccountNotFoundScreen/AccountNotFoundScreen'
 export { default as SignupScreen } from './screens/SignupScreen/SignupScreen'
-export { default as LoginScreen } from './screens/LoginScreen/LoginScreen'
 export { default as SmsAuthenticationScreen } from './screens/SmsAuthenticationScreen/SmsAuthenticationScreen'
 export { default as ResetPasswordScreen } from './screens/ResetPasswordScreen/ResetPasswordScreen'
 export { default as DelayedLoginScreen } from './screens/DelayedLogin/DelayedLoginScreen'

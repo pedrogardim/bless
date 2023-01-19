@@ -16,7 +16,6 @@ import {
   LoadScreen,
   AuthOptionsScreen,
   AccountNotFoundScreeen,
-  LoginScreen,
   ResetPasswordScreen,
   SignupScreen,
   SmsAuthenticationScreen,
@@ -87,7 +86,6 @@ const LoginStack = () => {
           },
         })}
       />
-      <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />
       <Stack.Screen
         name="Sms"

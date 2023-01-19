@@ -179,12 +179,12 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           />
           {localized('Continue With Google')}
         </Button>
-        <Button
+        {/* <Button
           containerStyle={styles.smsButtonContainer}
           style={styles.smsText}
           onPress={onSmsButtonPress}>
           {localized('Continue With Sms')}
-        </Button>
+        </Button> */}
       </View>
       {loading && <TNActivityIndicator />}
     </View>
