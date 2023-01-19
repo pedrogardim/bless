@@ -58,6 +58,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           })
         } else {
           setLoading(false)
+          if (response.error === 'fbAuthCancelled') return
           Alert.alert(
             '',
             localizedErrorMessage(response.error, localized),
@@ -92,6 +93,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
         })
       } else {
         setLoading(false)
+        if (response.error === 'googleSigninCancelled') return
         Alert.alert(
           '',
           localizedErrorMessage(response.error, localized),
