@@ -17,9 +17,7 @@ function InputScreen({
   onChangeInputFields,
 }) {
   const [datePickerOpen, setDatePickerOpen] = useState(true)
-
   const [errorMessage, setErrorMessage] = useState(null)
-  const [hasBeenEdited, setHasBeenEdited] = useState(false)
 
   const { theme, appearance } = useTheme()
   const styles = dynamicStyles(theme, appearance)
@@ -29,27 +27,23 @@ function InputScreen({
 
   const checkValidity = () => {
     let errorMessage = null
-    if (!value) {
-      errorMessage = localized('This field cannot be empty')
-      return { isValid: !errorMessage, error: errorMessage }
-    }
     if (key === 'name' || key === 'place') {
-      if (value.length < 3) {
+      if (value?.length < 3) {
         errorMessage = localized(`The ${key} you inserted is too short`)
       }
-      if (value.length >= 25) {
+      if (value?.length >= 25) {
         errorMessage = localized(`The ${key} you inserted is too long`)
       }
     }
     if (key === 'faithdescription') {
-      if (value.length <= 3) {
+      if (value?.length <= 3) {
         errorMessage = localized('The description you inserted is too short')
       }
-      if (value.length > 40) {
+      if (value?.length > 40) {
         errorMessage = localized('The description you inserted is too long')
       }
     }
-    if (key === 'photos' && value.length === 0) {
+    if (key === 'photos' && (!value || value.length === 0)) {
       errorMessage = localized('Please, choose at least one photo')
     }
     if (key === 'birthday') {
@@ -57,6 +51,10 @@ function InputScreen({
         value > new Date(new Date().setFullYear(new Date().getFullYear() - 18))
       if (isUnder18)
         errorMessage = localized('Only users over 18 can use Bless')
+    }
+    if (!value) {
+      errorMessage = localized('This field cannot be empty')
+      return { isValid: !errorMessage, error: errorMessage }
     }
     return { isValid: !errorMessage, error: errorMessage }
   }
@@ -82,7 +80,6 @@ function InputScreen({
         style={styles.InputContainer}
         placeholder={screen.placeholder}
         placeholderTextColor="#aaaaaa"
-        onBlur={() => setHasBeenEdited(true)}
         onChangeText={handleInputChange}
         value={value}
         underlineColorAndroid="transparent"
