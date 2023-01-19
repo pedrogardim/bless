@@ -145,9 +145,7 @@ const signInWithCredential = (
         const isNewUser = response.additionalUserInfo.isNewUser
         const { first_name, last_name, family_name, given_name } =
           response.additionalUserInfo.profile
-        const { uid, email, phoneNumber, photoURL } = response.user
-        const defaultProfilePhotoURL =
-          'https://www.iosapptemplates.com/wp-content/uploads/2019/06/empty-avatar.jpg'
+        const { uid, email, phoneNumber } = response.user
 
         if (isNewUser) {
           const timestamp = getUnixTimeStamp()
@@ -335,7 +333,7 @@ export const registerWithPhoneNumber = (
   verificationID,
   appIdentifier,
 ) => {
-  const { name, phone, photos, location, signUpLocation } = userDetails
+  const { phone } = userDetails
   const credential = auth.PhoneAuthProvider.credential(verificationID, smsCode)
   return new Promise(function (resolve, _reject) {
     auth()
@@ -352,11 +350,11 @@ export const registerWithPhoneNumber = (
         const data = {
           id: uid,
           userID: uid, // legacy reasons
-          name: name,
+          name: '',
           phone,
-          photos,
-          location: location || '',
-          signUpLocation: signUpLocation || '',
+          photos: [],
+          location: '',
+          signUpLocation: '',
           appIdentifier,
           createdAt: timestamp,
         }
