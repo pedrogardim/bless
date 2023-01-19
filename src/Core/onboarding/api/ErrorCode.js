@@ -14,6 +14,7 @@ export const ErrorCode = {
   smsNotSent: 'smsNotSent',
   invalidSMSCode: 'invalidSMSCode',
   googleSigninFailed: 'googleSigninFailed',
+  googleSigninCancelled: 'googleSigninCancelled',
   requiresRecentLogin: 'requiresRecentLogin',
 }
 

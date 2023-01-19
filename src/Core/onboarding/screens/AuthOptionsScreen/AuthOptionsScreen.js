@@ -58,6 +58,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           })
         } else {
           setLoading(false)
+          if (response.error === 'fbAuthCancelled') return
           Alert.alert(
             '',
             localizedErrorMessage(response.error, localized),
@@ -92,6 +93,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
         })
       } else {
         setLoading(false)
+        if (response.error === 'googleSigninCancelled') return
         Alert.alert(
           '',
           localizedErrorMessage(response.error, localized),
@@ -152,7 +154,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
           width: '100%',
           justifyContent: 'center',
         }}>
-        {appleAuth.isSupported && (
+        {/* {appleAuth.isSupported && (
           <AppleButton
             cornerRadius={25}
             style={styles.appleButtonContainer}
@@ -160,7 +162,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
             buttonType={AppleButton.Type.CONTINUE}
             onPress={() => onAppleButtonPress()}
           />
-        )}
+        )} */}
         <Button
           containerStyle={styles.facebookContainer}
           style={styles.facebookText}
