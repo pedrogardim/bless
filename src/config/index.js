@@ -56,7 +56,6 @@ export const ConfigProvider = ({ children }) => {
         },
       ],
     },
-    tosLink: 'https://www.instamobile.io/eula-instachatty/',
     onboardingSteps: [
       {
         title: localized('Welcome to Bless'),
@@ -123,7 +122,7 @@ export const ConfigProvider = ({ children }) => {
         placeholder: 'Ex: Eu amo Jesus, Pentecostal 🙌'
       },
     ],
-    privacyPolicyLink: 'https://www.instamobile.io/privacy-policy/',
+    privacyPolicyLink: 'https://www.blessapp.io/privacy-policy/',
     editProfileFields: {
       sections: [
         {
@@ -316,7 +315,7 @@ export const ConfigProvider = ({ children }) => {
             },
             {
               displayName: localized('E-mail us'),
-              value: 'redacted@example.com',
+              //value: 'redacted@example.com',
               type: 'text',
               editable: false,
               key: 'email',
