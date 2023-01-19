@@ -224,6 +224,7 @@ const OnboardingScreen = ({ navigation, route }) => {
       {config.onboardingSteps.map((screen, index) => (
         <Stack.Screen
           name={screen.key}
+          key={screen.key}
           options={({ navigation }) => ({
             headerLeft: () =>
               screen.key !== 'conditions' && (

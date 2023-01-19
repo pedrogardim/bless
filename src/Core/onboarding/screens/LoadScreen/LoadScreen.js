@@ -35,28 +35,6 @@ const LoadScreen = props => {
     }
   }
 
-  const fetchPersistedUserIfNeeded = async () => {
-    if (!authManager?.retrievePersistedAuthUser) {
-      return navigation.navigate('DelayedHome')
-    }
-    authManager
-      ?.retrievePersistedAuthUser(config)
-      .then(response => {
-        if (response?.user) {
-          dispatch(
-            setUserData({
-              user: response.user,
-            }),
-          )
-          Keyboard.dismiss()
-        }
-        navigation.navigate('DelayedHome')
-      })
-      .catch(error => {
-        console.log(error)
-        navigation.navigate('DelayedHome')
-      })
-  }
   return <View />
 }
 

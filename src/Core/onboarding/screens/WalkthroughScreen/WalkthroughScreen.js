@@ -28,10 +28,6 @@ const WalkthroughScreen = props => {
 
   const _onDone = () => {
     deviceStorage.setShouldShowOnboardingFlow('false')
-    if (config?.isDelayedLoginEnabled) {
-      navigation.navigate('DelayedHome')
-      return
-    }
     navigation.navigate('LoginStack', { screen: 'Welcome' })
   }
 
