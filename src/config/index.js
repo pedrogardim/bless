@@ -38,7 +38,9 @@ export const ConfigProvider = ({ children }) => {
         {
           icon: require('../assets/images/chat.png'),
           title: localized('Se expresse!'),
-          description: localized('Monte um perfil baseado em sua fé e gostos para que outros possam te conhecer'),
+          description: localized(
+            'Monte um perfil baseado em sua fé e gostos para que outros possam te conhecer',
+          ),
         },
         {
           icon: require('../assets/images/chat-2.png'),
@@ -73,7 +75,6 @@ export const ConfigProvider = ({ children }) => {
             title: 'Seja você mesmo',
             text: 'É importante que os seus dados, como foto e idade, correspondam fielmente a quem você é.',
           },
-
         ],
         button: localized('Accept'),
         key: 'conditions',
@@ -81,16 +82,17 @@ export const ConfigProvider = ({ children }) => {
       {
         title: localized('My name is'),
         type: 'text',
-        editable: true,
-        regex: regexForNames,
         key: 'name',
         placeholder: localized('Name'),
+        invalidText: localized(
+          'The name you inserted is too short or too long, or have special characters',
+        ),
       },
       {
         title: localized('Birthday'),
         type: 'date',
-        editable: true,
         key: 'birthday',
+        invalidText: localized('Only users over 18 can use Bless'),
       },
       {
         title: localized('I am'),
@@ -101,25 +103,27 @@ export const ConfigProvider = ({ children }) => {
       {
         title: localized('Vivo em'),
         type: 'text',
-        editable: true,
-        regex: regexForNames,
         key: 'place',
         placeholder: 'Ex: São Paulo, Salvador',
-        description: 'Cidade onde você vive'
+        description: 'Cidade onde você vive',
+        invalidText: localized(
+          'The place you inserted is too short or too long, or have special characters',
+        ),
       },
       {
         title: localized('Photo Upload'),
         type: 'photo',
         key: 'photos',
+        invalidText: localized('Please, choose at least one photo'),
       },
       {
         title: localized('How would you describe your faith?'),
         type: 'text',
-        editable: true,
-        regex: regexForNames,
         key: 'faithdescription',
-        description: 'Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.',
-        placeholder: 'Ex: Eu amo Jesus, Pentecostal 🙌'
+        description:
+          'Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.',
+        placeholder: 'Ex: Eu amo Jesus, Pentecostal 🙌',
+        invalidText: localized('Your description is too short or too long'),
       },
     ],
     privacyPolicyLink: 'https://www.blessapp.io/privacy-policy/',
