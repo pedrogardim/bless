@@ -7,6 +7,7 @@ const TermsOfUseView = props => {
   const { theme, appearance } = useTheme()
   const { localized } = useTranslations()
 
+  //TODO
   return (
     <View style={style}>
       <Text

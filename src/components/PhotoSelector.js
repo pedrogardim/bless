@@ -92,7 +92,7 @@ const PhotoSelector = ({ onboarding, onChange }) => {
         setTimeout(() => {
           alert(
             localized(
-              'An errord occurred while loading image. Please try again.',
+              'An errord occurred while loading image, please try again',
             ),
           )
         }, 1000)
