@@ -94,7 +94,7 @@ const SmsAuthenticationScreen = props => {
     } else {
       Alert.alert(
         '',
-        localized('Please enter a valid phone number.'),
+        localized('Please enter a valid phone number'),
         [{ text: localized('OK') }],
         {
           cancelable: false,
@@ -211,7 +211,7 @@ const SmsAuthenticationScreen = props => {
           allowZeroAfterCountryCode
           countriesList={require('../../../../config/SMScountries.json')}
           textProps={{
-            placeholder: localized('Phone number'),
+            placeholder: localized('Phone Number'),
             placeholderTextColor: '#aaaaaa',
             autoFocus: true,
           }}

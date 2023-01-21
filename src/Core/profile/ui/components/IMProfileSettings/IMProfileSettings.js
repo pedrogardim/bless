@@ -61,7 +61,7 @@ function IMProfileSettings(props) {
   return (
     <View style={styles.container}>
       <View style={styles.settingsTitleContainer}>
-        <Text style={styles.settingsTitle}>{'GENERAL'}</Text>
+        <Text style={styles.settingsTitle}>{localized('GENERAL')}</Text>
       </View>
       <View style={styles.settingsTypesContainer}>
         {renderSettingsType({

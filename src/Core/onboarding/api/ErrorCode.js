@@ -27,34 +27,30 @@ export const localizedErrorMessage = (errorCode, localized) => {
     case ErrorCode.badEmailFormat:
       return localized('The email address is badly formatted')
     case ErrorCode.emailInUse:
-      return localized(
-        'The email address is already in use by another account.',
-      )
+      return localized('The email address is already in use by another account')
     case ErrorCode.phoneInUse:
       return localized(
-        'The phone number is already registered. Please try to log in instead of signing up.',
+        'The phone number is already registered, please try to log in instead of signing up',
       )
     case ErrorCode.invalidPassword:
       return localized('The given password is invalid')
     case ErrorCode.noUser:
       return localized(
-        'There is no user record corresponding to this identifier. The user may have been deleted.',
+        'There is no user record corresponding to this identifier',
       )
     case ErrorCode.rateLimited:
       return localized('Too many unsuccessful login attempts')
     case ErrorCode.photoUploadFailed:
       return localized('Profile photo failed to upload')
     case ErrorCode.smsNotSent:
-      return localized(
-        'The SMS was not sent due to an error. Please try again.',
-      )
+      return localized('The SMS was not sent due to an error, please try again')
     case ErrorCode.invalidSMSCode:
-      return localized('The verification code is invalid. Please try again.')
+      return localized('The verification code is invalid, please try again')
     case ErrorCode.googleSigninFailed:
       return localized('Google Sign In Failed')
     case ErrorCode.requiresRecentLogin:
       return localized('You may need to log out and login again')
     default:
-      return localized('An error came up. Please try again. ' + errorCode)
+      return localized('An error came up, please try again') + errorCode
   }
 }
