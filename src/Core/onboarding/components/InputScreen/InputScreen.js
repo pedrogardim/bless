@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { TextInput, Text, View } from 'react-native'
 
 import { useTheme, useTranslations } from 'dopenative'
-import Button from 'react-native-button'
+//import Button from '@ui/button'
+import Button from '@ui/button'
 import PhotoSelector from '../../../../components/PhotoSelector'
 import DatePicker from 'react-native-date-picker'
 

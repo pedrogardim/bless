@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import { useTheme, useTranslations } from 'dopenative'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import TNActivityIndicator from '../../../truly-native/TNActivityIndicator/TNActivityIndicator'
 import dynamicStyles from './styles'
 import { useAuth } from '../../hooks/useAuth'

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Image } from 'react-native'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import { useTranslations } from 'dopenative'
 
 import styles from './styles'

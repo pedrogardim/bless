@@ -10,7 +10,6 @@ import {
   Image,
   SafeAreaView,
 } from 'react-native'
-import Button from 'react-native-button'
 import { useDispatch } from 'react-redux'
 import { useTheme, useTranslations } from 'dopenative'
 import TextButton from 'react-native-button'

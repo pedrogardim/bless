@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import PhoneInput from 'react-native-phone-input'
 import {
   CodeField,

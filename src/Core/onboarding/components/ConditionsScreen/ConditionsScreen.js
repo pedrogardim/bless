@@ -1,7 +1,8 @@
 import React from 'react'
 import { Image, Text, View, ScrollView } from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
-import Button from 'react-native-button'
+//import Button from '@ui/button'
+import Button from '@ui/button'
 import dynamicStyles from './styles'
 
 function ConditionsScreen({ screen, navigation }) {

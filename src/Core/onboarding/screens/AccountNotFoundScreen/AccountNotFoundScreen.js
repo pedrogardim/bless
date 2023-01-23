@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Alert, Image, Keyboard, View, Text } from 'react-native'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import { useTheme, useTranslations } from 'dopenative'
 import appleAuth, {
   AppleButton,

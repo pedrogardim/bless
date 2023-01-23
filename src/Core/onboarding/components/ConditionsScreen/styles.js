@@ -29,7 +29,7 @@ const dynamicStyles = (theme, colorScheme) => {
       height: 20,
       width: 20,
       marginRight: 8,
-      tintColor: colorSet.grey6
+      tintColor: colorSet.grey6,
     },
     flexWrap: {
       width: '100%',
@@ -62,7 +62,7 @@ const dynamicStyles = (theme, colorScheme) => {
     fieldDescriptionContainer: {
       width: '80%',
       marginTop: 8,
-      alignSelf: 'center'
+      alignSelf: 'center',
     },
     sendContainer: {
       width: '70%',
@@ -231,6 +231,9 @@ const dynamicStyles = (theme, colorScheme) => {
     },
     buttonText: {
       color: colorSet.primaryBackground,
+      fontWeight: '500',
+      textAlign: 'center',
+      fontSize: 16,
     },
     secondaryButtonContainer: {
       width: '70%',

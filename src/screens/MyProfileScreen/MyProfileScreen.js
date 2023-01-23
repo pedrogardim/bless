@@ -8,7 +8,7 @@ import {
   SafeAreaView,
   TouchableHighlight,
 } from 'react-native'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import { useTheme, useTranslations } from 'dopenative'
 import dynamicStyles from './styles'
 import { useIap } from '../../Core/inAppPurchase/context'
