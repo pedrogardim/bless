@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import { Image, Keyboard, Platform, Text, View } from 'react-native'
 import { useDispatch } from 'react-redux'
 import messaging from '@react-native-firebase/messaging'

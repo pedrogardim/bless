@@ -8,7 +8,7 @@ import {
   Image,
   SafeAreaView,
 } from 'react-native'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import { useTheme, useTranslations } from 'dopenative'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import dynamicStyles from './styles'
@@ -157,8 +157,8 @@ export default EditProfileScreen = ({
             text={
               formData.interests
                 ? Object.values(formData.interests)
-                  .map(e => localized(e))
-                  .join(', ')
+                    .map(e => localized(e))
+                    .join(', ')
                 : ''
             }
             onPress={() => navigation.navigate('Interests')}
@@ -168,9 +168,9 @@ export default EditProfileScreen = ({
             text={
               formData.moreAboutMe
                 ? Object.values(formData.moreAboutMe)
-                  .flat(1)
-                  .map(e => localized(e))
-                  .join(', ')
+                    .flat(1)
+                    .map(e => localized(e))
+                    .join(', ')
                 : ''
             }
             title={localized('More about me')}
