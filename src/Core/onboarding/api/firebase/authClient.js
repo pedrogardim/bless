@@ -8,7 +8,7 @@ import { getUnixTimeStamp } from '../../../helpers/timeFormat'
 const usersRef = firestore().collection('users')
 
 const handleUserFromAuthStateChanged = (user, resolve) => {
-  if (user) {
+  if (user && (user.email || user.phone)) {
     usersRef
       .doc(user.uid)
       .get()
@@ -179,17 +179,16 @@ const signInWithCredential = (
             })
           }
         } else {
-
           usersRef
-          .doc(uid)
-          .get()
-          .then(document => {
-            const userData = document.data()
-            resolve({
-              user: { ...userData, id: uid, userID: uid },
-              accountCreated: false,
+            .doc(uid)
+            .get()
+            .then(document => {
+              const userData = document.data()
+              resolve({
+                user: { ...userData, id: uid, userID: uid },
+                accountCreated: false,
+              })
             })
-          })
         }
       })
       .catch(_error => {

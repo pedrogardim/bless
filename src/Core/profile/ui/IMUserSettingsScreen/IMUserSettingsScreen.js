@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import TextButton from 'react-native-button'
 import ActionSheet from 'react-native-actionsheet'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 import Slider from 'react-native-slider'
 import { useDispatch } from 'react-redux'
 import { useFocusEffect } from '@react-navigation/core'

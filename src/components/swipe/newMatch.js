@@ -4,7 +4,7 @@ import { StyleSheet, Text, TouchableOpacity } from 'react-native'
 import { useTheme, useTranslations } from 'dopenative'
 import { size } from '../../helpers/devices'
 import FastImage from 'react-native-fast-image'
-import Button from 'react-native-button'
+import Button from '@ui/button'
 
 const NewMatch = props => {
   const { localized } = useTranslations()
