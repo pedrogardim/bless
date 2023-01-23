@@ -27,9 +27,7 @@ function IMChatHomeComponent(props) {
 
   const defaultEmptyStateConfig = {
     title: localized('No Conversations'),
-    description: localized(
-      'Add some friends and start chatting with them. Your conversations will show up here.',
-    ),
+    description: localized('People you make a Bless will show up here'),
     buttonName: localized('Add friends'),
     onPress: onEmptyStatePress,
   }

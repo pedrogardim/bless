@@ -84,9 +84,6 @@ export const ConfigProvider = ({ children }) => {
         type: 'text',
         key: 'name',
         placeholder: localized('Name'),
-        invalidText: localized(
-          'The name you inserted is too short or too long, or have special characters',
-        ),
       },
       {
         title: localized('Birthday'),
@@ -106,9 +103,6 @@ export const ConfigProvider = ({ children }) => {
         key: 'place',
         placeholder: 'Ex: São Paulo, Salvador',
         description: 'Cidade onde você vive',
-        invalidText: localized(
-          'The place you inserted is too short or too long, or have special characters',
-        ),
       },
       {
         title: localized('Photo Upload'),
@@ -123,7 +117,6 @@ export const ConfigProvider = ({ children }) => {
         description:
           'Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.',
         placeholder: 'Ex: Eu amo Jesus, Pentecostal 🙌',
-        invalidText: localized('Your description is too short or too long'),
       },
     ],
     privacyPolicyLink: 'https://www.blessapp.io/privacy-policy/',

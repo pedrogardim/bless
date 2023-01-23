@@ -54,7 +54,7 @@ const Deck = props => {
   const handleSwipe = (type, index) => {
     const currentDeckItem = data[index]
     currentDeckIndex.current = index
-    if (data[index].adCard) return;
+    if (data[index].adCard) return
 
     if (canUserSwipe || hasActivePlan.current) {
       onSwipe(type, currentDeckItem)
@@ -103,7 +103,7 @@ const Deck = props => {
   const requestUpgrade = () => {
     Alert.alert(
       localized('Upgrade account'),
-      localized('Upgrade your account now to undo a swipe.'),
+      localized('Upgrade your account now to undo a swipe'),
       [
         {
           text: localized('Upgrade Now'),
@@ -121,7 +121,7 @@ const Deck = props => {
     Alert.alert(
       localized('Daily swipes exceeded'),
       localized(
-        'You have exceeded the daily swipes limit. Upgrade your account now to enjoy unlimited swipes',
+        'You have exceeded the daily swipes limit, upgrade your account now to enjoy unlimited swipes',
       ),
       [
         {
@@ -138,19 +138,20 @@ const Deck = props => {
 
   const renderCard = (item, index) => {
     if (item) {
-      return item.adCard ?
+      return item.adCard ? (
         <AdCard
           setIsBlocked={setIsBlocked}
           isFocused={currentDeckIndex.current + 1 === index}
-          index={index} />
-        :
+          index={index}
+        />
+      ) : (
         <TinderCard
           key={item.id}
           user={item}
           setShowMode={setShowMode}
           undoSwipe={undoSwipe}
         />
-
+      )
     }
   }
 

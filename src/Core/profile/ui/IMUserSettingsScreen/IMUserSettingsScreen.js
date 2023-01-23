@@ -1,5 +1,12 @@
 import React, { useCallback, useLayoutEffect, useState } from 'react'
-import { BackHandler, Alert, View, Text, Switch, TouchableOpacity } from 'react-native'
+import {
+  BackHandler,
+  Alert,
+  View,
+  Text,
+  Switch,
+  TouchableOpacity,
+} from 'react-native'
 import TextButton from 'react-native-button'
 import ActionSheet from 'react-native-actionsheet'
 import Button from 'react-native-button'
@@ -32,9 +39,17 @@ export default function IMUserSettingsScreen(props) {
 
   const [formData, setFormData] = useState(
     (({
-      gender_preference, show_me, distance_radius, push_new_matches_enabled, push_new_messages_enabled
+      gender_preference,
+      show_me,
+      distance_radius,
+      push_new_matches_enabled,
+      push_new_messages_enabled,
     }) => ({
-      gender_preference, show_me, distance_radius, push_new_matches_enabled, push_new_messages_enabled
+      gender_preference,
+      show_me,
+      distance_radius,
+      push_new_matches_enabled,
+      push_new_messages_enabled,
     }))(currentUser.settings),
   )
 
@@ -84,7 +99,7 @@ export default function IMUserSettingsScreen(props) {
     Alert.alert(
       localized('Confirmation'),
       localized(
-        'Are you sure you want to remove your account? This will delete all your data and the action is not reversible.',
+        'Are you sure you want to remove your account? This will delete all your data and the action is not reversible',
       ),
       [
         {
@@ -149,7 +164,7 @@ export default function IMUserSettingsScreen(props) {
     setFormData(prev => ({ ...prev, [key]: value }))
   }
 
-  const FormSection = ({ title, children }) =>
+  const FormSection = ({ title, children }) => (
     <View key={title}>
       <View
         style={{
@@ -158,22 +173,22 @@ export default function IMUserSettingsScreen(props) {
         }}>
         {title && <Text style={styles.settingsTitle}>{title}</Text>}
       </View>
-      <View style={styles.contentContainer}>
-        {children}
-      </View>
+      <View style={styles.contentContainer}>{children}</View>
     </View>
+  )
 
-  const FormSwitch = ({ label, id }) =>
+  const FormSwitch = ({ label, id }) => (
     <View
       key={id}
       style={[styles.settingsTypeContainer, styles.appSettingsTypeContainer]}>
       <Text style={styles.text}>{label}</Text>
       <Switch
         value={formData[id]}
-        onValueChange={(value) => onFormChange(id, value)}
+        onValueChange={value => onFormChange(id, value)}
         style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
       />
     </View>
+  )
 
   const FormSelect = ({ label, id, options, displayOptions }) => {
     const opt = displayOptions || options
@@ -183,7 +198,9 @@ export default function IMUserSettingsScreen(props) {
         onPress={() => actionSheetRef.current.show()}
         style={[styles.settingsTypeContainer, styles.appSettingsTypeContainer]}>
         <Text style={styles.text}>{label}</Text>
-        <Text style={styles.text}>{localized(opt[options.indexOf(formData[id])])}</Text>
+        <Text style={styles.text}>
+          {localized(opt[options.indexOf(formData[id])])}
+        </Text>
         <ActionSheet
           ref={actionSheetRef}
           title={label}
@@ -195,20 +212,15 @@ export default function IMUserSettingsScreen(props) {
     )
   }
 
-  const FormButton = ({ label, onPress, red }) =>
+  const FormButton = ({ label, onPress, red }) => (
     <FormSection>
       <TouchableOpacity
         onPress={onPress}
         style={[styles.settingsTypeContainer, styles.appSettingsSaveContainer]}>
-        <Text
-          style={[
-            styles.settingsType, !red && styles.text,
-          ]}>
-          {label}
-        </Text>
+        <Text style={[styles.settingsType, !red && styles.text]}>{label}</Text>
       </TouchableOpacity>
     </FormSection>
-
+  )
 
   return (
     <View style={styles.container}>
@@ -217,7 +229,11 @@ export default function IMUserSettingsScreen(props) {
         contentContainerStyle={{ paddingBottom: 64 }}>
         <FormSection title={localized('DISCOVERY')}>
           <FormSwitch label={localized('Show me on Bless')} id={'show_me'} />
-          <FormSelect label={localized('Gender Preference')} id={'gender_preference'} options={['male', 'female', 'all']} />
+          <FormSelect
+            label={localized('Gender Preference')}
+            id={'gender_preference'}
+            options={['male', 'female', 'all']}
+          />
           <FormSelect
             label={localized('Distance Radius')}
             id={'distance_radius'}
@@ -230,11 +246,18 @@ export default function IMUserSettingsScreen(props) {
               localized('50 km'),
               localized('100 km'),
               localized('Unlimited'),
-            ]} />
+            ]}
+          />
         </FormSection>
-        <FormSection title={localized('PUSH NOTIFICATIONS')} >
-          <FormSwitch label={localized('New matches')} id={'push_new_matches_enabled'} />
-          <FormSwitch label={localized('Messages')} id={'push_new_messages_enabled'} />
+        <FormSection title={localized('PUSH NOTIFICATIONS')}>
+          <FormSwitch
+            label={localized('New matches')}
+            id={'push_new_matches_enabled'}
+          />
+          <FormSwitch
+            label={localized('Messages')}
+            id={'push_new_messages_enabled'}
+          />
         </FormSection>
         <Button
           containerStyle={styles.buttonContainer}
@@ -242,10 +265,16 @@ export default function IMUserSettingsScreen(props) {
           onPress={onFormSubmit}>
           {localized('Done')}
         </Button>
-        <FormButton label={localized('Blocked Users')} onPress={() => navigation.navigate('BlockedUsers')} />
+        <FormButton
+          label={localized('Blocked Users')}
+          onPress={() => navigation.navigate('BlockedUsers')}
+        />
         <FormButton label={localized('Logout')} onPress={onLogout} />
-        <FormButton label={localized('Delete account')} onPress={onDeletePrompt} red />
-
+        <FormButton
+          label={localized('Delete account')}
+          onPress={onDeletePrompt}
+          red
+        />
       </KeyboardAwareScrollView>
     </View>
   )
