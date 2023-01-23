@@ -85,7 +85,7 @@ function BottomInput(props) {
       Alert.alert(
         localized('Audio permission denied'),
         localized(
-          'You must enable audio recording permissions in order to send a voice note.',
+          'You must enable audio recording permissions in order to send a voice note',
         ),
       )
     } else {

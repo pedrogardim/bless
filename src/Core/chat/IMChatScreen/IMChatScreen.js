@@ -275,7 +275,8 @@ const IMChatScreen = props => {
       )
     } else {
       Alert.alert(
-        localized(`Leave ${channel?.name ?? 'group'}`),
+        //TODO
+        localized(`Sair de ${channel?.name ?? 'grupo'}`),
         localized('Are you sure you want to leave this group?'),
         [
           {
@@ -312,7 +313,8 @@ const IMChatScreen = props => {
     await leaveGroup(
       channel?.id,
       currentUser?.id,
-      `${currentUser?.name ?? 'Someone'} has left the group.`,
+      //TODO
+      `${currentUser?.name ?? 'Alguém'} saiu do grupo.`,
     )
     navigation.goBack(null)
   }, [leaveGroup, navigation, channel, currentUser?.id])

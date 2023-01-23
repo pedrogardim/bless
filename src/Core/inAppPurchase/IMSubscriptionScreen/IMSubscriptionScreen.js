@@ -129,7 +129,7 @@ export default function IMSubscriptionScreen(props) {
         </View>
         <View style={styles.trialOptionContainer}>
           <View style={styles.trialContainer}>
-            <Text style={styles.trialText}>{'Free Trial'}</Text>
+            <Text style={styles.trialText}>{localized('Free Trial')}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -177,7 +177,7 @@ export default function IMSubscriptionScreen(props) {
           </Text>
           <Text style={styles.titleDescription}>
             {localized(
-              'We are going to charge you every payment period the amount you displayed above.',
+              'We are going to charge you every payment period the amount you displayed above',
             )}
           </Text>
           <TouchableOpacity
