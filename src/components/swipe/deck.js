@@ -164,7 +164,9 @@ const Deck = props => {
           name={item.name}
           birthday={item.birthday}
           school={item.school}
+          faithdescription={item.faithdescription}
           distance={item.distance}
+          place={item.place}
           bio={item.bio}
           instagramPhotos={
             item?.photos?.length > 0 ? item.photos : [item.photos[0]]
