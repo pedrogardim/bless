@@ -439,7 +439,7 @@ const SwipeScreen = props => {
     Alert.alert(
       localized('Pardon the interruption'),
       localized(
-        "Don't lose this amazing friend just because you accidentally swiped left. Upgrade your account now to see them again.",
+        "Don't lose this amazing friend just because you accidentally swiped left, upgrade your account now to see them again",
       ),
       [
         {
