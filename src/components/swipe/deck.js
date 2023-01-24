@@ -54,13 +54,13 @@ const Deck = props => {
   const handleSwipe = (type, index) => {
     const currentDeckItem = data[index]
     currentDeckIndex.current = index
-    if (data[index].adCard) return
-
-    if (canUserSwipe || hasActivePlan.current) {
-      onSwipe(type, currentDeckItem)
-    } else {
-      useSwiper.current.swipeBack()
-      alertDailySwipeExceeded()
+    if (!data[index].adCard) {
+      if (canUserSwipe || hasActivePlan.current) {
+        onSwipe(type, currentDeckItem)
+      } else {
+        useSwiper.current.swipeBack()
+        alertDailySwipeExceeded()
+      }
     }
   }
 
@@ -136,11 +136,14 @@ const Deck = props => {
     )
   }
 
+  const onAdBlock = status => setIsBlocked(status)
+
   const renderCard = (item, index) => {
     if (item) {
       return item.adCard ? (
         <AdCard
-          setIsBlocked={setIsBlocked}
+          key={item.id}
+          onAdBlock={onAdBlock}
           isFocused={currentDeckIndex.current + 1 === index}
           index={index}
         />
