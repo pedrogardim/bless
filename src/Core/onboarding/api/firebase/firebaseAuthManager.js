@@ -169,7 +169,9 @@ const loginOrSignUpWithGoogle = (appConfig, isSigningUp) => {
               })
             })
           } else {
-            resolve({ error: ErrorCode.googleSigninFailed })
+            resolve({
+              error: ErrorCode[response.error || 'googleSigninFailed'],
+            })
           }
         })
     } catch (error) {
@@ -217,7 +219,7 @@ const loginOrSignUpWithFacebook = (appConfig, isSigningUp) => {
                 })
               })
             } else {
-              resolve({ error: ErrorCode.fbAuthFailed })
+              resolve({ error: ErrorCode[response.error || 'fbAuthFailed'] })
             }
           })
       } else {
