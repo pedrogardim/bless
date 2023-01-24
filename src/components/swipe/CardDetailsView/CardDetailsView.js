@@ -110,6 +110,14 @@ const CardDetailsView = props => {
     }
   }
 
+  const distance_label =
+    props.distance != '1000+'
+      ? ', ' +
+        localized('distance_prefix') +
+        (isNaN(props.distance) ? localized(props.distance) : props.distance) +
+        localized('distance_suffix')
+      : ''
+
   return (
     <View style={{ flex: 1 }}>
       <ScrollView style={styles.body} bounces={false}>
@@ -175,12 +183,7 @@ const CardDetailsView = props => {
 
               <Text style={[styles.text, { marginLeft: 2 }]}>
                 {props.place}
-                {', '}
-                {localized('distance_prefix') +
-                  (isNaN(props.distance)
-                    ? localized(props.distance)
-                    : props.distance) +
-                  localized('distance_suffix')}
+                {distance_label}
               </Text>
             </View>
           )}
