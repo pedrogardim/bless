@@ -170,7 +170,7 @@ const loginOrSignUpWithGoogle = (appConfig, isSigningUp) => {
             })
           } else {
             resolve({
-              error: ErrorCode[response.error || 'googleSigninFailed'],
+              error: ErrorCode['googleSigninFailed'] + ' ' + response.error,
             })
           }
         })
@@ -181,7 +181,9 @@ const loginOrSignUpWithGoogle = (appConfig, isSigningUp) => {
         error:
           ErrorCode[
             cancelledByUser ? 'googleSigninCancelled' : 'googleSigninFailed'
-          ],
+          ] +
+          ' ' +
+          error.code,
       })
     }
   })
