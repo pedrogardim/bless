@@ -118,7 +118,7 @@ const dynamicStyles = (theme, appearance) => {
     inlineActionsContainer: {
       flex: 1,
       width: '100%',
-      backgroundColor: appearance === 'dark' ? '#000011' : '#ffffee',
+      //backgroundColor: appearance === 'dark' ? '#000011' : '#ffffee',
       alignSelf: 'center',
       alignItems: 'center',
       position: 'absolute',

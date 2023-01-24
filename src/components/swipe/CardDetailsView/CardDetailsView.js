@@ -166,15 +166,21 @@ const CardDetailsView = props => {
         </View>
         <View style={styles.captionView}>
           <View style={styles.itemView}>
-            <Image style={styles.icon} source={theme.icons.schoolIcon} />
-            <Text style={styles.text}>{school}</Text>
+            <Image style={styles.icon} source={theme.icons.cross} />
+            <Text style={styles.text}>{props.faithdescription}</Text>
           </View>
           {props.distance && (
             <View style={styles.itemView}>
               <Image style={styles.icon} source={theme.icons.markerIcon} />
 
               <Text style={[styles.text, { marginLeft: 2 }]}>
-                {props.distance}
+                {props.place}
+                {', '}
+                {localized('distance_prefix') +
+                  (isNaN(props.distance)
+                    ? localized(props.distance)
+                    : props.distance) +
+                  localized('distance_suffix')}
               </Text>
             </View>
           )}
