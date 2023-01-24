@@ -1,59 +1,68 @@
 import React, { useState, useEffect } from 'react'
-import {
-  StyleSheet,
-  View,
-} from 'react-native'
+import { StyleSheet, View, TouchableHighlight } from 'react-native'
 import ProgressCircle from 'react-native-progress-circle'
 import { ifIphoneX } from 'react-native-iphone-x-helper'
 import FastImage from 'react-native-fast-image'
-import { useTheme, useTranslations } from 'dopenative'
 import { size } from '../../helpers/devices'
 import * as Statics from '../../helpers/statics'
 
 const ads = [
-  "https://scontent-mad1-2.xx.fbcdn.net/v/t1.6435-9/194751183_4197193040326475_7352345712185619171_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=9267fe&_nc_ohc=rpKR6ofXWAkAX92Py_8&_nc_oc=AQkVuqUAD8_KxM8RGeUOruj6HEz61oSOZqJ_Z8bcTMX2Ub4UzgokuNHIStFWAdvBge0&tn=kOR-tohrnXRRgjNQ&_nc_ht=scontent-mad1-2.xx&oh=00_AfDX2rXIxbYXtL1qesAw0sIUfV8scEckcjP5ITgctg1ujg&oe=63AD71B1",
-  "https://scontent-mad1-2.xx.fbcdn.net/v/t1.6435-9/188149283_4153089104736869_838034506059185175_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9267fe&_nc_ohc=rBXdOcfUFPQAX9dwwNn&_nc_ht=scontent-mad1-2.xx&oh=00_AfCIDFK0cvvuOlr683a7fdGPdLsCH6mXu0-MBqqCFIMHLA&oe=63AD73B7"
+  'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/313117927_5783923864986710_7662200717237199215_n.jpg?alt=media&token=43f96ba4-629b-4969-8028-ab3a79976f79',
+  'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/83629708_568364233758129_6062835396366817271_n.jpg?alt=media&token=b41fafd2-d4b3-44f6-a125-c74c827424a3',
+  'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/294319334_5491111174267982_2864776046254923667_n.jpg?alt=media&token=32ac4a24-c680-42af-85c7-b0475c411f61',
 ]
 
-
-const AdCard = ({ card, isFocused, setIsBlocked, index }) => {
-  const { localized } = useTranslations()
-  const { theme } = useTheme()
-
+const AdCard = ({ isFocused, onAdBlock }) => {
   const [progress, setProgress] = useState(0)
-  const [adPicIndex, setadPicIndex] = useState(Math.floor(Math.random() * ads.length))
+  const [timer, setTimer] = useState(null)
+  const [adPicIndex, setadPicIndex] = useState(
+    Math.floor(Math.random() * ads.length),
+  )
 
-  const blockDuration = 8;
+  const blockDuration = 8
 
   useEffect(() => {
     if (isFocused) {
-      setIsBlocked(true)
-      setInterval(() => {
-        setProgress(prev => prev + (100 / 60 / blockDuration))
+      onAdBlock(true)
+      const t = setInterval(() => {
+        setProgress(prev => prev + 100 / 60 / blockDuration)
       }, 100 / 60)
+      setTimer(t)
     }
   }, [isFocused])
 
   useEffect(() => {
-    progress >= 100 && setIsBlocked(false)
+    if (progress >= 100) {
+      onAdBlock(false)
+      clearInterval(timer)
+    }
   }, [progress])
 
   return (
-    <View style={[styles.container, styles.cardStyle]}>
-      {progress < 100 && <ProgressCircle
-        percent={progress}
-        radius={16}
-        borderWidth={6}
-        color='#eb5a6d'
-        shadowColor="darkgray"
-        bgColor="white"
-        outerCircleStyle={{
-          position: "absolute", right: 24, top: 16 + ifIphoneX(28, 0), zIndex: 1
-        }}
-      />}
-      <FastImage source={{ uri: ads[adPicIndex] }} style={styles.news_image_style} />
-      <View style={styles.adSeenLayer} />
-    </View>
+    <TouchableHighlight onPress={() => console.log('ad card tapped')}>
+      <View style={[styles.container, styles.cardStyle]}>
+        {progress < 100 && (
+          <ProgressCircle
+            percent={progress}
+            radius={16}
+            borderWidth={6}
+            color="#eb5a6d"
+            shadowColor="darkgray"
+            bgColor="white"
+            outerCircleStyle={{
+              position: 'absolute',
+              right: 24,
+              top: 16 + ifIphoneX(28, 0),
+              zIndex: 1,
+            }}
+          />
+        )}
+        <FastImage
+          source={{ uri: ads[adPicIndex] }}
+          style={styles.news_image_style}
+        />
+      </View>
+    </TouchableHighlight>
   )
 }
 
@@ -96,12 +105,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
     backgroundColor: 'white',
-  },
-  adSeenLayer: {
-    height: 99999,
-    width: 99999,
-    background: 'black',
-    position: 'absolute',
   },
   userDetailContainer: {
     flex: 4,
