@@ -93,7 +93,7 @@ const AuthOptionsScreen = ({ navigation, route }) => {
         })
       } else {
         setLoading(false)
-        if (response.error === 'googleSigninCancelled') return
+        if (response.error.includes('googleSigninCancelled')) return
         Alert.alert(
           '',
           localizedErrorMessage(response.error, localized),
