@@ -16,6 +16,7 @@ export const ErrorCode = {
   googleSigninFailed: 'googleSigninFailed',
   googleSigninCancelled: 'googleSigninCancelled',
   requiresRecentLogin: 'requiresRecentLogin',
+  existsWithDifferentCredential: 'existsWithDifferentCredential',
 }
 
 export const localizedErrorMessage = (errorCode, localized) => {
@@ -50,6 +51,10 @@ export const localizedErrorMessage = (errorCode, localized) => {
       return localized('Google Sign In Failed')
     case ErrorCode.requiresRecentLogin:
       return localized('You may need to log out and login again')
+    case ErrorCode.existsWithDifferentCredential:
+      return localized(
+        'We detected an existing account with this email, try a different login method',
+      )
     default:
       return localized('An error came up, please try again') + errorCode
   }

@@ -79,6 +79,7 @@
   "The verification code is invalid, please try again": "O código de vericação não é válido, por favor, tente otra vez.",
   "Google Sign In Failed": "O login com o Google falhou.",
   "You may need to log out and login again": "Algo deu errado, tente sair e iniciar a sessão outra vez.",
+  "We detected an existing account with this email, try a different login method": "Parece que uma conta associada a esse email já existe. Experimente um diferente método de iniciar sessão.",
   "An error came up, please try again": "Algo deu erro, por favor tente de novo:",
   "Confirm action": "Confirmar ação",
   "Add New Profile Photo": "Adicionar Nova Foto de Perfil",

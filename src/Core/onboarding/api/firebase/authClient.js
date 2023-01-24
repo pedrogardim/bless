@@ -192,8 +192,14 @@ const signInWithCredential = (
         }
       })
       .catch(_error => {
+        const exists =
+          _error.code === 'auth/account-exists-with-different-credential'
+        console.log('exists', exists)
         console.log(_error)
-        resolve({ error: ErrorCode.serverError })
+        resolve({
+          error:
+            ErrorCode[exists ? 'existsWithDifferentCredential' : 'serverError'],
+        })
       })
   })
 }
