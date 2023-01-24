@@ -332,7 +332,7 @@ export const ConfigProvider = ({ children }) => {
         },
       ],
     },
-    dailySwipeLimit: 10,
+    dailySwipeLimit: 100,
     subscriptionSlideContents: [
       {
         title: localized('Go VIP'),
