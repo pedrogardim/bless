@@ -20,6 +20,14 @@ const TinderCard = ({ user, undoSwipe }) => {
 
   const { name, birthday, place, faithdescription, photos, distance } = user
 
+  const distance_label =
+    distance != '1000+'
+      ? ', ' +
+        localized('distance_prefix') +
+        (isNaN(distance) ? localized(distance) : distance) +
+        localized('distance_suffix')
+      : ''
+
   return (
     <View style={[styles.container, styles.cardStyle]}>
       <FastImage source={{ uri: photos[0] }} style={styles.news_image_style}>
@@ -41,11 +49,7 @@ const TinderCard = ({ user, undoSwipe }) => {
               <View style={styles.txtBox}>
                 <Image style={styles.icon} source={theme.icons.markerIcon} />
                 <Text style={styles.label}>
-                  {place}
-                  {', '}
-                  {localized('distance_prefix') +
-                    (isNaN(distance) ? localized(distance) : distance) +
-                    localized('distance_suffix')}
+                  {place} {distance_label}
                 </Text>
               </View>
             )}
