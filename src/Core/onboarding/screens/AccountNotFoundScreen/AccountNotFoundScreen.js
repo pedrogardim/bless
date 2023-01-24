@@ -48,19 +48,22 @@ const AccountNotFoundScreeen = ({ navigation, route }) => {
           containerStyle={styles.loginContainer}
           style={styles.loginText}
           onPress={() => {
-            auth().currentUser.delete()
-            navigation.reset({
-              index: 1,
-              actions: [
-                { name: 'Welcome' },
-                {
-                  name: 'AuthOptions',
-                  params: {
-                    isSigningUp: false,
-                  },
-                },
-              ],
-            })
+            auth()
+              .currentUser.delete()
+              .then(() =>
+                navigation.reset({
+                  index: 1,
+                  routes: [
+                    { name: 'Welcome' },
+                    {
+                      name: 'AuthOptions',
+                      params: {
+                        isSigningUp: false,
+                      },
+                    },
+                  ],
+                }),
+              )
           }}>
           {localized('Try with another account')}
         </Button>
