@@ -5,7 +5,7 @@ import FacePileCircleItem from './FacePileCircleItem'
 import dynamicStyles from './styles'
 
 export function renderFacePile(faces = [], numFaces) {
-  console.log(faces)
+  //console.log(faces)
   const entities = [...faces.reverse()]
   if (!entities.length)
     return {
