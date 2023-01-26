@@ -1,0 +1,6 @@
+{
+  "translation": {
+    "welcome": { "message": "Hi" },
+    "Welcome to React": "Welcome to React and react-i18next"
+  }
+}
