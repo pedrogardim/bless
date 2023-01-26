@@ -9,11 +9,13 @@ import styles from './styles';
 import { counterActions } from '../../store/counter-slice';
 import { useSelector, useDispatch } from 'react-redux';
 
+import { useTranslation } from 'react-i18next';
+
 export default function ChatScreen() {
   const dispatch = useDispatch();
   const value = useSelector((state) => state.counter.value);
   const { add, subtract } = counterActions;
-
+  const { t } = useTranslation();
   const theme = useTheme();
   return (
     <View
@@ -23,6 +25,7 @@ export default function ChatScreen() {
       }}
     >
       <Text variant="titleLarge">{value}</Text>
+      <Text variant="titleLarge">{t('welcome.message')}</Text>
       <IconButton
         icon="plus"
         mode="contained"
