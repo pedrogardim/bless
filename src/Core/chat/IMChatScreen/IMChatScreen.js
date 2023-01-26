@@ -231,106 +231,6 @@ const IMChatScreen = props => {
     }
   }, [channel?.admins, currentUser?.id])
 
-  const onViewMembers = useCallback(() => {
-    navigation.navigate('ViewGroupMembers', {
-      channel: remoteChannel,
-    })
-  }, [navigation, remoteChannel])
-
-  const onChangeName = useCallback(
-    async text => {
-      const channelID = channel?.channelID || channel?.id
-      setIsRenameDialogVisible(false)
-      const data = {
-        ...channel,
-        name: text,
-        content: `${currentUser?.name ?? 'Someone'} has renamed the group.`,
-      }
-      await updateGroup(channelID, currentUser?.id, data)
-      setChannel(data)
-      configureNavigation(data)
-    },
-    [
-      channel,
-      currentUser?.id,
-      setChannel,
-      configureNavigation,
-      updateGroup,
-      setIsRenameDialogVisible,
-    ],
-  )
-
-  const onLeave = useCallback(() => {
-    if (
-      channel?.admins.length === 1 &&
-      channel?.admins?.includes(currentUser?.id)
-    ) {
-      Alert.alert(
-        localized('Set a new admin'),
-        localized(
-          'You are the only admin of this group so please choose a new admin first in order to leave this group',
-        ),
-        [{ text: 'Okay' }],
-        { cancelable: false },
-      )
-    } else {
-      Alert.alert(
-        //TODO
-        localized(`Sair de ${channel?.name ?? 'grupo'}`),
-        localized('Are you sure you want to leave this group?'),
-        [
-          {
-            text: 'Yes',
-            onPress: onLeaveGroupConfirmed,
-            style: 'destructive',
-          },
-          { text: 'No' },
-        ],
-        { cancelable: false },
-      )
-    }
-  }, [onLeaveGroupConfirmed, channel])
-
-  const onDeleteGroup = useCallback(() => {
-    if (channel?.admins?.includes(currentUser?.id)) {
-      Alert.alert(
-        localized('Delete Group'),
-        localized('Are you sure you want to delete this group?'),
-        [
-          {
-            text: 'Delete Group',
-            onPress: () => onDeleteGroupConfirmed(),
-            style: 'destructive',
-          },
-          { text: 'No' },
-        ],
-        { cancelable: false },
-      )
-    }
-  }, [onLeaveGroupConfirmed, channel])
-
-  const onLeaveGroupConfirmed = useCallback(async () => {
-    await leaveGroup(
-      channel?.id,
-      currentUser?.id,
-      //TODO
-      `${currentUser?.name ?? 'Alguém'} saiu do grupo.`,
-    )
-    navigation.goBack(null)
-  }, [leaveGroup, navigation, channel, currentUser?.id])
-
-  const onDeleteGroupConfirmed = useCallback(async () => {
-    await deleteGroup(channel?.id)
-    navigation.goBack(null)
-  }, [deleteGroup, channel?.id, navigation])
-
-  const showRenameDialog = useCallback(
-    show => {
-      setIsRenameDialogVisible(show)
-    },
-    [setIsRenameDialogVisible],
-  )
-
   const markThreadItemAsReadIfNeeded = channel => {
     const {
       id: channelID,
@@ -693,15 +593,7 @@ const IMChatScreen = props => {
       selectedMediaIndex={selectedMediaIndex}
       onChatMediaPress={onChatMediaPress}
       onMediaClose={onMediaClose}
-      isRenameDialogVisible={isRenameDialogVisible}
-      groupSettingsActionSheetRef={groupSettingsActionSheetRef}
-      adminGroupSettingsActionSheetRef={adminGroupSettingsActionSheetRef}
       privateSettingsActionSheetRef={privateSettingsActionSheetRef}
-      showRenameDialog={showRenameDialog}
-      onViewMembers={onViewMembers}
-      onChangeName={onChangeName}
-      onLeave={onLeave}
-      onDeleteGroup={onDeleteGroup}
       onUserBlockPress={onUserBlockPress}
       onUserReportPress={onUserReportPress}
       onReplyActionPress={onReplyActionPress}

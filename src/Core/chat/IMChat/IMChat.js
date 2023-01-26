@@ -50,16 +50,8 @@ function IMChat(props) {
     selectedMediaIndex,
     onChatMediaPress,
     onMediaClose,
-    onChangeName,
     onAddDocPress,
-    isRenameDialogVisible,
-    groupSettingsActionSheetRef,
-    adminGroupSettingsActionSheetRef,
     privateSettingsActionSheetRef,
-    showRenameDialog,
-    onViewMembers,
-    onLeave,
-    onDeleteGroup,
     onUserBlockPress,
     onUserReportPress,
     onSenderProfilePicturePress,
@@ -79,7 +71,6 @@ function IMChat(props) {
   const styles = dynamicStyles(theme, appearance)
   const { updateTypingUsers } = useChatChannels()
 
-  const [channel] = useState({})
   const [didCalHeight, setDidCalHeight] = useState(false)
   const [temporaryInReplyToItem, setTemporaryInReplyToItem] = useState(null)
   const [threadItemActionSheet, setThreadItemActionSheet] = useState({})
@@ -203,33 +194,6 @@ function IMChat(props) {
       }
     },
     [onLaunchCamera, onOpenPhotos],
-  )
-
-  const onGroupSettingsActionDone = useCallback(
-    index => {
-      if (index === 0) {
-        onViewMembers()
-      } else if (index === 1) {
-        showRenameDialog(true)
-      } else if (index === 2) {
-        onLeave()
-      }
-    },
-    [onLeave, onViewMembers, showRenameDialog],
-  )
-  const onAdminGroupSettingsActionDone = useCallback(
-    index => {
-      if (index === 0) {
-        onViewMembers()
-      } else if (index === 1) {
-        showRenameDialog(true)
-      } else if (index === 2) {
-        onLeave()
-      } else if (index === 3) {
-        onDeleteGroup()
-      }
-    },
-    [onDeleteGroup, onLeave, onViewMembers, showRenameDialog],
   )
 
   const onPrivateSettingsActionDone = useCallback(
@@ -459,17 +423,6 @@ function IMChat(props) {
         cancelButtonIndex={1}
         destructiveButtonIndex={0}
       />
-      <DialogInput
-        isDialogVisible={isRenameDialogVisible}
-        title={localized('Change Name')}
-        hintInput={channel.name}
-        textInputProps={{ selectTextOnFocus: true }}
-        submitText={localized('OK')}
-        submitInput={onChangeName}
-        closeDialog={() => {
-          showRenameDialog(false)
-        }}
-      />
       <ActionSheet
         ref={photoUploadDialogRef}
         title={localized('Photo Upload')}
@@ -480,33 +433,6 @@ function IMChat(props) {
         ]}
         cancelButtonIndex={2}
         onPress={onPhotoUploadDialogDone}
-      />
-      <ActionSheet
-        ref={groupSettingsActionSheetRef}
-        title={localized('Group Settings')}
-        options={[
-          localized('View Members'),
-          localized('Rename Group'),
-          localized('Leave Group'),
-          localized('Cancel'),
-        ]}
-        cancelButtonIndex={3}
-        destructiveButtonIndex={2}
-        onPress={onGroupSettingsActionDone}
-      />
-      <ActionSheet
-        ref={adminGroupSettingsActionSheetRef}
-        title={localized('Group Settings')}
-        options={[
-          localized('View Members'),
-          localized('Rename Group'),
-          localized('Leave Group'),
-          localized('Delete Group'),
-          localized('Cancel'),
-        ]}
-        cancelButtonIndex={4}
-        destructiveButtonIndex={[2, 3]}
-        onPress={onAdminGroupSettingsActionDone}
       />
       <ActionSheet
         ref={privateSettingsActionSheetRef}
@@ -532,7 +458,6 @@ function IMChat(props) {
 
 IMChat.propTypes = {
   onSendInput: PropTypes.func,
-  onChangeName: PropTypes.func,
   onChangeTextInput: PropTypes.func,
   onLaunchCamera: PropTypes.func,
   onOpenPhotos: PropTypes.func,
@@ -540,7 +465,6 @@ IMChat.propTypes = {
   user: PropTypes.object,
   uploadProgress: PropTypes.number,
   isMediaViewerOpen: PropTypes.bool,
-  isRenameDialogVisible: PropTypes.bool,
   selectedMediaIndex: PropTypes.number,
   onChatMediaPress: PropTypes.func,
   onMediaClose: PropTypes.func,
