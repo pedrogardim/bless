@@ -1,6 +1,16 @@
 {
   "translation": {
-    "welcome": { "message": "Bem-vindo" },
+    "WelcomeScreen": {
+      "header1": "Bless",
+      "text1": "Conheça alguém com os mesmos valores que os seus, perto de você.",
+      "header2": "Se expresse!",
+      "text2": "Monte um perfil baseado em sua fé e gostos para que outros possam te conhecer!",
+      "header3": "Converse!",
+      "text3": "Bata um papo com as pessoas que você encontrar.",
+      "header4": "Encontro Cristão",
+      "text4": "Nunca foi tão fácil encontrar aquela pessoa que você sempre buscou!",
+      "skip": "Continuar"
+    },
     "text": "Texto"
   }
 }

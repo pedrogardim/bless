@@ -4,10 +4,11 @@ import { Text, View } from 'react-native';
 
 import styles from './styles';
 
-export default function ProfileScreen() {
+const SwipeScreen = () => {
   return (
     <View style={styles.container}>
-      <Text>ProfileScreen</Text>
+      <Text>SwipeScreen</Text>
     </View>
   );
-}
+};
+export default SwipeScreen;

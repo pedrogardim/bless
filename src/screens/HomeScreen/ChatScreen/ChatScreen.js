@@ -6,12 +6,12 @@ import { useTheme } from 'react-native-paper';
 
 import styles from './styles';
 
-import { counterActions } from '../../store/counter-slice';
+import { counterActions } from '../../../store/counter-slice';
 import { useSelector, useDispatch } from 'react-redux';
 
 import { useTranslation } from 'react-i18next';
 
-export default function ChatScreen() {
+const ChatScreen = () => {
   const dispatch = useDispatch();
   const value = useSelector((state) => state.counter.value);
   const { add, subtract } = counterActions;
@@ -43,4 +43,6 @@ export default function ChatScreen() {
       />
     </View>
   );
-}
+};
+
+export default ChatScreen;

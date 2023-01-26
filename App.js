@@ -11,9 +11,7 @@ export default function App() {
     <ThemeProvider>
       <SafeAreaProvider>
         <StoreProvider>
-          <NavigationContainer>
-            <AppContent />
-          </NavigationContainer>
+          <AppContent />
         </StoreProvider>
       </SafeAreaProvider>
     </ThemeProvider>
