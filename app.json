@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "bless",
-    "slug": "bless",
+    "slug": "bless-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -12,7 +12,8 @@
       "backgroundColor": "#ffffff"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/ad137a72-abda-4d1c-bd20-0e003ef18284"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -24,10 +25,20 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.andersonmiranda.blessapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ad137a72-abda-4d1c-bd20-0e003ef18284"
+      }
+    },
+    "owner": "andersonmiranda",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }
