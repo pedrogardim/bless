@@ -1,12 +1,19 @@
 import React from 'react';
 
 import { View } from 'react-native';
-import { Text, Button } from 'react-native-paper';
+import { Text, IconButton } from 'react-native-paper';
 import { useTheme } from 'react-native-paper';
 
 import styles from './styles';
 
+import { counterActions } from '../../store/counter-slice';
+import { useSelector, useDispatch } from 'react-redux';
+
 export default function ChatScreen() {
+  const dispatch = useDispatch();
+  const value = useSelector((state) => state.counter.value);
+  const { add, subtract } = counterActions;
+
   const theme = useTheme();
   return (
     <View
@@ -15,16 +22,22 @@ export default function ChatScreen() {
         backgroundColor: theme.colors.background,
       }}
     >
-      <Text variant="titleLarge">ChatScreen</Text>
-      <Button
-        icon="camera"
+      <Text variant="titleLarge">{value}</Text>
+      <IconButton
+        icon="plus"
         mode="contained"
         onPress={() => {
-          console.log('presseed');
+          dispatch(add());
         }}
-      >
-        Button
-      </Button>
+      />
+
+      <IconButton
+        icon="minus"
+        mode="contained"
+        onPress={() => {
+          dispatch(subtract());
+        }}
+      />
     </View>
   );
 }
