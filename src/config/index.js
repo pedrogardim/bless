@@ -10,7 +10,14 @@ export const ConfigContext = React.createContext({})
 export const ConfigProvider = ({ children }) => {
   const { theme } = useTheme()
   const { localized } = useTranslations()
+
+  const env = 'production'
+
   const config = {
+    apiUrl:
+      env === 'production'
+        ? ' http://blessback-env.rnsmfv3mt4.us-east-1.elasticbeanstalk.com/api'
+        : 'http://192.168.1.111:3000/api',
     isSMSAuthEnabled: false,
     isGoogleAuthEnabled: true,
     isAppleAuthEnabled: true,
