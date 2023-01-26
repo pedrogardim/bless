@@ -7,46 +7,50 @@ import HomeScreen from './screens/HomeScreen/HomeScreen';
 import ProfileScreen from './screens/ProfileScreen/ProfileScreen';
 import ChatScreen from './screens/ChatScreen/ChatScreen';
 
-const Tab = createMaterialTopTabNavigator();
+import { useTheme } from 'react-native-paper';
 
-const tabOpt = {
-  all: {
-    tabBarActiveTintColor: 'tomato',
-    tabBarInactiveTintColor: 'gray',
-    tabBarShowLabel: false,
-    tabBarIndicatorStyle: { backgroundColor: 'tomato' },
-  },
-  profile: {
-    tabBarIcon: ({ color }) => (
-      <Icon
-        name="account"
-        color={color}
-        size={26}
-      />
-    ),
-  },
-  home: {
-    tabBarIcon: ({ color }) => (
-      <Icon
-        name="cards"
-        color={color}
-        size={26}
-      />
-    ),
-  },
-  chat: {
-    tabBarIcon: ({ color }) => (
-      <Icon
-        name="chat"
-        color={color}
-        size={26}
-      />
-    ),
-  },
-};
+const Tab = createMaterialTopTabNavigator();
 
 const AppContent = () => {
   const insets = useSafeAreaInsets();
+  const theme = useTheme();
+
+  const tabOpt = {
+    all: {
+      tabBarActiveTintColor: theme.colors.primary,
+      tabBarInactiveTintColor: 'gray',
+      tabBarShowLabel: false,
+      tabBarIndicatorStyle: { backgroundColor: theme.colors.primary },
+    },
+    profile: {
+      tabBarIcon: ({ color }) => (
+        <Icon
+          name="account"
+          color={color}
+          size={26}
+        />
+      ),
+    },
+    home: {
+      tabBarIcon: ({ color }) => (
+        <Icon
+          name="cards"
+          color={color}
+          size={26}
+        />
+      ),
+    },
+    chat: {
+      tabBarIcon: ({ color }) => (
+        <Icon
+          name="chat"
+          color={color}
+          size={26}
+        />
+      ),
+    },
+  };
+
   return (
     <Tab.Navigator
       initialRouteName="Home"
