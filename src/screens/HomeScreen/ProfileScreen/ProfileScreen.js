@@ -76,6 +76,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               mode="contained"
               iconColor="white"
               size={32}
+              containerColor={colors.primary}
               onPress={settings}
             />
             <Text
@@ -90,6 +91,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               icon="account"
               mode="contained"
               iconColor="white"
+              containerColor={colors.primary}
               size={32}
               onPress={details}
             />
@@ -143,6 +145,7 @@ const ProfileScreen = ({ mainNavigation }) => {
         <Button
           style={styles.upgradeButton}
           onPress={onUpgradeAccount}
+          containerColor={colors.primary}
           mode="contained"
         >
           {t('subscription.upgradeToBlessGold')}
