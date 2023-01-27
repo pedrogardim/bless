@@ -10,7 +10,6 @@ import styles from './styles';
 
 const SettingScreen = ({ navigation }) => {
   const { t } = useTranslation();
-  const { colors } = useTheme();
 
   return (
     <ScrollView style={{ ...styles.container }}>
