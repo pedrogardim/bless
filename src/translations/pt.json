@@ -19,9 +19,33 @@
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email"
     },
+    "auth": {
+      "login": "Iniciar Sessão",
+      "logout": "Desconectar"
+    },
+    "profile": {
+      "myProfile": "Meu perfil"
+    },
+    "settings": {
+      "settings": "Configurações",
+      "showMe": "Mostreme no Bless",
+      "discovery": "Descubra",
+      "genderPreference": "Preferências de Sexo",
+      "genderOpt": { "male": "Homem", "female": "Mulher", "all": "Ambos" },
+      "distanceRadius": "Distância",
+      "distance": { "unlimited": "Ilimitada" },
+      "pushNotifications": "Notificações",
+      "notifications": {
+        "newMatches": "Novos Bless",
+        "messages": "Menssagens"
+      },
+      "save": "Salvar",
+      "deleteAccount": "Deletar conta"
+    },
     "ui": {
       "settings": "Configurações",
-      "profile": "Perfil"
+      "profile": "Perfil",
+      "cancel": "Cancelar"
     },
     "subscription": {
       "upgradeToBlessGold": "Melhore a Bless Gold",
