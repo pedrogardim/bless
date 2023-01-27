@@ -3,37 +3,55 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SwipeScreen from './SwipeScreen/SwipeScreen';
 import ProfileScreen from './ProfileScreen/ProfileScreen';
-import ChatScreen from './ChatScreen/ChatScreen';
+import MatchesScreen from './MatchesScreen/MatchesScreen';
 
 import { getTabsConfig } from './config';
 
 const Tab = createMaterialTopTabNavigator();
 
-const HomeScreen = () => {
+const HomeScreen = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const tabOpt = getTabsConfig();
 
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="Swipe"
       screenOptions={tabOpt.all}
       style={{ marginTop: insets.top }}
     >
       <Tab.Screen
         name="Profile"
-        component={ProfileScreen}
         options={tabOpt.profile}
-      />
+      >
+        {(props) => (
+          <ProfileScreen
+            {...props}
+            mainNavigation={navigation}
+          />
+        )}
+      </Tab.Screen>
       <Tab.Screen
         name="Swipe"
-        component={SwipeScreen}
         options={tabOpt.home}
-      />
+      >
+        {(props) => (
+          <SwipeScreen
+            {...props}
+            mainNavigation={navigation}
+          />
+        )}
+      </Tab.Screen>
       <Tab.Screen
-        name="Chat"
-        component={ChatScreen}
+        name="Matches"
         options={tabOpt.chat}
-      />
+      >
+        {(props) => (
+          <MatchesScreen
+            {...props}
+            mainNavigation={navigation}
+          />
+        )}
+      </Tab.Screen>
     </Tab.Navigator>
   );
 };

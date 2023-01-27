@@ -14,7 +14,7 @@ const WelcomeScreen = ({ navigation }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
-  const handleSkip = () => navigation.navigate('Home');
+  const handleSkip = () => navigation.navigate('Auth');
 
   const slides = [
     {
@@ -71,7 +71,6 @@ const WelcomeScreen = ({ navigation }) => {
         activeDot={<View style={styles.swiperActiveDot} />}
         style={styles.swiper}
         containerStyle={styles.swiperContainer}
-        // paginationStyle={{ position: 'absolute', top: 0 }}
       >
         {slides.map((slide, index) => (
           <View

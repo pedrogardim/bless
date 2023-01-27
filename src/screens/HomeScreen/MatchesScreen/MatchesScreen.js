@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { View } from 'react-native';
-import { Text, IconButton } from 'react-native-paper';
+import { Text, IconButton, Button } from 'react-native-paper';
 import { useTheme } from 'react-native-paper';
 
 import styles from './styles';
@@ -11,12 +11,14 @@ import { useSelector, useDispatch } from 'react-redux';
 
 import { useTranslation } from 'react-i18next';
 
-const ChatScreen = () => {
+const MatchesScreen = ({ mainNavigation }) => {
   const dispatch = useDispatch();
   const value = useSelector((state) => state.counter.value);
   const { add, subtract } = counterActions;
   const { t } = useTranslation();
   const theme = useTheme();
+  const openChat = () => mainNavigation.navigate('Chat');
+
   return (
     <View
       style={{
@@ -41,8 +43,14 @@ const ChatScreen = () => {
           dispatch(subtract());
         }}
       />
+      <Button
+        onPress={openChat}
+        mode="contained"
+      >
+        Open Chat
+      </Button>
     </View>
   );
 };
 
-export default ChatScreen;
+export default MatchesScreen;

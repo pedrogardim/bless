@@ -1,5 +1,8 @@
 {
   "translation": {
+    "navigation": {
+      "back": "Atrás"
+    },
     "WelcomeScreen": {
       "header1": "Bless",
       "text1": "Conheça alguém com os mesmos valores que os seus, perto de você.",
@@ -10,6 +13,11 @@
       "header4": "Encontro Cristão",
       "text4": "Nunca foi tão fácil encontrar aquela pessoa que você sempre buscou!",
       "skip": "Continuar"
+    },
+    "AuthScreen": {
+      "googleButton": "Continuar com Google",
+      "facebookButton": "Continuar com Facebook",
+      "smsButton": "Continuar com SMS"
     },
     "text": "Texto"
   }
