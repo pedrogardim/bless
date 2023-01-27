@@ -23,7 +23,7 @@ const AppContent = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Welcome"
+        initialRouteName="Home"
         screenOptions={screenOptions}
       >
         {routes.map((route) => (

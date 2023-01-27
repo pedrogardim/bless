@@ -10,6 +10,7 @@ const theme = {
     ...DefaultTheme.colors,
     primary: '#eb5a6d',
     background: '#fff',
+    surfaceVariant: '#eb5a6d',
   },
 };
 
