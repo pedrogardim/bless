@@ -1,10 +1,17 @@
 export default {
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fafafa',
     width: '100%',
-    padding: 32,
+  },
+  saveButton: {
+    borderRadius: 48,
+    height: 48,
+    marginTop: 32,
+  },
+  button: {
+    marginTop: 16,
+    minWidth: '80%',
+    alignSelf: 'center',
   },
 };
