@@ -4,13 +4,14 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
-import routes from './mainRoutes';
+import getRoutes from './main-nav-routes';
 
 const Stack = createNativeStackNavigator();
 
 const AppContent = () => {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const routes = getRoutes();
 
   const screenOptions = {
     headerTintColor: colors.primary,
