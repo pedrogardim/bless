@@ -1,46 +1,25 @@
-import React from 'react';
-
+import { useEffect } from 'react';
 import { View } from 'react-native';
-import { Text, IconButton } from 'react-native-paper';
+import { Text } from 'react-native-paper';
+
+import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
 import styles from './styles';
 
-import { counterActions } from '../../store/counter-slice';
-import { useSelector, useDispatch } from 'react-redux';
-
-import { useTranslation } from 'react-i18next';
-
-export default function ChatScreen() {
-  const dispatch = useDispatch();
-  const value = useSelector((state) => state.counter.value);
-  const { add, subtract } = counterActions;
+const ChatScreen = ({ navigation }) => {
   const { t } = useTranslation();
-  const theme = useTheme();
-  return (
-    <View
-      style={{
-        ...styles.container,
-        backgroundColor: theme.colors.background,
-      }}
-    >
-      <Text variant="titleLarge">{value}</Text>
-      <Text variant="titleLarge">{t('welcome.message')}</Text>
-      <IconButton
-        icon="plus"
-        mode="contained"
-        onPress={() => {
-          dispatch(add());
-        }}
-      />
+  const { colors } = useTheme();
 
-      <IconButton
-        icon="minus"
-        mode="contained"
-        onPress={() => {
-          dispatch(subtract());
-        }}
-      />
+  useEffect(() => {
+    navigation.setOptions({ title: 'Some user name!' });
+  }, [navigation]);
+
+  return (
+    <View style={{ ...styles.container }}>
+      <Text>ChatScreen</Text>
     </View>
   );
-}
+};
+
+export default ChatScreen;
