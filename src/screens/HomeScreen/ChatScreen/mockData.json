@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba1",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb228ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb238ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53a4bb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53a5bb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-63ad53abb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad537abb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53ab8b28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb298ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb1028ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53abb2811ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad53a12bb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  },
+  {
+    "_id": "bd7acbea-c1b1-46c2-aed5-3ad5133abb28ba",
+    "userData": { "first_name": "Name", "last_name": "Lastname" },
+    "lastMessage": { "text": "Last message..." }
+  }
+]
