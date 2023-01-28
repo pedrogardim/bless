@@ -1,15 +1,15 @@
 import React from 'react';
-
 import { View } from 'react-native';
 import { Text, IconButton, Button } from 'react-native-paper';
 import { useTheme } from 'react-native-paper';
 
-import styles from './styles';
-
-import { counterActions } from '../../../store/counter-slice';
 import { useSelector, useDispatch } from 'react-redux';
+import { counterActions } from '../../../store/counterSlice';
 
 import { useTranslation } from 'react-i18next';
+
+import styles from './styles';
+
 
 const MatchesScreen = ({ mainNavigation }) => {
   const dispatch = useDispatch();
