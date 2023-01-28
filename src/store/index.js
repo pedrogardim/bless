@@ -8,7 +8,8 @@ import thunk from 'redux-thunk';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
-import counterReducer from './counter-slice';
+import counterReducer from './counterSlice';
+import userReducer from './userSlice';
 
 const persistConfig = {
   key: 'counter',
@@ -17,6 +18,7 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   counter: persistReducer(persistConfig, counterReducer),
+  user: persistReducer(persistConfig, userReducer),
 });
 
 const store = configureStore({
