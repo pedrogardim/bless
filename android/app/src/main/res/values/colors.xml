@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-<color name="splashscreen_bg">#7349df</color>
-<color name="app_bg">#424242</color>
-<color name="gradientstart">#FDA57B</color>
-<color name="gradientend">#ED2D82</color>
-</resources>
