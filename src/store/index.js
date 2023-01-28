@@ -1,39 +1,56 @@
-import { configureStore } from '@reduxjs/toolkit';
-import { combineReducers } from 'redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers } from "redux";
+import { setupListeners } from "@reduxjs/toolkit/query";
 
-import { persistReducer, persistStore } from 'redux-persist';
-import thunk from 'redux-thunk';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
+import {
+  persistReducer,
+  persistStore,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
+import thunk from "redux-thunk";
 
-import counterReducer from './counterSlice';
-import userReducer from './userSlice';
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+
+import counterReducer from "./counterSlice";
+import userReducer from "./userSlice";
+import { matchApi } from "./matchApi";
 
 const persistConfig = {
-  key: 'counter',
+  key: "root",
   storage: AsyncStorage,
 };
 
 const rootReducer = combineReducers({
   counter: persistReducer(persistConfig, counterReducer),
   user: persistReducer(persistConfig, userReducer),
+  [matchApi.reducerPath]: matchApi.reducer,
 });
 
 const store = configureStore({
   reducer: rootReducer,
-  middleware: [thunk],
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }).concat(matchApi.middleware),
 });
+
+setupListeners(store.dispatch);
 
 const persistor = persistStore(store);
 
 export const StoreProvider = ({ children }) => (
   <Provider store={store}>
-    <PersistGate
-      loading={null}
-      persistor={persistor}
-    >
+    <PersistGate loading={null} persistor={persistor}>
       {children}
     </PersistGate>
   </Provider>

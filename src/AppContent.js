@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
-import routes from './main-nav-routes';
+import routes from './mainRoutes';
 
 const Stack = createNativeStackNavigator();
 
@@ -22,11 +22,8 @@ const AppContent = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="Welcome"
-        screenOptions={screenOptions}
-      >
-        {routes.map((route) => (
+      <Stack.Navigator initialRouteName="Welcome" screenOptions={screenOptions}>
+        {routes.map(route => (
           <Stack.Screen
             key={route.name}
             name={route.name}

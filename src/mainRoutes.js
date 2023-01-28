@@ -3,7 +3,7 @@ import WelcomeScreen from './screens/WelcomeScreen/WelcomeScreen';
 import AuthScreen from './screens/AuthScreen/AuthScreen';
 import ProfileDetailsScreen from './screens/ProfileDetailsScreen/ProfileDetailsScreen';
 import SettingsScreen from './screens/SettingsScreen/SettingsScreen';
-import ChatScreen from './screens/ChatScreen/ChatScreen';
+import ChatListScreen from './screens/HomeScreen/ChatScreen/ChatListScreen';
 import OnboardingScreen from './screens/OnboardingScreen/OnboardingScreen';
 
 export default [
@@ -29,5 +29,5 @@ export default [
   },
   { name: 'ProfileDetails', component: ProfileDetailsScreen },
   { name: 'Settings', component: SettingsScreen },
-  { name: 'Chat', component: ChatScreen },
+  { name: 'Chat', component: ChatListScreen },
 ];
