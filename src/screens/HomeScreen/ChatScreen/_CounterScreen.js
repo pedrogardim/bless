@@ -1,15 +1,14 @@
-import React from 'react';
-import { View } from 'react-native';
-import { Text, IconButton, Button } from 'react-native-paper';
-import { useTheme } from 'react-native-paper';
+import React from "react";
+import { View } from "react-native";
+import { Text, IconButton, Button } from "react-native-paper";
+import { useTheme } from "react-native-paper";
 
-import { useSelector, useDispatch } from 'react-redux';
-import { counterActions } from '../../../store/counterSlice';
+import { useSelector, useDispatch } from "react-redux";
+import { counterActions } from "../../../store/counterSlice";
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
-import styles from './styles';
-
+import styles from "./styles";
 
 const MatchesScreen = ({ mainNavigation }) => {
   const dispatch = useDispatch();
@@ -17,7 +16,7 @@ const MatchesScreen = ({ mainNavigation }) => {
   const { add, subtract } = counterActions;
   const { t } = useTranslation();
   const theme = useTheme();
-  const openChat = () => mainNavigation.navigate('Chat');
+  const openChat = () => mainNavigation.navigate("Chat");
 
   return (
     <View
@@ -27,7 +26,7 @@ const MatchesScreen = ({ mainNavigation }) => {
       }}
     >
       <Text variant="titleLarge">{value}</Text>
-      <Text variant="titleLarge">{t('welcome.message')}</Text>
+      <Text variant="titleLarge">{t("welcome.message")}</Text>
       <IconButton
         icon="plus"
         mode="contained"
@@ -43,10 +42,7 @@ const MatchesScreen = ({ mainNavigation }) => {
           dispatch(subtract());
         }}
       />
-      <Button
-        onPress={openChat}
-        mode="contained"
-      >
+      <Button onPress={openChat} mode="contained">
         Open Chat
       </Button>
     </View>
