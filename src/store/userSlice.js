@@ -1,10 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
-import { config } from "../config";
+import { createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
+import { config } from '../config';
 
 export const userSlice = createSlice({
-  name: "user",
-  initialState: {},
+  name: 'user',
+  initialState: { user: {} },
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
@@ -12,7 +12,7 @@ export const userSlice = createSlice({
   },
 });
 
-export const loadUser = (_id) => async (dispatch) => {
+export const loadUser = _id => async dispatch => {
   try {
     const response = await axios.get(`${config.apiUrl}/users/${_id}`);
     dispatch(setUser(response.data));
@@ -23,7 +23,7 @@ export const loadUser = (_id) => async (dispatch) => {
 
 export const saveUser =
   (_id, userData, upsert = false) =>
-  async (dispatch) => {
+  async dispatch => {
     try {
       const response = await axios.post(`${config.apiUrl}/users`, {
         _id,

@@ -4,28 +4,19 @@ import { Button } from 'react-native-paper';
 import styles from './styles';
 
 const ProfileScreen = ({ mainNavigation }) => {
-  const logout = () => mainNavigation.navigate('Auth');
+  const logout = () => mainNavigation.navigate('Login');
   const details = () => mainNavigation.navigate('ProfileDetails');
   const settings = () => mainNavigation.navigate('Settings');
 
   return (
     <View style={styles.container}>
-      <Button
-        onPress={logout}
-        mode="contained"
-      >
+      <Button onPress={logout} mode="contained">
         Logout
       </Button>
-      <Button
-        onPress={details}
-        mode="contained"
-      >
+      <Button onPress={details} mode="contained">
         Details
       </Button>
-      <Button
-        onPress={settings}
-        mode="contained"
-      >
+      <Button onPress={settings} mode="contained">
         Settings
       </Button>
       <Text>ProfileScreen</Text>
