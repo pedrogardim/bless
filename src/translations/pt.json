@@ -14,10 +14,10 @@
       "text4": "Nunca foi tão fácil encontrar aquela pessoa que você sempre buscou!",
       "skip": "Continuar"
     },
-    "AuthScreen": {
+    "LoginScreen": {
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
-      "smsButton": "Continuar com SMS"
+      "emailButton": "Continuar com Email"
     },
     "text": "Texto"
   }

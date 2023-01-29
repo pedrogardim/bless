@@ -2,5 +2,10 @@
   "translation": {
     "welcome": { "message": "Hi" },
     "Welcome to React": "Welcome to React and react-i18next"
-  }
+  },
+  "LoginScreen": {
+    "googleButton": "Login with Google",
+    "facebookButton": "Login with Facebook",
+    "emailButton": "Login with Email"
+  },
 }
