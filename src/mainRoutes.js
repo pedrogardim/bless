@@ -1,6 +1,6 @@
 import HomeScreen from './screens/HomeScreen/HomeScreen';
 import WelcomeScreen from './screens/WelcomeScreen/WelcomeScreen';
-import AuthScreen from './screens/AuthScreen/AuthScreen';
+import LoginScreen from './screens/LoginScreen/LoginScreen';
 import ProfileDetailsScreen from './screens/ProfileDetailsScreen/ProfileDetailsScreen';
 import SettingsScreen from './screens/SettingsScreen/SettingsScreen';
 import ChatListScreen from './screens/HomeScreen/ChatScreen/ChatListScreen';
@@ -13,8 +13,8 @@ export default [
     options: { headerShown: false, gestureEnabled: false },
   },
   {
-    name: 'Auth',
-    component: AuthScreen,
+    name: 'Login',
+    component: LoginScreen,
     options: { headerShown: false, gestureEnabled: false },
   },
   {
