@@ -1,11 +1,10 @@
-import { View, ScrollView } from 'react-native';
-import { Button } from '../../components/ui';
+import { ScrollView } from 'react-native';
+import { Button } from 'react-native-paper';
 
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
-import { Input, Button as FormButton } from '../../components/form';
-import ProfileButton from '../../components/profile/ProfileButton/ProfileButton';
+import { Input, TagSelector, ProfileCard } from '@ui/components';
 
 import styles from './styles';
 
@@ -17,7 +16,7 @@ const EditProfileScreen = ({ navigation }) => {
 
   return (
     <ScrollView style={styles.container}>
-      <ProfileButton />
+      <ProfileCard />
       <Input
         id="faithdescription"
         maxLength={60}
@@ -36,26 +35,18 @@ const EditProfileScreen = ({ navigation }) => {
         label={t('profile.fields.job')}
         placeholder={t('profile.placeholder.job')}
       />
-      <FormButton
-        text={
-          DUMMY_INTERESTS ? DUMMY_INTERESTS.map((e) => t(e)).join(', ') : ''
-        }
+      <TagSelector
+        text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
         onPress={() => navigation.navigate('Interests')}
         label={t('profile.fields.myInterests')}
       />
-      <FormButton
-        text={
-          DUMMY_INTERESTS ? DUMMY_INTERESTS.map((e) => t(e)).join(', ') : ''
-        }
+      <TagSelector
+        text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
         onPress={() => navigation.navigate('MoreAboutMe')}
         label={t('profile.fields.moreAboutMe')}
       />
-      <Button
-        containerStyle={styles.buttonContainer}
-        style={styles.buttonText}
-        onPress={() => {}}
-      >
-        {t('Done')}
+      <Button mode="contained" style={styles.button} onPress={() => {}}>
+        {t('settings.save')}
       </Button>
     </ScrollView>
   );

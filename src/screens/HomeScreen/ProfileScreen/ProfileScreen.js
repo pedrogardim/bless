@@ -1,5 +1,5 @@
 import { View, Image, TouchableHighlight } from 'react-native';
-import { Button, IconButton, Text, Avatar } from 'react-native-paper';
+import { Button, IconButton, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
@@ -43,10 +43,7 @@ const ProfileScreen = ({ mainNavigation }) => {
     <View style={styles.MainContainer}>
       <View style={{ ...styles.container, ...styles.profilePicContainer }}>
         <View style={styles.imageBlock}>
-          <TouchableHighlight
-            style={styles.imageContainer}
-            onPress={details}
-          >
+          <TouchableHighlight style={styles.imageContainer} onPress={details}>
             <Image
               style={styles.image}
               source={{ uri: photos[0] }}
@@ -80,10 +77,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               containerColor={colors.primary}
               onPress={settings}
             />
-            <Text
-              style={styles.textLabel}
-              variant="labelSmall"
-            >
+            <Text style={styles.textLabel} variant="labelSmall">
               {t('ui.settings')}
             </Text>
           </View>
@@ -96,10 +90,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               size={32}
               onPress={details}
             />
-            <Text
-              style={styles.textLabel}
-              variant="labelSmall"
-            >
+            <Text style={styles.textLabel} variant="labelSmall">
               {t('ui.profile')}
             </Text>
           </View>
@@ -115,13 +106,9 @@ const ProfileScreen = ({ mainNavigation }) => {
             <View
               style={{ ...styles.activeDot, backgroundColor: colors.primary }}
             />
-          }
-        >
+          }>
           {subscriptionSlides.map((slide, slideIndex) => (
-            <View
-              style={styles.slide}
-              key={slide.icon}
-            >
+            <View style={styles.slide} key={slide.icon}>
               <View style={styles.slideTitleContainer}>
                 <Icon
                   style={styles.slideIcon}
@@ -134,10 +121,7 @@ const ProfileScreen = ({ mainNavigation }) => {
                 </Text>
               </View>
 
-              <Text
-                variant="bodyMedium"
-                style={styles.slideText}
-              >
+              <Text variant="bodyMedium" style={styles.slideText}>
                 {t('subscription.slides.text' + (slideIndex + 1))}
               </Text>
             </View>
@@ -147,8 +131,7 @@ const ProfileScreen = ({ mainNavigation }) => {
           style={styles.upgradeButton}
           onPress={onUpgradeAccount}
           containerColor={colors.primary}
-          mode="contained"
-        >
+          mode="contained">
           {t('subscription.upgradeToBlessGold')}
         </Button>
       </View>

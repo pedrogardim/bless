@@ -4,7 +4,7 @@ import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
-import { Switch, Section, Select } from '../../components/form';
+import { Switch, FormSection as Section, Select } from '@ui/components';
 
 import styles from './styles';
 
@@ -45,14 +45,10 @@ const SettingScreen = ({ navigation }) => {
       <Button
         style={[styles.button, styles.saveButton]}
         mode="contained"
-        contentStyle={{ height: '100%' }}
-      >
+        contentStyle={{ height: '100%' }}>
         {t('settings.save')}
       </Button>
-      <Button
-        style={styles.button}
-        textColor="gray"
-      >
+      <Button style={styles.button} textColor="gray">
         {t('auth.logout')}
       </Button>
       <Button style={styles.button}>{t('settings.deleteAccount')}</Button>
