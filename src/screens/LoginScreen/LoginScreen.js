@@ -1,26 +1,61 @@
-import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Image, Platform } from 'react-native';
+
 import { Button, Text } from 'react-native-paper';
 
+import * as Google from 'expo-auth-session/providers/google';
+
 import { useSelector, useDispatch } from 'react-redux';
-import { loadUser, setUser } from '../../store/userSlice';
-import { setAppStatusVar } from '../../store/appStatusSlice';
+import { loginSignup } from '../../store/appUserSlice';
 
 import { useTranslation } from 'react-i18next';
+
+import config from '../../config';
 
 import styles from './styles';
 
 const LoginScreen = ({ navigation }) => {
-  const { user } = useSelector(state => state.user);
+  const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
+  const { androidClientId, iosClientId, expoClientId } = config.expo;
+
+  const [request, response, promptAsync] = Google.useAuthRequest({
+    androidClientId,
+    iosClientId,
+    expoClientId,
+  });
+
   useEffect(() => {
-    console.log('user', user);
+    if (response?.authentication) getUserData(response.authentication);
+  }, [response]);
+
+  const getUserData = async auth => {
+    let userInfoResponse = await fetch(
+      'https://www.googleapis.com/userinfo/v2/me',
+      { headers: { Authorization: `Bearer ${auth.accessToken}` } },
+    );
+
+    userInfoResponse.json().then(data => {
+      dispatch(
+        loginSignup({
+          key: 'email',
+          userData: { email: data.email, name: data.name },
+        }),
+      );
+    });
+  };
+
+  useEffect(() => {
     if (!appStatus.welcomeCompleted) navigation.navigate('Welcome');
-    else if (user) navigation.navigate('Home');
+    else if (appUser?._id) navigation.navigate('Home');
   }, []);
+
+  useEffect(() => {
+    if (appUser?._id) navigation.navigate('Home');
+  }, [appUser]);
 
   const handleSkip = () => navigation.navigate('Onboarding');
 
@@ -32,10 +67,11 @@ const LoginScreen = ({ navigation }) => {
         textColor="gray"
         style={{ ...styles.button }}
         contentStyle={styles.buttonContent}
-        onPress={handleSkip}>
+        onPress={() => promptAsync()}>
         {t('LoginScreen.googleButton')}
       </Button>
-      <Button
+
+      {/* <Button
         mode="contained"
         icon="facebook"
         style={{ ...styles.button, backgroundColor: '#3b5998' }}
@@ -48,70 +84,9 @@ const LoginScreen = ({ navigation }) => {
         icon="email"
         style={{ ...styles.button }}
         contentStyle={styles.buttonContent}
-        onPress={handleSkip}>
+        onPress={() => navigation.navigate('EmailLogin')}>
         {t('LoginScreen.emailButton')}
-      </Button>
-      <Text>userId: {user?._id}</Text>
-      <Text>First name: {user?.first_name}</Text>
-      <Button
-        style={{ ...styles.button }}
-        contentStyle={styles.buttonContent}
-        onPress={() => dispatch(loadUser('5cd2c4ac316e120af4d5f2c0'))}
-        mode="outlined">
-        Get User name
-      </Button>
-      <Button
-        style={{ ...styles.button }}
-        contentStyle={styles.buttonContent}
-        onPress={() =>
-          dispatch(
-            setUser({
-              _id: '5cd31a95fd816b834d5c0cxx',
-              first_name: 'Test name',
-            }),
-          )
-        }
-        mode="outlined">
-        Set User name
-      </Button>
-      <Button
-        style={{ ...styles.button }}
-        contentStyle={styles.buttonContent}
-        onPress={() => dispatch(setUser(null))}
-        mode="outlined">
-        Set empty User
-      </Button>
-      <Text>
-        welcomeCompleted: {appStatus?.welcomeCompleted ? 'true' : 'false'}
-      </Text>
-      <Button
-        style={{ ...styles.button }}
-        contentStyle={styles.buttonContent}
-        onPress={() =>
-          dispatch(
-            setAppStatusVar({
-              key: 'welcomeCompleted',
-              value: true,
-            }),
-          )
-        }
-        mode="outlined">
-        Set welcomeCompleted true
-      </Button>
-      <Button
-        style={{ ...styles.button }}
-        contentStyle={styles.buttonContent}
-        onPress={() =>
-          dispatch(
-            setAppStatusVar({
-              key: 'welcomeCompleted',
-              value: false,
-            }),
-          )
-        }
-        mode="outlined">
-        Set welcomeCompleted false
-      </Button>
+      </Button> */}
     </View>
   );
 };

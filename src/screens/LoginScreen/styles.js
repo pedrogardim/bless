@@ -16,4 +16,12 @@ export default {
   buttonContent: {
     height: '100%',
   },
+  profilePic: {
+    width: 50,
+    height: 50,
+  },
+  userInfo: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 };
