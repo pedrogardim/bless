@@ -11,6 +11,14 @@ import styles from './styles';
 const SettingScreen = ({ navigation }) => {
   const { t } = useTranslation();
 
+  const logout = () => {
+    navigation.navigate('Login');
+  };
+
+  const saveSettings = () => {
+    navigation.navigate('Home');
+  };
+
   return (
     <ScrollView style={{ ...styles.container }}>
       <Section title={t('settings.discovery')}>
@@ -45,13 +53,15 @@ const SettingScreen = ({ navigation }) => {
       <Button
         style={[styles.button, styles.saveButton]}
         mode="contained"
-        contentStyle={{ height: '100%' }}>
+        onPress={saveSettings}>
         {t('settings.save')}
       </Button>
-      <Button style={styles.button} textColor="gray">
+      <Button style={styles.button} textColor="gray" onPress={logout}>
         {t('auth.logout')}
       </Button>
-      <Button style={styles.button}>{t('settings.deleteAccount')}</Button>
+      <Button style={styles.button} onPress={logout}>
+        {t('settings.deleteAccount')}
+      </Button>
     </ScrollView>
   );
 };
