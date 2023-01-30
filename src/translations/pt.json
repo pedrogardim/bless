@@ -19,6 +19,59 @@
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email"
     },
+    "auth": {
+      "login": "Iniciar Sessão",
+      "logout": "Desconectar"
+    },
+    "profile": {
+      "myProfile": "Meu perfil",
+      "fields": {
+        "faithDescription": "Descrição de fé",
+        "bio": "Bio",
+        "job": "Trabajo",
+        "myInterests": "Meus interesses",
+        "moreAboutMe": "Mais sobre mim"
+      },
+      "placeholder": {
+        "faithDescription": "Evangélico, Deus é Aamor 🙌",
+        "bio": "Diga algo sobre você",
+        "job": "Empresa, cargo"
+      }
+    },
+    "settings": {
+      "settings": "Configurações",
+      "showMe": "Mostreme no Bless",
+      "discovery": "Descubra",
+      "genderPreference": "Preferências de Sexo",
+      "genderOpt": { "male": "Homem", "female": "Mulher", "all": "Ambos" },
+      "distanceRadius": "Distância",
+      "distance": { "unlimited": "Ilimitada" },
+      "pushNotifications": "Notificações",
+      "notifications": {
+        "newMatches": "Novos Bless",
+        "messages": "Menssagens"
+      },
+      "save": "Salvar",
+      "deleteAccount": "Deletar conta"
+    },
+    "ui": {
+      "settings": "Configurações",
+      "profile": "Perfil",
+      "cancel": "Cancelar"
+    },
+    "subscription": {
+      "upgradeToBlessGold": "Melhore a Bless Gold",
+      "slides": {
+        "header1": "Seja Gold",
+        "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnea VIP e mais.",
+        "header2": "Desfaça ações",
+        "text2": "Você poderá desfazer ações que se arrepender com o Bless Gold.",
+        "header3": "Insignea VIP",
+        "text3": "Destaque-se de outros usuários com a insígnia VIP.",
+        "header4": "Acesso Ilimitado",
+        "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
+      }
+    },
     "text": "Texto"
   }
 }
