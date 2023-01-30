@@ -6,7 +6,13 @@ import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
-import { Input, Select, FormSection, PhotoSelector } from '@ui/components';
+import {
+  Input,
+  Select,
+  FormSection,
+  PhotoSelector,
+  DatePicker,
+} from '@ui/components';
 
 import styles from './styles';
 
@@ -29,6 +35,7 @@ const BasicInfoScreen = ({ mainNavigation }) => {
         label={t('profile.fields.place')}
         placeholder={t('profile.placeholder.place')}
       />
+      <DatePicker label={t('profile.fields.birthday')} onChange={() => {}} />
       <FormSection title={t('profile.fields.gender')}>
         <Select
           label={t('profile.placeholder.gender')}
