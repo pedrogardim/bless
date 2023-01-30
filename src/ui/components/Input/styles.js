@@ -21,6 +21,7 @@ export default {
     borderBottomWidth: 1,
     borderColor: '#e0e0e0',
     backgroundColor: 'white',
+    minHeight: 50,
   },
   placeholderTextColor: {
     color: '#e0e0e0',

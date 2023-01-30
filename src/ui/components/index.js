@@ -5,6 +5,7 @@ import Select from './Select/Select';
 import Switch from './Switch/Switch';
 import TagSelector from './TagSelector/TagSelector';
 import PhotoSelector from './PhotoSelector/PhotoSelector';
+import DatePicker from './DatePicker/DatePicker';
 import Spinner from './Spinner';
 
 export {
@@ -15,5 +16,6 @@ export {
   Switch,
   TagSelector,
   PhotoSelector,
+  DatePicker,
   Spinner,
 };
