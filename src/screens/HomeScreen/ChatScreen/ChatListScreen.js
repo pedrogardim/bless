@@ -33,8 +33,6 @@ const ChatListScreen = ({ mainNavigation }) => {
     return <Text>No matches :(</Text>;
   }
 
-  console.log(mockData);
-
   return (
     <SafeAreaView>
       <FlatList

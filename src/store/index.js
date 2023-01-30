@@ -14,14 +14,13 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-import thunk from 'redux-thunk';
 
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import counterReducer from './counterSlice';
 import appStatusReducer from './appStatusSlice';
-import userReducer from './userSlice';
+import appUserReducer from './appUserSlice';
 import { matchApi } from './matchApi';
 
 const persistConfig = {
@@ -32,7 +31,7 @@ const persistConfig = {
 const rootReducer = combineReducers({
   counter: persistReducer(persistConfig, counterReducer),
   appStatus: persistReducer(persistConfig, appStatusReducer),
-  user: persistReducer(persistConfig, userReducer),
+  appUser: persistReducer(persistConfig, appUserReducer),
   [matchApi.reducerPath]: matchApi.reducer,
 });
 

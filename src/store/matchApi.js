@@ -1,10 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { REHYDRATE } from "redux-persist";
-import { config } from "../config";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { REHYDRATE } from 'redux-persist';
+import config from '../config';
 
 // Define a service using a base URL and expected endpoints
 export const matchApi = createApi({
-  reducerPath: "matchesApi",
+  reducerPath: 'matchesApi',
   baseQuery: fetchBaseQuery({ baseUrl: config.apiUrl }),
   refetchOnReconnect: true,
 
@@ -14,9 +14,9 @@ export const matchApi = createApi({
     }
   },
 
-  endpoints: (builder) => ({
+  endpoints: builder => ({
     getMatchesByUserId: builder.query({
-      query: (_id) => `matches/getByUserId/${_id}`,
+      query: _id => `matches/getByUserId/${_id}`,
     }),
   }),
 });
