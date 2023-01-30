@@ -22,12 +22,11 @@ const DUMMY_USER = {
   place: 'Valencia',
 };
 
-const ProfileButton = ({ navigation, user }) => {
+const ProfileCard = ({ navigation, user }) => {
   return (
     <TouchableHighlight
       style={styles.profileButtonContainer}
-      onPress={() => navigation.navigate('BasicProfile')}
-    >
+      onPress={() => navigation.navigate('BasicProfile')}>
       <View style={{ flex: 1 }}>
         <Image
           source={{ uri: DUMMY_USER.photos[0] }}
@@ -44,15 +43,11 @@ const ProfileButton = ({ navigation, user }) => {
               {DUMMY_USER.place}
             </Text>
           </View>
-          <Icon
-            color="white"
-            size={32}
-            name="chevron-right"
-          />
+          <Icon color="white" size={32} name="chevron-right" />
         </View>
       </View>
     </TouchableHighlight>
   );
 };
 
-export default ProfileButton;
+export default ProfileCard;
