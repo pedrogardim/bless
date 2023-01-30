@@ -1,11 +1,14 @@
 {
   "expo": {
-    "name": "bless",
+    "name": "bless-app",
     "slug": "bless-app",
     "version": "1.0.0",
+    "currentFullName": "@virtualcase-apps/bless-app",
+    "originalFullName": "@virtualcase-apps/bless-app",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "br.com.virtualcase.blessapp",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -13,32 +16,33 @@
     },
     "updates": {
       "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/ad137a72-abda-4d1c-bd20-0e003ef18284"
+      "url": "https://u.expo.dev/6e85c609-cbba-40ff-a35c-af96815566c6"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.virtualcase.blessapp"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.andersonmiranda.blessapp"
+      "package": "br.com.virtualcase.blessapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "ad137a72-abda-4d1c-bd20-0e003ef18284"
-      }
-    },
-    "owner": "andersonmiranda",
+    "owner": "virtualcase-apps",
     "runtimeVersion": {
       "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6e85c609-cbba-40ff-a35c-af96815566c6"
+      }
     }
   }
 }
