@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { View, Image, Dimensions } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+// import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Swiper from 'react-native-swiper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
@@ -33,24 +33,24 @@ const WelcomeScreen = ({ navigation }) => {
     {
       title: t('WelcomeScreen.header1'),
       text: t('WelcomeScreen.text1'),
-      icon: (
-        <Image source={BlessLogo} style={{ height: 98 }} resizeMode="contain" />
-      ),
+      // icon: (
+      //   <Image source={BlessLogo} style={{ height: 98 }} resizeMode="contain" />
+      // ),
     },
     {
       title: t('WelcomeScreen.header2'),
       text: t('WelcomeScreen.text2'),
-      icon: <Icon name="chat" color="white" size={98} />,
+      // icon: <Icon name="chat" color="white" size={98} />,
     },
     {
       title: t('WelcomeScreen.header3'),
       text: t('WelcomeScreen.text3'),
-      icon: <Icon name="forum-outline" color="white" size={98} />,
+      // icon: <Icon name="forum-outline" color="white" size={98} />,
     },
     {
       title: t('WelcomeScreen.header4'),
       text: t('WelcomeScreen.text4'),
-      icon: <Icon name="cross" color="white" size={98} />,
+      // icon: <Icon name="cross" color="white" size={98} />,
     },
   ];
 
@@ -69,7 +69,7 @@ const WelcomeScreen = ({ navigation }) => {
         onIndexChanged={onSwipe}>
         {slides.map((slide, index) => (
           <View style={styles.slide} key={index}>
-            <View style={styles.swiperImageView}>{slide.icon}</View>
+            {/* <View style={styles.swiperImageView}>{slide.icon}</View> */}
             <Text variant="displaySmall" style={styles.title}>
               {slide.title}
             </Text>
