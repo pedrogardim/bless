@@ -4,6 +4,7 @@ import ProfileCard from './ProfileCard/ProfileCard';
 import Select from './Select/Select';
 import Switch from './Switch/Switch';
 import TagSelector from './TagSelector/TagSelector';
+import PhotoSelector from './PhotoSelector/PhotoSelector';
 import Spinner from './Spinner';
 
 export {
@@ -13,5 +14,6 @@ export {
   Select,
   Switch,
   TagSelector,
+  PhotoSelector,
   Spinner,
 };

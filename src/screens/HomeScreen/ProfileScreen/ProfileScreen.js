@@ -1,49 +1,35 @@
 import { View, Image, TouchableHighlight } from 'react-native';
-import { Button, IconButton, Text } from 'react-native-paper';
-import Swiper from 'react-native-swiper';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { IconButton, Text } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
+
+import UpgradeSwiper from './UpgradeSwiper/UpgradeSwiper';
 
 import styles from './styles';
 
 const DUMMY_USER = {
   name: 'João Silva',
-  photos: ['https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg'],
+  photos: [
+    'https://images.pexels.com/photos/103123/pexels-photo-103123.jpeg?auto=compress&cs=tinysrgb&w=1600',
+  ],
   birthday: new Date('2001-06-26'),
 };
 
-const subscriptionSlides = [
-  {
-    icon: 'lightning-bolt',
-  },
-  {
-    icon: 'arrow-u-left-top',
-  },
-  {
-    icon: 'check-decagram',
-  },
-  {
-    icon: 'creation',
-  },
-];
-
 const ProfileScreen = ({ mainNavigation }) => {
   const { t } = useTranslation();
-  const logout = () => mainNavigation.navigate('Login');
-  const details = () => mainNavigation.navigate('EditProfile');
-  const settings = () => mainNavigation.navigate('Settings');
+  const navigateToDetails = () => mainNavigation.navigate('EditProfile');
+  const navigateToSettings = () => mainNavigation.navigate('Settings');
   const { colors } = useTheme();
 
   const { name, photos, birthday } = DUMMY_USER;
-
-  const onUpgradeAccount = () => {};
 
   return (
     <View style={styles.MainContainer}>
       <View style={{ ...styles.container, ...styles.profilePicContainer }}>
         <View style={styles.imageBlock}>
-          <TouchableHighlight style={styles.imageContainer} onPress={details}>
+          <TouchableHighlight
+            style={styles.imageContainer}
+            onPress={navigateToDetails}>
             <Image
               style={styles.image}
               source={{ uri: photos[0] }}
@@ -56,13 +42,13 @@ const ProfileScreen = ({ mainNavigation }) => {
             style={styles.editButton}
             containerColor={colors.primary}
             iconColor={'white'}
-            onPress={details}
+            onPress={navigateToDetails}
             size={16}
           />
         </View>
         <View style={styles.nameView}>
           <Text variant="headlineLarge">
-            {name}, {12}
+            {name}, {32}
           </Text>
         </View>
       </View>
@@ -75,7 +61,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               iconColor="white"
               size={32}
               containerColor={colors.primary}
-              onPress={settings}
+              onPress={navigateToSettings}
             />
             <Text style={styles.textLabel} variant="labelSmall">
               {t('ui.settings')}
@@ -88,7 +74,7 @@ const ProfileScreen = ({ mainNavigation }) => {
               iconColor="white"
               containerColor={colors.primary}
               size={32}
-              onPress={details}
+              onPress={navigateToDetails}
             />
             <Text style={styles.textLabel} variant="labelSmall">
               {t('ui.profile')}
@@ -96,45 +82,7 @@ const ProfileScreen = ({ mainNavigation }) => {
           </View>
         </View>
       </View>
-      <View style={[styles.container, styles.premiumContainer]}>
-        <Swiper
-          showsButtons={false}
-          loop={true}
-          autoplayTimeout={4}
-          autoplay
-          activeDot={
-            <View
-              style={{ ...styles.activeDot, backgroundColor: colors.primary }}
-            />
-          }>
-          {subscriptionSlides.map((slide, slideIndex) => (
-            <View style={styles.slide} key={slide.icon}>
-              <View style={styles.slideTitleContainer}>
-                <Icon
-                  style={styles.slideIcon}
-                  name={slide.icon}
-                  size={20}
-                  color={colors.primary}
-                />
-                <Text variant="titleLarge">
-                  {t('subscription.slides.header' + (slideIndex + 1))}
-                </Text>
-              </View>
-
-              <Text variant="bodyMedium" style={styles.slideText}>
-                {t('subscription.slides.text' + (slideIndex + 1))}
-              </Text>
-            </View>
-          ))}
-        </Swiper>
-        <Button
-          style={styles.upgradeButton}
-          onPress={onUpgradeAccount}
-          containerColor={colors.primary}
-          mode="contained">
-          {t('subscription.upgradeToBlessGold')}
-        </Button>
-      </View>
+      <UpgradeSwiper />
     </View>
   );
 };
