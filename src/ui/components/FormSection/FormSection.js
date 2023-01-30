@@ -8,9 +8,8 @@ const Section = ({ title, children }) => (
     <View
       style={{
         ...styles.titleContainer,
-        height: !title ? 32 : 55,
-      }}
-    >
+        height: !title ? 32 : 32,
+      }}>
       {title && <Text style={styles.title}>{title}</Text>}
     </View>
     <View style={styles.sectionContainer}>{children}</View>

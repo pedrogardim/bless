@@ -17,16 +17,16 @@ import styles from './styles';
 
 const DUMMY_USER = {
   name: 'João Silva',
-  photos: ['https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg'],
+  photos: [
+    'https://images.pexels.com/photos/103123/pexels-photo-103123.jpeg?auto=compress&cs=tinysrgb&w=1600',
+  ],
   birthday: new Date('2001-06-26'),
   place: 'Valencia',
 };
 
-const ProfileCard = ({ navigation, user }) => {
+const ProfileCard = ({ user, onPress }) => {
   return (
-    <TouchableHighlight
-      style={styles.profileButtonContainer}
-      onPress={() => navigation.navigate('BasicProfile')}>
+    <TouchableHighlight style={styles.profileButtonContainer} onPress={onPress}>
       <View style={{ flex: 1 }}>
         <Image
           source={{ uri: DUMMY_USER.photos[0] }}

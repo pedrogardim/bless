@@ -28,12 +28,6 @@ export default {
     borderBottomWidth: 1,
     borderColor: 'rgba(0, 0, 0, 0.1)',
   },
-  premiumContainer: {
-    flex: 0.45,
-    marginBottom: 48,
-    alignItems: 'center',
-  },
-
   photoView: {
     top: Platform.OS === 'ios' ? '4%' : '1%',
     width: 146,
@@ -134,36 +128,5 @@ export default {
     zIndex: 2,
     marginTop: imageSize * 0.75,
     marginLeft: -imageSize * 0.25,
-  },
-  swipeContainer: { borderWidth: 1, borderColor: 'green', maxHeight: 168 },
-  slide: {
-    padding: 16,
-    width: '100%',
-    flex: 1,
-    paddingTop: 32,
-  },
-  slideTitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  slideIcon: {
-    width: 20,
-    height: 20,
-    tintColor: 'tomato',
-    marginHorizontal: 8,
-  },
-  slideText: {
-    textAlign: 'center',
-  },
-  activeDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    margin: 3,
-  },
-  upgradeButton: {
-    width: '100%',
   },
 };

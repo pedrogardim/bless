@@ -1,8 +1,8 @@
 import HomeScreen from './screens/HomeScreen/HomeScreen';
 import WelcomeScreen from './screens/WelcomeScreen/WelcomeScreen';
 import LoginScreen from './screens/LoginScreen/LoginScreen';
-import EditProfileScreen from './screens/EditProfileScreen/EditProfileScreen';
-import SettingsScreen from './screens/SettingsScreen/SettingsScreen';
+import EditProfileStack from './screens/HomeScreen/ProfileScreen/EditProfileStack/EditProfileStack';
+import SettingsScreen from './screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
 import ChatListScreen from './screens/HomeScreen/ChatScreen/ChatListScreen';
 import OnboardingScreen from './screens/OnboardingScreen/OnboardingScreen';
 
@@ -33,8 +33,8 @@ const getRoutes = () => {
     },
     {
       name: 'EditProfile',
-      component: EditProfileScreen,
-      options: { title: t('profile.myProfile') },
+      component: EditProfileStack,
+      options: { title: t('profile.myProfile'), headerShown: false },
     },
     {
       name: 'Settings',
