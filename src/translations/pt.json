@@ -24,7 +24,19 @@
       "logout": "Desconectar"
     },
     "profile": {
-      "myProfile": "Meu perfil"
+      "myProfile": "Meu perfil",
+      "fields": {
+        "faithDescription": "Descrição de fé",
+        "bio": "Bio",
+        "job": "Trabajo",
+        "myInterests": "Meus interesses",
+        "moreAboutMe": "Mais sobre mim"
+      },
+      "placeholder": {
+        "faithDescription": "Evangélico, Deus é Aamor 🙌",
+        "bio": "Diga algo sobre você",
+        "job": "Empresa, cargo"
+      }
     },
     "settings": {
       "settings": "Configurações",

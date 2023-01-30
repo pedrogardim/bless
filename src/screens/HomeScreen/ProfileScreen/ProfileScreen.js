@@ -29,8 +29,9 @@ const subscriptionSlides = [
 ];
 
 const ProfileScreen = ({ mainNavigation }) => {
+  const { t } = useTranslation();
   const logout = () => mainNavigation.navigate('Login');
-  const details = () => mainNavigation.navigate('ProfileDetails');
+  const details = () => mainNavigation.navigate('EditProfile');
   const settings = () => mainNavigation.navigate('Settings');
   const { colors } = useTheme();
 
