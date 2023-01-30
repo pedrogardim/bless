@@ -4,7 +4,7 @@ import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
-import { Switch, Section, Select } from '../../components/Form';
+import { Switch, Section, Select } from '../../components/form';
 
 import styles from './styles';
 
