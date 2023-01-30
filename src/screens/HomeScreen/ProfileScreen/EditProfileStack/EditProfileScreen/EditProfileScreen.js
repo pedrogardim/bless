@@ -1,8 +1,9 @@
 import { ScrollView } from 'react-native';
-import { Button } from 'react-native-paper';
 
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
+
+import { Button } from 'react-native-paper';
 
 import { Input, TagSelector, ProfileCard } from '@ui/components';
 
@@ -10,15 +11,19 @@ import styles from './styles';
 
 const DUMMY_INTERESTS = ['hey', 'foo', 'goo', 'doo'];
 
-const EditProfileScreen = ({ navigation }) => {
+const EditProfileScreen = ({ navigation, mainNavigation }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
+  const navigateToBasicInfo = () => navigation.navigate('BasicInfo');
+  const onSave = () => {
+    mainNavigation.navigate('Home');
+  };
+
   return (
     <ScrollView style={styles.container}>
-      <ProfileCard />
+      <ProfileCard onPress={navigateToBasicInfo} />
       <Input
-        id="faithdescription"
         maxLength={60}
         label={t('profile.fields.faithDescription')}
         placeholder={t('profile.placeholder.faithDescription')}
@@ -45,7 +50,7 @@ const EditProfileScreen = ({ navigation }) => {
         onPress={() => navigation.navigate('MoreAboutMe')}
         label={t('profile.fields.moreAboutMe')}
       />
-      <Button mode="contained" style={styles.button} onPress={() => {}}>
+      <Button mode="contained" style={styles.button} onPress={onSave}>
         {t('settings.save')}
       </Button>
     </ScrollView>
