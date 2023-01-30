@@ -26,7 +26,12 @@
     },
     "profile": {
       "myProfile": "Meu perfil",
+      "basicInfo": "Informação Básica",
       "fields": {
+        "name": "Nome",
+        "place": "Vivo em",
+        "gender": "Sexo",
+        "height": "Altura",
         "faithDescription": "Descrição de fé",
         "bio": "Bio",
         "job": "Trabajo",
@@ -34,9 +39,21 @@
         "moreAboutMe": "Mais sobre mim"
       },
       "placeholder": {
-        "faithDescription": "Evangélico, Deus é Aamor 🙌",
+        "name": "Meu nome é",
+        "place": "Cidade, estado, bairro...",
+        "gender": "Eu sou...",
+        "height": "Minha altura",
+        "faithDescription": "Evangélico, Deus é Amor 🙌",
         "bio": "Diga algo sobre você",
         "job": "Empresa, cargo"
+      },
+      "photoSelector": {
+        "modifyPhoto": "Modificar foto",
+        "removePhoto": "Remover foto",
+        "launchCamera": "Abrir câmera",
+        "fromGallery": "Escolher da galeria",
+        "makeMain": "Escolher como principal",
+        "photoUpload": "Adicionar fotos"
       }
     },
     "settings": {
@@ -50,7 +67,7 @@
       "pushNotifications": "Notificações",
       "notifications": {
         "newMatches": "Novos Bless",
-        "messages": "Menssagens"
+        "messages": "Mensagens"
       },
       "save": "Salvar",
       "deleteAccount": "Deletar conta"
