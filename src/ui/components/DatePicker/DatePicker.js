@@ -6,10 +6,14 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import styles from './styles';
 
 const DatePicker = ({ initialDate, onChange, label }) => {
-  const [date, setDate] = useState(new Date(1598051730000));
+  const [date, setDate] = useState(initialDate || new Date());
   const [show, setShow] = useState(false);
 
   const isIOS = Platform.OS === 'ios';
+
+  const dateString = date
+    ? date.getDate() + '/' + (date.getMonth() + 1) + '/' + date.getFullYear()
+    : '';
 
   const onDateChange = (_, selectedDate) => {
     const currentDate = selectedDate;
@@ -22,20 +26,11 @@ const DatePicker = ({ initialDate, onChange, label }) => {
     setShow(true);
   };
 
-  const hideDatepicker = () => {
-    setShow(false);
-  };
-
   return (
     <>
       <View>
         <View style={styles.titleContainer}>
-          <Text
-            style={{
-              ...styles.title /* , color: textColor ? textColor : ''  */,
-            }}>
-            {label}
-          </Text>
+          <Text style={styles.title}>{label}</Text>
         </View>
         {!isIOS && (
           <TouchableOpacity
@@ -43,24 +38,12 @@ const DatePicker = ({ initialDate, onChange, label }) => {
             onPress={showDatepicker}>
             {!isIOS && (
               <>
-                <Text
-                  style={styles.text}
-                  numberOfLines={3}
-                  ellipsizeMode="tail">
-                  {date
-                    ? date.getDate() +
-                      '/' +
-                      (date.getMonth() + 1) +
-                      '/' +
-                      date.getFullYear()
-                    : ''}
-                </Text>
+                <Text style={styles.text}>{dateString}</Text>
                 <Icon size={20} name="chevron-right" styles={styles.icon} />
               </>
             )}
             {show && (
               <DateTimePicker
-                locale="pt-BR"
                 value={date}
                 mode="date"
                 onChange={onDateChange}
