@@ -5,3 +5,5 @@ const Spinner = ({ item }) => (
     <ActivityIndicator style={{ marginTop: 15 }} size="small" />
   </View>
 );
+
+export default Spinner;
