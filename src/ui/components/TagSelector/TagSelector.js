@@ -11,6 +11,8 @@ const TagSelector = ({
   initialSelection,
   maxItems,
   section,
+  style,
+  contentContainerStyle,
 }) => {
   const { t } = useTranslation();
   const [selection, setSelection] = useState(initialSelection || []);
@@ -30,8 +32,8 @@ const TagSelector = ({
 
   return (
     <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}>
+      style={[styles.container, style]}
+      contentContainerStyle={[styles.contentContainer, contentContainerStyle]}>
       {values.map(tag => (
         <Tag
           key={tag}

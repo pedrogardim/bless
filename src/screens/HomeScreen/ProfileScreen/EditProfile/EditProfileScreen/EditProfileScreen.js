@@ -7,9 +7,10 @@ import { Button } from 'react-native-paper';
 
 import { Input, TagSelectorButton, ProfileCard } from '@ui/components';
 
-import styles from './styles';
+import InterestsModal from '../InterestsModal/InterestsModal';
+import MoreAboutMeModal from '../MoreAboutMeModal/MoreAboutMeModal';
 
-const DUMMY_INTERESTS = ['hey', 'foo', 'goo', 'doo'];
+import styles from './styles';
 
 const EditProfileScreen = ({ navigation, mainNavigation }) => {
   const { t } = useTranslation();
@@ -40,16 +41,8 @@ const EditProfileScreen = ({ navigation, mainNavigation }) => {
         label={t('profile.fields.job')}
         placeholder={t('profile.placeholder.job')}
       />
-      <TagSelectorButton
-        text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
-        onPress={() => navigation.navigate('Interests')}
-        label={t('profile.fields.myInterests')}
-      />
-      <TagSelectorButton
-        text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
-        onPress={() => navigation.navigate('MoreAboutMe')}
-        label={t('profile.fields.moreAboutMe')}
-      />
+      <InterestsModal />
+      <MoreAboutMeModal />
       <Button mode="contained" style={styles.button} onPress={onSave}>
         {t('settings.save')}
       </Button>
