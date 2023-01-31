@@ -2,8 +2,6 @@ import { HeaderBackButton } from '@react-navigation/elements';
 
 import EditProfileScreen from './EditProfileScreen/EditProfileScreen';
 import BasicInfoScreen from './BasicInfoScreen/BasicInfoScreen';
-import InterestsScreen from './InterestsScreen/InterestsScreen';
-import MoreAboutMeScreen from './MoreAboutMeScreen/MoreAboutMeScreen';
 
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
@@ -34,20 +32,6 @@ const getEditProfileRoutes = navigation => {
       component: BasicInfoScreen,
       options: {
         title: t('profile.basicInfo'),
-      },
-    },
-    {
-      name: 'Interests',
-      component: InterestsScreen,
-      options: {
-        title: t('profile.fields.myInterests'),
-      },
-    },
-    {
-      name: 'MoreAboutMe',
-      component: MoreAboutMeScreen,
-      options: {
-        title: t('profile.fields.moreAboutMe'),
       },
     },
   ];

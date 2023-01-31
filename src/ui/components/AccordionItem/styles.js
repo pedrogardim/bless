@@ -10,6 +10,7 @@ export default {
     borderTopWidth: 1,
     marginBottom: -1,
     backgroundColor: 'white',
+    zIndex: 1,
   },
 
   accordionTitleText: {

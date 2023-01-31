@@ -1,6 +1,7 @@
 export default {
   container: {
     flex: 1,
+    backgroundColor: '#f6f6f6',
   },
   profileButtonContainer: {
     height: 100,
@@ -103,11 +104,51 @@ export default {
     alignItems: 'center',
     borderRadius: 25,
     marginHorizontal: 8,
-    borderColor: 'gray',
   },
-
   searchInputIcon: {
+    height: 16,
+    width: 16,
     marginRight: 8,
   },
   searchInput: { flex: 1 },
+  titleContainer: {
+    width: '100%',
+    height: 32,
+    justifyContent: 'flex-end',
+  },
+  title: {
+    paddingLeft: 10,
+    fontSize: 14,
+    paddingBottom: 6,
+    fontWeight: '500',
+  },
+  buttonContainer: {
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    textAlignVertical: 'top',
+    paddingVertical: 12,
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: '#e0e0e0',
+    backgroundColor: 'white',
+    minHeight: 50,
+    justifyContent: 'space-between',
+  },
+  buttonText: {
+    fontSize: 14,
+    height: '100%',
+    flex: 1,
+    fontWeight: '500',
+  },
+  icon: {
+    margin: 4,
+  },
+  backButton: {
+    marginHorizontal: 16,
+    marginVertical: 8,
+    height: 32,
+    width: 32,
+  },
 };
