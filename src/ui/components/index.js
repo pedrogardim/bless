@@ -3,9 +3,13 @@ import Input from './Input/Input';
 import ProfileCard from './ProfileCard/ProfileCard';
 import Select from './Select/Select';
 import Switch from './Switch/Switch';
-import TagSelector from './TagSelector/TagSelector';
 import PhotoSelector from './PhotoSelector/PhotoSelector';
 import DatePicker from './DatePicker/DatePicker';
+import TagSelector from './TagSelector/TagSelector';
+import TagSelectorButton from './TagSelectorButton/TagSelectorButton';
+import Accordion from './Accordion/Accordion';
+import AccordionItem from './AccordionItem/AccordionItem';
+
 import Spinner from './Spinner';
 
 export {
@@ -14,8 +18,11 @@ export {
   ProfileCard,
   Select,
   Switch,
-  TagSelector,
   PhotoSelector,
   DatePicker,
+  TagSelector,
+  TagSelectorButton,
+  Accordion,
+  AccordionItem,
   Spinner,
 };

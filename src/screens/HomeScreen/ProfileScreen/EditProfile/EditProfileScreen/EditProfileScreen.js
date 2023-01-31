@@ -5,7 +5,7 @@ import { useTheme } from 'react-native-paper';
 
 import { Button } from 'react-native-paper';
 
-import { Input, TagSelector, ProfileCard } from '@ui/components';
+import { Input, TagSelectorButton, ProfileCard } from '@ui/components';
 
 import styles from './styles';
 
@@ -40,12 +40,12 @@ const EditProfileScreen = ({ navigation, mainNavigation }) => {
         label={t('profile.fields.job')}
         placeholder={t('profile.placeholder.job')}
       />
-      <TagSelector
+      <TagSelectorButton
         text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
         onPress={() => navigation.navigate('Interests')}
         label={t('profile.fields.myInterests')}
       />
-      <TagSelector
+      <TagSelectorButton
         text={DUMMY_INTERESTS ? DUMMY_INTERESTS.map(e => t(e)).join(', ') : ''}
         onPress={() => navigation.navigate('MoreAboutMe')}
         label={t('profile.fields.moreAboutMe')}

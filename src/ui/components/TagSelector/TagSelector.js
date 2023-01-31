@@ -1,24 +1,54 @@
-import { View, TouchableOpacity } from 'react-native';
-import { Text } from 'react-native-paper';
-
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import React, { useState, useEffect } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
+import Tag from '../Tag/Tag';
 
-const TagSelector = ({ text, label, onPress, textColor }) => (
-  <View>
-    <View style={styles.titleContainer}>
-      <Text style={{ ...styles.title, color: textColor ? textColor : '' }}>
-        {label}
-      </Text>
-    </View>
-    <TouchableOpacity style={styles.buttonContainer} onPress={onPress}>
-      <Text style={styles.text} numberOfLines={3} ellipsizeMode="tail">
-        {text}
-      </Text>
-      <Icon size={20} name="chevron-right" styles={styles.icon} />
-    </TouchableOpacity>
-  </View>
-);
+const TagSelector = ({
+  values,
+  onChange,
+  initialSelection,
+  maxItems,
+  section,
+}) => {
+  const { t } = useTranslation();
+  const [selection, setSelection] = useState(initialSelection || []);
+
+  const onTagPress = tag =>
+    setSelection(prev =>
+      prev.includes(tag)
+        ? prev.filter(e => e !== tag)
+        : prev.length < maxItems
+        ? [...prev, tag]
+        : [...prev.slice(1), tag],
+    );
+
+  useEffect(() => {
+    onChange && onChange(selection);
+  }, [selection]);
+
+  return (
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}>
+      {values.map(tag => (
+        <Tag
+          key={tag}
+          label={t(`${section}.${tag}`)}
+          selected={selection.includes(tag)}
+          onPress={() => onTagPress(tag)}
+        />
+      ))}
+    </ScrollView>
+  );
+};
+
+// TagSelector.propTypes = {
+//   values: PropTypes.array.isRequired,
+//   onChange: PropTypes.func,
+//   initialSelection: PropTypes.array,
+//   maxItems: PropTypes.number,
+// };
 
 export default TagSelector;
