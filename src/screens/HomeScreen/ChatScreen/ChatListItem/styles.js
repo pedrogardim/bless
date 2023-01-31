@@ -11,7 +11,7 @@ export default {
   },
   containerDetails: {
     flex: 1,
-    alignItems: 'left',
+    alignItems: 'flex-start',
     justifyContent: 'center',
     paddingHorizontal: 10,
   },

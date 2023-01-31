@@ -1,10 +1,10 @@
-import HomeScreen from './screens/HomeScreen/HomeScreen';
-import WelcomeScreen from './screens/WelcomeScreen/WelcomeScreen';
-import LoginScreen from './screens/LoginScreen/LoginScreen';
-import EditProfileScreen from './screens/EditProfileScreen/EditProfileScreen';
-import SettingsScreen from './screens/SettingsScreen/SettingsScreen';
-import ChatListScreen from './screens/HomeScreen/ChatScreen/ChatListScreen';
-import OnboardingScreen from './screens/OnboardingScreen/OnboardingScreen';
+import HomeScreen from '../screens/HomeScreen/HomeScreen';
+import WelcomeScreen from '../screens/WelcomeScreen/WelcomeScreen';
+import LoginScreen from '../screens/LoginScreen/LoginScreen';
+import EditProfileStack from '../screens/HomeScreen/ProfileScreen/EditProfile/EditProfileStack';
+import SettingsScreen from '../screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
+import ChatListScreen from '../screens/HomeScreen/ChatScreen/ChatListScreen';
+import OnboardingScreen from '../screens/OnboardingScreen/OnboardingScreen';
 
 import { useTranslation } from 'react-i18next';
 
@@ -33,8 +33,8 @@ const getRoutes = () => {
     },
     {
       name: 'EditProfile',
-      component: EditProfileScreen,
-      options: { title: t('profile.myProfile') },
+      component: EditProfileStack,
+      options: { title: t('profile.myProfile'), headerShown: false },
     },
     {
       name: 'Settings',

@@ -1,7 +1,7 @@
 export default {
   titleContainer: {
     width: '100%',
-    height: 55,
+    height: 32,
     justifyContent: 'flex-end',
   },
   title: {
