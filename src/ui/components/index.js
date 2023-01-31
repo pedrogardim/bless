@@ -9,7 +9,9 @@ import TagSelector from './TagSelector/TagSelector';
 import TagSelectorButton from './TagSelectorButton/TagSelectorButton';
 import Accordion from './Accordion/Accordion';
 import AccordionItem from './AccordionItem/AccordionItem';
-
+import UserCard from './UserCard/UserCard';
+import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
+import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
 import Spinner from './Spinner';
 
 export {
@@ -24,5 +26,8 @@ export {
   TagSelectorButton,
   Accordion,
   AccordionItem,
+  UserCard,
+  SwipeScreenButtons,
+  UserDetailsModal,
   Spinner,
 };
