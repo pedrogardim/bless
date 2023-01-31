@@ -1,6 +1,6 @@
 export default {
   container: {
-    width: '100%',
+    minWidth: '100%',
     flex: 1,
   },
   contentContainer: {

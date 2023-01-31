@@ -35,14 +35,14 @@ const church = [
 
 const civilStatus = ['single', 'divorced', 'widdow'];
 
-const childrenOptions = ['no_children', 'one', 'two', 'three_or_more'];
+const children = ['no_children', 'one', 'two', 'three_or_more'];
 
-const drinkOptions = ['yes', 'no', 'sometimes'];
+const drink = ['yes', 'no', 'sometimes'];
 
 export default {
   civilStatus,
   education,
   church,
-  childrenOptions,
-  drinkOptions,
+  children,
+  drink,
 };
