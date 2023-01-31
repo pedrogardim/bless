@@ -6,7 +6,6 @@ import Switch from './Switch/Switch';
 import PhotoSelector from './PhotoSelector/PhotoSelector';
 import DatePicker from './DatePicker/DatePicker';
 import TagSelector from './TagSelector/TagSelector';
-import TagSelectorButton from './TagSelectorButton/TagSelectorButton';
 import Accordion from './Accordion/Accordion';
 import AccordionItem from './AccordionItem/AccordionItem';
 import UserCard from './UserCard/UserCard';
@@ -23,7 +22,6 @@ export {
   PhotoSelector,
   DatePicker,
   TagSelector,
-  TagSelectorButton,
   Accordion,
   AccordionItem,
   UserCard,
