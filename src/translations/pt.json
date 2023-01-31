@@ -57,6 +57,10 @@
         "photoUpload": "Adicionar fotos"
       }
     },
+    "cards": {
+      "distance_prefix": "A ",
+      "distance_suffix": " km"
+    },
     "settings": {
       "settings": "Configurações",
       "showMe": "Mostreme no Bless",
