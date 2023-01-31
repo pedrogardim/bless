@@ -4,8 +4,9 @@
     "Welcome to React": "Welcome to React and react-i18next"
   },
   "LoginScreen": {
-    "googleButton": "Login with Google",
-    "facebookButton": "Login with Facebook",
-    "emailButton": "Login with Email"
-  },
+      "googleButton": "Continuar com Google",
+      "facebookButton": "Continuar com Facebook",
+      "emailButton": "Continuar com Email",
+      "agreeText": "By signing in, you agree with our terms of services and privacy settings"
+  }
 }
