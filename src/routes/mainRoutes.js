@@ -1,10 +1,10 @@
-import HomeScreen from './screens/HomeScreen/HomeScreen';
-import WelcomeScreen from './screens/WelcomeScreen/WelcomeScreen';
-import LoginScreen from './screens/LoginScreen/LoginScreen';
-import EditProfileStack from './screens/HomeScreen/ProfileScreen/EditProfileStack/EditProfileStack';
-import SettingsScreen from './screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
-import ChatListScreen from './screens/HomeScreen/ChatScreen/ChatListScreen';
-import OnboardingScreen from './screens/OnboardingScreen/OnboardingScreen';
+import HomeScreen from '../screens/HomeScreen/HomeScreen';
+import WelcomeScreen from '../screens/WelcomeScreen/WelcomeScreen';
+import LoginScreen from '../screens/LoginScreen/LoginScreen';
+import EditProfileStack from '../screens/HomeScreen/ProfileScreen/EditProfile/EditProfileStack';
+import SettingsScreen from '../screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
+import ChatListScreen from '../screens/HomeScreen/ChatScreen/ChatListScreen';
+import OnboardingScreen from '../screens/OnboardingScreen/OnboardingScreen';
 
 import { useTranslation } from 'react-i18next';
 
