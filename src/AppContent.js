@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
-import getRoutes from './mainRoutes';
+import getRoutes from './routes/mainRoutes';
 
 const Stack = createNativeStackNavigator();
 
