@@ -1,0 +1,145 @@
+import { Dimensions } from 'react-native';
+
+const DEVICE_WIDTH = Dimensions.get('window').width;
+const DEVICE_HEIGHT = Dimensions.get('window').height;
+
+export default {
+  cardDetailContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    width: DEVICE_WIDTH,
+    height: DEVICE_HEIGHT * 0.95,
+    // paddingBottom: 100),
+    backgroundColor: 'white',
+  },
+  body: {
+    flex: 1,
+  },
+  bodyContent: {
+    paddingBottom: 32,
+  },
+  photoView: {
+    width: '100%',
+    height: DEVICE_HEIGHT * 0.5,
+    backgroundColor: 'skyblue',
+  },
+  profilePhoto: {
+    width: '100%',
+    height: '100%',
+  },
+  backView: {
+    position: 'absolute',
+    top: DEVICE_HEIGHT * 0.467,
+    right: 20,
+    width: 55,
+    height: 55,
+    borderRadius: 27.5,
+    backgroundColor: '#db6470',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  backIcon: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
+    tintColor: 'white',
+  },
+  titleView: {
+    width: '100%',
+    paddingHorizontal: 12,
+    marginTop: 12,
+    marginBottom: 4,
+    // marginTop: 5,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+  },
+  nameText: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    marginRight: 10,
+  },
+  ageText: {
+    bottom: 1,
+    fontSize: 25,
+  },
+  captionView: {
+    width: '100%',
+    paddingHorizontal: 12,
+  },
+  itemView: {
+    width: '100%',
+    paddingVertical: 2,
+    marginVertical: 2,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+  },
+  text: {
+    paddingLeft: 10,
+    fontSize: 16,
+    backgroundColor: 'transparent',
+  },
+  lineView: {
+    marginTop: 4,
+    width: '100%',
+    height: 1,
+    backgroundColor: '#e0e0e0',
+  },
+  bioView: {
+    width: '100%',
+    paddingHorizontal: 12,
+    marginVertical: 15,
+  },
+  label: {
+    fontSize: 20,
+  },
+  bioText: {
+    fontSize: 16,
+  },
+  instagramView: {
+    width: '100%',
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  slide: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  myphotosItemView: {
+    width: '33%',
+    aspectRatio: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'grey',
+    overflow: 'hidden',
+  },
+  inlineActionsContainer: {
+    flex: 1,
+    width: '100%',
+    //backgroundColor: appearance === 'dark' ? '#000011' : '#ffffee',
+    alignSelf: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    bottom: 0,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    zIndex: 1,
+    backgroundColor: 'rgba(0, 0, 0,0.3)',
+    borderRadius: 32,
+    padding: 4,
+  },
+  closeButton__text: {
+    backgroundColor: 'transparent',
+    fontSize: 35,
+    lineHeight: 35,
+    color: '#FFF',
+    textAlign: 'center',
+  },
+};
