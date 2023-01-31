@@ -17,7 +17,8 @@
     "LoginScreen": {
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
-      "emailButton": "Continuar com Email"
+      "emailButton": "Continuar com Email",
+      "agreeText": "Ao se registrar, você está de acordo com nossos termos de uso e privacidade."
     },
     "auth": {
       "login": "Iniciar Sessão",

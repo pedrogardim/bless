@@ -24,4 +24,12 @@ export default {
     alignItems: 'center',
     justifyContent: 'center',
   },
+  noteView: {
+    marginHorizontal: 40,
+    bottom: 10,
+    top: 20,
+  },
+  noteText: {
+    marginBottom: 10,
+  },
 };

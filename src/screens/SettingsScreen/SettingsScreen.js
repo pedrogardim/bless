@@ -48,7 +48,10 @@ const SettingScreen = ({ navigation }) => {
         contentStyle={{ height: '100%' }}>
         {t('settings.save')}
       </Button>
-      <Button style={styles.button} textColor="gray">
+      <Button
+        style={styles.button}
+        textColor="gray"
+        onPress={() => navigation.navigate('Login')}>
         {t('auth.logout')}
       </Button>
       <Button style={styles.button}>{t('settings.deleteAccount')}</Button>
