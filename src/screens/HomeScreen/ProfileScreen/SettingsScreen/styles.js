@@ -5,8 +5,6 @@ export default {
     width: '100%',
   },
   saveButton: {
-    borderRadius: 48,
-    height: 48,
     marginTop: 32,
   },
   button: {
