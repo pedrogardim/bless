@@ -12,6 +12,7 @@ module.exports = function (api) {
         'module-resolver',
         {
           alias: {
+            '@store': './src/store',
             '@ui': './src/ui',
           },
         },

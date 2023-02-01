@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import io from 'socket.io-client';
 import config from '../../../../config';
-import { onLoadMessages, addMessage } from '../../../../store/messagesSlice';
+import { onLoadMessages, addMessage } from '@store/messagesSlice';
 import { useSelector, useDispatch } from 'react-redux';
 
 const socket = io(config.socketUrl);
