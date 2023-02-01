@@ -20,7 +20,7 @@ const useChatConnection = conversation => {
 
     socket.on('message', message => {
       const newMessage = {
-        createdAt: message.createdAt.toISOString(),
+        createdAt: message.createdAt,
         text: message.text,
         user: {
           _id: message.senderId,
@@ -44,13 +44,12 @@ const useChatConnection = conversation => {
     // socket.disconnect({
     //   senderId: appUser._id,
     // });
-    socket.emit('disconnect', {
+    socket.emit('close', {
       senderId: appUser._id,
     });
   }, [appUser._id]);
 
   const sendMessage = message => {
-    console.log(message);
     socket.emit('message', {
       ...message[0],
       conversationId: conversation._id,
@@ -77,7 +76,7 @@ const useChatConnection = conversation => {
     return () => {
       closeConnection();
     };
-  }, [initConnection, closeConnection]);
+  }, [initConnection, closeConnection, appUser]);
 
   return { sendMessage, typingText };
 };

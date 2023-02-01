@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React from 'react';
+import { useSelector } from 'react-redux';
 import { View } from 'react-native';
 import { GiftedChat, Bubble, Send, Actions } from 'react-native-gifted-chat';
 import { useTheme } from 'react-native-paper';
@@ -17,6 +17,7 @@ const ChatScreen = ({ route, mainNavigation }) => {
   const insets = useSafeAreaInsets();
   const { _id, userData } = route.params;
   const { messages } = useSelector(state => state.messages);
+  const { appUser } = useSelector(state => state.appUser);
   const { sendMessage, typingText } = useChatConnection({ _id, userData });
 
   const handlePickImage = () => {};
@@ -31,10 +32,6 @@ const ChatScreen = ({ route, mainNavigation }) => {
       }}
     />
   );
-
-  useEffect(() => {
-    messages.forEach(e => console.log(e));
-  }, [messages]);
 
   const renderCameraIcon = () => (
     <Icon name="camera" size={24} color={colors.primary} />
@@ -69,12 +66,13 @@ const ChatScreen = ({ route, mainNavigation }) => {
         renderActions={renderActions}
         locale="pt"
         user={{
-          _id: 1,
+          _id: appUser._id,
         }}
         isTyping={typingText}
         wrapInSafeArea={false}
         bottomOffset={insets.bottom}
         placeholder={t('chat.inputPlaceholder')}
+        renderAvatar={null}
       />
     </View>
   );
