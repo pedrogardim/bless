@@ -4,7 +4,6 @@ const settings = {
       'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/api',
     socketUrl:
       'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/',
-    realmId: '5cd15c19d5ec137ee0fc6635',
     expo: {
       androidClientId:
         '784468902615-3948l7hcj63d7eja1586jmr6ipqer30k.apps.googleusercontent.com',
@@ -17,8 +16,6 @@ const settings = {
   development: {
     apiUrl: 'http://192.168.1.40/api',
     socketUrl: 'http://192.168.1.40',
-    realmId: '5cd15c19d5ec137ee0fc6635',
-
     expo: {
       androidClientId:
         '784468902615-3948l7hcj63d7eja1586jmr6ipqer30k.apps.googleusercontent.com',
@@ -30,7 +27,7 @@ const settings = {
   },
 };
 
-// const env = 'development';
-const env = 'production';
+const env = 'development';
+// const env = 'production';
 
 export default settings[env];
