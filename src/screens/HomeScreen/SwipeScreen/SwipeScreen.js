@@ -1,11 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
-
-import { useSelector, useDispatch } from 'react-redux';
-
+import { View, Text } from 'react-native';
 import Swiper from 'react-native-deck-swiper';
 
-import styles from './styles';
 import {
   UserCard,
   SwipeScreenButtons,
@@ -13,25 +9,39 @@ import {
   NewMatchModal,
 } from '@ui/components';
 
-import DUMMY_DATA from './DUMMY_USERS';
+import { useSelector, useDispatch } from 'react-redux';
+import { getCards } from '../../../store/cardsSlice';
+
 import swipeOverlays from './swipeOverlays';
+import styles from './styles';
+
+import DUMMY_DATA from './DUMMY_USERS';
 
 const SwipeScreen = () => {
   const { appUser } = useSelector(state => state.appUser);
+  const { cards } = useSelector(state => state.cards);
   const dispatch = useDispatch();
-  const swiperRef = useRef(null);
 
+  const swiperRef = useRef(null);
   const [openedUser, setOpenedUser] = useState(null);
   const [newMatchedUser, setNewMatchedUser] = useState(null);
 
   const onTapCard = index => setOpenedUser(index);
-
   const closeDetails = () => setOpenedUser(null);
   const onSwipedTop = index => setNewMatchedUser(DUMMY_DATA[index]);
 
   useEffect(() => {
-    console.log('SwipeScreen >> appUser', appUser);
-  }, [appUser]);
+    console.log('SwipeScreen 2 >> appUser', appUser);
+    dispatch(getCards(appUser));
+  }, [appUser, dispatch]);
+
+  if (cards.loading) {
+    return <Text>Loading</Text>;
+  }
+
+  if (cards.itemsCount === 0) {
+    return <Text>No cards :(</Text>;
+  }
 
   return (
     <View style={styles.container}>
@@ -40,7 +50,7 @@ const SwipeScreen = () => {
         animateCardOpacity={true}
         // horizontalSwipe={!isBlocked}
         // verticalSwipe={!isBlocked}
-        cards={DUMMY_DATA}
+        cards={cards.items}
         renderCard={data => <UserCard data={data} />}
         cardIndex={0}
         backgroundColor="white"
