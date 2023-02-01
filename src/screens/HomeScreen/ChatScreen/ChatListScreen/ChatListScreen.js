@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SafeAreaView, FlatList } from 'react-native';
 import { Text } from 'react-native-paper';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 
-import { useGetMatchesByUserIdQuery } from '../../../../store/matchApi';
+import { onLoadMatches } from '@store/matchesSlice';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
 
 const ChatListScreen = ({ mainNavigation }) => {
   const { appUser } = useSelector(state => state.appUser);
-  const { data: matches, isLoading } = useGetMatchesByUserIdQuery(appUser._id);
+  const { matches } = useSelector(state => state.matches);
+  const dispatch = useDispatch();
 
   const openChat = item => mainNavigation.navigate('Chat', item);
 
@@ -17,11 +18,11 @@ const ChatListScreen = ({ mainNavigation }) => {
     <ChatListItem onPress={() => openChat(item)} item={item} />
   );
 
-  if (isLoading) {
-    return <Text>Loading</Text>;
-  }
+  useEffect(() => {
+    dispatch(onLoadMatches(appUser._id));
+  }, [appUser, dispatch]);
 
-  if (!matches) {
+  if (matches?.lenght === 0) {
     return <Text>No matches :(</Text>;
   }
 
