@@ -1,28 +1,18 @@
 import React from 'react';
 import { SafeAreaView, FlatList } from 'react-native';
-import { Text, List, Avatar, Button } from 'react-native-paper';
-import { useTheme } from 'react-native-paper';
-import { useTranslation } from 'react-i18next';
+import { Text } from 'react-native-paper';
+import { useGetMatchesByUserIdQuery } from '../../../../store/matchApi';
 
-import { useGetMatchesByUserIdQuery } from '../../../store/matchApi';
-
-import ChatListItem from './ChatListItem/ChatListItem';
-import getStyles from '@ui/Styles';
-
-import mockData from './mockData';
+import ChatListItem from '../ChatListItem/ChatListItem';
 
 const ChatListScreen = ({ mainNavigation }) => {
   const { data: matches, isLoading } = useGetMatchesByUserIdQuery(
     '5cd2c4ac316e120af4d5f2c0',
   );
-  const styles = getStyles();
-
-  const { t } = useTranslation();
-  const theme = useTheme();
   const openChat = () => mainNavigation.navigate('Chat');
 
   const renderItem = ({ item }) => (
-    <ChatListItem onPress={() => {}} item={item} />
+    <ChatListItem onPress={() => openChat()} item={item} />
   );
 
   if (isLoading) {
@@ -36,7 +26,7 @@ const ChatListScreen = ({ mainNavigation }) => {
   return (
     <SafeAreaView>
       <FlatList
-        style={{ backgroundColor: '#fff' }}
+        style={{ height: '100%' }}
         data={matches}
         renderItem={renderItem}
         keyExtractor={item => item._id}

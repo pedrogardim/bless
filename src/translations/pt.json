@@ -95,7 +95,9 @@
         "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
       }
     },
-    "text": "Texto",
+    "chat": {
+      "inputPlaceholder": "Começe a escrever..."
+    },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
