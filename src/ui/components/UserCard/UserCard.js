@@ -9,14 +9,21 @@ import styles from './styles';
 import { LinearGradient } from 'expo-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
+import NoPhoto from '../../../../assets/no-photo.jpg';
+
 const UserCard = ({ data }) => {
-  const { name, birthday, place, faithDescription, photos, distance } = data;
+  console.log('card data', data);
+  const { name, profile, distance_in_meters } = data;
   const { t } = useTranslation();
 
   const insets = useSafeAreaInsets();
 
   const distance_label =
-    t('cards.distance_prefix') + distance + t('cards.distance_suffix');
+    distance_in_meters > 0
+      ? t('cards.distance_prefix') +
+        parseInt(distance_in_meters / 1000, 10) +
+        t('cards.distance_suffix')
+      : '';
 
   const cardHeight =
     Dimensions.get('window').height -
@@ -24,11 +31,17 @@ const UserCard = ({ data }) => {
 
   //((buttons height + total margin) + Swiper total margin + header height + inset)
 
+  let cardImageSorce;
+
+  if (profile?.images.length > 0) {
+    cardImageSorce = { uri: profile.images[0] };
+  } else {
+    cardImageSorce = { NoPhoto };
+  }
+
   return (
     <View style={[styles.card, { height: cardHeight }]}>
-      <ImageBackground
-        source={{ uri: photos[0] }}
-        style={styles.news_image_style}>
+      <ImageBackground source={cardImageSorce} style={styles.news_image_style}>
         <LinearGradient
           colors={['transparent', 'transparent', 'rgba(0,0,0,0.5)']}
           style={styles.gradientOverlay}
@@ -40,9 +53,9 @@ const UserCard = ({ data }) => {
           </Text>
           <View style={styles.txtBox}>
             <Icon style={styles.icon} name="cross" size={20} color="white" />
-            <Text style={styles.label}>{faithDescription || ''}</Text>
+            <Text style={styles.label}>{profile?.faithDescription || ''}</Text>
           </View>
-          {distance && (
+          {(profile?.place || distance_in_meters) && (
             <View style={styles.txtBox}>
               <Icon
                 style={styles.icon}
@@ -51,7 +64,9 @@ const UserCard = ({ data }) => {
                 color="white"
               />
               <Text style={styles.label}>
-                {place}, {distance_label}
+                {profile?.place}
+                {profile?.place && distance_in_meters && ', '}
+                {distance_label}
               </Text>
             </View>
           )}

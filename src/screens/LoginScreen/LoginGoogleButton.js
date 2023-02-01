@@ -32,7 +32,6 @@ const LoginGoogleButton = ({ navigation }) => {
       );
 
       userInfoResponse.json().then(data => {
-        console.log(data);
         dispatch(
           loginSignup({
             key: 'email',
