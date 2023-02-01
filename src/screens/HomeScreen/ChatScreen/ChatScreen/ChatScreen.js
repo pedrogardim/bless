@@ -1,4 +1,5 @@
-import React, { useState, useCallback } from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { View } from 'react-native';
 import { GiftedChat, Bubble, Send, Actions } from 'react-native-gifted-chat';
 import { useTheme } from 'react-native-paper';
@@ -6,23 +7,17 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import mockMessages from '../mockData';
-
 import styles from './styles';
 import 'dayjs/locale/pt';
+import useChatConnection from './useChatConnection';
 
-const ChatScreen = ({ mainNavigation }) => {
+const ChatScreen = ({ route, mainNavigation }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-
-  const [messages, setMessages] = useState(mockMessages);
-
-  const onSend = useCallback(message => {
-    setMessages(previousMessages =>
-      GiftedChat.append(previousMessages, message),
-    );
-  }, []);
+  const { _id, userData } = route.params;
+  const { messages } = useSelector(state => state.messages);
+  const { sendMessage, typingText } = useChatConnection({ _id, userData });
 
   const handlePickImage = () => {};
 
@@ -36,6 +31,10 @@ const ChatScreen = ({ mainNavigation }) => {
       }}
     />
   );
+
+  useEffect(() => {
+    messages.forEach(e => console.log(e));
+  }, [messages]);
 
   const renderCameraIcon = () => (
     <Icon name="camera" size={24} color={colors.primary} />
@@ -64,7 +63,7 @@ const ChatScreen = ({ mainNavigation }) => {
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       <GiftedChat
         messages={messages}
-        onSend={onSend}
+        onSend={sendMessage}
         renderBubble={renderBubble}
         renderSend={renderSend}
         renderActions={renderActions}
@@ -72,6 +71,7 @@ const ChatScreen = ({ mainNavigation }) => {
         user={{
           _id: 1,
         }}
+        isTyping={typingText}
         wrapInSafeArea={false}
         bottomOffset={insets.bottom}
         placeholder={t('chat.inputPlaceholder')}
