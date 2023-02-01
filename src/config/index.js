@@ -27,7 +27,7 @@ const settings = {
   },
 };
 
-const env = 'development';
-// const env = 'production';
+// const env = 'development';
+const env = 'production';
 
 export default settings[env];
