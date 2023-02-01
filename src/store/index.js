@@ -1,29 +1,19 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { combineReducers } from 'redux';
 import { setupListeners } from '@reduxjs/toolkit/query';
+import thunk from 'redux-thunk';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import {
-  persistReducer,
-  persistStore,
-  FLUSH,
-  REHYDRATE,
-  PAUSE,
-  PERSIST,
-  PURGE,
-  REGISTER,
-} from 'redux-persist';
+import { persistReducer, persistStore } from 'redux-persist';
 
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
-import counterReducer from './counterSlice';
 import appStatusReducer from './appStatusSlice';
 import appUserReducer from './appUserSlice';
 import messagesReducer from './messagesSlice';
-
-import { matchApi } from './matchApi';
+import matchesReducer from './matchesSlice';
 
 const persistConfig = {
   key: 'root',
@@ -31,21 +21,15 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  counter: persistReducer(persistConfig, counterReducer),
   appStatus: persistReducer(persistConfig, appStatusReducer),
   appUser: persistReducer(persistConfig, appUserReducer),
   messages: messagesReducer,
-  [matchApi.reducerPath]: matchApi.reducer,
+  matches: matchesReducer,
 });
 
 const store = configureStore({
   reducer: rootReducer,
-  middleware: getDefaultMiddleware =>
-    getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      },
-    }).concat(matchApi.middleware),
+  middleware: [thunk],
 });
 
 setupListeners(store.dispatch);

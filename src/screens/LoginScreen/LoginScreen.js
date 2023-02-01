@@ -15,13 +15,18 @@ const LoginScreen = ({ navigation }) => {
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (!appStatus.welcomeCompleted) navigation.navigate('Welcome');
-    else if (appUser?._id) navigation.navigate('Home');
-  }, []);
+    if (!appStatus.welcomeCompleted) {
+      navigation.navigate('Welcome');
+    } else if (appUser?._id) {
+      navigation.navigate('Home');
+    }
+  }, [appStatus.welcomeCompleted, appUser?._id, navigation]);
 
   useEffect(() => {
-    if (appUser?._id) navigation.navigate('Home');
-  }, [appUser]);
+    if (appUser?._id) {
+      navigation.navigate('Home');
+    }
+  }, [appUser, navigation]);
 
   return (
     <View style={{ ...styles.container }}>
