@@ -1,18 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text } from 'react-native';
 import Swiper from 'react-native-deck-swiper';
-<<<<<<< HEAD
 
-import styles from './styles';
 import {
   UserCard,
   SwipeScreenButtons,
   UserDetailsModal,
   NewMatchModal,
 } from '@ui/components';
-=======
-import { UserCard, SwipeScreenButtons, UserDetailsModal } from '@ui/components';
->>>>>>> 820c13e (in progress)
 
 import { useSelector, useDispatch } from 'react-redux';
 import { getCards } from '../../../store/cardsSlice';
@@ -29,11 +24,8 @@ const SwipeScreen = () => {
 
   const swiperRef = useRef(null);
   const [openedUser, setOpenedUser] = useState(null);
-<<<<<<< HEAD
   const [newMatchedUser, setNewMatchedUser] = useState(null);
 
-=======
->>>>>>> 820c13e (in progress)
   const onTapCard = index => setOpenedUser(index);
   const closeDetails = () => setOpenedUser(null);
   const onSwipedTop = index => setNewMatchedUser(DUMMY_DATA[index]);
@@ -43,11 +35,11 @@ const SwipeScreen = () => {
     dispatch(getCards(appUser));
   }, [appUser, dispatch]);
 
-  if (cards.isLoading) {
+  if (cards.loading) {
     return <Text>Loading</Text>;
   }
 
-  if (!cards.items) {
+  if (cards.itemsCount === 0) {
     return <Text>No cards :(</Text>;
   }
 
@@ -58,7 +50,7 @@ const SwipeScreen = () => {
         animateCardOpacity={true}
         // horizontalSwipe={!isBlocked}
         // verticalSwipe={!isBlocked}
-        cards={DUMMY_DATA}
+        cards={cards.items}
         renderCard={data => <UserCard data={data} />}
         cardIndex={0}
         backgroundColor="white"

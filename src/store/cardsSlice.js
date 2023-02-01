@@ -22,7 +22,6 @@ export const getCards = user => async dispatch => {
       user,
     });
     const { data } = response;
-    console.log(data);
     dispatch(
       setCards({ items: data.data, itemsCount: data.count, loading: false }),
     );
