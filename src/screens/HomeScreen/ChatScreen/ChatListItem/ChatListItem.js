@@ -10,7 +10,7 @@ import styles from './styles';
 
 const _sentDate = lastMessage => {
   if (lastMessage.createdAt) {
-    return moment(lastMessage.createdAt).fromNow();
+    return moment(new Date(lastMessage.createdAt)).fromNow();
   }
 };
 
