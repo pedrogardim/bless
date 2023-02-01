@@ -24,6 +24,13 @@
       "login": "Iniciar Sessão",
       "logout": "Desconectar"
     },
+    "match": {
+      "talkToHim": "Converse com ele",
+      "talkToHer": "Converse com ela",
+      "keepSwiping": "Continue buscando",
+      "youAnd": "Você e",
+      "areNowConnected": "agora estão conectados!"
+    },
     "profile": {
       "myProfile": "Meu perfil",
       "basicInfo": "Informação Básica",
