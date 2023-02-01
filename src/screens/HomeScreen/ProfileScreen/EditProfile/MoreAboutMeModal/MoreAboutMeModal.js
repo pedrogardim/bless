@@ -1,5 +1,4 @@
-import { useState } from 'react';
-
+import React, { useState } from 'react';
 import {
   View,
   SafeAreaView,
@@ -15,15 +14,17 @@ import userDataLists from './optionsLists';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const DUMMY_SELECTION = ['hey', 'foo', 'goo', 'doo'];
-
 const MoreAboutMeModal = ({ selection, onChange }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   const [open, setOpen] = useState(false);
 
-  const onSelectorChange = value => onChange && onChange();
+  const onSelectorChange = (key, value) => {
+    const newInfo = { ...selection };
+    newInfo[key] = value;
+    onChange(newInfo);
+  };
 
   const fields = [
     {
@@ -67,7 +68,11 @@ const MoreAboutMeModal = ({ selection, onChange }) => {
             style={styles.buttonText}
             numberOfLines={3}
             ellipsizeMode="tail">
-            {DUMMY_SELECTION.map(e => t(e)).join(', ')}
+            {selection &&
+              Object.values(selection)
+                .flat(1)
+                .map(e => t(`moreAboutMe.${e}`))
+                .join(', ')}
           </Text>
           <Icon size={20} name="chevron-right" styles={styles.icon} />
         </TouchableOpacity>
@@ -88,7 +93,9 @@ const MoreAboutMeModal = ({ selection, onChange }) => {
                   secondaryText={
                     selection &&
                     selection[field.key] &&
-                    selection[field.key].map(e => t(e)).join(', ')
+                    selection[field.key]
+                      .map(e => t(`moreAboutMe.${e}`))
+                      .join(', ')
                   }>
                   <TagSelector
                     values={userDataLists[field.key]}

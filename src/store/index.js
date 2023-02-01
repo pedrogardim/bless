@@ -18,7 +18,6 @@ import {
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
-import counterReducer from './counterSlice';
 import appStatusReducer from './appStatusSlice';
 import appUserReducer from './appUserSlice';
 import messagesReducer from './messagesSlice';
@@ -31,7 +30,6 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  counter: persistReducer(persistConfig, counterReducer),
   appStatus: persistReducer(persistConfig, appStatusReducer),
   appUser: persistReducer(persistConfig, appUserReducer),
   messages: messagesReducer,

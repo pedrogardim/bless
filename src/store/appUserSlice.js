@@ -6,7 +6,7 @@ export const appUserSlice = createSlice({
   name: 'appUser',
   initialState: { appUser: {} },
   reducers: {
-    setUser: (state, action) => {
+    setUser(state, action) {
       state.appUser = action.payload;
     },
   },
@@ -51,18 +51,19 @@ export const createUser = userData => async dispatch => {
   dispatch(setUser(user));
 };
 
-export const saveUser =
-  (_id, userData, upsert = false) =>
-  async dispatch => {
-    try {
-      const response = await axios.post(`${config.apiUrl}/users/${_id}`, {
-        userData,
-      });
-      dispatch(setUser(userData));
-    } catch (err) {
-      throw new Error(err);
+export const updateUser = (_id, userData) => async dispatch => {
+  try {
+    const response = await axios.put(`${config.apiUrl}/users/${_id}`, {
+      userData,
+    });
+    if (response.status === '200') {
+      console.log('user changed on db');
     }
-  };
+    dispatch(setUser(userData));
+  } catch (err) {
+    throw new Error(err);
+  }
+};
 
 export const { setUser } = appUserSlice.actions;
 export default appUserSlice.reducer;
