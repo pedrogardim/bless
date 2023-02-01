@@ -3,8 +3,8 @@ import { Button } from 'react-native-paper';
 
 import * as Google from 'expo-auth-session/providers/google';
 
-import { useSelector, useDispatch } from 'react-redux';
-import { loginSignup } from '../../store/appUserSlice';
+import { useDispatch } from 'react-redux';
+import { loginSignup } from '@store/appUserSlice';
 
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +13,6 @@ import config from '../../config';
 import styles from './styles';
 
 const LoginGoogleButton = ({ navigation }) => {
-  const { appUser } = useSelector(state => state.appUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -26,25 +25,27 @@ const LoginGoogleButton = ({ navigation }) => {
   });
 
   useEffect(() => {
-    if (response?.authentication) getUserData(response.authentication);
-  }, [response]);
-
-  const getUserData = async auth => {
-    let userInfoResponse = await fetch(
-      'https://www.googleapis.com/userinfo/v2/me',
-      { headers: { Authorization: `Bearer ${auth.accessToken}` } },
-    );
-
-    userInfoResponse.json().then(data => {
-      console.log(data);
-      dispatch(
-        loginSignup({
-          key: 'email',
-          userData: { email: data.email, name: data.name },
-        }),
+    const getUserData = async auth => {
+      let userInfoResponse = await fetch(
+        'https://www.googleapis.com/userinfo/v2/me',
+        { headers: { Authorization: `Bearer ${auth.accessToken}` } },
       );
-    });
-  };
+
+      userInfoResponse.json().then(data => {
+        console.log(data);
+        dispatch(
+          loginSignup({
+            key: 'email',
+            userData: { email: data.email, name: data.name },
+          }),
+        );
+      });
+    };
+
+    if (response?.authentication) {
+      getUserData(response.authentication);
+    }
+  }, [response, dispatch]);
 
   return (
     <Button
