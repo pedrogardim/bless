@@ -4,11 +4,7 @@ import { Button } from 'react-native-paper';
 import * as Google from 'expo-auth-session/providers/google';
 
 import { useDispatch } from 'react-redux';
-<<<<<<< HEAD
 import { loginSignup } from '@store/appUserSlice';
-=======
-import { loginSignup } from '../../store/appUserSlice';
->>>>>>> 820c13e (in progress)
 
 import { useTranslation } from 'react-i18next';
 
@@ -36,10 +32,6 @@ const LoginGoogleButton = ({ navigation }) => {
       );
 
       userInfoResponse.json().then(data => {
-<<<<<<< HEAD
-        console.log(data);
-=======
->>>>>>> 820c13e (in progress)
         dispatch(
           loginSignup({
             key: 'email',
