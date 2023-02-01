@@ -12,12 +12,16 @@ const DatePicker = ({ initialDate, onChange, label }) => {
   const isIOS = Platform.OS === 'ios';
 
   const dateString = date
-    ? date.getDate() + '/' + (date.getMonth() + 1) + '/' + date.getFullYear()
+    ? new Date(date).getDate() +
+      '/' +
+      (new Date(date).getMonth() + 1) +
+      '/' +
+      new Date(date).getFullYear()
     : '';
 
   const onDateChange = (_, selectedDate) => {
     const currentDate = selectedDate;
-    onChange(selectedDate);
+    onChange(selectedDate.toUTCString());
     setShow(false);
     setDate(currentDate);
   };
@@ -44,7 +48,7 @@ const DatePicker = ({ initialDate, onChange, label }) => {
             )}
             {show && (
               <DateTimePicker
-                value={date}
+                value={new Date(date)}
                 mode="date"
                 onChange={onDateChange}
               />
@@ -55,7 +59,7 @@ const DatePicker = ({ initialDate, onChange, label }) => {
           <View style={[styles.buttonContainer, styles.iosButtonContainer]}>
             <DateTimePicker
               locale="pt-BR"
-              value={date}
+              value={new Date(date)}
               mode="date"
               onChange={onDateChange}
             />
