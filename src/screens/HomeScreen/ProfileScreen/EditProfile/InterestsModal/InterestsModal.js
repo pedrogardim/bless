@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { View, TextInput, Text, TouchableOpacity, Modal } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,8 +10,6 @@ import { TagSelector } from '@ui/components';
 
 import hobbiesList from './optionsLists';
 
-const DUMMY_SELECTION = ['hey', 'foo', 'goo', 'doo'];
-
 const InterestsModal = ({ selection, onChange }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -19,7 +17,7 @@ const InterestsModal = ({ selection, onChange }) => {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
 
-  const onSelectorChange = value => onChange && onChange();
+  const onSelectorChange = value => onChange(value);
 
   const localizedAlphabeticSort = (a, b) =>
     t(`myInterests.${a}`) < t(`myInterests.${b}`)
@@ -49,7 +47,7 @@ const InterestsModal = ({ selection, onChange }) => {
             style={styles.buttonText}
             numberOfLines={3}
             ellipsizeMode="tail">
-            {DUMMY_SELECTION.map(e => t(e)).join(', ')}
+            {selection && selection.map(e => t(`myInterests.${e}`)).join(', ')}
           </Text>
           <Icon size={20} name="chevron-right" styles={styles.icon} />
         </TouchableOpacity>

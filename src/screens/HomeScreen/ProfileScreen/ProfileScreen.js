@@ -1,15 +1,21 @@
+import React from 'react';
 import { View, Image, TouchableHighlight } from 'react-native';
 import { IconButton, Text } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
+import { useSelector } from 'react-redux';
+
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import UpgradeSwiper from './UpgradeSwiper/UpgradeSwiper';
+
+import { birthdayToYearAge } from '../../../utils';
 
 import styles from './styles';
 
 const DUMMY_USER = {
   name: 'João Silva',
-  photos: [
+  images: [
     'https://images.pexels.com/photos/103123/pexels-photo-103123.jpeg?auto=compress&cs=tinysrgb&w=1600',
   ],
   birthday: new Date('2001-06-26'),
@@ -21,7 +27,12 @@ const ProfileScreen = ({ mainNavigation }) => {
   const navigateToSettings = () => mainNavigation.navigate('Settings');
   const { colors } = useTheme();
 
-  const { name, photos, birthday } = DUMMY_USER;
+  const { appUser } = useSelector(state => state.appUser);
+
+  const {
+    name,
+    profile: { images, birthday },
+  } = appUser;
 
   return (
     <View style={styles.MainContainer}>
@@ -30,11 +41,17 @@ const ProfileScreen = ({ mainNavigation }) => {
           <TouchableHighlight
             style={styles.imageContainer}
             onPress={navigateToDetails}>
-            <Image
-              style={styles.image}
-              source={{ uri: photos[0] }}
-              resizeMode="cover"
-            />
+            {images[0] ? (
+              <Image
+                style={styles.image}
+                source={{ uri: images[0] }}
+                resizeMode="cover"
+              />
+            ) : (
+              <View style={[styles.image]}>
+                <Icon name="account" color="white" size={50} />
+              </View>
+            )}
           </TouchableHighlight>
           <IconButton
             icon="pencil"
@@ -48,7 +65,7 @@ const ProfileScreen = ({ mainNavigation }) => {
         </View>
         <View style={styles.nameView}>
           <Text variant="headlineLarge">
-            {name}, {32}
+            {`${name}${birthday ? `, ${birthdayToYearAge(birthday)}` : ''}`}
           </Text>
         </View>
       </View>

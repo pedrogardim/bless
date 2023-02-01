@@ -55,6 +55,10 @@
         "fromGallery": "Escolher da galeria",
         "makeMain": "Escolher como principal",
         "photoUpload": "Adicionar fotos"
+      },
+      "alert": {
+        "youHaveUnsavedChanges": "Você tem mudançãs sem salvar!",
+        "keepOrDiscart": "Deseja salvar ou descartá-las?"
       }
     },
     "cards": {
@@ -80,7 +84,9 @@
     "ui": {
       "settings": "Configurações",
       "profile": "Perfil",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "discart": "Descartar"
     },
     "subscription": {
       "upgradeToBlessGold": "Melhore a Bless Gold",
@@ -229,9 +235,9 @@
       "one": "Um",
       "two": "Dois",
       "three_or_more": "Três ou mais",
-      "yes": "Sim",
-      "no": "Não",
-      "sometimes": "Às vezes"
+      "yes": "Bebo",
+      "no": "Não Bebo",
+      "sometimes": "Bebo às vezes"
     }
   }
 }
