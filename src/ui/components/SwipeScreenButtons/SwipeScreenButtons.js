@@ -7,85 +7,57 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
 
-const BottomTabBar = ({ swiperRef, isBlocked }) => {
+const SwipeScreenButton = ({ swiperRef, isBlocked }) => {
   const insets = useSafeAreaInsets();
 
-  const scaleValue2 = useRef(new Animated.Value(0));
-  const scaleValue3 = useRef(new Animated.Value(0));
-  const scaleValue4 = useRef(new Animated.Value(0));
+  const dislikeScaleValue = useRef(new Animated.Value(0));
+  const superScaleValue = useRef(new Animated.Value(0));
+  const likeScaleValue = useRef(new Animated.Value(0));
+
+  const animParams = {
+    toValue: 1,
+    duration: 300,
+    easing: Easing.easeOutBack,
+    useNativeDriver: true,
+  };
 
   const onDislikePress = () => {
-    scaleValue2.current.setValue(0);
-    Animated.timing(scaleValue2.current, {
-      toValue: 1,
-      duration: 300,
-      easing: Easing.easeOutBack,
-      useNativeDriver: true,
-    }).start(() => {});
+    dislikeScaleValue.current.setValue(0);
+    Animated.timing(dislikeScaleValue.current, animParams).start();
     swiperRef.current.swipeLeft();
   };
 
   const onSuperLikePress = () => {
-    scaleValue3.current.setValue(0);
-    Animated.timing(scaleValue3.current, {
-      toValue: 1,
-      duration: 300,
-      easing: Easing.easeOutBack,
-      useNativeDriver: true,
-    }).start(() => {});
+    superScaleValue.current.setValue(0);
+    Animated.timing(superScaleValue.current, animParams).start();
     swiperRef.current.swipeTop();
   };
 
   const onLikePress = () => {
-    scaleValue4.current.setValue(0);
-    Animated.timing(scaleValue4.current, {
-      toValue: 1,
-      duration: 300,
-      easing: Easing.easeOutBack,
-      useNativeDriver: true,
-    }).start(() => {});
+    likeScaleValue.current.setValue(0);
+    Animated.timing(likeScaleValue.current, animParams).start();
     swiperRef.current.swipeRight();
   };
 
-  const getCardStyle2 = () => {
-    const scale = scaleValue2.current.interpolate({
+  const getButtonStyle = value => {
+    const scale = value.current.interpolate({
       inputRange: [0, 0.5, 1],
       outputRange: [1, 0.7, 1],
     });
-
     return {
       transform: [{ scale }],
     };
   };
-
-  const getCardStyle3 = () => {
-    const scale = scaleValue3.current.interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [1, 0.7, 1],
-    });
-
-    return {
-      transform: [{ scale }],
-    };
-  };
-
-  const getCardStyle4 = () => {
-    const scale = scaleValue4.current.interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [1, 0.7, 1],
-    });
-
-    return {
-      transform: [{ scale }],
-    };
-  };
-
   return (
     <View
       style={[styles.bottomTabBarContainer, { bottom: insets.bottom + 10 }]}>
       <View style={[styles.container]}>
         <TouchableWithoutFeedback onPress={onDislikePress} disabled={isBlocked}>
-          <Animated.View style={[styles.button_container, getCardStyle2()]}>
+          <Animated.View
+            style={[
+              styles.button_container,
+              getButtonStyle(dislikeScaleValue),
+            ]}>
             <Icon
               name="close"
               color={isBlocked ? 'darkgray' : '#e8315b'}
@@ -96,7 +68,8 @@ const BottomTabBar = ({ swiperRef, isBlocked }) => {
         <TouchableWithoutFeedback
           onPress={onSuperLikePress}
           disabled={isBlocked}>
-          <Animated.View style={[styles.button_container, getCardStyle3()]}>
+          <Animated.View
+            style={[styles.button_container, getButtonStyle(superScaleValue)]}>
             <Icon
               name="star"
               color={isBlocked ? 'darkgray' : '#3c94dc'}
@@ -105,7 +78,8 @@ const BottomTabBar = ({ swiperRef, isBlocked }) => {
           </Animated.View>
         </TouchableWithoutFeedback>
         <TouchableWithoutFeedback onPress={onLikePress} disabled={isBlocked}>
-          <Animated.View style={[styles.button_container, getCardStyle4()]}>
+          <Animated.View
+            style={[styles.button_container, getButtonStyle(likeScaleValue)]}>
             <Icon
               name="heart"
               color={isBlocked ? 'darkgray' : '#44d48c'}
@@ -128,4 +102,4 @@ const BottomTabBar = ({ swiperRef, isBlocked }) => {
 //   buttonContainerStyle: PropTypes.any,
 // };
 
-export default BottomTabBar;
+export default SwipeScreenButton;

@@ -1,3 +1,8 @@
+import React, { useEffect } from 'react';
+import moment from 'moment';
+
+import { getLocales } from 'expo-localization';
+
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -20,6 +25,10 @@ const AppContent = () => {
       color: 'dimGray',
     },
   };
+
+  useEffect(() => {
+    moment.locale(getLocales()[0].languageCode);
+  }, []);
 
   return (
     <NavigationContainer>
