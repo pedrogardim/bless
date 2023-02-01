@@ -8,6 +8,7 @@ export default {
     padding: 10,
     borderBottomWidth: 1,
     borderColor: '#ccc',
+    backgroundColor: '#fff',
   },
   containerDetails: {
     flex: 1,

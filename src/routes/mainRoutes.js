@@ -3,12 +3,12 @@ import WelcomeScreen from '../screens/WelcomeScreen/WelcomeScreen';
 import LoginScreen from '../screens/LoginScreen/LoginScreen';
 import EditProfileStack from '../screens/HomeScreen/ProfileScreen/EditProfile/EditProfileStack';
 import SettingsScreen from '../screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
-import ChatListScreen from '../screens/HomeScreen/ChatScreen/ChatListScreen';
+import ChatScreen from '../screens/HomeScreen/ChatScreen/ChatScreen/ChatScreen';
 import OnboardingScreen from '../screens/OnboardingScreen/OnboardingScreen';
 
 import { useTranslation } from 'react-i18next';
 
-const getRoutes = () => {
+const useRoutes = () => {
   const { t } = useTranslation();
   return [
     {
@@ -41,8 +41,8 @@ const getRoutes = () => {
       component: SettingsScreen,
       options: { title: t('settings.settings') },
     },
-    { name: 'Chat', component: ChatListScreen },
+    { name: 'Chat', component: ChatScreen },
   ];
 };
 
-export default getRoutes;
+export default useRoutes;
