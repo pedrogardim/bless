@@ -1,0 +1,5 @@
+export const birthdayToYearAge = date => {
+  const timestamp = date.getTime ? date.getTime() : new Date(date).getTime();
+  const age = new Date(new Date().getTime() - timestamp);
+  return Math.abs(age.getUTCFullYear() - 1970);
+};

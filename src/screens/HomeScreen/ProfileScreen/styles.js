@@ -103,6 +103,9 @@ export default {
   image: {
     width: '100%',
     height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'darkgray',
   },
   imageBlock: {
     flexDirection: 'row',
