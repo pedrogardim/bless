@@ -14,6 +14,7 @@ import appStatusReducer from './appStatusSlice';
 import appUserReducer from './appUserSlice';
 import messagesReducer from './messagesSlice';
 import matchesReducer from './matchesSlice';
+import cardsReducer from './cardsSlice';
 
 const persistConfig = {
   key: 'root',
@@ -25,6 +26,7 @@ const rootReducer = combineReducers({
   appUser: persistReducer(persistConfig, appUserReducer),
   messages: messagesReducer,
   matches: matchesReducer,
+  cards: cardsReducer,
 });
 
 const store = configureStore({
