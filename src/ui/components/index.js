@@ -11,6 +11,7 @@ import AccordionItem from './AccordionItem/AccordionItem';
 import UserCard from './UserCard/UserCard';
 import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
 import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
+import NewMatchModal from './NewMatchModal/NewMatchModal';
 import Spinner from './Spinner';
 
 export {
@@ -27,5 +28,6 @@ export {
   UserCard,
   SwipeScreenButtons,
   UserDetailsModal,
+  NewMatchModal,
   Spinner,
 };
