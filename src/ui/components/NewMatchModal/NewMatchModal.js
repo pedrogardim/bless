@@ -6,12 +6,12 @@ import itsABless from '../../../../assets/itsABless.png';
 
 import styles from './styles';
 
-const NewMatchModal = ({ onSendMessage, onDismiss, user }) => {
+const NewMatchModal = ({ onSendMessage, onClose, user, isVisible }) => {
   const { t } = useTranslation();
-  const pictureURL = user?.photos[0];
+  const pictureURL = user?.profile.images[0];
 
   return (
-    <Modal animationType="slide" visible={!!user}>
+    <Modal animationType="slide" visible={isVisible}>
       <ImageBackground source={{ uri: pictureURL }} style={styles.container}>
         <View style={styles.gradientOverlay} />
         <Image source={itsABless} style={styles.itsABlessImage} />
@@ -24,7 +24,7 @@ const NewMatchModal = ({ onSendMessage, onDismiss, user }) => {
           style={styles.sendMessageButton}>
           {t(`match.${user?.gender === 'male' ? 'talkToHim' : 'talkToHer'}`)}
         </Button>
-        <Button onPress={onDismiss} textColor="white">
+        <Button onPress={onClose} textColor="white">
           {t('match.keepSwiping')}
         </Button>
       </ImageBackground>

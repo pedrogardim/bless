@@ -15,20 +15,25 @@ import { getCards } from '../../../store/cardsSlice';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-import DUMMY_DATA from './DUMMY_USERS';
-
 const SwipeScreen = () => {
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
   const dispatch = useDispatch();
 
   const swiperRef = useRef(null);
-  const [openedUser, setOpenedUser] = useState(null);
-  const [newMatchedUser, setNewMatchedUser] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [showUserDetailModal, setShowUserDetailModal] = useState(false);
+  const [showMatchScreen, setShowMatchScreen] = useState(false);
 
-  const onTapCard = index => setOpenedUser(index);
-  const closeDetails = () => setOpenedUser(null);
-  const onSwipedTop = index => setNewMatchedUser(DUMMY_DATA[index]);
+  const onTapCard = index => {
+    setSelectedUser(index);
+    setShowUserDetailModal(true);
+  };
+
+  const onSwipedTop = index => {
+    setSelectedUser(index);
+    setShowMatchScreen(true);
+  };
 
   useEffect(() => {
     console.log('SwipeScreen 2 >> appUser', appUser);
@@ -71,13 +76,15 @@ const SwipeScreen = () => {
       />
       <SwipeScreenButtons swiperRef={swiperRef} />
       <UserDetailsModal
-        user={DUMMY_DATA[openedUser]}
-        closeDetails={closeDetails}
+        isVisible={showUserDetailModal}
+        user={cards.items[selectedUser]}
+        onClose={() => setShowUserDetailModal(false)}
       />
       <NewMatchModal
-        user={newMatchedUser}
-        onDismiss={() => setNewMatchedUser(null)}
-        onSendMessage={() => setNewMatchedUser(null)}
+        isVisible={showMatchScreen}
+        user={cards.items[selectedUser]}
+        onClose={() => setShowMatchScreen(false)}
+        onSendMessage={() => {}}
       />
     </View>
   );
