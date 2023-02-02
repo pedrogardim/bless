@@ -1,17 +1,24 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { TouchableHighlight, View, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import ActionSheet from 'react-native-actionsheet';
 
+import { pickOrTakePictureAsync } from '../../../utils/mediaUtils';
+
 import styles from './styles';
 
-const PhotoSelector = ({ images }) => {
+const PhotoSelector = ({ images, onChange }) => {
   const { t } = useTranslation();
 
   const photoDialogActionSheetRef = useRef(null);
   const photoUploadDialogActionSheetRef = useRef(null);
+
+  const onImageUploaded = url => {
+    console.log('url', url);
+    onChange([...images, url]);
+  };
 
   const onItemPress = item => {
     item
@@ -21,7 +28,21 @@ const PhotoSelector = ({ images }) => {
 
   const onPhotoDialogDone = index => {};
 
-  const onPhotoUploadDialogDone = index => {};
+  const onPhotoUploadDialogDone = index => {
+    const onUploading = isUploading => {
+      console.log(isUploading ? 'Uploading...' : 'Done');
+    };
+    switch (index) {
+      case 0:
+        pickOrTakePictureAsync(onImageUploaded, onUploading, true);
+        return;
+      case 1:
+        pickOrTakePictureAsync(onImageUploaded, onUploading);
+        return;
+
+      default:
+    }
+  };
 
   return (
     <>
