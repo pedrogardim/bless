@@ -12,12 +12,17 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { getCards } from '../../../store/cardsSlice';
 
+import useSwipeCard from './useSwipeCard';
+
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
+
+import mockerUser from './mockUser.json';
 
 const SwipeScreen = () => {
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
+  const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(appUser);
   const dispatch = useDispatch();
 
   const swiperRef = useRef(null);
@@ -30,14 +35,13 @@ const SwipeScreen = () => {
     setShowUserDetailModal(true);
   };
 
-  const onSwipedTop = index => {
+  const onSwipedTop_old = index => {
     setSelectedUser(index);
     setShowMatchScreen(true);
   };
 
   useEffect(() => {
-    console.log('SwipeScreen 2 >> appUser', appUser);
-    dispatch(getCards(appUser));
+    dispatch(getCards(mockerUser));
   }, [appUser, dispatch]);
 
   if (cards.loading) {
@@ -67,9 +71,9 @@ const SwipeScreen = () => {
         cardVerticalMargin={20}
         cardStyle={{ maxHeight: '100%' }}
         onTapCard={onTapCard}
-        // onSwipedRight={onSwipedRight}
-        onSwipedTop={onSwipedTop}
-        // onSwipedLeft={onSwipedLeft}
+        onSwipedRight={onSwipedRight}
+        onSwipedTop={cardNumber => onSwipedTop(cards.items[cardNumber])}
+        onSwipedLeft={onSwipedLeft}
         // onSwipedAll={onSwipedAll}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}

@@ -12,7 +12,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/no-photo.jpg';
 
 const UserCard = ({ data }) => {
-  console.log('card data', data);
   const { name, profile, distance_in_meters } = data;
   const { t } = useTranslation();
 
