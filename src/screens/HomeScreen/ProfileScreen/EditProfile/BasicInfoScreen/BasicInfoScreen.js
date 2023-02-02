@@ -20,7 +20,10 @@ const BasicInfoScreen = ({
 
   return (
     <ScrollView style={styles.container}>
-      <PhotoSelector images={images} />
+      <PhotoSelector
+        images={images}
+        onChange={imgs => updateUserProfile('images', imgs)}
+      />
       <Input
         maxLength={24}
         label={t('profile.fields.name')}
