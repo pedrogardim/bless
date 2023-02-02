@@ -1,4 +1,3 @@
-import { Permissions, Location, Linking } from 'expo';
 import { Alert } from 'react-native';
 import { RNS3 } from 'react-native-aws3';
 import AwsConfig from '../config/AwsConfig';
@@ -11,40 +10,6 @@ import {
 } from 'expo-image-picker';
 import Constants from 'expo-constants';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
-
-/* 
-export default async function getPermissionAsync(permission) {
-  const { status } = await Permissions.askAsync(permission);
-  if (status !== 'granted') {
-    const { name } = Constants.manifest;
-    const permissionName = permission.toLowerCase().replace('_', ' ');
-    Alert.alert(
-      'Cannot be done 😞',
-      `If you would like to use this feature, you'll need to enable the ${permissionName} permission in your phone settings.`,
-      [
-        {
-          text: "Let's go!",
-          onPress: () => Linking.openURL('app-settings:'),
-        },
-        { text: 'Nevermind', onPress: () => {}, style: 'cancel' },
-      ],
-      { cancelable: true },
-    );
-
-    return false;
-  }
-  return true;
-}
-
-export async function getLocationAsync(onSend) {
-  if (await getPermissionAsync(Permissions.LOCATION)) {
-    const location = await Location.getCurrentPositionAsync({});
-    if (location) {
-      onSend([{ location: location.coords }]);
-    }
-  }
-}
- */
 
 const compressImage = async image => {
   const newHeight = image.height > 1920 ? 1920 : image.height;
@@ -61,8 +26,8 @@ const compressImage = async image => {
 
 export async function pickOrTakePictureAsync(
   onImageUploaded,
-  onUploading,
   isCamera,
+  onUploadChanged,
 ) {
   if (isCamera) {
     const permission = await requestCameraPermissionsAsync();
@@ -86,13 +51,13 @@ export async function pickOrTakePictureAsync(
       name: `${messageIdGenerator()}.jpg`,
       type: 'image/jpeg',
     };
-    onUploading(true);
+    onUploadChanged(0);
     RNS3.put(file, options)
       .progress(event => {
-        console.log(`percent: ${event.percent}`);
+        onUploadChanged(event.percent);
       })
       .then(response => {
-        onUploading(false);
+        onUploadChanged(null);
         console.log(response, 'response from rns3');
         if (response.status !== 201) {
           console.log('Something went wrong, and the pic was not uploaded.');

@@ -17,4 +17,16 @@ export default {
     alignItems: 'center',
     justifyContent: 'center',
   },
+  inactive: {
+    opacity: 0.6,
+  },
+
+  progressContainer: {
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+    width: '100%',
+    height: '100%',
+  },
 };
