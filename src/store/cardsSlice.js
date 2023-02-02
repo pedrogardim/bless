@@ -23,7 +23,11 @@ export const getCards = user => async dispatch => {
     });
     const { data } = response;
     dispatch(
-      setCards({ items: data.data, itemsCount: data.count, loading: false }),
+      setCards({
+        items: data.data || [],
+        itemsCount: data.count || 0,
+        loading: false,
+      }),
     );
   } catch (err) {
     dispatch(setCards({ loading: false }));
