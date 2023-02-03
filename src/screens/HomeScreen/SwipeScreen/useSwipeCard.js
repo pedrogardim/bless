@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 import { saveRelation } from '@store/cardsSlice';
 import { useSelector, useDispatch } from 'react-redux';
 
@@ -6,13 +6,20 @@ const useSwipeCard = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
 
-  const onSwipedTop = data => {
-    console.log('Swipe Top', data);
+  const onSwipedTop = cardUser => {
+    dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+    return cardUser.likeBack;
   };
-  const onSwipedLeft = data => {
-    console.log(data);
+
+  const onSwipedRight = cardUser => {
+    dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+    return cardUser.likeBack;
   };
-  const onSwipedRight = () => {};
+
+  const onSwipedLeft = cardUser => {
+    dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
+    return false;
+  };
 
   return { onSwipedTop, onSwipedLeft, onSwipedRight };
 };

@@ -36,6 +36,7 @@ export const getCards = user => async dispatch => {
 };
 
 export const saveRelation = (userId, itemId, type) => async dispatch => {
+  console.log(userId, itemId, type);
   try {
     await axios.post(`${config.apiUrl}/relations/save`, {
       userId,
