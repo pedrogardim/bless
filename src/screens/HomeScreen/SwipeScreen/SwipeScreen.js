@@ -17,9 +17,7 @@ import useSwipeCard from './useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-import mockUser from './mockUser.json';
-
-const SwipeScreen = () => {
+const SwipeScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
   const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(appUser);
@@ -27,6 +25,7 @@ const SwipeScreen = () => {
 
   const swiperRef = useRef(null);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [newMatchId, setNewMatchId] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [showMatchScreen, setShowMatchScreen] = useState(false);
 
@@ -36,17 +35,19 @@ const SwipeScreen = () => {
   };
 
   const onSwipedTopHandler = async cardNumber => {
-    const isMatch = await onSwipedTop(cards.items[cardNumber]);
-    if (isMatch) {
+    const returnedMatchId = await onSwipedTop(cards.items[cardNumber]);
+    if (returnedMatchId) {
       setSelectedUser(cards.items[cardNumber]);
+      setNewMatchId(returnedMatchId);
       setShowMatchScreen(true);
     }
   };
 
   const onSwipedTopRightHandler = async cardNumber => {
-    const isMatch = await onSwipedRight(cards.items[cardNumber]);
-    if (isMatch) {
+    const returnedMatchId = await onSwipedRight(cards.items[cardNumber]);
+    if (returnedMatchId) {
       setSelectedUser(cards.items[cardNumber]);
+      setNewMatchId(returnedMatchId);
       setShowMatchScreen(true);
     }
   };
@@ -86,7 +87,7 @@ const SwipeScreen = () => {
         cardVerticalMargin={20}
         cardStyle={{ maxHeight: '100%' }}
         onTapCard={onTapCardHandler}
-        onSwipedRight={onSwipedTopLeftHandler}
+        onSwipedRight={onSwipedTopRightHandler}
         onSwipedTop={onSwipedTopHandler}
         onSwipedLeft={onSwipedTopLeftHandler}
         // onSwipedAll={onSwipedAll}
@@ -103,7 +104,13 @@ const SwipeScreen = () => {
         isVisible={showMatchScreen}
         user={selectedUser}
         onClose={() => setShowMatchScreen(false)}
-        onSendMessage={() => {}}
+        onClickSendMessage={() => {
+          setShowMatchScreen(false);
+          navigation.navigate('Chat', newMatchId);
+          // Todo: implementar naveghação direto ao chat (mainNavigation),
+          // atualmente retornando erro ao enviar primera mensagem
+          // mainNavigation.navigate('Chat', newMatchId);
+        }}
       />
     </View>
   );
