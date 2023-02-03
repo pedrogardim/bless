@@ -58,7 +58,6 @@ const UserCard = ({ data }) => {
               </Text>
             </View>
           )}
-          <Text style={styles.label}>{distance_label}</Text>
           {(profile?.place || distance_in_meters > 0) && (
             <View style={styles.txtBox}>
               <Icon
