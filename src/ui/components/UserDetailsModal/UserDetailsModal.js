@@ -63,10 +63,12 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
             </Text>
           </View>
           <View style={styles.captionView}>
-            <View style={styles.itemView}>
-              <Icon style={styles.icon} name="cross" size={20} />
-              <Text style={styles.text}>{profile?.faithDescription}</Text>
-            </View>
+            {profile?.faithDescription && (
+              <View style={styles.itemView}>
+                <Icon style={styles.icon} name="cross" size={20} />
+                <Text style={styles.text}>{profile?.faithDescription}</Text>
+              </View>
+            )}
             {(profile?.place || distance_in_meters) && (
               <View style={styles.txtBox}>
                 <Icon

@@ -17,7 +17,7 @@ import useSwipeCard from './useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-import mockerUser from './mockUser.json';
+import mockUser from './mockUser.json';
 
 const SwipeScreen = () => {
   const { appUser } = useSelector(state => state.appUser);
@@ -30,18 +30,33 @@ const SwipeScreen = () => {
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [showMatchScreen, setShowMatchScreen] = useState(false);
 
-  const onTapCard = index => {
-    setSelectedUser(index);
+  const onTapCardHandler = cardNumber => {
+    setSelectedUser(cards.items[cardNumber]);
     setShowUserDetailModal(true);
   };
 
-  const onSwipedTop_old = index => {
-    setSelectedUser(index);
-    setShowMatchScreen(true);
+  const onSwipedTopHandler = async cardNumber => {
+    const isMatch = await onSwipedTop(cards.items[cardNumber]);
+    if (isMatch) {
+      setSelectedUser(cards.items[cardNumber]);
+      setShowMatchScreen(true);
+    }
+  };
+
+  const onSwipedTopRightHandler = async cardNumber => {
+    const isMatch = await onSwipedRight(cards.items[cardNumber]);
+    if (isMatch) {
+      setSelectedUser(cards.items[cardNumber]);
+      setShowMatchScreen(true);
+    }
+  };
+
+  const onSwipedTopLeftHandler = cardNumber => {
+    onSwipedLeft(cards.items[cardNumber]);
   };
 
   useEffect(() => {
-    dispatch(getCards(mockerUser));
+    dispatch(getCards(appUser));
   }, [appUser, dispatch]);
 
   if (cards.loading) {
@@ -70,10 +85,10 @@ const SwipeScreen = () => {
         containerStyle={styles.swiperContainer}
         cardVerticalMargin={20}
         cardStyle={{ maxHeight: '100%' }}
-        onTapCard={onTapCard}
-        onSwipedRight={onSwipedRight}
-        onSwipedTop={cardNumber => onSwipedTop(cards.items[cardNumber])}
-        onSwipedLeft={onSwipedLeft}
+        onTapCard={onTapCardHandler}
+        onSwipedRight={onSwipedTopLeftHandler}
+        onSwipedTop={onSwipedTopHandler}
+        onSwipedLeft={onSwipedTopLeftHandler}
         // onSwipedAll={onSwipedAll}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
@@ -81,12 +96,12 @@ const SwipeScreen = () => {
       <SwipeScreenButtons swiperRef={swiperRef} />
       <UserDetailsModal
         isVisible={showUserDetailModal}
-        user={cards.items[selectedUser]}
+        user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
       />
       <NewMatchModal
         isVisible={showMatchScreen}
-        user={cards.items[selectedUser]}
+        user={selectedUser}
         onClose={() => setShowMatchScreen(false)}
         onSendMessage={() => {}}
       />
