@@ -12,7 +12,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/no-photo.jpg';
 
 const UserCard = ({ data }) => {
-  console.log('card data', data);
   const { name, profile, distance_in_meters } = data;
   const { t } = useTranslation();
 
@@ -33,7 +32,7 @@ const UserCard = ({ data }) => {
 
   let cardImageSorce;
 
-  if (profile?.images.length > 0) {
+  if (profile?.images?.length > 0) {
     cardImageSorce = { uri: profile.images[0] };
   } else {
     cardImageSorce = { NoPhoto };
@@ -51,11 +50,16 @@ const UserCard = ({ data }) => {
             {name ? name : ' '}, {23}
             {/* birthday ? birthdayToYearAge(birthday) : ' ' */}
           </Text>
-          <View style={styles.txtBox}>
-            <Icon style={styles.icon} name="cross" size={20} color="white" />
-            <Text style={styles.label}>{profile?.faithDescription || ''}</Text>
-          </View>
-          {(profile?.place || distance_in_meters) && (
+          {profile?.faithDescription && (
+            <View style={styles.txtBox}>
+              <Icon style={styles.icon} name="cross" size={20} color="white" />
+              <Text style={styles.label}>
+                {profile?.faithDescription || ''}
+              </Text>
+            </View>
+          )}
+          <Text style={styles.label}>{distance_label}</Text>
+          {(profile?.place || distance_in_meters > 0) && (
             <View style={styles.txtBox}>
               <Icon
                 style={styles.icon}

@@ -12,31 +12,51 @@ import {
 import { useSelector, useDispatch } from 'react-redux';
 import { getCards } from '../../../store/cardsSlice';
 
+import useSwipeCard from './useSwipeCard';
+
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-const SwipeScreen = () => {
+const SwipeScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
+  const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(appUser);
   const dispatch = useDispatch();
 
   const swiperRef = useRef(null);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [newMatchId, setNewMatchId] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [showMatchScreen, setShowMatchScreen] = useState(false);
 
-  const onTapCard = index => {
-    setSelectedUser(index);
+  const onTapCardHandler = cardNumber => {
+    setSelectedUser(cards.items[cardNumber]);
     setShowUserDetailModal(true);
   };
 
-  const onSwipedTop = index => {
-    setSelectedUser(index);
-    setShowMatchScreen(true);
+  const onSwipedTopHandler = async cardNumber => {
+    const returnedMatchId = await onSwipedTop(cards.items[cardNumber]);
+    if (returnedMatchId) {
+      setSelectedUser(cards.items[cardNumber]);
+      setNewMatchId(returnedMatchId);
+      setShowMatchScreen(true);
+    }
+  };
+
+  const onSwipedTopRightHandler = async cardNumber => {
+    const returnedMatchId = await onSwipedRight(cards.items[cardNumber]);
+    if (returnedMatchId) {
+      setSelectedUser(cards.items[cardNumber]);
+      setNewMatchId(returnedMatchId);
+      setShowMatchScreen(true);
+    }
+  };
+
+  const onSwipedTopLeftHandler = cardNumber => {
+    onSwipedLeft(cards.items[cardNumber]);
   };
 
   useEffect(() => {
-    console.log('SwipeScreen 2 >> appUser', appUser);
     dispatch(getCards(appUser));
   }, [appUser, dispatch]);
 
@@ -66,10 +86,10 @@ const SwipeScreen = () => {
         containerStyle={styles.swiperContainer}
         cardVerticalMargin={20}
         cardStyle={{ maxHeight: '100%' }}
-        onTapCard={onTapCard}
-        // onSwipedRight={onSwipedRight}
-        onSwipedTop={onSwipedTop}
-        // onSwipedLeft={onSwipedLeft}
+        onTapCard={onTapCardHandler}
+        onSwipedRight={onSwipedTopRightHandler}
+        onSwipedTop={onSwipedTopHandler}
+        onSwipedLeft={onSwipedTopLeftHandler}
         // onSwipedAll={onSwipedAll}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
@@ -77,14 +97,20 @@ const SwipeScreen = () => {
       <SwipeScreenButtons swiperRef={swiperRef} />
       <UserDetailsModal
         isVisible={showUserDetailModal}
-        user={cards.items[selectedUser]}
+        user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
       />
       <NewMatchModal
         isVisible={showMatchScreen}
-        user={cards.items[selectedUser]}
+        user={selectedUser}
         onClose={() => setShowMatchScreen(false)}
-        onSendMessage={() => {}}
+        onClickSendMessage={() => {
+          setShowMatchScreen(false);
+          navigation.navigate('Chat', newMatchId);
+          // Todo: implementar naveghação direto ao chat (mainNavigation),
+          // atualmente retornando erro ao enviar primera mensagem
+          // mainNavigation.navigate('Chat', newMatchId);
+        }}
       />
     </View>
   );

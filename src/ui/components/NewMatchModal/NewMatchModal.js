@@ -6,7 +6,7 @@ import itsABless from '../../../../assets/itsABless.png';
 
 import styles from './styles';
 
-const NewMatchModal = ({ onSendMessage, onClose, user, isVisible }) => {
+const NewMatchModal = ({ onClickSendMessage, onClose, user, isVisible }) => {
   const { t } = useTranslation();
   const pictureURL = user?.profile.images[0];
 
@@ -20,7 +20,7 @@ const NewMatchModal = ({ onSendMessage, onClose, user, isVisible }) => {
         </Text>
         <Button
           mode="contained"
-          onPress={onSendMessage}
+          onPress={onClickSendMessage}
           style={styles.sendMessageButton}>
           {t(`match.${user?.gender === 'male' ? 'talkToHim' : 'talkToHer'}`)}
         </Button>

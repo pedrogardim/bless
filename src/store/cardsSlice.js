@@ -16,7 +16,6 @@ export const cardsSlice = createSlice({
 
 export const getCards = user => async dispatch => {
   dispatch(setCards({ loading: true }));
-  console.log('getting cards for ', user);
   try {
     const response = await axios.post(`${config.apiUrl}/users/getCards`, {
       user,
