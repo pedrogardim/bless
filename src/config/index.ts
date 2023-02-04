@@ -1,3 +1,13 @@
+interface Config {
+  apiUrl: string;
+  socketUrl: string;
+  expo: {
+    androidClientId: string;
+    iosClientId: string;
+    expoClientId: string;
+  };
+}
+
 const urlSettings = {
   // backend in AWS
   production: {
@@ -20,16 +30,6 @@ const urlSettings = {
 
 // const env = 'development';
 const env = 'production2';
-
-type Config = {
-  apiUrl: string;
-  socketUrl: string;
-  expo: {
-    androidClientId: string;
-    iosClientId: string;
-    expoClientId: string;
-  };
-};
 
 // const config: Config = settings[env];
 
