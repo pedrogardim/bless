@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text } from 'react-native';
-import Swiper from 'react-native-deck-swiper';
+import DeckSwiper from 'react-native-deck-swiper';
 
 import {
   UserCard,
@@ -35,7 +35,7 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   const onSwipedTopHandler = async cardNumber => {
-    const returnedMatchId = await onSwipedTop(cards.items[cardNumber]);
+    const returnedMatchId = await onSwipedTop(cardNumber);
     if (returnedMatchId) {
       setSelectedUser(cards.items[cardNumber]);
       setNewMatchId(returnedMatchId);
@@ -44,7 +44,7 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   const onSwipedTopRightHandler = async cardNumber => {
-    const returnedMatchId = await onSwipedRight(cards.items[cardNumber]);
+    const returnedMatchId = await onSwipedRight(cardNumber);
     if (returnedMatchId) {
       setSelectedUser(cards.items[cardNumber]);
       setNewMatchId(returnedMatchId);
@@ -53,7 +53,7 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   const onSwipedTopLeftHandler = cardNumber => {
-    onSwipedLeft(cards.items[cardNumber]);
+    onSwipedLeft(cardNumber);
   };
 
   useEffect(() => {
@@ -70,7 +70,7 @@ const SwipeScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Swiper
+      <DeckSwiper
         ref={swiperRef}
         animateCardOpacity={true}
         // horizontalSwipe={!isBlocked}
@@ -79,18 +79,18 @@ const SwipeScreen = ({ navigation }) => {
         renderCard={data => <UserCard data={data} />}
         cardIndex={0}
         backgroundColor="white"
-        stackSize={4}
-        infinite={true}
+        stackSize={3}
+        infinite={false}
         showSecondCard={true}
         animateOverlayLabelsOpacity={true}
         containerStyle={styles.swiperContainer}
         cardVerticalMargin={20}
-        cardStyle={{ maxHeight: '100%' }}
+        cardStyle={styles.card}
         onTapCard={onTapCardHandler}
         onSwipedRight={onSwipedTopRightHandler}
         onSwipedTop={onSwipedTopHandler}
         onSwipedLeft={onSwipedTopLeftHandler}
-        // onSwipedAll={onSwipedAll}
+        // onSwiped={onSwipedHandler}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
       />

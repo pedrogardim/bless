@@ -28,8 +28,8 @@ const urlSettings = {
   },
 };
 
-// const env = 'development';
-const env = 'production2';
+const env = 'development';
+// const env = 'production2';
 
 // const config: Config = settings[env];
 

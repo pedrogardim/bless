@@ -1,3 +1,4 @@
+import React from 'react';
 import { configureStore } from '@reduxjs/toolkit';
 import { combineReducers } from 'redux';
 import { setupListeners } from '@reduxjs/toolkit/query';
@@ -36,11 +37,11 @@ const store = configureStore({
 
 setupListeners(store.dispatch);
 
-const persistor = persistStore(store);
+const persistorStore = persistStore(store);
 
 export const StoreProvider = ({ children }) => (
   <Provider store={store}>
-    <PersistGate loading={null} persistor={persistor}>
+    <PersistGate loading={null} persistor={persistorStore}>
       {children}
     </PersistGate>
   </Provider>
