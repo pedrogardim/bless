@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 
 import { user } from './routes/userRoute.js';
 import { relation } from './routes/relationRoute.js';
+import { match } from './routes/matchRoute.js';
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ export const build = (opts = {}) => {
   app.register(cookie);
   app.register(user, { prefix: '/api/v1/users' });
   app.register(relation, { prefix: '/api/v1/relations' });
+  app.register(match, { prefix: '/api/v1/matches' });
 
   return app;
 };
