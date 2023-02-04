@@ -6,26 +6,26 @@ import SwipeScreen from './SwipeScreen/SwipeScreen';
 import ProfileScreen from './ProfileScreen/ProfileScreen';
 import ChatListScreen from './ChatScreen/ChatListScreen/ChatListScreen';
 
-import { getTabsConfig } from './config';
+import { useTabsConfig } from './useTabsConfig';
 
 const Tab = createMaterialTopTabNavigator();
 
 const HomeScreen = ({ navigation }) => {
   const insets = useSafeAreaInsets();
-  const tabOpt = getTabsConfig();
+  const tabsOptions = useTabsConfig();
 
   return (
     <Tab.Navigator
       initialRouteName="Swipe"
-      screenOptions={tabOpt.all}
+      screenOptions={tabsOptions.all}
       style={{ marginTop: insets.top }}>
-      <Tab.Screen name="Profile" options={tabOpt.profile}>
+      <Tab.Screen name="Profile" options={tabsOptions.profile}>
         {props => <ProfileScreen {...props} mainNavigation={navigation} />}
       </Tab.Screen>
-      <Tab.Screen name="Swipe" options={tabOpt.home}>
+      <Tab.Screen name="Swipe" options={tabsOptions.home}>
         {props => <SwipeScreen {...props} mainNavigation={navigation} />}
       </Tab.Screen>
-      <Tab.Screen name="Chat" options={tabOpt.chat}>
+      <Tab.Screen name="Chat" options={tabsOptions.chat}>
         {props => <ChatListScreen {...props} mainNavigation={navigation} />}
       </Tab.Screen>
     </Tab.Navigator>
