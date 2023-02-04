@@ -88,7 +88,7 @@ export const updateUser = async (req, reply) => {
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
-    console.log('Getting cards for ', user);
+    // console.log('Getting cards for ', user);
     const userId = mongoose.Types.ObjectId(user._id);
 
     // query 1 - swipes dados pelo user - para nao aparecer novamente
@@ -99,8 +99,8 @@ export const getCards = async (req, reply) => {
 
     let swipes = [];
     if (relatedUsers !== null) {
-      relatedUsers = relatedUsers.toObject();
-      swipes = relatedUsers.swipes.map(swipe => swipe.uid);
+      const relatedUsers2 = relatedUsers.toObject();
+      swipes = relatedUsers2.swipes.map(swipe => swipe.uid);
     }
     swipes = swipes.concat(userId);
 
@@ -220,7 +220,7 @@ export const getCards = async (req, reply) => {
     // console.time('getCards');
 
     const cards = await User.aggregate(pipeline).limit(25);
-    console.log(cards.length);
+    // console.log(cards.length);
     // console.timeEnd('getCards');
     return { data: cards, count: cards.length };
   } catch (err) {
