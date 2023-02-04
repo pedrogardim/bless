@@ -8,4 +8,5 @@ export default {
     flex: 1,
     backgroundColor: 'transparent',
   },
+  card: { maxHeight: '100%' },
 };
