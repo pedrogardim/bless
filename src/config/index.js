@@ -1,9 +1,7 @@
 const settings = {
   production: {
-    apiUrl:
-      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/api',
-    socketUrl:
-      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/',
+    apiUrl: 'https://bless-servers.uc.r.appspot.com/api',
+    socketUrl: 'https://bless-servers.uc.r.appspot.com',
     expo: {
       androidClientId:
         '784468902615-3948l7hcj63d7eja1586jmr6ipqer30k.apps.googleusercontent.com',

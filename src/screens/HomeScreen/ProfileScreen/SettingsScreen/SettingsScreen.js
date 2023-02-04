@@ -1,17 +1,21 @@
+import React from 'react';
 import { ScrollView } from 'react-native';
 import { Button } from 'react-native-paper';
 
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'react-native-paper';
+import { useDispatch } from 'react-redux';
 
 import { Switch, FormSection as Section, Select } from '@ui/components';
 
 import styles from './styles';
+import { setUser } from '../../../../store/appUserSlice';
 
 const SettingScreen = ({ navigation }) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   const logout = () => {
+    dispatch(setUser({}));
     navigation.navigate('Login');
   };
 
