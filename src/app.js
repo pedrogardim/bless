@@ -5,6 +5,7 @@ import cookie from '@fastify/cookie';
 import mongoose from 'mongoose';
 
 import { user } from './routes/userRoute.js';
+import { relation } from './routes/relationRoute.js';
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ export const build = (opts = {}) => {
 
   app.register(cookie);
   app.register(user, { prefix: '/api/v1/users' });
+  app.register(relation, { prefix: '/api/v1/relations' });
 
   return app;
 };

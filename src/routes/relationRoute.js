@@ -1,6 +1,6 @@
-const router = require("express").Router();
-const relationController = require("./relationController");
+import { addRelation } from '../controllers/relationController.js';
 
-router.route("/save").post(relationController.save);
-
-module.exports = router;
+export const relation = (fastify, _, done) => {
+  fastify.post('/', addRelation);
+  done();
+};
