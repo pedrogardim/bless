@@ -4,7 +4,7 @@ import LoginScreen from '../screens/LoginScreen/LoginScreen';
 import EditProfileStack from '../screens/HomeScreen/ProfileScreen/EditProfile/EditProfileStack';
 import SettingsScreen from '../screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
 import ChatScreen from '../screens/HomeScreen/ChatScreen/ChatScreen/ChatScreen';
-import OnboardingScreen from '../screens/OnboardingScreen/OnboardingScreen';
+import OnboardingStack from '../screens/OnboardingStack/OnboardingStack';
 
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,7 @@ const useRoutes = () => {
     },
     {
       name: 'Onboarding',
-      component: OnboardingScreen,
+      component: OnboardingStack,
       options: { headerShown: false, gestureEnabled: false },
     },
     {

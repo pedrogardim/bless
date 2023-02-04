@@ -111,6 +111,64 @@
     "chat": {
       "inputPlaceholder": "Começe a escrever..."
     },
+    "onboarding": {
+      "rules": {
+        "title": "Bem-vindo ao Bless!",
+        "header1": "Comunidade Bless",
+        "text1": "Buscamos ser uma benção na Igreja brasileira, conectando cristãos de diferentes denominações, mas com os mesmos valores.",
+        "header2": "Respeito e honestidade",
+        "text2": "Como cristãos, devemos sempre buscar refletir o amor que Ele nos mostrou, seja em pessoa, ou online.",
+        "header3": "Seja você mesmo",
+        "text3": "É importante que os seus dados, como foto e idade, correspondam fielmente a quem você é."
+      },
+      "name": {
+        "title": "Meu nome é",
+        "placeholder": "Nome"
+      },
+      "birthday": {
+        "title": "Data de nascimento"
+      },
+      "gender": {
+        "title": "Sou",
+        "male": "Homem",
+        "female": "Mulher"
+      },
+      "place": {
+        "title": "Vivo em",
+        "placeholder": "Ex: São Paulo, Salvador",
+        "description": "Cidade onde você vive"
+      },
+      "images": {
+        "title": "Adicionar fotos"
+      },
+      "faithDescription": {
+        "title": "Como você descreveria sua fé?",
+        "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.",
+        "placeholder": "Ex: Eu amo Jesus, Pentecostal 🙌"
+      },
+      "permissions": {
+        "title": "Uma última coisa...",
+        "text": "Como último passo, agora pediremos:",
+        "activateLocation": "Ativar Localização",
+        "activateNotification": "Ativar Notificações",
+        "textLocation": "Para que possamos encontrar a pessoa perfeita perto de você!",
+        "textNotification": "Para que possamos te avisar quando você conecte com alguma pessoa!"
+      },
+      "accept": "Aceitar",
+      "next": "Próximo",
+      "startUsingBless": "Começe a user o Bless!"
+    },
+    "validation": {
+      "nameTooShort": "O nome inserido é muito curto",
+      "nameTooLong": "O nome inserido é muito longo",
+      "placeTooShort": "O lugar inserido é muito curto",
+      "placeTooLong": "O lugar inserido é muito longo",
+      "descriptionTooShort": "A frase inserida é muito curta",
+      "descriptionTooLong": "A frase inserida é muito longa",
+      "only18plus": "Somente usuários con mais de 18 anos podem usar o Bless!",
+      "atLeastOneImage": "Por favor, escolha ao menos uma foto",
+      "cantBeEmpty": "Este campo não pode estar vazio"
+    },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
