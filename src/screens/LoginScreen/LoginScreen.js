@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useIsFocused } from '@react-navigation/native';
 
 import LoginGoogleButton from './LoginGoogleButton';
-
-import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
@@ -13,20 +13,36 @@ const LoginScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
   const { t } = useTranslation();
+  const isFocused = useIsFocused();
+
+  const isUserComplete = !!(
+    appUser?._id &&
+    appUser.name &&
+    appUser.profile.birthday &&
+    appUser.profile.gender &&
+    appUser.profile.place &&
+    appUser.profile.faithDescription &&
+    appUser.profile.images &&
+    appUser.profile.images[0]
+  );
 
   useEffect(() => {
-    if (!appStatus.welcomeCompleted) {
-      navigation.navigate('Welcome');
-    } else if (appUser?._id) {
-      navigation.navigate('Home');
+    if (isFocused) {
+      if (!appStatus.welcomeCompleted) {
+        navigation.navigate('Welcome');
+        return;
+      }
+      if (appUser?._id) {
+        navigation.navigate(isUserComplete ? 'Home' : 'Onboarding');
+      }
     }
-  }, [appStatus.welcomeCompleted, appUser?._id, navigation]);
-
-  useEffect(() => {
-    if (appUser?._id) {
-      navigation.navigate('Home');
-    }
-  }, [appUser, navigation]);
+  }, [
+    appUser?._id,
+    appStatus.welcomeCompleted,
+    navigation,
+    isUserComplete,
+    isFocused,
+  ]);
 
   return (
     <View style={{ ...styles.container }}>
