@@ -2,7 +2,7 @@ import React from 'react';
 import { useTheme } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-export const getTabsConfig = () => {
+export const useTabsConfig = () => {
   const theme = useTheme();
 
   return {
