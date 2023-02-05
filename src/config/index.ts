@@ -29,11 +29,11 @@ const env = 'production';
 const config: Config = {
   expo: {
     androidClientId:
-      '784468902615-3948l7hcj63d7eja1586jmr6ipqer30k.apps.googleusercontent.com',
+      '65477860540-uopoeshe7mskq3fbvrhfqubnj0fmbj1r.apps.googleusercontent.com',
     iosClientId:
-      '784468902615-amcsktf8quidb3o2k0c2irg6bc3klfgj.apps.googleusercontent.com',
+      '65477860540-bm6ni9lit9fkrhkor9qvlabsqf1rp49p.apps.googleusercontent.com',
     expoClientId:
-      '784468902615-c1ck81vgq15r5t8i0lor4r5sv44kb7h7.apps.googleusercontent.com',
+      '65477860540-tpotth7l1uhmrdkj2hqqrel95dvtr2sh.apps.googleusercontent.com',
   },
   ...urlSettings[env],
 };
