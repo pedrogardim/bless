@@ -13,7 +13,10 @@ export const addMatch = async (req, reply) => {
     const match = await Match.create({
       match: [userId, itemId],
       createdAt: new Date(),
-      lastMessage: { text: "" },
+      lastMessage: {
+        text: "",
+        createdAt: new Date(),
+      },
     });
     console.log("match", match);
     return match;
