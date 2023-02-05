@@ -25,12 +25,12 @@ export const onLoadMatches = _id => async dispatch => {
 
 export const saveMatch = (userId, itemId) => async dispatch => {
   try {
-    const response = await axios.post(`${config.apiUrl}/matches/save`, {
+    const response = await axios.post(`${config.apiUrl}/matches`, {
       userId,
       itemId,
     });
     await dispatch(onLoadMatches(userId));
-    return response.data.matchId;
+    return response.data._id;
   } catch (err) {
     throw new Error(err);
   }
