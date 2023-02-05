@@ -9,15 +9,8 @@ interface Config {
 }
 
 const urlSettings = {
-  // backend in AWS
-  production: {
-    apiUrl:
-      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/api/',
-    socketUrl:
-      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/',
-  },
   // backend in Google Cloud Platform
-  production2: {
+  production: {
     apiUrl: 'https://bless-servers.uc.r.appspot.com/api/v1',
     socketUrl: 'https://bless-servers.uc.r.appspot.com/',
   },
@@ -28,8 +21,8 @@ const urlSettings = {
   },
 };
 
-const env = 'development';
-// const env = 'production2';
+// const env = 'development';
+const env = 'production';
 
 // const config: Config = settings[env];
 
