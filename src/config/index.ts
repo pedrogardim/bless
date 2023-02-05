@@ -12,24 +12,24 @@ const urlSettings = {
   // backend in AWS
   production: {
     apiUrl:
-      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/api',
+      'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/api/',
     socketUrl:
       'http://blessserver-env.eba-3sriiffi.us-east-1.elasticbeanstalk.com/',
   },
   // backend in Google Cloud Platform
   production2: {
-    apiUrl: 'https://bless-servers.uc.r.appspot.com/api',
-    socketUrl: 'https://bless-servers.uc.r.appspot.com',
+    apiUrl: 'https://bless-servers.uc.r.appspot.com/api/v1',
+    socketUrl: 'https://bless-servers.uc.r.appspot.com/',
   },
   // backend local
   development: {
-    apiUrl: 'http://192.168.1.40/api',
-    socketUrl: 'http://192.168.1.40',
+    apiUrl: 'http://192.168.1.40:8080/api/v1',
+    socketUrl: 'http://192.168.1.40:8080',
   },
 };
 
-// const env = 'development';
-const env = 'production2';
+const env = 'development';
+// const env = 'production2';
 
 // const config: Config = settings[env];
 

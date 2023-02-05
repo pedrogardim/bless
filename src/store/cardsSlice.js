@@ -14,11 +14,11 @@ export const cardsSlice = createSlice({
   },
 });
 
-export const getCards = user => async dispatch => {
+export const getCards = userData => async dispatch => {
   dispatch(setCards({ loading: true }));
   try {
     const response = await axios.post(`${config.apiUrl}/users/getCards`, {
-      user,
+      userData,
     });
     const { data } = response;
     dispatch(
@@ -36,7 +36,7 @@ export const getCards = user => async dispatch => {
 
 export const saveRelation = (userId, itemId, type) => async dispatch => {
   try {
-    await axios.post(`${config.apiUrl}/relations/save`, {
+    await axios.post(`${config.apiUrl}/relations`, {
       userId,
       itemId,
       type,
