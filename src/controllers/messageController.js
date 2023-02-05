@@ -15,7 +15,7 @@ export const addMessage = async (req, reply) => {
 
 export const onAddMessage = async (message) => {
   try {
-    console.log("saving message...", message);
+    // console.log("saving message...", message);
 
     let { text, conversationId, senderId, createdAt, image, location } =
       message;
