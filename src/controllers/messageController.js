@@ -1,0 +1,76 @@
+import boom from "boom";
+import mongoose from "mongoose";
+import Message from "../models/messageModel.js";
+import Match from "../models/matchModel.js";
+
+export const addMessage = async (req, reply) => {
+  try {
+    let { message } = req.body;
+    const response = await onAddMessage(message);
+    return response;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const onAddMessage = async (message) => {
+  try {
+    // console.log("saving message...", message);
+
+    let { text, conversationId, senderId, createdAt, image, location } =
+      message;
+    conversationId = mongoose.Types.ObjectId(conversationId);
+    senderId = mongoose.Types.ObjectId(senderId);
+
+    // update chatlist with lastMessage
+    const response = await Match.updateOne(
+      { _id: conversationId },
+      {
+        $set: {
+          lastMessage: { text, userId: senderId, createdAt: Date(createdAt) },
+        },
+      }
+    );
+
+    // add message to collection
+    const response2 = await Message.create({
+      conversationId,
+      text,
+      image,
+      location,
+      userId: senderId,
+      createdAt: new Date(createdAt),
+    });
+
+    console.log(response2);
+    return response2;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getMessages = async (req, reply) => {
+  try {
+    let { conversationId } = req.params;
+    conversationId = mongoose.Types.ObjectId(conversationId);
+
+    // console.log(conversationId);
+
+    const messages = await Message.find(
+      { conversationId },
+      {
+        _id: 1,
+        text: 1,
+        location: 1,
+        image: 1,
+        createdAt: 1,
+        "user._id": "$userId",
+      }
+    ).sort({ createdAt: -1 });
+
+    console.log(messages);
+    return messages;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
