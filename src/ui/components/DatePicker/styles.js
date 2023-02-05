@@ -10,8 +10,7 @@ export default {
     paddingBottom: 6,
     fontWeight: '500',
   },
-  buttonContainer: {
-    justifyContent: 'flex-start',
+  formContainer: {
     alignItems: 'center',
     textAlignVertical: 'top',
     paddingVertical: 12,
@@ -24,7 +23,7 @@ export default {
     minHeight: 50,
     justifyContent: 'space-between',
   },
-  iosButtonContainer: {
+  iosFormContainer: {
     paddingVertical: 1,
     paddingHorizontal: 8,
   },

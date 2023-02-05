@@ -10,6 +10,8 @@ const theme = {
     ...DefaultTheme.colors,
     primary: '#eb5a6d',
     background: '#fff',
+    secondaryContainer: '#eb5a6d',
+    outline: 'lightgray',
   },
 };
 
