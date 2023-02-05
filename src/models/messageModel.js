@@ -11,4 +11,5 @@ var messageSchema = mongoose.Schema({
   location: Object,
   image: String,
 });
+
 export default mongoose.model('Message', messageSchema);

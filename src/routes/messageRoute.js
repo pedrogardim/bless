@@ -1,7 +1,8 @@
-const router = require("express").Router();
-const messageController = require("./messageController");
+import { addMessage, getMessages } from "../controllers/messageController.js";
 
-router.route("/save").post(messageController.saveMessage);
-router.route("/:conversationId").get(messageController.getMessages);
+export const message = (fastify, _, done) => {
+  fastify.post("/", addMessage);
+  fastify.get("/:conversationId", getMessages);
 
-module.exports = router;
+  done();
+};
