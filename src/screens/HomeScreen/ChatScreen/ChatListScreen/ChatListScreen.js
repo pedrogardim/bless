@@ -3,7 +3,7 @@ import { SafeAreaView, FlatList } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector, useDispatch } from 'react-redux';
 
-import { onLoadMatches } from '@store/matchesSlice';
+import { loadMatches } from '@store/matchesSlice';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
 
@@ -19,7 +19,7 @@ const ChatListScreen = ({ mainNavigation }) => {
   );
 
   useEffect(() => {
-    dispatch(onLoadMatches(appUser._id));
+    dispatch(loadMatches(appUser._id));
   }, [appUser, dispatch]);
 
   if (matches?.lenght === 0) {
