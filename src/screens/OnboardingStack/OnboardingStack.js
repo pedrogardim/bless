@@ -1,16 +1,31 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { Alert } from 'react-native';
+import { useTheme } from 'react-native-paper';
+import { HeaderBackButton } from '@react-navigation/elements';
 
+import { useTranslation } from 'react-i18next';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { useTheme } from 'react-native-paper';
-import { updateUser } from '../../store/appUserSlice';
+import { setUser, updateUser } from '../../store/appUserSlice';
 
 import OnboardingStep from './OnboardingStep';
 
 const Stack = createNativeStackNavigator();
 
+const onboardingSteps = [
+  'rules',
+  'name',
+  'birthday',
+  'gender',
+  'place',
+  'images',
+  'faithDescription',
+  'permissions',
+];
+
 const OnboardingStack = ({ navigation }) => {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   const dispatch = useDispatch();
@@ -31,17 +46,6 @@ const OnboardingStack = ({ navigation }) => {
     });
   };
 
-  const onboardingSteps = [
-    'rules',
-    'name',
-    'birthday',
-    'gender',
-    'place',
-    'images',
-    'faithDescription',
-    'permissions',
-  ];
-
   const onOnboardingDone = () => {
     dispatch(updateUser(appUser._id, modifiedUser));
     navigation.navigate('Home');
@@ -52,6 +56,32 @@ const OnboardingStack = ({ navigation }) => {
       ? onOnboardingDone()
       : stepsNavigation.navigate(onboardingSteps[index + 1]);
   };
+
+  const handleFirstScreenBack = () => {
+    Alert.alert(
+      t('onboarding.backDialog.title'),
+      t('onboarding.backDialog.text'),
+      [
+        { text: t('ui.cancel') },
+        {
+          text: t('auth.logout'),
+          onPress: () => {
+            dispatch(setUser({}));
+            navigation.navigate('Login');
+          },
+        },
+      ],
+    );
+  };
+
+  const renderFirstScreenBackButton = props => (
+    <HeaderBackButton
+      {...props}
+      style={{ marginLeft: -16 }}
+      label={t('navigation.back')}
+      onPress={handleFirstScreenBack}
+    />
+  );
 
   return (
     <Stack.Navigator initialRouteName="conditions">
@@ -64,6 +94,7 @@ const OnboardingStack = ({ navigation }) => {
             headerBackTitleVisible: false,
             headerTintColor: colors.primary,
             headerTransparent: true,
+            ...(index === 0 && { headerLeft: renderFirstScreenBackButton }),
           }}>
           {props => (
             <OnboardingStep

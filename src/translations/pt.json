@@ -156,7 +156,11 @@
       },
       "accept": "Aceitar",
       "next": "Próximo",
-      "startUsingBless": "Começe a user o Bless!"
+      "startUsingBless": "Começe a user o Bless!",
+      "backDialog": {
+        "title": "Desconectar da conta atual?",
+        "text": "Ao voltar, você desconectará da sua conta atual."
+      }
     },
     "validation": {
       "nameTooShort": "O nome inserido é muito curto",
