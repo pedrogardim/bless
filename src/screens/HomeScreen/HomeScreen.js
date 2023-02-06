@@ -7,12 +7,14 @@ import ProfileScreen from './ProfileScreen/ProfileScreen';
 import ChatListScreen from './ChatScreen/ChatListScreen/ChatListScreen';
 
 import { useTabsConfig } from './useTabsConfig';
+import useUpdateLocation from './useUpdateLocation';
 
 const Tab = createMaterialTopTabNavigator();
 
 const HomeScreen = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const tabsOptions = useTabsConfig();
+  useUpdateLocation();
 
   return (
     <Tab.Navigator

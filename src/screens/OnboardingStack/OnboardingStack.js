@@ -10,6 +10,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { setUser, updateUser } from '../../store/appUserSlice';
 
 import OnboardingStep from './OnboardingStep';
+import { birthdayToYearAge } from '../../utils';
 
 const Stack = createNativeStackNavigator();
 
@@ -47,7 +48,21 @@ const OnboardingStack = ({ navigation }) => {
   };
 
   const onOnboardingDone = () => {
-    dispatch(updateUser(appUser._id, modifiedUser));
+    const userAge = birthdayToYearAge(modifiedUser.profile.birthday);
+    const userPreferences = {
+      showMe: true,
+      showMan: modifiedUser.profile.gender === 'female',
+      showWomen: modifiedUser.profile.gender === 'male',
+      distance: 2000,
+      ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
+    };
+
+    const userData = {
+      ...modifiedUser,
+      preferences: userPreferences,
+    };
+
+    dispatch(updateUser(appUser._id, userData));
     navigation.navigate('Home');
   };
 
