@@ -1,11 +1,10 @@
-import boom from "boom";
-import { build } from "./app.js";
-
-const app = build({ logger: true });
+import boom from 'boom';
+import { build } from './app.js';
 
 const start = async () => {
   try {
-    await app.listen(process.env.PORT, "0.0.0.0");
+    const app = await build({ logger: true });
+    await app.listen(process.env.PORT, '0.0.0.0');
   } catch (err) {
     throw boom.boomify(err);
 
