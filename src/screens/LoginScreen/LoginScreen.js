@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
 
 import LoginGoogleButton from './LoginGoogleButton';
+import LoginFacebookButton from './LoginFacebookButton';
 
 import styles from './styles';
 
@@ -47,6 +48,7 @@ const LoginScreen = ({ navigation }) => {
   return (
     <View style={{ ...styles.container }}>
       <LoginGoogleButton />
+      <LoginFacebookButton />
       <View style={styles.noteView}>
         <Text varian="bodySmall" style={styles.noteText}>
           {t('LoginScreen.agreeText')}

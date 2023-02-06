@@ -12,11 +12,12 @@ import config from '../../config';
 
 import styles from './styles';
 
-const LoginGoogleButton = ({ navigation }) => {
+const LoginGoogleButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const { androidClientId, iosClientId, expoClientId } = config.expo;
+  const { androidClientId, iosClientId, expoClientId } =
+    config.googleCredentials;
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
