@@ -4,7 +4,7 @@ import { getCards } from '@store/cardsSlice';
 
 import { useSelector, useDispatch } from 'react-redux';
 
-const useSwipeCard = () => {
+const useSwipeCard = isAdCard => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
@@ -17,7 +17,9 @@ const useSwipeCard = () => {
 
   const onSwipedTop = async cardNumber => {
     const cardUser = cards.items[cardNumber];
-    await dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+    if (!isAdCard) {
+      await dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+    }
     onSwipedHandler(cardNumber);
     if (cardUser.likeBack) {
       const matchId = await dispatch(saveMatch(appUser._id, cardUser._id));
@@ -28,7 +30,9 @@ const useSwipeCard = () => {
 
   const onSwipedRight = async cardNumber => {
     const cardUser = cards.items[cardNumber];
-    await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+    if (!isAdCard) {
+      await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+    }
     onSwipedHandler(cardNumber);
     if (cardUser.likeBack) {
       const matchId = await dispatch(saveMatch(appUser._id, cardUser._id));
@@ -39,7 +43,9 @@ const useSwipeCard = () => {
 
   const onSwipedLeft = async cardNumber => {
     const cardUser = cards.items[cardNumber];
-    await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
+    if (!isAdCard) {
+      await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
+    }
     onSwipedHandler(cardNumber);
 
     return false;
