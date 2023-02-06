@@ -24,7 +24,8 @@ const LoginScreen = ({ navigation }) => {
     appUser.profile.place &&
     appUser.profile.faithDescription &&
     appUser.profile.images &&
-    appUser.profile.images[0]
+    appUser.profile.images[0] &&
+    !isNaN(appUser.preferences.distance)
   );
 
   useEffect(() => {
