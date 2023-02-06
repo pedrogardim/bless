@@ -12,10 +12,12 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import appStatusReducer from './appStatusSlice';
+import appSettingsReducer from './appSettingsSlice';
 import appUserReducer from './appUserSlice';
 import messagesReducer from './messagesSlice';
 import matchesReducer from './matchesSlice';
 import cardsReducer from './cardsSlice';
+import adsReducer from './adsSlice';
 
 const persistConfig = {
   key: 'root',
@@ -25,9 +27,11 @@ const persistConfig = {
 const rootReducer = combineReducers({
   appStatus: persistReducer(persistConfig, appStatusReducer),
   appUser: persistReducer(persistConfig, appUserReducer),
+  appSettings: persistReducer(persistConfig, appSettingsReducer),
   messages: messagesReducer,
   matches: matchesReducer,
   cards: cardsReducer,
+  ads: adsReducer,
 });
 
 const store = configureStore({

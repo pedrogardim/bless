@@ -2,12 +2,12 @@ import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
 
-export const settingsSlice = createSlice({
-  name: 'settings',
-  initialState: { settings: [] },
+export const appSettingsSlice = createSlice({
+  name: 'appSettings',
+  initialState: { appSettings: [] },
   reducers: {
     storeSettings(state, action) {
-      state.settings = action.payload;
+      state.appSettings = action.payload;
     },
   },
 });
@@ -21,5 +21,5 @@ export const loadSettings = _id => async dispatch => {
   }
 };
 
-export const { storeSettings } = settingsSlice.actions;
-export default settingsSlice.reducer;
+export const { storeSettings } = appSettingsSlice.actions;
+export default appSettingsSlice.reducer;
