@@ -4,6 +4,7 @@ import { Text } from 'react-native-paper';
 import { useSelector, useDispatch } from 'react-redux';
 
 import { loadMatches } from '@store/matchesSlice';
+import { NoMatchesScreen } from '@ui/components';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
 
@@ -22,8 +23,8 @@ const ChatListScreen = ({ mainNavigation }) => {
     dispatch(loadMatches(appUser._id));
   }, [appUser, dispatch]);
 
-  if (matches?.lenght === 0) {
-    return <Text>No matches :(</Text>;
+  if (matches?.length === 0) {
+    return <NoMatchesScreen />;
   }
 
   return (
