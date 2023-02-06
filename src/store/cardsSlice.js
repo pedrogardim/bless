@@ -2,10 +2,27 @@ import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
 
+const insertAdCards = cardArray => {
+  const DUMMY_ADS = [
+    'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/313117927_5783923864986710_7662200717237199215_n.jpg?alt=media&token=43f96ba4-629b-4969-8028-ab3a79976f79',
+    'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/83629708_568364233758129_6062835396366817271_n.jpg?alt=media&token=b41fafd2-d4b3-44f6-a125-c74c827424a3',
+    'https://firebasestorage.googleapis.com/v0/b/blessapp-dce79.appspot.com/o/294319334_5491111174267982_2864776046254923667_n.jpg?alt=media&token=32ac4a24-c680-42af-85c7-b0475c411f61',
+  ];
+
+  cardArray.forEach(
+    (_, index) =>
+      index % 4 === 3 &&
+      cardArray.splice(index, 0, {
+        adCard: true,
+        image: DUMMY_ADS[Math.floor(Math.random() * DUMMY_ADS.length)],
+      }),
+  );
+};
+
 export const cardsSlice = createSlice({
   name: 'cards',
   initialState: {
-    cards: { items: [], itemsCount: 0, loading: false },
+    cards: { items: [], loading: false },
   },
   reducers: {
     setCards: (state, action) => {
@@ -21,10 +38,12 @@ export const getCards = userData => async dispatch => {
       userData,
     });
     const { data } = response;
+
+    insertAdCards(data.data);
+
     dispatch(
       setCards({
         items: data.data || [],
-        itemsCount: data.count || 0,
         loading: false,
       }),
     );
