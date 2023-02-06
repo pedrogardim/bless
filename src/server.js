@@ -7,8 +7,6 @@ const start = async () => {
     await app.listen(process.env.PORT, '0.0.0.0');
   } catch (err) {
     throw boom.boomify(err);
-
-    process.exit(1);
   }
 };
 
