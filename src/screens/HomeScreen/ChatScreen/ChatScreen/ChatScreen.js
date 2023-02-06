@@ -1,24 +1,34 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
+import React, { useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { View } from 'react-native';
-import { GiftedChat, Bubble, Send, Actions } from 'react-native-gifted-chat';
+import {
+  GiftedChat,
+  LoadEarlier,
+  Bubble,
+  Send,
+  Actions,
+} from 'react-native-gifted-chat';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+
+import { loadMoreMessages } from '@store/messagesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
 import useChatConnection from './useChatConnection';
 
 const ChatScreen = ({ route, mainNavigation }) => {
+  const { _id, userData } = route.params;
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { _id, userData } = route.params;
-  const { messages } = useSelector(state => state.messages);
+  const { messages, messageCount } = useSelector(state => state.messages);
   const { appUser } = useSelector(state => state.appUser);
+  const dispatch = useDispatch();
   const { sendMessage, typingText } = useChatConnection({ _id, userData });
+  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
 
   const handlePickImage = () => {};
 
@@ -56,6 +66,16 @@ const ChatScreen = ({ route, mainNavigation }) => {
     </Send>
   );
 
+  const onLoadEarlier = async () => {
+    setIsLoadingEarlier(true);
+    await dispatch(loadMoreMessages(_id, messages.length));
+    setIsLoadingEarlier(false);
+  };
+
+  const myLoadEarlier = props => (
+    <LoadEarlier {...props} label={t('chat.loadMoreMessages')} />
+  );
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       <GiftedChat
@@ -73,6 +93,10 @@ const ChatScreen = ({ route, mainNavigation }) => {
         bottomOffset={insets.bottom}
         placeholder={t('chat.inputPlaceholder')}
         renderAvatar={null}
+        loadEarlier={messages.length < messageCount}
+        onLoadEarlier={() => onLoadEarlier()}
+        isLoadingEarlier={isLoadingEarlier}
+        renderLoadEarlier={myLoadEarlier}
       />
     </View>
   );
