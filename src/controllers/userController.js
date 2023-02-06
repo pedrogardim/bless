@@ -145,7 +145,7 @@ export const getCards = async (req, reply) => {
     let pipeline = [];
 
     // inclui filtro geolocation se user tem location
-    if (user.location) {
+    if (user.location && user.preferences.distance >= 0) {
       pipeline.push({
         $geoNear: {
           near: {
