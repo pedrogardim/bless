@@ -2,10 +2,27 @@ import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
 
+const insertAdCards = cardArray => {
+  const DUMMY_ADS = [
+    'https://example.com/redacted-photo.jpg',
+    'https://example.com/redacted-photo.jpg',
+    'https://example.com/redacted-photo.jpg',
+  ];
+
+  cardArray.forEach(
+    (_, index) =>
+      index % 4 === 3 &&
+      cardArray.splice(index, 0, {
+        adCard: true,
+        image: DUMMY_ADS[Math.floor(Math.random() * DUMMY_ADS.length)],
+      }),
+  );
+};
+
 export const cardsSlice = createSlice({
   name: 'cards',
   initialState: {
-    cards: { items: [], itemsCount: 0, loading: false },
+    cards: { items: [], loading: false },
   },
   reducers: {
     setCards: (state, action) => {
@@ -21,10 +38,12 @@ export const getCards = userData => async dispatch => {
       userData,
     });
     const { data } = response;
+
+    insertAdCards(data.data);
+
     dispatch(
       setCards({
         items: data.data || [],
-        itemsCount: data.count || 0,
         loading: false,
       }),
     );

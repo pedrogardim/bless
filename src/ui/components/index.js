@@ -9,6 +9,7 @@ import TagSelector from './TagSelector/TagSelector';
 import Accordion from './Accordion/Accordion';
 import AccordionItem from './AccordionItem/AccordionItem';
 import UserCard from './UserCard/UserCard';
+import AdCard from './AdCard/AdCard';
 import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
 import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
 import NewMatchModal from './NewMatchModal/NewMatchModal';
@@ -26,6 +27,7 @@ export {
   Accordion,
   AccordionItem,
   UserCard,
+  AdCard,
   SwipeScreenButtons,
   UserDetailsModal,
   NewMatchModal,
