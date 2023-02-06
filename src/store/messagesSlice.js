@@ -28,7 +28,6 @@ export const loadMessages =
       const response = await axios.get(
         `${config.apiUrl}/messages/${conversationId}?skip=${skip}&limit=${limit}`,
       );
-      console.log(response.data);
       dispatch(storeMessages(response.data));
     } catch (err) {
       throw new Error(err);
