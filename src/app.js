@@ -1,8 +1,8 @@
 import fastify from "fastify";
 import socketio from "fastify-socket.io";
+import cookie from "@fastify/cookie";
 import dotenv from "dotenv";
 
-import cookie from "@fastify/cookie";
 import mongoose from "mongoose";
 
 import { user } from "./routes/userRoute.js";
@@ -18,7 +18,7 @@ mongoose
   .then(() => console.log("MongoDB connected..."))
   .catch((err) => console.log(err));
 
-export const build = (opts = {}) => {
+export const build = async (opts = {}) => {
   const app = fastify(opts);
 
   app.register(cookie);
@@ -28,10 +28,8 @@ export const build = (opts = {}) => {
   app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
 
-  app.ready((err) => {
-    if (err) throw err;
-    app.io.on("connect", socketHandler);
-  });
+  await app.ready();
+  app.io.on("connect", socketHandler);
 
   return app;
 };
