@@ -1,11 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Text } from 'react-native-paper';
-import styles from './styles';
+import { useTranslation } from 'react-i18next';
 
 import LottieView from 'lottie-react-native';
 
+import styles from './styles';
+
 const NoCardsScreen = () => {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
       <LottieView
@@ -16,7 +19,7 @@ const NoCardsScreen = () => {
         source={require('../../../../assets/lotties/alone.json')}
       />
       <Text variant="bodyMedium" style={styles.text}>
-        As pessoas com quem você conectar aparecerão aqui!
+        {t('chat.peopleYouMatchWillAppearHere')}
       </Text>
     </View>
   );

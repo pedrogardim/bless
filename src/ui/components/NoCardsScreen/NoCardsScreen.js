@@ -1,11 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Text } from 'react-native-paper';
-import styles from './styles';
+import { useTranslation } from 'react-i18next';
 
 import LottieView from 'lottie-react-native';
 
+import styles from './styles';
+
 const NoCardsScreen = () => {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
       <LottieView
@@ -16,11 +19,10 @@ const NoCardsScreen = () => {
         source={require('../../../../assets/lotties/binoculus.json')}
       />
       <Text variant="headlineMedium" style={styles.title}>
-        Ninguém mais por aqui!
+        {t('match.noOneHere')}
       </Text>
       <Text variant="bodyMedium" style={styles.text}>
-        Experimente preferências diferentes, ou espere algum cristão mais perto
-        de você se juntar ao Bless!
+        {t('match.tryDifferentSettings')}
       </Text>
     </View>
   );
