@@ -42,7 +42,7 @@ export const onAddMessage = async message => {
       createdAt: new Date(createdAt),
     });
 
-    console.log(response2);
+    // console.log(response2);
     return response2;
   } catch (err) {
     throw boom.boomify(err);
