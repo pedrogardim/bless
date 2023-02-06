@@ -19,10 +19,9 @@ import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
 const SwipeScreen = ({ navigation }) => {
+  const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
-  const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(appUser);
-  const dispatch = useDispatch();
 
   const swiperRef = useRef(null);
   const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
@@ -33,6 +32,8 @@ const SwipeScreen = ({ navigation }) => {
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
 
   const isAdCard = cards.items[swiperCardIndex]?.adCard;
+
+  const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
 
   const onSwipedHandler = index => {
     setSwiperCardIndex(index + 1);
