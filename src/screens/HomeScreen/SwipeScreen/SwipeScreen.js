@@ -12,6 +12,7 @@ import {
   SwipeScreenButtons,
   UserDetailsModal,
   NewMatchModal,
+  NoCardsScreen,
 } from '@ui/components';
 
 import useSwipeCard from './useSwipeCard';
@@ -79,7 +80,7 @@ const SwipeScreen = ({ navigation }) => {
   }
 
   if (cards.items.length === 0) {
-    return <Text>No cards :(</Text>;
+    return <NoCardsScreen />;
   }
 
   return (
