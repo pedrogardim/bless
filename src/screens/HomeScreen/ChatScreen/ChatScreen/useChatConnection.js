@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import io from 'socket.io-client';
 import config from '../../../../config';
-import { onLoadMessages, addMessage } from '@store/messagesSlice';
+import { loadMessages, addMessage } from '@store/messagesSlice';
 import { useSelector, useDispatch } from 'react-redux';
 
 const socket = io(config.socketUrl);
@@ -12,7 +12,7 @@ const useChatConnection = conversation => {
   const { appUser } = useSelector(state => state.appUser);
 
   const initConnection = useCallback(() => {
-    dispatch(onLoadMessages(conversation._id));
+    dispatch(loadMessages(conversation._id));
 
     socket.emit('init', {
       senderId: appUser._id,
