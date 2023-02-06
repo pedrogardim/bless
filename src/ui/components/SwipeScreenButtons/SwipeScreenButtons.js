@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { View, TouchableWithoutFeedback, Animated, Easing } from 'react-native';
+import { useTheme } from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -7,8 +8,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
 
-const SwipeScreenButton = ({ swiperRef, isBlocked }) => {
+const SwipeScreenButtons = ({ swiperRef, isSwiperBlocked, isAdCard }) => {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
 
   const dislikeScaleValue = useRef(new Animated.Value(0));
   const superScaleValue = useRef(new Animated.Value(0));
@@ -50,44 +52,63 @@ const SwipeScreenButton = ({ swiperRef, isBlocked }) => {
   };
   return (
     <View
-      style={[styles.bottomTabBarContainer, { bottom: insets.bottom + 10 }]}>
-      <View style={[styles.container]}>
-        <TouchableWithoutFeedback onPress={onDislikePress} disabled={isBlocked}>
-          <Animated.View
-            style={[
-              styles.button_container,
-              getButtonStyle(dislikeScaleValue),
-            ]}>
-            <Icon
-              name="close"
-              color={isBlocked ? 'darkgray' : '#e8315b'}
-              size={33}
-            />
-          </Animated.View>
-        </TouchableWithoutFeedback>
-        <TouchableWithoutFeedback
-          onPress={onSuperLikePress}
-          disabled={isBlocked}>
-          <Animated.View
-            style={[styles.button_container, getButtonStyle(superScaleValue)]}>
-            <Icon
-              name="star"
-              color={isBlocked ? 'darkgray' : '#3c94dc'}
-              size={23}
-            />
-          </Animated.View>
-        </TouchableWithoutFeedback>
-        <TouchableWithoutFeedback onPress={onLikePress} disabled={isBlocked}>
-          <Animated.View
-            style={[styles.button_container, getButtonStyle(likeScaleValue)]}>
-            <Icon
-              name="heart"
-              color={isBlocked ? 'darkgray' : '#44d48c'}
-              size={33}
-            />
-          </Animated.View>
-        </TouchableWithoutFeedback>
-      </View>
+      style={[
+        styles.bottomTabBarContainer,
+        isAdCard && { justifyContent: 'flex-end' },
+        { bottom: insets.bottom + 10 },
+      ]}>
+      {!isAdCard && (
+        <>
+          <TouchableWithoutFeedback
+            onPress={onDislikePress}
+            disabled={isSwiperBlocked}>
+            <Animated.View
+              style={[
+                styles.button_container,
+                getButtonStyle(dislikeScaleValue),
+              ]}>
+              <Icon
+                name="close"
+                color={isSwiperBlocked ? 'darkgray' : '#e8315b'}
+                size={33}
+              />
+            </Animated.View>
+          </TouchableWithoutFeedback>
+          <TouchableWithoutFeedback
+            onPress={onSuperLikePress}
+            disabled={isSwiperBlocked}>
+            <Animated.View
+              style={[
+                styles.button_container,
+                getButtonStyle(superScaleValue),
+              ]}>
+              <Icon
+                name="star"
+                color={isSwiperBlocked ? 'darkgray' : '#3c94dc'}
+                size={23}
+              />
+            </Animated.View>
+          </TouchableWithoutFeedback>
+        </>
+      )}
+      <TouchableWithoutFeedback
+        onPress={onLikePress}
+        disabled={isSwiperBlocked}>
+        <Animated.View
+          style={[styles.button_container, getButtonStyle(likeScaleValue)]}>
+          <Icon
+            name={isAdCard ? 'arrow-right' : 'heart'}
+            color={
+              isSwiperBlocked
+                ? 'darkgray'
+                : isAdCard
+                ? colors.primary
+                : '#44d48c'
+            }
+            size={33}
+          />
+        </Animated.View>
+      </TouchableWithoutFeedback>
     </View>
   );
 };
@@ -102,4 +123,4 @@ const SwipeScreenButton = ({ swiperRef, isBlocked }) => {
 //   buttonContainerStyle: PropTypes.any,
 // };
 
-export default SwipeScreenButton;
+export default SwipeScreenButtons;

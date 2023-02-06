@@ -1,13 +1,10 @@
 export default {
   bottomTabBarContainer: {
+    flexDirection: 'row',
     marginTop: 25,
     marginBottom: 10,
     height: 64,
-    width: '100%',
-    alignSelf: 'center',
-  },
-  container: {
-    flexDirection: 'row',
+    alignSelf: 'stretch',
     justifyContent: 'space-around',
     alignItems: 'center',
     marginHorizontal: 40,
