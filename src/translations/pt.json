@@ -29,7 +29,9 @@
       "talkToHer": "Converse com ela",
       "keepSwiping": "Continue buscando",
       "youAnd": "Você e",
-      "areNowConnected": "agora estão conectados!"
+      "areNowConnected": "agora estão conectados!",
+      "noOneHere": "Ninguém mais por aqui!",
+      "tryDifferentSettings": " Experimente preferências diferentes, ou espere algum cristão mais perto de você se juntar ao Bless!"
     },
     "profile": {
       "myProfile": "Meu perfil",
@@ -109,7 +111,8 @@
       }
     },
     "chat": {
-      "inputPlaceholder": "Começe a escrever..."
+      "inputPlaceholder": "Começe a escrever...",
+      "peopleYouMatchWillAppearHere": "As pessoas com quem você conectar aparecerão aqui!"
     },
     "onboarding": {
       "rules": {
