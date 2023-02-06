@@ -1,19 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
+import { useSelector, useDispatch } from 'react-redux';
+import * as Linking from 'expo-linking';
+
+import { getCards } from '../../../store/cardsSlice';
 
 import {
   UserCard,
+  AdCard,
   SwipeScreenButtons,
   UserDetailsModal,
   NewMatchModal,
 } from '@ui/components';
 
-import { useSelector, useDispatch } from 'react-redux';
-import { getCards } from '../../../store/cardsSlice';
-
 import useSwipeCard from './useSwipeCard';
-
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
@@ -24,14 +25,27 @@ const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
 
   const swiperRef = useRef(null);
+  const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [newMatchId, setNewMatchId] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [showMatchScreen, setShowMatchScreen] = useState(false);
+  const [swiperCardIndex, setSwiperCardIndex] = useState(0);
+
+  const isAdCard = cards.items[swiperCardIndex]?.adCard;
+
+  const onSwipedHandler = index => {
+    setSwiperCardIndex(index + 1);
+  };
 
   const onTapCardHandler = cardNumber => {
-    setSelectedUser(cards.items[cardNumber]);
-    setShowUserDetailModal(true);
+    if (isAdCard) {
+      //DUMMY AD LINK
+      Linking.openURL('https://impd.org.br');
+    } else {
+      setSelectedUser(cards.items[cardNumber]);
+      setShowUserDetailModal(true);
+    }
   };
 
   const onSwipedTopHandler = async cardNumber => {
@@ -43,7 +57,7 @@ const SwipeScreen = ({ navigation }) => {
     }
   };
 
-  const onSwipedTopRightHandler = async cardNumber => {
+  const onSwipedRightHandler = async cardNumber => {
     const returnedMatchId = await onSwipedRight(cardNumber);
     if (returnedMatchId) {
       setSelectedUser(cards.items[cardNumber]);
@@ -52,7 +66,7 @@ const SwipeScreen = ({ navigation }) => {
     }
   };
 
-  const onSwipedTopLeftHandler = cardNumber => {
+  const onSwipedLeftHandler = cardNumber => {
     onSwipedLeft(cardNumber);
   };
 
@@ -64,7 +78,7 @@ const SwipeScreen = ({ navigation }) => {
     return <Text>Loading</Text>;
   }
 
-  if (cards.itemsCount === 0) {
+  if (cards.items.length === 0) {
     return <Text>No cards :(</Text>;
   }
 
@@ -73,10 +87,20 @@ const SwipeScreen = ({ navigation }) => {
       <DeckSwiper
         ref={swiperRef}
         animateCardOpacity={true}
-        // horizontalSwipe={!isBlocked}
-        // verticalSwipe={!isBlocked}
+        horizontalSwipe={!isSwiperBlocked}
+        verticalSwipe={!isSwiperBlocked}
         cards={cards.items}
-        renderCard={data => <UserCard data={data} />}
+        renderCard={(data, index) =>
+          data.adCard ? (
+            <AdCard
+              data={data}
+              setIsSwiperBlocked={setIsSwiperBlocked}
+              isFocused={swiperRef.current?.state?.firstCardIndex === index}
+            />
+          ) : (
+            <UserCard data={data} />
+          )
+        }
         cardIndex={0}
         backgroundColor="white"
         stackSize={3}
@@ -87,14 +111,18 @@ const SwipeScreen = ({ navigation }) => {
         cardVerticalMargin={20}
         cardStyle={styles.card}
         onTapCard={onTapCardHandler}
-        onSwipedRight={onSwipedTopRightHandler}
+        onSwipedRight={onSwipedRightHandler}
         onSwipedTop={onSwipedTopHandler}
-        onSwipedLeft={onSwipedTopLeftHandler}
-        // onSwiped={onSwipedHandler}
+        onSwipedLeft={onSwipedLeftHandler}
+        onSwiped={onSwipedHandler}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
       />
-      <SwipeScreenButtons swiperRef={swiperRef} />
+      <SwipeScreenButtons
+        swiperRef={swiperRef}
+        isSwiperBlocked={isSwiperBlocked}
+        isAdCard={isAdCard}
+      />
       <UserDetailsModal
         isVisible={showUserDetailModal}
         user={selectedUser}
