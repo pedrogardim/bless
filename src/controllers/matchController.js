@@ -1,6 +1,6 @@
-import boom from "boom";
-import mongoose from "mongoose";
-import Match from "../models/matchModel.js";
+import boom from 'boom';
+import mongoose from 'mongoose';
+import Match from '../models/matchModel.js';
 
 export const addMatch = async (req, reply) => {
   try {
@@ -8,17 +8,17 @@ export const addMatch = async (req, reply) => {
     userId = mongoose.Types.ObjectId(userId);
     itemId = mongoose.Types.ObjectId(itemId);
 
-    console.log(">>>> match saving", userId, itemId);
+    console.log('>>>> match saving', userId, itemId);
 
     const match = await Match.create({
       match: [userId, itemId],
       createdAt: new Date(),
       lastMessage: {
-        text: "",
+        text: '',
         createdAt: new Date(),
       },
     });
-    console.log("match", match);
+    console.log('match', match);
     return match;
   } catch (err) {
     throw boom.boomify(err);
@@ -31,22 +31,22 @@ export const getByUserId = async (req, reply) => {
     userId = mongoose.Types.ObjectId(userId);
     const pipeline = [
       { $match: { match: userId } },
-      { $unwind: "$match" },
+      { $unwind: '$match' },
       { $match: { match: { $ne: userId } } },
 
       //procura dados do usuário
       {
         $lookup: {
-          from: "users",
-          localField: "match",
-          foreignField: "_id",
-          as: "userDetails",
+          from: 'users',
+          localField: 'match',
+          foreignField: '_id',
+          as: 'userDetails',
         },
       },
 
       // poe likes como campo do objeto
       {
-        $addFields: { userData: { $arrayElemAt: ["$userDetails", 0] } },
+        $addFields: { userData: { $arrayElemAt: ['$userDetails', 0] } },
       },
 
       // define que campos devolver
@@ -54,9 +54,9 @@ export const getByUserId = async (req, reply) => {
         $project: {
           lastMessage: 1,
           LastMessageDate: 1,
-          "userData._id": 1,
-          "userData.name": 1,
-          "userData.profileImage": { $first: "$userData.profile.images" },
+          'userData._id': 1,
+          'userData.name': 1,
+          'userData.profileImage': { $first: '$userData.profile.images' },
         },
       },
     ];

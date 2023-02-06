@@ -1,7 +1,7 @@
-import boom from "boom";
-import mongoose from "mongoose";
-import Message from "../models/messageModel.js";
-import Match from "../models/matchModel.js";
+import boom from 'boom';
+import mongoose from 'mongoose';
+import Message from '../models/messageModel.js';
+import Match from '../models/matchModel.js';
 
 export const addMessage = async (req, reply) => {
   try {
@@ -13,7 +13,7 @@ export const addMessage = async (req, reply) => {
   }
 };
 
-export const onAddMessage = async (message) => {
+export const onAddMessage = async message => {
   try {
     // console.log("saving message...", message);
 
@@ -29,7 +29,7 @@ export const onAddMessage = async (message) => {
         $set: {
           lastMessage: { text, userId: senderId, createdAt: Date(createdAt) },
         },
-      }
+      },
     );
 
     // add message to collection
@@ -64,8 +64,8 @@ export const getMessages = async (req, reply) => {
         location: 1,
         image: 1,
         createdAt: 1,
-        "user._id": "$userId",
-      }
+        'user._id': '$userId',
+      },
     ).sort({ createdAt: -1 });
 
     console.log(messages);
