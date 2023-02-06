@@ -3,7 +3,13 @@ import { ScrollView } from 'react-native';
 import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
-import { Input, Select, PhotoSelector, DatePicker } from '@ui/components';
+import {
+  Input,
+  Select,
+  PhotoSelector,
+  DatePicker,
+  FormSection,
+} from '@ui/components';
 
 import styles from './styles';
 
@@ -43,17 +49,18 @@ const BasicInfoScreen = ({
         initialDate={birthday}
         onChange={date => updateUserProfile('birthday', date)}
       />
-      <Select
-        title={t('profile.fields.gender')}
-        placeholder={t('profile.placeholder.gender')}
-        options={['male', 'female']}
-        displayOptions={[
-          t('settings.genderOpt.male'),
-          t('settings.genderOpt.female'),
-        ]}
-        value={gender}
-        onSelect={opt => updateUserProfile('gender', opt)}
-      />
+      <FormSection title={t('profile.fields.gender')}>
+        <Select
+          label={t('profile.placeholder.gender')}
+          options={['male', 'female']}
+          displayOptions={[
+            t('settings.genderOpt.male'),
+            t('settings.genderOpt.female'),
+          ]}
+          value={gender}
+          onSelect={opt => updateUserProfile('gender', opt)}
+        />
+      </FormSection>
       <Input
         maxLength={24}
         label={t('profile.fields.height')}
