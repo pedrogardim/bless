@@ -75,11 +75,12 @@
     "settings": {
       "settings": "Configurações",
       "showMe": "Mostreme no Bless",
+      "showMen": "Mostrar Homens",
+      "showWomen": "Mostrar Mulheres",
       "discovery": "Descubra",
-      "genderPreference": "Preferências de Sexo",
-      "genderOpt": { "male": "Homem", "female": "Mulher", "all": "Ambos" },
       "distanceRadius": "Distância",
       "distance": { "unlimited": "Ilimitada" },
+      "age": "Idade",
       "pushNotifications": "Notificações",
       "notifications": {
         "newMatches": "Novos Bless",
