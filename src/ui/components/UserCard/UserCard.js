@@ -1,15 +1,16 @@
 import React from 'react';
 import { View, Text, ImageBackground, Dimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
 
-import { LinearGradient } from 'expo-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-
 import NoPhoto from '../../../../assets/no-photo.jpg';
+
+import { birthdayToYearAge } from '../../../utils';
 
 const UserCard = ({ data }) => {
   const { name, profile, distance_in_meters } = data;
@@ -30,25 +31,27 @@ const UserCard = ({ data }) => {
 
   //((buttons height + total margin) + Swiper total margin + header height + inset)
 
-  let cardImageSorce;
+  let cardImageSource;
 
   if (profile?.images?.length > 0) {
-    cardImageSorce = { uri: profile.images[0] };
+    cardImageSource = { uri: profile.images[0] };
   } else {
-    cardImageSorce = { NoPhoto };
+    cardImageSource = { NoPhoto };
   }
 
   return (
     <View style={[styles.card, { height: cardHeight }]}>
-      <ImageBackground source={cardImageSorce} style={styles.news_image_style}>
+      <ImageBackground source={cardImageSource} style={styles.news_image_style}>
         <LinearGradient
           colors={['transparent', 'transparent', 'rgba(0,0,0,0.5)']}
           style={styles.gradientOverlay}
         />
         <View style={styles.userDetailContainer}>
           <Text style={styles.name_style}>
-            {name ? name : ' '}, {23}
-            {/* birthday ? birthdayToYearAge(birthday) : ' ' */}
+            {name || ''}
+            {profile?.birthday
+              ? `, ${birthdayToYearAge(profile.birthday)}`
+              : ''}
           </Text>
           {profile?.faithDescription && (
             <View style={styles.txtBox}>
