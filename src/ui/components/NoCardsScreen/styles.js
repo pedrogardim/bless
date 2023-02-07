@@ -7,7 +7,9 @@ export default {
     padding: 32,
   },
   animation: {
-    width: '80%',
+    // width: '80%',
+    height: '40%',
+    resizeMode: 'contain',
   },
   title: {
     textAlign: 'center',

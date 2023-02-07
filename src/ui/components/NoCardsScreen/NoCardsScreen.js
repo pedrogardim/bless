@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Image } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
@@ -11,12 +11,16 @@ const NoCardsScreen = () => {
   const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <LottieView
+      {/* <LottieView
         // ref={animation}
         autoPlay
         speed={1}
         style={styles.animation}
         source={require('../../../../assets/lotties/binoculus.json')}
+      /> */}
+      <Image
+        style={styles.animation}
+        source={require('../../../../assets/looking.png')}
       />
       <Text variant="headlineMedium" style={styles.title}>
         {t('match.noOneHere')}
