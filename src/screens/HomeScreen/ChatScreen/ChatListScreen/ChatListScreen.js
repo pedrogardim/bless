@@ -34,9 +34,10 @@ const ChatListScreen = ({ mainNavigation }) => {
         data={matches}
         renderItem={renderItem}
         keyExtractor={item => item._id}
-        // TODO: pull-to-refresh functionality
-        onRefresh={() => console.log('onRefresh')}
+        onRefresh={() => dispatch(loadMatches(appUser._id))}
         refreshing={false}
+        // TODO: load more functionality
+        // ticket BL-70 - https://virtualcase.atlassian.net/browse/BL-70
         // onEndReached={onListEndReached}
         // onEndReachedThreshold={0.3}
       />
