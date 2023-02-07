@@ -93,7 +93,7 @@ const ChatScreen = ({ route, mainNavigation }) => {
         bottomOffset={insets.bottom}
         placeholder={t('chat.inputPlaceholder')}
         renderAvatar={null}
-        loadEarlier={messages.length < messageCount}
+        loadEarlier={messages?.length < messageCount}
         onLoadEarlier={() => onLoadEarlier()}
         isLoadingEarlier={isLoadingEarlier}
         renderLoadEarlier={myLoadEarlier}
