@@ -2,6 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Message from '../models/messageModel.js';
 import Match from '../models/matchModel.js';
+import { updateUserActivity } from './userController.js';
 
 export const addMessage = async (req, reply) => {
   try {
@@ -21,6 +22,7 @@ export const onAddMessage = async message => {
       message;
     conversationId = mongoose.Types.ObjectId(conversationId);
     senderId = mongoose.Types.ObjectId(senderId);
+    updateUserActivity(senderId);
 
     // update chatlist with lastMessage
     const response = await Match.updateOne(
