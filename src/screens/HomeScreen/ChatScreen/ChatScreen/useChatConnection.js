@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import io from 'socket.io-client';
 import config from '../../../../config';
 import { loadMessages, addMessage } from '@store/messagesSlice';
+import { loadMatches } from '@store/matchesSlice';
 import { useSelector, useDispatch } from 'react-redux';
 
 const socket = io(config.socketUrl);
@@ -30,8 +31,7 @@ const useChatConnection = conversation => {
         location: message.location,
       };
       dispatch(addMessage(newMessage));
-      //TODO
-      //this.props.updateMatches(appUser._id);
+      dispatch(loadMatches(appUser._id));
       setTypingText(null);
     });
 
@@ -66,9 +66,7 @@ const useChatConnection = conversation => {
       sent: true,
     };
     dispatch(addMessage(newMessage));
-
-    //TODO
-    //this.props.updateMatches(appUser._id);
+    dispatch(loadMatches(appUser._id));
   };
 
   useEffect(() => {
