@@ -8,7 +8,7 @@ export const addMatch = async (req, reply) => {
     userId = mongoose.Types.ObjectId(userId);
     itemId = mongoose.Types.ObjectId(itemId);
 
-    console.log('>>>> match saving', userId, itemId);
+    // console.log('>>>> match saving', userId, itemId);
 
     const match = await Match.create({
       match: [userId, itemId],
@@ -18,7 +18,7 @@ export const addMatch = async (req, reply) => {
         createdAt: new Date(),
       },
     });
-    console.log('match', match);
+    // console.log('match', match);
     return match;
   } catch (err) {
     throw boom.boomify(err);

@@ -57,9 +57,14 @@ export const loginSignup = async (req, reply) => {
     if (user === null) {
       // console.log('>>> creating user...');
       userData.createdAt = new Date();
+      userData.lastLoginAt = new Date();
+      userData.lastActivityAt = new Date();
       const createdUser = await User.create(userData);
       return createdUser;
     } else {
+      user.lastLoginAt = new Date();
+      user.lastActivityAt = new Date();
+      await User.updateOne({ _id: user._id }, { $set: user });
       return user;
     }
   } catch (err) {
@@ -71,6 +76,8 @@ export const updateUser = async (req, reply) => {
   try {
     const _id = req.params._id;
     const userData = req.body.userData;
+    userData.lastActivityAt = new Date();
+
     const upsert = req.body.upsert || false;
 
     // console.log(_id, userData, upsert);
@@ -85,11 +92,24 @@ export const updateUser = async (req, reply) => {
   }
 };
 
+export const updateUserActivity = async _id => {
+  try {
+    const result = await User.updateOne(
+      { _id: mongoose.Types.ObjectId(_id) },
+      { $set: { lastActivityAt: new Date() } },
+    );
+    return result;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
     // console.log('Getting cards for ', user);
     const userId = mongoose.Types.ObjectId(user._id);
+    updateUserActivity(userId);
 
     // query 1 - swipes dados pelo user - para nao aparecer novamente
     const query1 = { _id: user._id };

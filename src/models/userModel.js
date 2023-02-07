@@ -32,8 +32,8 @@ var userSchema = mongoose.Schema({
   fbId: String,
   socialAuthType: String,
   createdAt: Date,
-  lastLogin: Date,
-  lastActiveDate: Date,
+  lastLoginAt: Date,
+  lastActivityAt: Date,
 });
 
 // Export Contact model
