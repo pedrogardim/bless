@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   View,
   ScrollView,
@@ -12,12 +13,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
+import { birthdayToYearAge } from '../../../utils';
+
 import styles from './styles';
 
 const UserDetailsModal = ({ user, isVisible, onClose }) => {
   const { t } = useTranslation();
 
-  const { name, profile, distance_in_meters, images } = user || {};
+  const { name, profile, distance_in_meters } = user || {};
 
   const insets = useSafeAreaInsets();
 
@@ -39,12 +42,14 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
       <View style={styles.cardDetailContainer}>
         <TouchableOpacity
           style={[styles.closeButton, { marginTop: insets.top }]}
-          onPress={onClose}>
+          onPress={onClose}
+        >
           <Icon color="white" name="close" size={36} />
         </TouchableOpacity>
         <ScrollView
           style={styles.body}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
+          contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+        >
           <View style={[styles.photoView, { marginTop: insets.top }]}>
             <Swiper style={styles.wrapper} showsButtons={false} loop={false}>
               {profile?.images.map((image, i) => (
@@ -59,7 +64,9 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
           <View style={styles.titleView}>
             <Text style={styles.nameText}>{name}</Text>
             <Text style={styles.ageText}>
-              {/* birthdayToYearAge */ 23 + ' anos'}
+              {profile.birthday
+                ? `${birthdayToYearAge(profile.birthday)} ${t('cards.years')}`
+                : ''}
             </Text>
           </View>
           <View style={styles.captionView}>
@@ -100,7 +107,8 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
               <TouchableOpacity
                 onPress={() => onGalleryItemPress(index)}
                 key={'image' + index}
-                style={styles.myphotosItemView}>
+                style={styles.myphotosItemView}
+              >
                 <Image
                   style={{ width: '100%', height: '100%' }}
                   source={{ uri: image }}
