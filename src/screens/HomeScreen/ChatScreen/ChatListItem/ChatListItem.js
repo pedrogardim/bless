@@ -9,7 +9,7 @@ import 'moment/locale/pt.js';
 import styles from './styles';
 
 const _sentDate = lastMessage => {
-  if (lastMessage.createdAt) {
+  if (lastMessage?.createdAt) {
     return moment(new Date(lastMessage.createdAt)).fromNow();
   }
 };

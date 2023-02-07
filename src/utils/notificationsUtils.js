@@ -11,27 +11,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-async function sendPushNotification(expoPushToken) {
-  const message = {
-    to: expoPushToken,
-    sound: 'default',
-    title: 'Você tem um novo Bless!',
-    body: 'Você acabou de conectar com Ana!',
-    data: { someData: 'goes here' },
-  };
-
-  await fetch('https://exp.host/--/api/v2/push/send', {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Accept-encoding': 'gzip, deflate',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(message),
-  });
-}
-
-async function registerForPushNotificationsAsync() {
+export const getExpoPushToken = async () => {
   let token;
   if (Device.isDevice) {
     const { status: existingStatus } =
@@ -46,7 +26,6 @@ async function registerForPushNotificationsAsync() {
       return;
     }
     token = (await Notifications.getExpoPushTokenAsync()).data;
-    console.log(token);
   } else {
     console.log('Must use physical device for Push Notifications');
   }
@@ -61,21 +40,13 @@ async function registerForPushNotificationsAsync() {
   }
 
   return token;
-}
+};
 
-const useInitNotifications = () => {
-  const [expoPushToken, setExpoPushToken] = useState('');
+export const useNotificationsListeners = () => {
   const [notification, setNotification] = useState(false);
   const notificationListener = useRef();
   const responseListener = useRef();
-
   useEffect(() => {
-    sendPushNotification(expoPushToken);
-  }, [expoPushToken]);
-
-  useEffect(() => {
-    registerForPushNotificationsAsync().then(token => setExpoPushToken(token));
-
     notificationListener.current =
       Notifications.addNotificationReceivedListener(notification => {
         setNotification(notification);
@@ -83,7 +54,7 @@ const useInitNotifications = () => {
 
     responseListener.current =
       Notifications.addNotificationResponseReceivedListener(response => {
-        console.log(response);
+        console.log(response.notification.request.content.data);
       });
 
     return () => {
@@ -93,6 +64,6 @@ const useInitNotifications = () => {
       Notifications.removeNotificationSubscription(responseListener.current);
     };
   }, []);
-};
 
-export default useInitNotifications;
+  return notification;
+};
