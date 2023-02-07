@@ -42,7 +42,7 @@ export const onAddMessage = async message => {
       createdAt: new Date(createdAt),
     });
 
-    console.log(response2);
+    // console.log(response2);
     return response2;
   } catch (err) {
     throw boom.boomify(err);
@@ -52,9 +52,9 @@ export const onAddMessage = async message => {
 export const getMessages = async (req, reply) => {
   try {
     let { conversationId } = req.params;
-    conversationId = mongoose.Types.ObjectId(conversationId);
+    const { limit, skip } = req.query;
 
-    // console.log(conversationId);
+    conversationId = mongoose.Types.ObjectId(conversationId);
 
     const messages = await Message.find(
       { conversationId },
@@ -66,10 +66,24 @@ export const getMessages = async (req, reply) => {
         createdAt: 1,
         'user._id': '$userId',
       },
-    ).sort({ createdAt: -1 });
+    )
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
 
-    console.log(messages);
-    return messages;
+    const messageCount = await Message.find(
+      { conversationId },
+      {
+        _id: 1,
+        text: 1,
+        location: 1,
+        image: 1,
+        createdAt: 1,
+        'user._id': '$userId',
+      },
+    ).count();
+
+    return { messages, messageCount };
   } catch (err) {
     throw boom.boomify(err);
   }
