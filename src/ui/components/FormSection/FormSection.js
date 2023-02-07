@@ -5,11 +5,7 @@ import styles from './styles';
 
 const Section = ({ title, children }) => (
   <View>
-    <View
-      style={{
-        ...styles.titleContainer,
-        height: !title ? 32 : 32,
-      }}>
+    <View style={styles.titleContainer}>
       {title && <Text style={styles.title}>{title}</Text>}
     </View>
     <View style={styles.sectionContainer}>{children}</View>
