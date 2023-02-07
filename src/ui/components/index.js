@@ -13,6 +13,7 @@ import AdCard from './AdCard/AdCard';
 import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
 import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
 import NewMatchModal from './NewMatchModal/NewMatchModal';
+import Slider from './Slider/Slider';
 import Spinner from './Spinner';
 import NoCardsScreen from './NoCardsScreen/NoCardsScreen';
 import NoMatchesScreen from './NoMatchesScreen/NoMatchesScreen';
@@ -30,6 +31,7 @@ export {
   AccordionItem,
   UserCard,
   AdCard,
+  Slider,
   SwipeScreenButtons,
   UserDetailsModal,
   NewMatchModal,

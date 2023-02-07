@@ -45,10 +45,10 @@ const EditProfileStack = ({ navigation }) => {
   };
 
   const handleNavBack = () => {
-    isModified ? createTwoButtonAlert() : navigation.goBack();
+    isModified ? createUnsavedAlert() : navigation.goBack();
   };
 
-  const createTwoButtonAlert = () =>
+  const createUnsavedAlert = () =>
     Alert.alert(
       t('profile.alert.youHaveUnsavedChanges'),
       t('profile.alert.keepOrDiscart'),
@@ -81,13 +81,15 @@ const EditProfileStack = ({ navigation }) => {
         headerTitleStyle: {
           color: 'dimGray',
         },
-      }}>
+      }}
+    >
       <Stack.Screen
         name="MainProfile"
         options={{
           title: t('profile.myProfile'),
           headerLeft: renderBackButton,
-        }}>
+        }}
+      >
         {props => (
           <EditProfileScreen
             {...props}
@@ -101,7 +103,8 @@ const EditProfileStack = ({ navigation }) => {
         name="BasicInfo"
         options={{
           title: t('profile.basicInfo'),
-        }}>
+        }}
+      >
         {props => (
           <BasicInfoScreen
             {...props}
