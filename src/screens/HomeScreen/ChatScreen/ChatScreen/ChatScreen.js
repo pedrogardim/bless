@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { View } from 'react-native';
 import {
@@ -8,18 +8,18 @@ import {
   Send,
   Actions,
 } from 'react-native-gifted-chat';
-import { useTheme } from 'react-native-paper';
+import { useTheme, Text, Avatar } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import useChatConnection from './useChatConnection';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { loadMoreMessages } from '@store/messagesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
-import useChatConnection from './useChatConnection';
 
-const ChatScreen = ({ route, mainNavigation }) => {
+const ChatScreen = ({ route, navigation }) => {
   const { _id, userData } = route.params;
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -29,6 +29,19 @@ const ChatScreen = ({ route, mainNavigation }) => {
   const dispatch = useDispatch();
   const { sendMessage, typingText } = useChatConnection({ _id, userData });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+
+  useEffect(() => {
+    const renderChatHeader = () => (
+      <View style={styles.headerTitle}>
+        <Avatar.Image size={32} source={{ uri: userData.profileImage }} />
+        <Text style={styles.headerText}>{userData.name}</Text>
+      </View>
+    );
+    navigation.setOptions({
+      headerTitle: renderChatHeader,
+      headerBackTitle: null,
+    });
+  }, [navigation, userData]);
 
   const handlePickImage = () => {};
 
