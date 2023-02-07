@@ -3,23 +3,55 @@ import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from '../../store/appUserSlice';
 
 import {
-  getLocation,
   getExpoPushToken,
   useNotificationsListeners,
-} from '../../utils/initUtils';
+} from '../../utils/notificationsUtils';
+
+import {
+  getLocation,
+  getDistanceFromLatLonInKm,
+} from '../../utils/locationUtils';
 
 const useAppInit = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
+  const { location: currentLocation, expoPushTokens: currentPushTokens } =
+    appUser;
   useNotificationsListeners();
 
   const initApp = useCallback(async () => {
     console.log('appInit');
-    const location = await getLocation();
-    const token = await getExpoPushToken();
-    console.log(token, location);
-    // dispatch(updateUser());
-  }, []);
+    const [location, token] = await Promise.all([
+      getLocation(),
+      getExpoPushToken(),
+    ]);
+
+    const needToUpdateLocation =
+      location &&
+      (!currentLocation ||
+        getDistanceFromLatLonInKm(
+          ...currentLocation.coordinates,
+          ...location.coordinates,
+        ) > 1);
+    const needToAddToken =
+      token && (!currentPushTokens || !currentPushTokens.includes(token));
+
+    if (!needToUpdateLocation && !needToAddToken) {
+      return;
+    }
+
+    const updatedUser = {
+      ...appUser,
+      ...(needToUpdateLocation && { location: location }),
+      ...(needToAddToken && {
+        expoPushTokens: currentPushTokens
+          ? [...currentPushTokens, token]
+          : [token],
+      }),
+    };
+
+    dispatch(updateUser(appUser._id, updatedUser));
+  }, [appUser, currentLocation, currentPushTokens, dispatch]);
 
   useEffect(() => {
     initApp();
