@@ -14,7 +14,7 @@ import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
 import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
 import NewMatchModal from './NewMatchModal/NewMatchModal';
 import Slider from './Slider/Slider';
-import Spinner from './Spinner';
+import Spinner from './Spinner/Spinner';
 import NoCardsScreen from './NoCardsScreen/NoCardsScreen';
 import NoMatchesScreen from './NoMatchesScreen/NoMatchesScreen';
 
