@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
 import * as Linking from 'expo-linking';
 
-import { getCards } from '../../../store/cardsSlice';
-import { openNewMatchModal } from '../../../store/appStatusSlice';
+import { getCards } from '@store/cardsSlice';
+import { openNewMatchModal } from '@store/appStatusSlice';
 
 import {
   UserCard,
@@ -13,13 +13,14 @@ import {
   SwipeScreenButtons,
   UserDetailsModal,
   NoCardsScreen,
+  Spinner,
 } from '@ui/components';
 
 import useSwipeCard from './useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
+const SwipeScreen = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
@@ -77,7 +78,7 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
   }, [appUser, dispatch]);
 
   if (cards.loading) {
-    return <Text>Loading</Text>;
+    return <Spinner />;
   }
 
   if (cards.items.length === 0) {
