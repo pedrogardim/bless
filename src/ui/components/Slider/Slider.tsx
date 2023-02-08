@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { View, Text } from 'react-native';
-import { useTheme } from 'react-native-paper';
+import { View } from 'react-native';
+import { useTheme, Text } from 'react-native-paper';
 import { Slider as RNSlider } from '@miblanchard/react-native-slider';
 import styles from './styles';
 
@@ -36,7 +36,7 @@ const Slider = ({
   // }, [value, onChange]);
 
   const handleChange = (v: number | number[]): void =>
-    setValue(valuesMap ? valuesMap[v] : v);
+    setValue(valuesMap ? valuesMap[v as number] : v);
 
   const handleSlideComplete = () => {
     setIsScrollBlocked(false);
@@ -55,7 +55,7 @@ const Slider = ({
       onSlidingStart={() => setIsScrollBlocked(true)}
       onSlidingComplete={handleSlideComplete}
       onValueChange={handleChange}
-      value={valuesMap ? valuesMap.indexOf(value) : value}
+      value={valuesMap ? valuesMap.indexOf(value as number) : value}
     />
   );
 

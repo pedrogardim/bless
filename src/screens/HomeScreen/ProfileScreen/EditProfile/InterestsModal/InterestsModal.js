@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, TextInput, Text, TouchableOpacity, Modal } from 'react-native';
+import { View, TextInput, TouchableOpacity, Modal } from 'react-native';
+import { Text } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -42,11 +43,13 @@ const InterestsModal = ({ selection, onChange }) => {
         </View>
         <TouchableOpacity
           style={styles.buttonContainer}
-          onPress={() => setOpen(true)}>
+          onPress={() => setOpen(true)}
+        >
           <Text
             style={styles.buttonText}
             numberOfLines={3}
-            ellipsizeMode="tail">
+            ellipsizeMode="tail"
+          >
             {selection && selection.map(e => t(`myInterests.${e}`)).join(', ')}
           </Text>
           <Icon size={20} name="chevron-right" styles={styles.icon} />
@@ -56,7 +59,8 @@ const InterestsModal = ({ selection, onChange }) => {
         <View style={[styles.container, { marginTop: insets.top }]}>
           <TouchableOpacity
             style={styles.backButton}
-            onPress={() => setOpen(false)}>
+            onPress={() => setOpen(false)}
+          >
             <Icon color="gray" name="chevron-left" size={32} />
           </TouchableOpacity>
           <View style={styles.searchInputContainer}>

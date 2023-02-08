@@ -1,12 +1,6 @@
 import React from 'react';
-import {
-  View,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  Image,
-  Modal,
-} from 'react-native';
+import { View, ScrollView, TouchableOpacity, Image, Modal } from 'react-native';
+import { Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -62,7 +56,9 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
             </Swiper>
           </View>
           <View style={styles.titleView}>
-            <Text style={styles.nameText}>{name}</Text>
+            <Text variant="titleLarge" style={styles.nameText}>
+              {name}
+            </Text>
             <Text style={styles.ageText}>
               {profile.birthday
                 ? `${birthdayToYearAge(profile.birthday)} ${t('cards.years')}`

@@ -1,7 +1,3 @@
-import { View, Text, Dimensions } from 'react-native';
-
-const SCREEN_HEIGHT = Dimensions.get('window').height;
-
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const styles = {
