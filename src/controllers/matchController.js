@@ -62,7 +62,6 @@ export const getByUserId = async (req, reply) => {
     ];
 
     const matches = await Match.aggregate(pipeline);
-    console.log(matches);
     return matches;
   } catch (err) {
     throw boom.boomify(err);
