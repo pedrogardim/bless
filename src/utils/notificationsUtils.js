@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
-import { Platform } from 'react-native';
+import { useEffect, useRef } from 'react';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import axios from 'axios';
 import config from '../config';
+import { useDispatch } from 'react-redux';
+import { openNewMatchModal } from '../store/appStatusSlice';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -45,6 +46,7 @@ export const getExpoPushToken = async () => {
 };
 
 export const useNotificationsListeners = ({ navigation }) => {
+  const dispatch = useDispatch();
   const notificationListener = useRef();
   const responseListener = useRef();
   useEffect(() => {
@@ -54,10 +56,12 @@ export const useNotificationsListeners = ({ navigation }) => {
           notification.request.content.data;
 
         if (type === 'match') {
-          navigation.navigate('Home', {
-            matchId: conversationId,
-            userData: userData,
-          });
+          dispatch(
+            openNewMatchModal({
+              userData: userData,
+              matchId: conversationId,
+            }),
+          );
         }
       });
 
@@ -66,12 +70,19 @@ export const useNotificationsListeners = ({ navigation }) => {
         const { conversationId, userData, type } =
           response.notification.request.content.data;
 
-        const screen = type === 'message' ? 'Chat' : 'Home';
-
-        navigation.navigate(screen, {
-          matchId: conversationId,
-          userData: userData,
-        });
+        if (type === 'message') {
+          navigation.navigate('Chat', {
+            userData: userData,
+            matchId: conversationId,
+          });
+        } else if (type === 'match') {
+          dispatch(
+            openNewMatchModal({
+              userData: userData,
+              matchId: conversationId,
+            }),
+          );
+        }
       });
 
     return () => {
@@ -80,7 +91,7 @@ export const useNotificationsListeners = ({ navigation }) => {
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, [navigation]);
+  }, [navigation, dispatch]);
 };
 
 export const sendPushNotification = async notification => {

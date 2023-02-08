@@ -5,13 +5,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import * as Linking from 'expo-linking';
 
 import { getCards } from '../../../store/cardsSlice';
+import { openNewMatchModal } from '../../../store/appStatusSlice';
 
 import {
   UserCard,
   AdCard,
   SwipeScreenButtons,
   UserDetailsModal,
-  NewMatchModal,
   NoCardsScreen,
 } from '@ui/components';
 
@@ -27,14 +27,20 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
   const swiperRef = useRef(null);
   const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [newMatchId, setNewMatchId] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
-  const [showMatchScreen, setShowMatchScreen] = useState(false);
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
 
   const isAdCard = cards.items[swiperCardIndex]?.adCard;
 
   const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
+
+  const openMatchModal = (matchId, cardNumber) =>
+    dispatch(
+      openNewMatchModal({
+        userData: cards.items[cardNumber],
+        matchId: matchId,
+      }),
+    );
 
   const onSwipedHandler = index => {
     setSwiperCardIndex(index + 1);
@@ -52,17 +58,13 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
 
   const onSwipedTopHandler = async cardNumber => {
     const returnedMatchId = await onSwipedTop(cardNumber);
-    setSelectedUser(cards.items[cardNumber]);
-    setNewMatchId(returnedMatchId);
-    setShowMatchScreen(true);
+    openMatchModal(returnedMatchId, cardNumber);
   };
 
   const onSwipedRightHandler = async cardNumber => {
     const returnedMatchId = await onSwipedRight(cardNumber);
     if (returnedMatchId) {
-      setSelectedUser(cards.items[cardNumber]);
-      setNewMatchId(returnedMatchId);
-      setShowMatchScreen(true);
+      openMatchModal(returnedMatchId, cardNumber);
     }
   };
 
@@ -73,17 +75,6 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
   useEffect(() => {
     dispatch(getCards(appUser));
   }, [appUser, dispatch]);
-
-  useEffect(() => {
-    const { userData, matchId } = mainRoute?.params || {};
-    if (!matchId || !userData) {
-      return;
-    }
-    setSelectedUser(userData);
-    setNewMatchId(matchId);
-    setShowMatchScreen(true);
-    mainNavigation.setParams({ matchId: null, userData: null });
-  }, [mainRoute.params, mainNavigation]);
 
   if (cards.loading) {
     return <Text>Loading</Text>;
@@ -138,18 +129,6 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
         isVisible={showUserDetailModal}
         user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
-      />
-      <NewMatchModal
-        isVisible={showMatchScreen}
-        user={selectedUser}
-        onClose={() => setShowMatchScreen(false)}
-        onClickSendMessage={() => {
-          setShowMatchScreen(false);
-          mainNavigation.navigate('Chat', { matchId: newMatchId });
-          // Todo: implementar naveghação direto ao chat (mainNavigation),
-          // atualmente retornando erro ao enviar primera mensagem
-          // mainNavigation.navigate('Chat', newMatchId);
-        }}
       />
     </View>
   );
