@@ -29,6 +29,7 @@ var userSchema = mongoose.Schema({
     distance: Number,
     ageRange: Array,
   },
+  expoPushTokens: Array,
   fbId: String,
   socialAuthType: String,
   createdAt: Date,
