@@ -29,7 +29,11 @@ export const onAddMessage = async message => {
       { _id: conversationId },
       {
         $set: {
-          lastMessage: { text, userId: senderId, createdAt: Date(createdAt) },
+          lastMessage: {
+            text,
+            userId: senderId,
+            createdAt: new Date(createdAt),
+          },
         },
       },
     );
