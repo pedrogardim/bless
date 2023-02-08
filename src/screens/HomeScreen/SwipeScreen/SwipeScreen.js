@@ -52,11 +52,9 @@ const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
 
   const onSwipedTopHandler = async cardNumber => {
     const returnedMatchId = await onSwipedTop(cardNumber);
-    //if (returnedMatchId) {
     setSelectedUser(cards.items[cardNumber]);
     setNewMatchId(returnedMatchId);
     setShowMatchScreen(true);
-    //}
   };
 
   const onSwipedRightHandler = async cardNumber => {
