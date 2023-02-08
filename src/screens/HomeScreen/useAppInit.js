@@ -12,15 +12,14 @@ import {
   getDistanceFromLatLonInKm,
 } from '../../utils/locationUtils';
 
-const useAppInit = () => {
+const useAppInit = ({ navigation }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
-  useNotificationsListeners();
+  useNotificationsListeners({ navigation });
 
   const initApp = useCallback(async () => {
-    console.log('appInit');
     const [location, token] = await Promise.all([
       getLocation(),
       getExpoPushToken(),

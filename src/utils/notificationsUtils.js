@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import axios from 'axios';
+import config from '../config';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -42,19 +44,35 @@ export const getExpoPushToken = async () => {
   return token;
 };
 
-export const useNotificationsListeners = () => {
+export const useNotificationsListeners = ({ navigation }) => {
   const [notification, setNotification] = useState(false);
   const notificationListener = useRef();
   const responseListener = useRef();
   useEffect(() => {
     notificationListener.current =
       Notifications.addNotificationReceivedListener(notification => {
-        setNotification(notification);
+        const { conversationId, userData, type } =
+          notification.request.content.data;
+
+        if (type === 'match') {
+          navigation.navigate('Home', {
+            matchId: conversationId,
+            userData: userData,
+          });
+        }
       });
 
     responseListener.current =
       Notifications.addNotificationResponseReceivedListener(response => {
-        console.log(response.notification.request.content.data);
+        const { conversationId, userData, type } =
+          response.notification.request.content.data;
+
+        const screen = type === 'message' ? 'Chat' : 'Home';
+
+        navigation.navigate(screen, {
+          matchId: conversationId,
+          userData: userData,
+        });
       });
 
     return () => {
@@ -63,7 +81,15 @@ export const useNotificationsListeners = () => {
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, []);
+  }, [navigation]);
 
   return notification;
+};
+
+export const sendPushNotification = async notification => {
+  try {
+    await axios.post(`${config.apiUrl}/push`, notification);
+  } catch (err) {
+    throw new Error(err);
+  }
 };

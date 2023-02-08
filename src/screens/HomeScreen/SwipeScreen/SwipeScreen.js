@@ -19,7 +19,7 @@ import useSwipeCard from './useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-const SwipeScreen = ({ navigation }) => {
+const SwipeScreen = ({ navigation, mainNavigation, mainRoute }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
@@ -52,11 +52,11 @@ const SwipeScreen = ({ navigation }) => {
 
   const onSwipedTopHandler = async cardNumber => {
     const returnedMatchId = await onSwipedTop(cardNumber);
-    if (returnedMatchId) {
-      setSelectedUser(cards.items[cardNumber]);
-      setNewMatchId(returnedMatchId);
-      setShowMatchScreen(true);
-    }
+    //if (returnedMatchId) {
+    setSelectedUser(cards.items[cardNumber]);
+    setNewMatchId(returnedMatchId);
+    setShowMatchScreen(true);
+    //}
   };
 
   const onSwipedRightHandler = async cardNumber => {
@@ -75,6 +75,17 @@ const SwipeScreen = ({ navigation }) => {
   useEffect(() => {
     dispatch(getCards(appUser));
   }, [appUser, dispatch]);
+
+  useEffect(() => {
+    const { userData, matchId } = mainRoute?.params || {};
+    if (!matchId || !userData) {
+      return;
+    }
+    setSelectedUser(userData);
+    setNewMatchId(matchId);
+    setShowMatchScreen(true);
+    mainNavigation.setParams({ matchId: null, userData: null });
+  }, [mainRoute.params, mainNavigation]);
 
   if (cards.loading) {
     return <Text>Loading</Text>;
@@ -136,7 +147,7 @@ const SwipeScreen = ({ navigation }) => {
         onClose={() => setShowMatchScreen(false)}
         onClickSendMessage={() => {
           setShowMatchScreen(false);
-          navigation.navigate('Chat', newMatchId);
+          mainNavigation.navigate('Chat', { matchId: newMatchId });
           // Todo: implementar naveghação direto ao chat (mainNavigation),
           // atualmente retornando erro ao enviar primera mensagem
           // mainNavigation.navigate('Chat', newMatchId);

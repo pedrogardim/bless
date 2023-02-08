@@ -22,7 +22,7 @@ const useSwipeCard = isAdCard => {
     }
     onSwipedHandler(cardNumber);
     if (cardUser.likeBack) {
-      const matchId = await dispatch(saveMatch(appUser._id, cardUser._id));
+      const matchId = await dispatch(saveMatch(appUser, cardUser));
       return matchId;
     }
     return cardUser.likeBack;
@@ -35,7 +35,7 @@ const useSwipeCard = isAdCard => {
     }
     onSwipedHandler(cardNumber);
     if (cardUser.likeBack) {
-      const matchId = await dispatch(saveMatch(appUser._id, cardUser._id));
+      const matchId = await dispatch(saveMatch(appUser, cardUser));
       return matchId;
     }
     return cardUser.likeBack;
