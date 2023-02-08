@@ -53,12 +53,12 @@ export const getByUserId = async (req, reply) => {
       {
         $project: {
           lastMessage: 1,
-          LastMessageDate: 1,
           'userData._id': 1,
           'userData.name': 1,
           'userData.profileImage': { $first: '$userData.profile.images' },
         },
       },
+      { $sort: { 'lastMessage.createdAt': -1 } },
     ];
 
     const matches = await Match.aggregate(pipeline);
