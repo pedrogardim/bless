@@ -89,6 +89,10 @@
         "newMatches": "Novos Bless",
         "messages": "Mensagens"
       },
+      "genderOpt": {
+        "male": "Homem",
+        "female": "Mulher"
+      },
       "save": "Salvar",
       "deleteAccount": "Deletar conta"
     },

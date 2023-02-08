@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { View, TouchableOpacity, Text, Animated } from 'react-native';
+import { View, TouchableOpacity, Animated } from 'react-native';
+import { Text } from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTheme } from 'react-native-paper';
@@ -43,11 +44,13 @@ const AccordionItem = ({ children, title, secondaryText, open, onPress }) => {
         <Text style={styles.accordionTitleText}>{title}</Text>
         <Text
           style={[styles.accordionItemSecondaryText, { color: colors.primary }]}
-          numberOfLines={1}>
+          numberOfLines={1}
+        >
           {secondaryText}
         </Text>
         <Animated.View
-          style={[styles.accordionItemIcon, { transform: [{ rotateZ }] }]}>
+          style={[styles.accordionItemIcon, { transform: [{ rotateZ }] }]}
+        >
           <Icon name="chevron-down" size={24} color="gray" />
         </Animated.View>
       </TouchableOpacity>
@@ -55,7 +58,8 @@ const AccordionItem = ({ children, title, secondaryText, open, onPress }) => {
         style={[
           styles.accordionItemContent,
           { height: Animated.multiply(animatedValue, childHeight) },
-        ]}>
+        ]}
+      >
         {children}
       </Animated.View>
     </View>

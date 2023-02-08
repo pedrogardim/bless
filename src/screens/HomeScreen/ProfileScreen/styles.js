@@ -2,7 +2,6 @@ import { Dimensions } from 'react-native';
 
 const { height } = Dimensions.get('window');
 const imageSize = height * 0.14;
-const photoIconSize = imageSize * 0.27;
 
 export default {
   MainContainer: {
@@ -28,8 +27,11 @@ export default {
     borderBottomWidth: 1,
     borderColor: 'rgba(0, 0, 0, 0.1)',
   },
+  title: {
+    textAlign: 'center',
+    marginHorizontal: 32,
+  },
   photoView: {
-    top: Platform.OS === 'ios' ? '4%' : '1%',
     width: 146,
     height: 146,
     borderRadius: 73,

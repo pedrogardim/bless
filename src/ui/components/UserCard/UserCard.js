@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, ImageBackground, Dimensions } from 'react-native';
+import { View, ImageBackground, Dimensions } from 'react-native';
+import { Text } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTranslation } from 'react-i18next';
@@ -47,7 +48,7 @@ const UserCard = ({ data }) => {
           style={styles.gradientOverlay}
         />
         <View style={styles.userDetailContainer}>
-          <Text style={styles.name_style}>
+          <Text variant="titleMedium" style={styles.name_style}>
             {name || ''}
             {profile?.birthday
               ? `, ${birthdayToYearAge(profile.birthday)}`

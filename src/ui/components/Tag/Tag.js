@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
-import { useTheme } from 'react-native-paper';
+import { View, TouchableOpacity } from 'react-native';
+import { useTheme, Text } from 'react-native-paper';
 import styles from './styles';
 
 const Tag = ({ label, selected, onPress }) => {
@@ -11,7 +11,8 @@ const Tag = ({ label, selected, onPress }) => {
         style={[
           styles.tagContainer,
           selected && { backgroundColor: colors.primary, opacity: 0.85 },
-        ]}>
+        ]}
+      >
         <Text style={[styles.tagText, selected && { color: 'white' }]}>
           {label}
         </Text>

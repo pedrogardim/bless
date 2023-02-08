@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, TouchableHighlight, Image } from 'react-native';
+import { View, TouchableHighlight, Image } from 'react-native';
+import { Text } from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -24,7 +25,10 @@ const ProfileCard = ({ user, onPress }) => {
         />
         <View style={styles.profileButtonFrontLayer}>
           <View style={styles.profileButtonTextCont}>
-            <Text style={[{ fontSize: 24 }, styles.profileButtonText]}>
+            <Text
+              style={[{ fontSize: 24 }, styles.profileButtonText]}
+              variant="titleLarge"
+            >
               {`${name}${birthday ? `, ${birthdayToYearAge(birthday)}` : ''}`}
             </Text>
             <Text style={[{ fontSize: 16 }, styles.profileButtonText]}>

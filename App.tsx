@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import AppContent from './src/AppContent';
 import ThemeProvider from './src/ui/ThemeProvider';
 import { SafeAreaProvider } from 'react-native-safe-area-context';

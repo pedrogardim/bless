@@ -13,14 +13,6 @@ import { birthdayToYearAge } from '../../../utils';
 
 import styles from './styles';
 
-const DUMMY_USER = {
-  name: 'João Silva',
-  images: [
-    'https://images.pexels.com/photos/103123/pexels-photo-103123.jpeg?auto=compress&cs=tinysrgb&w=1600',
-  ],
-  birthday: new Date('2001-06-26'),
-};
-
 const ProfileScreen = ({ mainNavigation }) => {
   const { t } = useTranslation();
   const navigateToDetails = () => mainNavigation.navigate('EditProfile');
@@ -40,7 +32,8 @@ const ProfileScreen = ({ mainNavigation }) => {
         <View style={styles.imageBlock}>
           <TouchableHighlight
             style={styles.imageContainer}
-            onPress={navigateToDetails}>
+            onPress={navigateToDetails}
+          >
             {images[0] ? (
               <Image
                 style={styles.image}

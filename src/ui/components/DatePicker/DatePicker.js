@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
-import { Button } from 'react-native-paper';
+import { View, TouchableOpacity, Platform } from 'react-native';
+import { Button, Text } from 'react-native-paper';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import DateTimePicker, {
@@ -50,7 +50,8 @@ const DatePicker = ({ initialDate, onChange, label, inline }) => {
         ) : (
           <TouchableOpacity
             style={styles.formContainer}
-            onPress={openAndroidPicker}>
+            onPress={openAndroidPicker}
+          >
             <Text style={styles.text}>{dateString}</Text>
             <Icon size={20} name="chevron-right" styles={styles.icon} />
           </TouchableOpacity>
@@ -58,7 +59,8 @@ const DatePicker = ({ initialDate, onChange, label, inline }) => {
 
       {isIOS && (
         <View
-          style={!inline && [styles.formContainer, styles.iosButtonContainer]}>
+          style={!inline && [styles.formContainer, styles.iosButtonContainer]}
+        >
           <DateTimePicker
             locale="pt-BR"
             value={new Date(date)}
