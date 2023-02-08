@@ -21,8 +21,13 @@ const NewMatchModal = ({ onClickSendMessage, onClose, user, isVisible }) => {
         <Button
           mode="contained"
           onPress={onClickSendMessage}
-          style={styles.sendMessageButton}>
-          {t(`match.${user?.gender === 'male' ? 'talkToHim' : 'talkToHer'}`)}
+          style={styles.sendMessageButton}
+        >
+          {t(
+            `match.${
+              user?.profile?.gender === 'male' ? 'talkToHim' : 'talkToHer'
+            }`,
+          )}
         </Button>
         <Button onPress={onClose} textColor="white">
           {t('match.keepSwiping')}

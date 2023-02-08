@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
+import { sendPushNotification } from '../utils/notificationsUtils';
 
 export const matchesSlice = createSlice({
   name: 'matches',
@@ -23,13 +24,23 @@ export const loadMatches = _id => async dispatch => {
   }
 };
 
-export const saveMatch = (userId, itemId) => async dispatch => {
+export const saveMatch = (user, item) => async dispatch => {
   try {
     const response = await axios.post(`${config.apiUrl}/matches`, {
-      userId,
-      itemId,
+      userId: user._id,
+      itemId: item._id,
     });
-    await dispatch(loadMatches(userId));
+    await dispatch(loadMatches(user._id));
+    await sendPushNotification({
+      receiverId: item._id,
+      title: 'Um novo Bless!',
+      text: `${user.name} e você agora estão conectados!`,
+      data: {
+        type: 'match',
+        conversationId: response.data._id,
+        userData: user,
+      },
+    });
     return response.data._id;
   } catch (err) {
     throw new Error(err);

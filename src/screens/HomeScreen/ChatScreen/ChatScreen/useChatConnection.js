@@ -4,6 +4,7 @@ import config from '../../../../config';
 import { loadMessages, addMessage } from '@store/messagesSlice';
 import { loadMatches } from '@store/matchesSlice';
 import { useSelector, useDispatch } from 'react-redux';
+import { sendPushNotification } from '../../../../utils/notificationsUtils';
 
 const socket = io(config.socketUrl);
 
@@ -67,6 +68,16 @@ const useChatConnection = conversation => {
     };
     dispatch(addMessage(newMessage));
     dispatch(loadMatches(appUser._id));
+    sendPushNotification({
+      receiverId: conversation.userData._id,
+      title: conversation.userData.name,
+      text: message[0].text,
+      data: {
+        type: 'message',
+        conversationId: conversation._id,
+        userData: appUser,
+      },
+    });
   };
 
   useEffect(() => {
