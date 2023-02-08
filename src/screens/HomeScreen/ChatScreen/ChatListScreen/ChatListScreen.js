@@ -13,7 +13,8 @@ const ChatListScreen = ({ mainNavigation }) => {
   const { matches } = useSelector(state => state.matches);
   const dispatch = useDispatch();
 
-  const openChat = item => mainNavigation.navigate('Chat', item);
+  const openChat = item =>
+    mainNavigation.navigate('Chat', { matchId: item._id });
 
   const renderItem = ({ item }) => (
     <ChatListItem onPress={() => openChat(item)} item={item} />

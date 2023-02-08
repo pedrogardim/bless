@@ -20,21 +20,27 @@ import styles from './styles';
 import 'dayjs/locale/pt';
 
 const ChatScreen = ({ route, navigation }) => {
-  const { _id, userData } = route.params;
+  const { matchId } = route.params;
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { messages, messageCount } = useSelector(state => state.messages);
   const { appUser } = useSelector(state => state.appUser);
+  const { matches } = useSelector(state => state.matches);
+  const { userData } = matches?.find(match => match._id === matchId) || {};
+
   const dispatch = useDispatch();
-  const { sendMessage, typingText } = useChatConnection({ _id, userData });
+  const { sendMessage, typingText } = useChatConnection({
+    _id: matchId,
+    userData,
+  });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
 
   useEffect(() => {
     const renderChatHeader = () => (
       <View style={styles.headerTitle}>
-        <Avatar.Image size={32} source={{ uri: userData.profileImage }} />
-        <Text style={styles.headerText}>{userData.name}</Text>
+        <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
+        <Text style={styles.headerText}>{userData?.name}</Text>
       </View>
     );
     navigation.setOptions({
@@ -81,7 +87,7 @@ const ChatScreen = ({ route, navigation }) => {
 
   const onLoadEarlier = async () => {
     setIsLoadingEarlier(true);
-    await dispatch(loadMoreMessages(_id, messages.length));
+    await dispatch(loadMoreMessages(matchId, messages.length));
     setIsLoadingEarlier(false);
   };
 
