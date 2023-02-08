@@ -7,10 +7,21 @@ import ChatScreen from '../screens/HomeScreen/ChatScreen/ChatScreen/ChatScreen';
 import OnboardingStack from '../screens/OnboardingStack/OnboardingStack';
 
 import { useTranslation } from 'react-i18next';
+import { useTheme } from 'react-native-paper';
 
 const useRoutes = () => {
   const { t } = useTranslation();
-  return [
+  const { colors } = useTheme();
+
+  const screenOptions = {
+    headerTintColor: colors.primary,
+    headerBackTitle: t('navigation.back'),
+    headerTitleStyle: {
+      color: 'dimGray',
+    },
+  };
+
+  const routes = [
     {
       name: 'Welcome',
       component: WelcomeScreen,
@@ -43,6 +54,8 @@ const useRoutes = () => {
     },
     { name: 'Chat', component: ChatScreen },
   ];
+
+  return { screenOptions, routes };
 };
 
 export default useRoutes;
