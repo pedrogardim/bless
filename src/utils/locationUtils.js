@@ -12,7 +12,6 @@ export const getLocation = async () => {
     type: 'Point',
     coordinates: [coords.longitude, coords.latitude],
   };
-  // dispatch(updateUser(appUser._id, newUser));
 };
 
 export const getDistanceFromLatLonInKm = (lat1, lon1, lat2, lon2) => {

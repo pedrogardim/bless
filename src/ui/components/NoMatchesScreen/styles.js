@@ -10,9 +10,6 @@ export default {
     resizeMode: 'contain',
     height: '40%',
     width: '100%',
-    // width: '150%',
-    // resizeMode: 'cover',
-    // marginRight: '20%',
   },
   text: {
     textAlign: 'center',
