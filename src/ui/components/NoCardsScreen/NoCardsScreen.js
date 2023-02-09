@@ -11,7 +11,7 @@ const NoCardsScreen = () => {
     <View style={styles.container}>
       <Image
         style={styles.animation}
-        source={require('../../../../assets/looking.png')}
+        source={require('../../../../assets/images/looking.png')}
       />
       <Text variant="headlineMedium" style={styles.title}>
         {t('match.noOneHere')}
