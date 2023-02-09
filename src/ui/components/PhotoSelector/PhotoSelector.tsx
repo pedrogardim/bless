@@ -3,65 +3,82 @@ import { TouchableHighlight, View, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
-import ProgressCircle from 'react-native-progress/Circle';
-
+import { Circle } from 'react-native-progress';
+// @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+// @ts-ignore
 import ActionSheet from 'react-native-actionsheet';
 
-import { pickOrTakePictureAsync } from '../../../utils/mediaUtils';
+import {
+  pickOrTakePictureAsync,
+  removeFileFromStorage,
+} from '../../../utils/mediaUtils';
 
 import styles from './styles';
 
-//useState approach caused setItemAsMain function using an old state
-let lastSelectedItemIndex = null;
+interface PhotoSelectorProps {
+  images: string[];
+  onChange: (images: string[]) => void;
+}
 
-const PhotoSelector = ({ images, onChange }) => {
+//useState approach caused setItemAsMain function using an old state
+let lastSelectedItemIndex: null | number = null;
+
+const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
   const photoDialogActionSheetRef = useRef(null);
   const photoUploadDialogActionSheetRef = useRef(null);
-  const [uploadingStatus, setUploadingStatus] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
 
-  const isUploading = uploadingStatus !== null;
-
-  const onImageUploaded = url => {
+  const onImageUploaded = (url: string) => {
     console.log('url', url);
     onChange([...images, url]);
   };
 
   const setItemAsMain = () => {
     const newImageArray = [...images];
-    const element = newImageArray.splice(lastSelectedItemIndex, 1)[0];
+    const element = newImageArray.splice(lastSelectedItemIndex as number, 1)[0];
     newImageArray.splice(0, 0, element);
     onChange(newImageArray);
   };
 
-  const onItemPress = index => {
-    lastSelectedItemIndex = index;
-    index < images.length
-      ? photoDialogActionSheetRef.current.show()
-      : photoUploadDialogActionSheetRef.current.show();
+  const removeImage = async () => {
+    const success = await removeFileFromStorage(
+      images[lastSelectedItemIndex as number],
+    );
+    if (success) {
+      onChange(images.filter((_, i) => i !== lastSelectedItemIndex));
+    }
   };
 
-  const onPhotoDialogDone = index => {
+  const onItemPress = (index: number) => {
+    const options = photoDialogActionSheetRef.current as any;
+    const uploadOptions = photoUploadDialogActionSheetRef.current as any;
+
+    lastSelectedItemIndex = index;
+    index < images.length ? options.show() : uploadOptions.show();
+  };
+
+  const onPhotoDialogDone = (index: number) => {
     switch (index) {
       case 0:
         setItemAsMain();
         return;
       case 1:
-        //TODO: image delete FROM S3 function
+        removeImage();
         return;
 
       default:
     }
   };
 
-  const onPhotoUploadDialogDone = index =>
+  const onPhotoUploadDialogDone = (index: number) =>
     pickOrTakePictureAsync(
       onImageUploaded,
+      setIsUploading,
       index === 0 ? true : false,
-      setUploadingStatus,
     );
 
   return (
@@ -69,13 +86,11 @@ const PhotoSelector = ({ images, onChange }) => {
       <View style={styles.container}>
         {isUploading && (
           <View style={styles.progressContainer}>
-            <ProgressCircle
+            <Circle
+              indeterminate
               size={64}
               color={colors.primary}
-              progress={uploadingStatus}
-              style={styles.progress}
-              thickness={8}
-              borderWidth={0}
+              borderWidth={8}
             />
           </View>
         )}
@@ -83,12 +98,10 @@ const PhotoSelector = ({ images, onChange }) => {
           <TouchableHighlight
             key={index}
             style={[styles.item, isUploading && styles.inactive]}
-            onPress={() => onItemPress(index)}>
+            onPress={() => onItemPress(index)}
+          >
             {item ? (
-              <Image
-                style={{ width: '100%', height: '100%' }}
-                source={{ uri: item }}
-              />
+              <Image style={styles.itemImage} source={{ uri: item }} />
             ) : (
               <Icon name="image-plus" color="white" size={32} />
             )}
