@@ -1,9 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { TouchableHighlight, View, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'react-native-paper';
 
-import { Circle } from 'react-native-progress';
 // @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 // @ts-ignore
@@ -15,6 +13,7 @@ import {
 } from '../../../utils/mediaUtils';
 
 import styles from './styles';
+import Spinner from '../Spinner/Spinner';
 
 interface PhotoSelectorProps {
   images: string[];
@@ -26,8 +25,6 @@ let lastSelectedItemIndex: null | number = null;
 
 const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-
   const photoDialogActionSheetRef = useRef(null);
   const photoUploadDialogActionSheetRef = useRef(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -84,16 +81,7 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
   return (
     <>
       <View style={styles.container}>
-        {isUploading && (
-          <View style={styles.progressContainer}>
-            <Circle
-              indeterminate
-              size={64}
-              color={colors.primary}
-              borderWidth={8}
-            />
-          </View>
-        )}
+        {isUploading && <Spinner />}
         {[...images, ...Array(6 - images.length).fill(0)].map((item, index) => (
           <TouchableHighlight
             key={index}

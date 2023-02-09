@@ -67,6 +67,7 @@ export async function pickOrTakePictureAsync(
       setIsUploading(false);
       onImageUploaded(urlResponse.data);
     } catch (err) {
+      setIsUploading(false);
       Alert.alert('Erro ao carregar foto');
     }
   }
