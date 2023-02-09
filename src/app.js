@@ -1,4 +1,6 @@
 import fastify from 'fastify';
+import multipart from '@fastify/multipart';
+
 import socketio from 'fastify-socket.io';
 import dotenv from 'dotenv';
 
@@ -12,6 +14,7 @@ import { message } from './routes/messageRoute.js';
 import { push } from './routes/pushRoute.js';
 import { settings } from './routes/settingsRoute.js';
 import { ad } from './routes/adRoute.js';
+import { storage } from './routes/storageRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
 dotenv.config();
@@ -26,6 +29,7 @@ export const build = async (opts = {}) => {
 
   app.register(cookie);
   app.register(socketio);
+  app.register(multipart);
   app.register(user, { prefix: '/api/v1/users' });
   app.register(relation, { prefix: '/api/v1/relations' });
   app.register(match, { prefix: '/api/v1/matches' });
@@ -33,6 +37,7 @@ export const build = async (opts = {}) => {
   app.register(push, { prefix: '/api/v1/push' });
   app.register(settings, { prefix: '/api/v1/settings' });
   app.register(ad, { prefix: '/api/v1/ads' });
+  app.register(storage, { prefix: '/api/v1/storage' });
 
   await app.ready();
   app.io.on('connect', socketHandler);
