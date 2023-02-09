@@ -4,6 +4,8 @@ env: flex
 
 env_variables:
   MONGODB_URI: mongodb+srv://andersonmiranda:6jxHNO7KHO3FeRXE@serverlessgcpbless.dx3cd.mongodb.net/bless
+  GCP_PROJECT_ID: 'bless-servers'
+  GCP_BUCKET_NAME: 'bless-app'
 
 # Use only a single instance, so that this local-memory-only chat app will work
 # consistently with multiple users. To work across multiple instances, an
