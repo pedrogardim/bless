@@ -2,11 +2,11 @@ import { Storage } from '@google-cloud/storage';
 import boom from 'boom';
 
 const gcs = new Storage({
-  projectId: 'bless-servers',
+  projectId: process.env.GCP_PROJECT_ID,
   keyFilename: 'src/config/gcs-credentials.json',
 });
 
-const bucketName = 'bless-app';
+const bucketName = process.env.GCP_BUCKET_NAME;
 const bucket = gcs.bucket(bucketName);
 
 const getPublicUrl = filename =>
