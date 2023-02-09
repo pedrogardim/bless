@@ -23,52 +23,21 @@ const SwipeScreenButtons = ({
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
 
   useEffect(() => {
-    // console.log('buttonsBlocked', buttonsBlocked);
-    // let timer;
     if (buttonsBlocked) {
-      setTimeout(() => {
-        setButtonsBlocked(false);
-      }, 350);
+      setTimeout(() => setButtonsBlocked(false), 350);
     }
-    // return () => {
-    //   clearTimeout(timer);
-    // };
   }, [buttonsBlocked]);
 
-  const onDislikePress = () => {
-    if (buttonsBlocked) {
-      console.log('Oops! Blocked');
+  const handleButtonPress = (action: string) => {
+    if (buttonsBlocked || isSwiperBlocked) {
       return;
     }
-    // console.log('action');
-    !buttonsBlocked &&
-      !isAdCard &&
-      !isSwiperBlocked &&
+    if (!isAdCard) {
+      swiperRef.current[action]();
+      setButtonsBlocked(true);
+    } else {
       swiperRef.current.swipeLeft();
-    setButtonsBlocked(true);
-  };
-
-  const onSuperLikePress = () => {
-    if (buttonsBlocked) {
-      // console.log('Oops! Blocked');
-      return;
     }
-    // console.log('action');
-    !buttonsBlocked &&
-      !isAdCard &&
-      !isSwiperBlocked &&
-      swiperRef.current.swipeTop();
-    setButtonsBlocked(true);
-  };
-
-  const onLikePress = () => {
-    if (buttonsBlocked) {
-      // console.log('Oops! Blocked');
-      return;
-    }
-    // console.log('action');
-    !buttonsBlocked && !isSwiperBlocked && swiperRef.current.swipeRight();
-    setButtonsBlocked(true);
   };
 
   return (
@@ -82,18 +51,18 @@ const SwipeScreenButtons = ({
       {!isAdCard && (
         <>
           <SwipeScreenButton
-            onPress={onDislikePress}
+            onPress={() => handleButtonPress('swipeLeft')}
             icon="close"
             color="#e8315b"
           />
           <SwipeScreenButton
-            onPress={onSuperLikePress}
+            onPress={() => handleButtonPress('swipeTop')}
             icon="star"
             color="#3c94dc"
             size={23}
           />
           <SwipeScreenButton
-            onPress={onLikePress}
+            onPress={() => handleButtonPress('swipeRight')}
             icon="heart"
             color="#44d48c"
           />
@@ -101,7 +70,7 @@ const SwipeScreenButtons = ({
       )}
       {isAdCard && (
         <SwipeScreenButton
-          onPress={onLikePress}
+          onPress={() => handleButtonPress('skipAd')}
           icon="arrow-right"
           color={colors.primary}
           disabled={isSwiperBlocked}
