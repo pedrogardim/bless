@@ -28,7 +28,7 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
       : '';
 
   if (!user) {
-    return '';
+    return <></>;
   }
 
   return (
