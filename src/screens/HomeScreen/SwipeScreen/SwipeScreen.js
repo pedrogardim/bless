@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
@@ -31,7 +31,7 @@ const SwipeScreen = () => {
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
 
-  const isAdCard = cards.items[swiperCardIndex]?.adCard;
+  const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
 
   const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
 
@@ -98,7 +98,7 @@ const SwipeScreen = () => {
             <AdCard
               data={data}
               setIsSwiperBlocked={setIsSwiperBlocked}
-              isFocused={swiperRef.current?.state?.firstCardIndex === index}
+              isFocused={swiperCardIndex === index}
             />
           ) : (
             <UserCard data={data} />

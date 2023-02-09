@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   bottomTabBarContainer: {
     flexDirection: 'row',
     marginTop: 25,
@@ -17,4 +19,5 @@ export default {
     borderColor: '#ddd',
     overflow: 'hidden',
   },
-};
+  adButtonContainer: { justifyContent: 'flex-end' },
+});

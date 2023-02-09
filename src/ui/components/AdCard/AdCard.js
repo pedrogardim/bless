@@ -32,11 +32,11 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }) => {
   }, [isFocused, setIsSwiperBlocked]);
 
   useEffect(() => {
-    if (progress >= 100) {
+    if (progress >= 100 || !isFocused) {
       setIsSwiperBlocked(false);
       clearInterval(timer);
     }
-  }, [progress, setIsSwiperBlocked, timer]);
+  }, [progress, setIsSwiperBlocked, timer, isFocused]);
 
   //((buttons height + total margin) + Swiper total margin + header height + inset)
 
