@@ -11,7 +11,7 @@ const NoCardsScreen = () => {
     <View style={styles.container}>
       <Image
         style={styles.animation}
-        source={require('../../../../assets/alone.png')}
+        source={require('../../../../assets/images/alone.png')}
       />
       <Text variant="bodyMedium" style={styles.text}>
         {t('chat.peopleYouMatchWillAppearHere')}

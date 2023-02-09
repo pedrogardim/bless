@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { setAppStatusVar } from '../../store/appStatusSlice';
 
 import styles from './styles';
-import BlessLogo from '../../../assets/bless-logo.png';
+import BlessLogo from '../../../assets/images/bless-logo.png';
 
 const WelcomeScreen = ({ navigation }) => {
   const [showContinue, setShowContinue] = useState(false);
@@ -66,7 +66,8 @@ const WelcomeScreen = ({ navigation }) => {
         activeDot={<View style={styles.swiperActiveDot} />}
         style={styles.swiper}
         containerStyle={styles.swiperContainer}
-        onIndexChanged={onSwipe}>
+        onIndexChanged={onSwipe}
+      >
         {slides.map((slide, index) => (
           <View style={styles.slide} key={index}>
             {/* <View style={styles.swiperImageView}>{slide.icon}</View> */}
@@ -88,7 +89,8 @@ const WelcomeScreen = ({ navigation }) => {
             style={{ borderColor: 'white' }}
             contentStyle={{ flexDirection: 'row-reverse' }}
             icon="chevron-right"
-            onPress={handleSkip}>
+            onPress={handleSkip}
+          >
             {t('WelcomeScreen.skip')}{' '}
           </Button>
         )}
