@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { View } from 'react-native';
 import {
@@ -15,26 +15,33 @@ import useChatConnection from './useChatConnection';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { loadMoreMessages } from '@store/messagesSlice';
+import { pickOrTakePictureAsync } from '../../../../utils/mediaUtils';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
+import { Spinner } from '@ui/components';
 
 const ChatScreen = ({ route, navigation }) => {
-  const { matchId } = route.params;
+  const dispatch = useDispatch();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { messages, messageCount } = useSelector(state => state.messages);
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
-  const { userData } = matches?.find(match => match._id === matchId) || {};
+  const { matchId } = route.params;
+  const { userData } =
+    useMemo(
+      () => matches?.find(match => match._id === matchId),
+      [matchId, matches],
+    ) || {};
 
-  const dispatch = useDispatch();
   const { sendMessage, typingText } = useChatConnection({
     _id: matchId,
     userData,
   });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -49,7 +56,22 @@ const ChatScreen = ({ route, navigation }) => {
     });
   }, [navigation, userData]);
 
-  const handlePickImage = () => {};
+  const handlePickImage = isCamera => {
+    const sendMessageWithImage = url => {
+      sendMessage([
+        {
+          //this id is temp, only for the sender, on reload, message will take MongoDB id
+          _id: Math.random(),
+          user: {
+            _id: appUser._id,
+          },
+          image: url,
+          createdAt: new Date(),
+        },
+      ]);
+    };
+    pickOrTakePictureAsync(sendMessageWithImage, setIsUploading, isCamera);
+  };
 
   const renderBubble = props => (
     <Bubble
@@ -70,7 +92,9 @@ const ChatScreen = ({ route, navigation }) => {
     <Actions
       {...props}
       options={{
-        ['Send Image']: handlePickImage,
+        [t('profile.photoSelector.launchCamera')]: () => handlePickImage(true),
+        [t('profile.photoSelector.fromGallery')]: () => handlePickImage(false),
+        [t('ui.cancel')]: () => {},
       }}
       icon={renderCameraIcon}
       onSend={args => console.log(args)}
@@ -97,6 +121,7 @@ const ChatScreen = ({ route, navigation }) => {
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
+      {isUploading && <Spinner />}
       <GiftedChat
         messages={messages}
         onSend={sendMessage}
