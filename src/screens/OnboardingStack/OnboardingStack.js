@@ -53,7 +53,7 @@ const OnboardingStack = ({ navigation }) => {
       showMe: true,
       showMan: modifiedUser.profile.gender === 'female',
       showWomen: modifiedUser.profile.gender === 'male',
-      distance: 2000,
+      distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
     };
 
@@ -110,7 +110,8 @@ const OnboardingStack = ({ navigation }) => {
             headerTintColor: colors.primary,
             headerTransparent: true,
             ...(index === 0 && { headerLeft: renderFirstScreenBackButton }),
-          }}>
+          }}
+        >
           {props => (
             <OnboardingStep
               {...props}
