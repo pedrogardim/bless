@@ -2,7 +2,7 @@
   "expo": {
     "name": "bless-app",
     "slug": "bless-app",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "currentFullName": "@virtualcase-apps/bless-app",
     "originalFullName": "@virtualcase-apps/bless-app",
     "orientation": "portrait",
@@ -39,7 +39,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "6e85c609-cbba-40ff-a35c-af96815566c6"
+        "projectId": "30651fdf-8a55-4cd8-81c0-a4aa927d56df"
       }
     }
   }
