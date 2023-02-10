@@ -1,5 +1,10 @@
 import React from 'react';
-import { View, TextInput } from 'react-native';
+import {
+  View,
+  TextInput,
+  KeyboardTypeOptions,
+  InputModeOptions,
+} from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { FormSection } from '@ui/components';
 
@@ -12,6 +17,8 @@ interface InputProps {
   onChange: (text: string) => void;
   placeholder?: string | null;
   maxLength?: number;
+  inputMode?: InputModeOptions;
+  keyboardType?: KeyboardTypeOptions;
 }
 
 const Input = ({
@@ -21,6 +28,8 @@ const Input = ({
   onChange,
   placeholder,
   maxLength,
+  inputMode,
+  keyboardType,
 }: InputProps) => {
   const { colors } = useTheme();
   return (
@@ -37,6 +46,8 @@ const Input = ({
           underlineColorAndroid="transparent"
           autoCorrect={false}
           spellCheck={false}
+          inputMode={inputMode}
+          keyboardType={keyboardType}
         />
       </View>
     </FormSection>

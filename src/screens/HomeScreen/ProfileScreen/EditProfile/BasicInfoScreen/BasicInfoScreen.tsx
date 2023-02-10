@@ -86,7 +86,9 @@ const BasicInfoScreen = ({
         label={t('profile.fields.height')}
         placeholder={t('profile.placeholder.height')}
         value={height}
-        onChange={value => updateUserProfile('place', value)}
+        onChange={value => updateUserProfile('height', value)}
+        inputMode="numeric"
+        keyboardType="numeric"
       />
       <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
         {t('settings.save')}
