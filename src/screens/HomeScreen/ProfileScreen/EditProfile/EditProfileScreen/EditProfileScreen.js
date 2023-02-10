@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
@@ -28,7 +28,7 @@ const EditProfileScreen = ({
   const navigateToBasicInfo = () => navigation.navigate('BasicInfo');
 
   return (
-    <ScrollView
+    <KeyboardAwareScrollView
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
@@ -67,7 +67,7 @@ const EditProfileScreen = ({
       <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
         {t('settings.save')}
       </Button>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 };
 

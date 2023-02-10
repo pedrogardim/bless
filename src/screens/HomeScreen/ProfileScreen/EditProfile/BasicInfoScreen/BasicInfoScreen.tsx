@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 
@@ -45,7 +45,7 @@ const BasicInfoScreen = ({
   } = modifiedUser;
 
   return (
-    <ScrollView style={styles.container}>
+    <KeyboardAwareScrollView style={styles.container}>
       <PhotoSelector
         images={images}
         onChange={imgs => updateUserProfile('images', imgs)}
@@ -91,7 +91,7 @@ const BasicInfoScreen = ({
       <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
         {t('settings.save')}
       </Button>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 };
 
