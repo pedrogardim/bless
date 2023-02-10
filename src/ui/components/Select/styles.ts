@@ -1,10 +1,10 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   button: {
     borderBottomColor: '#f5f5f5',
-    borderBottomWidth: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    height: 50,
+    height: 42,
     flexDirection: 'row',
     borderBottomWidth: 0,
     justifyContent: 'space-between',
@@ -13,4 +13,4 @@ export default {
   text: {
     fontSize: 14,
   },
-};
+});

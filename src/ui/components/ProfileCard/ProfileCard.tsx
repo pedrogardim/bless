@@ -1,22 +1,32 @@
 import React from 'react';
 import { View, TouchableHighlight, Image } from 'react-native';
 import { Text } from 'react-native-paper';
-
+//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { birthdayToYearAge } from '../../../utils';
-// import { useTheme, useTranslations } from 'dopenative';
-// import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import styles from './styles';
 
-const ProfileCard = ({ user, onPress }) => {
+interface ProfileCardProps {
+  user: {
+    name: string;
+    profile: {
+      images: string[];
+      place: string;
+      birthday: Date;
+    };
+  };
+  onPress: () => void;
+}
+
+const ProfileCard = ({ user, onPress }: ProfileCardProps) => {
   const {
     name,
     profile: { images, place, birthday },
   } = user;
   return (
     <TouchableHighlight style={styles.profileButtonContainer} onPress={onPress}>
-      <View style={{ flex: 1 }}>
+      <View style={styles.profileButtonContent}>
         <Image
           source={{ uri: images[0] || 'https://placehold.jp/50x50.png' }}
           resizeMode="cover"
@@ -25,15 +35,10 @@ const ProfileCard = ({ user, onPress }) => {
         />
         <View style={styles.profileButtonFrontLayer}>
           <View style={styles.profileButtonTextCont}>
-            <Text
-              style={[{ fontSize: 24 }, styles.profileButtonText]}
-              variant="titleLarge"
-            >
+            <Text style={styles.title} variant="titleLarge">
               {`${name}${birthday ? `, ${birthdayToYearAge(birthday)}` : ''}`}
             </Text>
-            <Text style={[{ fontSize: 16 }, styles.profileButtonText]}>
-              {place}
-            </Text>
+            <Text style={styles.subtitle}>{place}</Text>
           </View>
           <Icon color="white" size={32} name="chevron-right" />
         </View>

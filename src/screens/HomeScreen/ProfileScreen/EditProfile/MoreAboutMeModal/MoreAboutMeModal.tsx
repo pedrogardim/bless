@@ -1,25 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, SafeAreaView, Modal, TouchableOpacity } from 'react-native';
-import { Text } from 'react-native-paper';
+import { Text, useTheme } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionItem, TagSelector } from '@ui/components';
+import {
+  Accordion,
+  AccordionItem,
+  FormSection,
+  TagSelector,
+} from '@ui/components';
 import styles from './styles';
 import userDataLists from './optionsLists';
 
+//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const MoreAboutMeModal = ({ selection, onChange }) => {
+type Selection = { [key: string]: string[] };
+
+interface MoreAboutMeModalProps {
+  selection: Selection;
+  onChange: (newSelection: Selection) => void;
+}
+
+const MoreAboutMeModal = ({ selection, onChange }: MoreAboutMeModalProps) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
   const [open, setOpen] = useState(false);
 
-  const onSelectorChange = (key, value) => {
+  const onSelectorChange = (key: string, value: string[]) => {
     const newInfo = { ...selection };
     newInfo[key] = value;
     onChange(newInfo);
   };
+
+  const flattedSelection = useMemo(
+    () => Object.values(selection).flat(1),
+    [selection],
+  );
 
   const fields = [
     {
@@ -52,28 +71,26 @@ const MoreAboutMeModal = ({ selection, onChange }) => {
 
   return (
     <>
-      <View>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>{t('profile.fields.moreAboutMe')}</Text>
-        </View>
+      <FormSection title={t('profile.fields.moreAboutMe')} compact>
         <TouchableOpacity
           style={styles.buttonContainer}
           onPress={() => setOpen(true)}
         >
           <Text
-            style={styles.buttonText}
+            style={[
+              styles.buttonText,
+              !flattedSelection.length && { color: colors.outline },
+            ]}
             numberOfLines={3}
             ellipsizeMode="tail"
           >
-            {selection &&
-              Object.values(selection)
-                .flat(1)
-                .map(e => t(`moreAboutMe.${e}`))
-                .join(', ')}
+            {flattedSelection.length
+              ? flattedSelection.map(e => t(`moreAboutMe.${e}`)).join(', ')
+              : t('moreAboutMe.placeholder')}
           </Text>
           <Icon size={20} name="chevron-right" styles={styles.icon} />
         </TouchableOpacity>
-      </View>
+      </FormSection>
       <Modal animationType="slide" visible={open}>
         <View style={[styles.container, { marginTop: insets.top }]}>
           <TouchableOpacity
@@ -98,7 +115,9 @@ const MoreAboutMeModal = ({ selection, onChange }) => {
                 >
                   <TagSelector
                     values={userDataLists[field.key]}
-                    onChange={sel => onSelectorChange(field.key, sel)}
+                    onChange={(sel: string[]) =>
+                      onSelectorChange(field.key, sel)
+                    }
                     initialSelection={selection && selection[field.key]}
                     maxItems={field.maxItems}
                     section="moreAboutMe"

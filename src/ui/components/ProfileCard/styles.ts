@@ -1,9 +1,14 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   profileButtonContainer: {
     height: 100,
     borderRadius: 16,
-    margin: 16,
+    marginVertical: 16,
     overflow: 'hidden',
+  },
+  profileButtonContent: {
+    flex: 1,
   },
   profileButtonImg: {
     flex: 1,
@@ -19,7 +24,13 @@ export default {
     alignItems: 'center',
     flexDirection: 'row',
   },
-  profileButtonText: {
+  title: {
+    fontSize: 24,
+    color: 'white',
+    fontWeight: '500',
+  },
+  subtitle: {
+    fontSize: 16,
     color: 'white',
     fontWeight: '500',
   },
@@ -33,4 +44,4 @@ export default {
     width: 20,
     tintColor: 'white',
   },
-};
+});
