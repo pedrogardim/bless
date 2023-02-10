@@ -13,6 +13,8 @@ import { NewMatchModal } from '@ui/components';
 import { getLocales } from 'expo-localization';
 import useRoutes from './routes/useRoutes';
 
+import { theme } from './ui/ThemeProvider';
+
 const Stack = createNativeStackNavigator();
 const navigationRef = createNavigationContainerRef();
 
@@ -25,7 +27,7 @@ const AppContent = () => {
 
   return (
     <>
-      <NavigationContainer ref={navigationRef}>
+      <NavigationContainer theme={theme} ref={navigationRef}>
         <Stack.Navigator initialRouteName="Login" screenOptions={screenOptions}>
           {routes.map(route => (
             <Stack.Screen

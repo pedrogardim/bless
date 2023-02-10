@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { View } from 'react-native';
 import { useTheme, Text } from 'react-native-paper';
+import FormSection from '../FormSection/FormSection';
 import { Slider as RNSlider } from '@miblanchard/react-native-slider';
 import styles from './styles';
 
@@ -31,10 +32,6 @@ const Slider = ({
 
   const [value, setValue] = React.useState(sliderValue || 0);
 
-  // React.useEffect(() => {
-  //   onChange(value);
-  // }, [value, onChange]);
-
   const handleChange = (v: number | number[]): void =>
     setValue(valuesMap ? valuesMap[v as number] : v);
 
@@ -46,7 +43,7 @@ const Slider = ({
   const renderSlider = () => (
     <RNSlider
       animateTransitions
-      maximumTrackTintColor="#d3d3d3"
+      maximumTrackTintColor={colors.outline}
       minimumValue={min}
       maximumValue={max}
       step={step}
@@ -59,18 +56,19 @@ const Slider = ({
     />
   );
 
+  const label = title && (
+    <>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.title}>
+        {labelFunction ? labelFunction(value) : value}
+      </Text>
+    </>
+  );
+
   return (
-    <View>
-      <View style={styles.titleContainer}>
-        {title && <Text style={styles.title}>{title}</Text>}
-        {title && (
-          <Text style={styles.title}>
-            {labelFunction ? labelFunction(value) : value}
-          </Text>
-        )}
-      </View>
-      <View style={styles.sectionContainer}>{renderSlider()}</View>
-    </View>
+    <FormSection title={label}>
+      <View style={styles.sliderContainer}>{renderSlider()}</View>
+    </FormSection>
   );
 };
 

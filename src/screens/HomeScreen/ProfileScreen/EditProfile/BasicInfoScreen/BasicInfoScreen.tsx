@@ -13,11 +13,31 @@ import {
 
 import styles from './styles';
 
+interface User {
+  name: string;
+  profile: {
+    place: string;
+    images: string[];
+    gender: string;
+    birthday: Date;
+    height: string;
+  };
+}
+
+interface BasicInfoScreenProps {
+  modifiedUser: User;
+  updateUserProfile: (
+    key: string,
+    value: string | Date | string[] | number,
+  ) => void;
+  saveUserChanges: () => void;
+}
+
 const BasicInfoScreen = ({
   modifiedUser,
   updateUserProfile,
   saveUserChanges,
-}) => {
+}: BasicInfoScreenProps) => {
   const { t } = useTranslation();
   const {
     name,
@@ -47,9 +67,9 @@ const BasicInfoScreen = ({
       <DatePicker
         label={t('profile.fields.birthday')}
         initialDate={birthday}
-        onChange={date => updateUserProfile('birthday', date)}
+        onChange={(date: Date) => updateUserProfile('birthday', date)}
       />
-      <FormSection title={t('profile.fields.gender')}>
+      <FormSection title={t('profile.fields.gender')} compact>
         <Select
           label={t('profile.placeholder.gender')}
           options={['male', 'female']}
@@ -58,7 +78,7 @@ const BasicInfoScreen = ({
             t('settings.genderOpt.female'),
           ]}
           value={gender}
-          onSelect={opt => updateUserProfile('gender', opt)}
+          onSelect={(opt: string) => updateUserProfile('gender', opt)}
         />
       </FormSection>
       <Input
@@ -66,7 +86,7 @@ const BasicInfoScreen = ({
         label={t('profile.fields.height')}
         placeholder={t('profile.placeholder.height')}
         value={height}
-        onChange={text => updateUserProfile('place', height)}
+        onChange={value => updateUserProfile('place', value)}
       />
       <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
         {t('settings.save')}
