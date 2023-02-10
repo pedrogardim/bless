@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f6f6f6',
@@ -11,7 +13,6 @@ export default {
     height: '100%',
     flex: 1,
     paddingVertical: 0,
-    height: 18,
   },
   formButton: {
     minHeight: 50,
@@ -27,15 +28,6 @@ export default {
     height: 16,
     width: 16,
     margin: 4,
-  },
-  buttonContainer: {
-    width: '70%',
-    borderRadius: 25,
-    padding: 10,
-    marginVertical: 30,
-    alignSelf: 'center',
-    justifyContent: 'center',
-    height: 48,
   },
   deleteButton: {
     marginVertical: 12,
@@ -79,12 +71,7 @@ export default {
     paddingVertical: 12,
     flexDirection: 'row',
     paddingHorizontal: 16,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: '#e0e0e0',
-    backgroundColor: 'white',
     minHeight: 50,
-    justifyContent: 'space-between',
   },
   buttonText: {
     fontSize: 14,
@@ -102,4 +89,4 @@ export default {
     height: 32,
     width: 32,
   },
-};
+});

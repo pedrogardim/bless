@@ -39,10 +39,16 @@ const children = ['no_children', 'one', 'two', 'three_or_more'];
 
 const drink = ['yes', 'no', 'sometimes'];
 
-export default {
+interface MoreAboutMe {
+  [key: string]: string[];
+}
+
+const moreAboutMeOptions: MoreAboutMe = {
   civilStatus,
   education,
   church,
   children,
   drink,
 };
+
+export default moreAboutMeOptions;

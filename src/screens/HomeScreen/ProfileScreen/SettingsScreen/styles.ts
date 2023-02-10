@@ -1,8 +1,11 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fafafa',
+    backgroundColor: '#f5f5f5',
     width: '100%',
+    paddingHorizontal: 16,
   },
   saveButton: {
     marginTop: 32,
@@ -12,4 +15,4 @@ export default {
     minWidth: '80%',
     alignSelf: 'center',
   },
-};
+});

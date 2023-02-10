@@ -1,15 +1,6 @@
-export default {
-  titleContainer: {
-    width: '100%',
-    height: 32,
-    justifyContent: 'flex-end',
-  },
-  title: {
-    paddingLeft: 10,
-    fontSize: 14,
-    paddingBottom: 6,
-    fontWeight: '500',
-  },
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   formContainer: {
     alignItems: 'center',
     textAlignVertical: 'top',
@@ -24,8 +15,9 @@ export default {
     justifyContent: 'space-between',
   },
   iosFormContainer: {
-    paddingVertical: 1,
-    paddingHorizontal: 8,
+    width: '100%',
+    alignItems: 'flex-start',
+    marginVertical: 4,
   },
   text: {
     fontSize: 14,
@@ -36,4 +28,4 @@ export default {
   icon: {
     margin: 4,
   },
-};
+});
