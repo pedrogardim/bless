@@ -1,26 +1,33 @@
 import React, { useState } from 'react';
 import { View, TextInput, TouchableOpacity, Modal } from 'react-native';
-import { Text } from 'react-native-paper';
+import { Text, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
-import { TagSelector } from '@ui/components';
+import { FormSection, TagSelector } from '@ui/components';
 
 import hobbiesList from './optionsLists';
 
-const InterestsModal = ({ selection, onChange }) => {
+interface InterestsModalProps {
+  selection: string[];
+  onChange: (newSelection: string[]) => void;
+}
+
+const InterestsModal = ({ selection, onChange }: InterestsModalProps) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
 
-  const onSelectorChange = value => onChange(value);
+  const onSelectorChange = (value: string[]) => onChange(value);
 
-  const localizedAlphabeticSort = (a, b) =>
+  const localizedAlphabeticSort = (a: string, b: string) =>
     t(`myInterests.${a}`) < t(`myInterests.${b}`)
       ? -1
       : t(`myInterests.${a}`) > t(`myInterests.${b}`)
@@ -35,26 +42,26 @@ const InterestsModal = ({ selection, onChange }) => {
 
   return (
     <>
-      <View>
-        <View style={styles.titleContainer}>
-          <Text style={{ ...styles.title }}>
-            {t('profile.fields.myInterests')}
-          </Text>
-        </View>
+      <FormSection title={t('profile.fields.myInterests')} compact>
         <TouchableOpacity
           style={styles.buttonContainer}
           onPress={() => setOpen(true)}
         >
           <Text
-            style={styles.buttonText}
+            style={[
+              styles.buttonText,
+              selection?.length === 0 && { color: colors.outline },
+            ]}
             numberOfLines={3}
             ellipsizeMode="tail"
           >
-            {selection && selection.map(e => t(`myInterests.${e}`)).join(', ')}
+            {selection?.length
+              ? selection.map(e => t(`myInterests.${e}`)).join(', ')
+              : t('moreAboutMe.placeholder')}
           </Text>
           <Icon size={20} name="chevron-right" styles={styles.icon} />
         </TouchableOpacity>
-      </View>
+      </FormSection>
       <Modal animationType="slide" visible={open}>
         <View style={[styles.container, { marginTop: insets.top }]}>
           <TouchableOpacity
@@ -76,10 +83,9 @@ const InterestsModal = ({ selection, onChange }) => {
               value={searchValue}
             />
           </View>
-
           <TagSelector
             values={values}
-            onChange={sel => onSelectorChange(sel)}
+            onChange={onSelectorChange}
             initialSelection={selection && selection}
             maxItems={6}
             section="myInterests"

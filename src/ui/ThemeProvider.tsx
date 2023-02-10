@@ -1,0 +1,37 @@
+import React from 'react';
+import {
+  MD3LightTheme as DefaultTheme,
+  Provider as PaperProvider,
+} from 'react-native-paper';
+
+import { DefaultTheme as NavigationDefaultTheme } from '@react-navigation/native';
+
+const blessTheme = {
+  myOwnProperty: true,
+  colors: {
+    primary: '#eb5a6d',
+    background: '#f5f5f5',
+    secondaryContainer: '#eb5a6d',
+    outline: '#e0e0e0',
+  },
+};
+
+//combiner out theme with paper and navigation
+const theme = {
+  ...NavigationDefaultTheme,
+  ...DefaultTheme,
+  ...blessTheme,
+  colors: {
+    ...NavigationDefaultTheme.colors,
+    ...DefaultTheme.colors,
+    ...blessTheme.colors,
+  },
+};
+
+export { theme };
+
+const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => <PaperProvider theme={theme}>{children}</PaperProvider>;
+
+export default ThemeProvider;

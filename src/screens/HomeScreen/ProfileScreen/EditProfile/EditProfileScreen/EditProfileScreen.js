@@ -28,7 +28,10 @@ const EditProfileScreen = ({
   const navigateToBasicInfo = () => navigation.navigate('BasicInfo');
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+    >
       <ProfileCard onPress={navigateToBasicInfo} user={modifiedUser} />
       <Input
         maxLength={60}

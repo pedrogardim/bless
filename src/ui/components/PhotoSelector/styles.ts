@@ -4,10 +4,9 @@ export default StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: 'auto',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 8,
+    marginVertical: 4,
   },
   item: {
     margin: 4,
