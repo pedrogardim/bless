@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import styles from './styles';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import NoPhoto from '../../../../assets/no-photo.jpg';
+import NoPhoto from '../../../../assets/images/no-photo.jpg';
 
 import { birthdayToYearAge } from '../../../utils';
 
