@@ -66,7 +66,7 @@
         "photoUpload": "Adicionar fotos"
       },
       "alert": {
-        "youHaveUnsavedChanges": "Você tem mudançãs sem salvar!",
+        "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
         "keepOrDiscart": "Deseja salvar ou descartá-las?"
       }
     },
@@ -77,7 +77,7 @@
     },
     "settings": {
       "settings": "Configurações",
-      "showMe": "Mostreme no Bless",
+      "showMe": "Mostre-me no Bless",
       "showMen": "Mostrar Homens",
       "showWomen": "Mostrar Mulheres",
       "discovery": "Descubra",
@@ -107,10 +107,10 @@
       "upgradeToBlessGold": "Melhore a Bless Gold",
       "slides": {
         "header1": "Seja Gold",
-        "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnea VIP e mais.",
+        "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnia VIP e mais.",
         "header2": "Desfaça ações",
         "text2": "Você poderá desfazer ações que se arrepender com o Bless Gold.",
-        "header3": "Insignea VIP",
+        "header3": "Insígnia VIP",
         "text3": "Destaque-se de outros usuários com a insígnia VIP.",
         "header4": "Acesso Ilimitado",
         "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
@@ -166,7 +166,7 @@
       },
       "accept": "Aceitar",
       "next": "Próximo",
-      "startUsingBless": "Começe a user o Bless!",
+      "startUsingBless": "Comece a user o Bless!",
       "backDialog": {
         "title": "Desconectar da conta atual?",
         "text": "Ao voltar, você desconectará da sua conta atual."
@@ -179,14 +179,14 @@
       "placeTooLong": "O lugar inserido é muito longo",
       "descriptionTooShort": "A frase inserida é muito curta",
       "descriptionTooLong": "A frase inserida é muito longa",
-      "only18plus": "Somente usuários con mais de 18 anos podem usar o Bless!",
+      "only18plus": "Somente usuários com mais de 18 anos podem usar o Bless!",
       "atLeastOneImage": "Por favor, escolha ao menos uma foto",
       "cantBeEmpty": "Este campo não pode estar vazio"
     },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
-      "antiques": "Antiguedades",
+      "antiques": "Antiguidades",
       "art": "Arte",
       "athletics": "Atletismo",
       "basketball": "Basquete",
@@ -208,7 +208,7 @@
       "dance": "Dança",
       "decoration": "Decoração",
       "dj": "DJ",
-      "drums": "Batería",
+      "drums": "Bateria",
       "fashion": "Moda",
       "fishing": "Pescar",
       "football": "Futebol",
@@ -266,7 +266,7 @@
       "placeholder": "Conte aqui mais sobre você...",
       "Church": "Igreja",
       "Education": "Educação",
-      "Civil Status": "Estado civíl",
+      "Civil Status": "Estado civil",
       "Drink": "Bebo?",
       "Children": "Filhos",
       "More about me": "Mais sobre mim",

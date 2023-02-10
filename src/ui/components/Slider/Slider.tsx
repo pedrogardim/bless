@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { View } from 'react-native';
 import { useTheme, Text } from 'react-native-paper';
-import { FormSection } from '@ui/components';
+import FormSection from '../FormSection/FormSection';
 import { Slider as RNSlider } from '@miblanchard/react-native-slider';
 import styles from './styles';
 
@@ -43,7 +43,7 @@ const Slider = ({
   const renderSlider = () => (
     <RNSlider
       animateTransitions
-      maximumTrackTintColor="#d3d3d3"
+      maximumTrackTintColor={colors.outline}
       minimumValue={min}
       maximumValue={max}
       step={step}

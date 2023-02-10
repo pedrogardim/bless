@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, TextInput } from 'react-native';
+import { useTheme } from 'react-native-paper';
 import { FormSection } from '@ui/components';
 
 import styles from './styles';
@@ -20,23 +21,26 @@ const Input = ({
   onChange,
   placeholder,
   maxLength,
-}: InputProps) => (
-  <FormSection title={label} compact>
-    <View style={styles.inputContainer}>
-      <TextInput
-        style={[styles.text, multiline && { height: 'auto' }]}
-        onChangeText={onChange}
-        value={value}
-        multiline={multiline}
-        maxLength={maxLength}
-        placeholder={placeholder as string}
-        placeholderTextColor="#e0e0e0"
-        underlineColorAndroid="transparent"
-        autoCorrect={false}
-        spellCheck={false}
-      />
-    </View>
-  </FormSection>
-);
+}: InputProps) => {
+  const { colors } = useTheme();
+  return (
+    <FormSection title={label} compact>
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={[styles.text, multiline && { height: 'auto' }]}
+          onChangeText={onChange}
+          value={value}
+          multiline={multiline}
+          maxLength={maxLength}
+          placeholder={placeholder as string}
+          placeholderTextColor={colors.outline}
+          underlineColorAndroid="transparent"
+          autoCorrect={false}
+          spellCheck={false}
+        />
+      </View>
+    </FormSection>
+  );
+};
 
 export default Input;
