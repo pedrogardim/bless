@@ -6,7 +6,7 @@ import {
   InputModeOptions,
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
-import { FormSection } from '@ui/components';
+import FormSection from '../FormSection/FormSection';
 
 import styles from './styles';
 
