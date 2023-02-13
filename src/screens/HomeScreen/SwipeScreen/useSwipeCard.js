@@ -18,24 +18,21 @@ const useSwipeCard = isAdCard => {
   const onSwipedTop = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (!isAdCard) {
-      await dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+      dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
     }
     onSwipedHandler(cardNumber);
-    if (cardUser.likeBack) {
-      const matchId = await dispatch(saveMatch(appUser, cardUser));
-      return matchId;
-    }
-    return cardUser.likeBack;
+    const matchId = dispatch(saveMatch(appUser, cardUser));
+    return matchId;
   };
 
   const onSwipedRight = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (!isAdCard) {
-      await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+      dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
     }
     onSwipedHandler(cardNumber);
     if (cardUser.likeBack) {
-      const matchId = await dispatch(saveMatch(appUser, cardUser));
+      const matchId = dispatch(saveMatch(appUser, cardUser));
       return matchId;
     }
     return cardUser.likeBack;
@@ -44,7 +41,7 @@ const useSwipeCard = isAdCard => {
   const onSwipedLeft = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (!isAdCard) {
-      await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
+      dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
     }
     onSwipedHandler(cardNumber);
 
