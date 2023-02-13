@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Switch, FormSection as Section, Slider } from '@ui/components';
 
 import styles from './styles';
-import { setUser, updateUser } from '../../../../store/appUserSlice';
+import { updateUser, logoutUser } from '@store/appUserSlice';
 
 const SettingScreen = ({ navigation }) => {
   const { t } = useTranslation();
@@ -24,7 +24,7 @@ const SettingScreen = ({ navigation }) => {
   const [isModified, setIsModified] = useState(false);
 
   const logout = () => {
-    dispatch(setUser({}));
+    dispatch(logoutUser(appUser));
     navigation.navigate('Login');
   };
 
