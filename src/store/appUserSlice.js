@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
+import { getExpoPushToken } from '../utils/notificationsUtils';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -62,6 +63,21 @@ export const updateUser = (_id, userData) => async dispatch => {
     dispatch(setUser(userData));
   } catch (err) {
     throw new Error(err);
+  }
+};
+
+export const logoutUser = userData => async dispatch => {
+  dispatch(setUser({}));
+  const token = await getExpoPushToken();
+  const newUser = {
+    ...userData,
+    expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
+  };
+  const response = await axios.put(`${config.apiUrl}/users/${userData._id}`, {
+    userData: newUser,
+  });
+  if (response.status === '200') {
+    console.log('token removed on db');
   }
 };
 
