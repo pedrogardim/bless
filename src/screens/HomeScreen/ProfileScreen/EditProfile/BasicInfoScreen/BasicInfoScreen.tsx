@@ -65,7 +65,7 @@ const BasicInfoScreen = ({
         onChange={text => updateUserProfile('place', text)}
       />
       <DatePicker
-        label={t('profile.fields.birthday')}
+        label={t('profile.fields.birthday') as string}
         initialDate={birthday}
         onChange={(date: Date) => updateUserProfile('birthday', date)}
       />
