@@ -146,20 +146,20 @@ export const getCards = async (req, reply) => {
       query2['preferences.showMe'] = true;
     }
 
-    if (user.profile.gender === 'Male') {
+    if (user.profile.gender === 'male') {
       query2['preferences.showMen'] = true;
     }
-    if (user.profile.gender === 'Female') {
+    if (user.profile.gender === 'female') {
       query2['preferences.showWomen'] = true;
     }
 
     if (user.preferences.showMen && !user.preferences.showWomen) {
-      query2['profile.gender'] = 'Male';
+      query2['profile.gender'] = 'male';
     } else if (user.preferences.showWomen && !user.preferences.showMen) {
-      query2['profile.gender'] = 'Female';
+      query2['profile.gender'] = 'female';
     }
 
-    // console.log("query2");
+    // console.log('query2');
     // console.dir(query2, { depth: null });
 
     let pipeline = [];
