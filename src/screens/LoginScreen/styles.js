@@ -7,10 +7,18 @@ export default {
     width: '100%',
     padding: 32,
   },
+  logo: {
+    height: 80,
+    marginBottom: 20,
+  },
+  title: {
+    marginBottom: 30,
+    textAlign: 'center',
+  },
   button: {
     height: 48,
     borderRadius: 48,
-    margin: 4,
+    margin: 6,
     alignSelf: 'stretch',
   },
   buttonContent: {
@@ -31,5 +39,11 @@ export default {
   },
   noteText: {
     marginBottom: 10,
+    marginTop: 10,
+    textAlign: 'center',
+  },
+
+  textUnderline: {
+    textDecorationLine: 'underline',
   },
 };
