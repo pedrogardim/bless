@@ -12,15 +12,16 @@ const bucket = gcs.bucket(bucketName);
 const getPublicUrl = filename =>
   `https://storage.googleapis.com/${bucketName}/${filename}`;
 
-const uploadGCSProcess = fileData =>
+const uploadGCSProcess = (fileData, route) =>
   new Promise(async (resolve, reject) => {
-    const blob = bucket.file(fileData.filename);
+    const filename = route + fileData.filename;
+    const blob = bucket.file(filename);
     const buffer = await fileData.toBuffer();
 
     const blobStream = blob.createWriteStream();
 
     blobStream.on('finish', () => {
-      resolve(getPublicUrl(fileData.filename));
+      resolve(getPublicUrl(filename));
     });
 
     blobStream.on('error', err => {
@@ -32,8 +33,15 @@ const uploadGCSProcess = fileData =>
   });
 
 export const upload = async (req, res) => {
-  const fileData = await req.file();
-  return await uploadGCSProcess(fileData);
+  const parts = req.parts();
+  let route;
+  for await (const part of parts) {
+    if (!part.file) {
+      route = part.value;
+    } else {
+      return await uploadGCSProcess(part, route);
+    }
+  }
 };
 
 export const remove = async (req, res) => {
