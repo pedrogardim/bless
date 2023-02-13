@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { TouchableHighlight, View, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 // @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -28,6 +29,7 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
   const photoDialogActionSheetRef = useRef(null);
   const photoUploadDialogActionSheetRef = useRef(null);
   const [isUploading, setIsUploading] = useState(false);
+  const { appUser } = useSelector((state: any) => state.appUser);
 
   const onImageUploaded = (url: string) => {
     console.log('url', url);
@@ -76,6 +78,7 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
       onImageUploaded,
       setIsUploading,
       index === 0 ? true : false,
+      `users/${appUser._id}/`,
     );
 
   return (

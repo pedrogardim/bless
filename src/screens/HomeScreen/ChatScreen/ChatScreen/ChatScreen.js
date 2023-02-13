@@ -70,7 +70,12 @@ const ChatScreen = ({ route, navigation }) => {
         },
       ]);
     };
-    pickOrTakePictureAsync(sendMessageWithImage, setIsUploading, isCamera);
+    pickOrTakePictureAsync(
+      sendMessageWithImage,
+      setIsUploading,
+      isCamera,
+      `chat/${matchId._uid}/`,
+    );
   };
 
   const renderBubble = props => (
