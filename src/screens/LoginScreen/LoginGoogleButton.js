@@ -54,7 +54,8 @@ const LoginGoogleButton = () => {
       textColor="gray"
       style={{ ...styles.button }}
       contentStyle={styles.buttonContent}
-      onPress={() => promptAsync()}>
+      onPress={() => promptAsync()}
+    >
       {t('LoginScreen.googleButton')}
     </Button>
   );
