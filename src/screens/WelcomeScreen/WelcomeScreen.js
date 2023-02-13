@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { setAppStatusVar } from '../../store/appStatusSlice';
 
 import styles from './styles';
-import BlessLogo from '../../../assets/images/bless-logo.png';
+import BlessLogo from '../../../assets/images/bless-logo-white.png';
 
 const WelcomeScreen = ({ navigation }) => {
   const [showContinue, setShowContinue] = useState(false);

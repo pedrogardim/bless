@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { View, Image } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,8 @@ import { useIsFocused } from '@react-navigation/native';
 
 import LoginGoogleButton from './LoginGoogleButton';
 import LoginFacebookButton from './LoginFacebookButton';
+
+import blessLogo from '../../../assets/images/bless-logo-color.png';
 
 import styles from './styles';
 
@@ -48,11 +50,18 @@ const LoginScreen = ({ navigation }) => {
 
   return (
     <View style={{ ...styles.container }}>
+      <Image source={blessLogo} style={styles.logo} resizeMode="contain" />
+      <Text variant="bodyMedium" style={styles.title}>
+        {t('LoginScreen.title')}
+      </Text>
       <LoginGoogleButton />
       <LoginFacebookButton />
       <View style={styles.noteView}>
         <Text varian="bodySmall" style={styles.noteText}>
-          {t('LoginScreen.agreeText')}
+          {t('LoginScreen.agreeText')}{' '}
+          <Text style={styles.textUnderline}>
+            {t('LoginScreen.agreeText2')}.
+          </Text>
         </Text>
       </View>
     </View>

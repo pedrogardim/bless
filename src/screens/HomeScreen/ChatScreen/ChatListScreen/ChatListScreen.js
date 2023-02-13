@@ -2,15 +2,20 @@ import React, { useEffect } from 'react';
 import { SafeAreaView, FlatList } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector, useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 
 import { loadMatches } from '@store/matchesSlice';
 import { NoMatchesScreen } from '@ui/components';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
 
+import styles from './styles';
+
 const ChatListScreen = ({ mainNavigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
+  const { t } = useTranslation();
+
   const dispatch = useDispatch();
 
   const openChat = item =>
@@ -30,8 +35,11 @@ const ChatListScreen = ({ mainNavigation }) => {
 
   return (
     <SafeAreaView>
+      <Text variant="headlineSmall" style={styles.headerTitle}>
+        {t('chat.myConections')}
+      </Text>
       <FlatList
-        style={{ height: '100%' }}
+        style={styles.chatsList}
         data={matches}
         renderItem={renderItem}
         keyExtractor={item => item._id}

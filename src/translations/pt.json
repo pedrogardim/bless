@@ -15,10 +15,12 @@
       "skip": "Continuar"
     },
     "LoginScreen": {
+      "title": "Para entrar no Bless é muito fácil!\nEscolha uma das maneiras abaixo:",
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email",
-      "agreeText": "Ao se registrar, você está de acordo com nossos termos de uso e privacidade."
+      "agreeText": "Ao se registrar, você está de acordo com nossos",
+      "agreeText2": "termos de uso e privacidade"
     },
     "auth": {
       "login": "Iniciar Sessão",
@@ -119,7 +121,8 @@
     "chat": {
       "inputPlaceholder": "Comece a escrever...",
       "peopleYouMatchWillAppearHere": "As pessoas com quem você conectar aparecerão aqui!",
-      "loadMoreMessages": "Carregar mais mensagens"
+      "loadMoreMessages": "Carregar mais mensagens",
+      "myConections": "Minhas conexões"
     },
     "onboarding": {
       "rules": {
