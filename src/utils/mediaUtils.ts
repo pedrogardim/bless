@@ -28,6 +28,7 @@ export async function pickOrTakePictureAsync(
   onImageUploaded: (url: string) => void,
   setIsUploading: (isUploading: boolean) => void,
   isCamera: boolean,
+  route?: string,
 ) {
   if (isCamera) {
     const permission = await requestCameraPermissionsAsync();
@@ -49,6 +50,7 @@ export async function pickOrTakePictureAsync(
       name: `${messageIdGenerator()}.jpg`,
     };
     const imgForm = new FormData();
+    imgForm.append('route', route);
     imgForm.append('image', image);
 
     try {
