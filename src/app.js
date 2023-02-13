@@ -1,8 +1,9 @@
 import fastify from 'fastify';
 import multipart from '@fastify/multipart';
+// import dotenv from 'dotenv';
+// dotenv.config();
 
 import socketio from 'fastify-socket.io';
-import dotenv from 'dotenv';
 
 import cookie from '@fastify/cookie';
 import mongoose from 'mongoose';
@@ -16,8 +17,6 @@ import { settings } from './routes/settingsRoute.js';
 import { ad } from './routes/adRoute.js';
 import { storage } from './routes/storageRoute.js';
 import { socketHandler } from './controllers/socketController.js';
-
-dotenv.config();
 
 mongoose
   .connect(process.env.MONGODB_URI)
