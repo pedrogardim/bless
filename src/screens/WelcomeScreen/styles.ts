@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
@@ -44,4 +46,8 @@ export default {
     justifyContent: 'flex-end',
     width: '90%',
   },
-};
+  buttonContinue: {
+    flexDirection: 'row-reverse',
+  },
+  blessLogo: { height: 98 },
+});

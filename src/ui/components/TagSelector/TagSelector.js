@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
@@ -28,12 +28,13 @@ const TagSelector = ({
 
   useEffect(() => {
     onChange && onChange(selection);
-  }, [selection]);
+  }, [selection, onChange]);
 
   return (
     <ScrollView
       style={[styles.container, style]}
-      contentContainerStyle={[styles.contentContainer, contentContainerStyle]}>
+      contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
+    >
       {values.map(tag => (
         <Tag
           key={tag}
