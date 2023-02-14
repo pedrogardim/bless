@@ -230,6 +230,8 @@ export const getCards = async (req, reply) => {
           'profile.gender': 1,
           'profile.place': 1,
           'profile.faithDescription': 1,
+          'profile.moreAboutMe': 1,
+          'profile.interests': 1,
         },
       },
     ].map(pipe => pipeline.push(pipe));
