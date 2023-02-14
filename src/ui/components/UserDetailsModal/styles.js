@@ -1,17 +1,12 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 
-const DEVICE_WIDTH = Dimensions.get('window').width;
 const DEVICE_HEIGHT = Dimensions.get('window').height;
 
-export default {
+export default StyleSheet.create({
   cardDetailContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    width: DEVICE_WIDTH,
-    height: DEVICE_HEIGHT * 0.95,
-    // paddingBottom: 100),
     backgroundColor: 'white',
   },
   body: {
@@ -90,32 +85,36 @@ export default {
   },
   bioView: {
     width: '100%',
-    paddingHorizontal: 12,
+    paddingHorizontal: 64,
     marginVertical: 15,
   },
   label: {
     fontSize: 20,
   },
   bioText: {
-    fontSize: 16,
+    fontSize: 20,
+    textAlign: 'center',
   },
   instagramView: {
     width: '100%',
     paddingHorizontal: 12,
     flexDirection: 'row',
     flexWrap: 'wrap',
+    marginTop: 16,
   },
   slide: {
     flex: 1,
     justifyContent: 'center',
   },
   myphotosItemView: {
-    width: '33%',
+    margin: 4,
+    flex: 1,
+    minWidth: '28%',
+    backgroundColor: '#e0e0e0',
     aspectRatio: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'grey',
-    overflow: 'hidden',
+    justifyContent: 'center',
+    maxWidth: '30%',
   },
   inlineActionsContainer: {
     flex: 1,
@@ -142,4 +141,9 @@ export default {
     color: '#FFF',
     textAlign: 'center',
   },
-};
+  tagContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 8,
+  },
+});
