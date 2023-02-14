@@ -40,9 +40,9 @@ const Slider = ({
       : [(value as number[])[0], +(value as number[])[1] + rangeThumbDistance];
 
   const handleChange = (v: number | number[]): void => {
-    let newValue = v;
-    if (typeof v === 'number' && valuesMap) {
-      newValue = valuesMap[v as number];
+    let newValue: number | number[] = v;
+    if ((newValue as number[]).length === 1 && valuesMap) {
+      newValue = valuesMap[(newValue as number[])[0] as number];
     } else {
       const previosValue = value as number[];
       const secondValueMin = previosValue[0] + 1;
