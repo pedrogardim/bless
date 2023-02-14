@@ -32,7 +32,7 @@ export default {
     backgroundColor: 'transparent',
   },
   txtBox: {
-    marginTop: 3,
+    marginVertical: 4,
     flexDirection: 'row',
   },
   icon: {
@@ -55,5 +55,9 @@ export default {
     right: 0,
     bottom: 0,
     // zIndex: 3000
+  },
+  tagContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   },
 };

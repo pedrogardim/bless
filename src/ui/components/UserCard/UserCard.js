@@ -10,8 +10,9 @@ import styles from './styles';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
-
+import { Tag } from '@ui/components';
 import { birthdayToYearAge } from '../../../utils';
+import { iconsMap } from '../../../screens/HomeScreen/ProfileScreen/EditProfile/MoreAboutMeModal/MoreAboutMeModal';
 
 const UserCard = ({ data }) => {
   const { name, profile, distance_in_meters } = data;
@@ -75,6 +76,31 @@ const UserCard = ({ data }) => {
                 {profile?.place && distance_in_meters && ', '}
                 {distance_label}
               </Text>
+            </View>
+          )}
+          {profile?.moreAboutMe && profile?.interests && (
+            <View style={styles.tagContainer}>
+              {Object.entries(profile.moreAboutMe)
+                .filter(e => e[0] === 'church')
+                .map(categ =>
+                  categ[1].map(e => (
+                    <Tag
+                      label={t(`moreAboutMe.${e}`)}
+                      key={e}
+                      outlined
+                      compact
+                      icon={iconsMap[categ[0]]}
+                    />
+                  )),
+                )}
+              {profile.interests.map(item => (
+                <Tag
+                  label={t(`myInterests.${item}`)}
+                  key={item}
+                  outlined
+                  compact
+                />
+              ))}
             </View>
           )}
         </View>
