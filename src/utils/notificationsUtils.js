@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Alert } from 'react-native';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import axios from 'axios';
 import config from '../config';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector, batch } from 'react-redux';
 import { openNewMatchModal } from '../store/appStatusSlice';
+import { loadMatches } from '@store/matchesSlice';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -25,7 +27,7 @@ export const getExpoPushToken = async () => {
       finalStatus = status;
     }
     if (finalStatus !== 'granted') {
-      alert('Failed to get push token for push notification!');
+      Alert.alert('Failed to get push token for push notification!');
       return;
     }
     token = (await Notifications.getExpoPushTokenAsync()).data;
@@ -47,6 +49,7 @@ export const getExpoPushToken = async () => {
 
 export const useNotificationsListeners = ({ navigation }) => {
   const dispatch = useDispatch();
+  const { appUser } = useSelector(state => state.appUser);
   const notificationListener = useRef();
   const responseListener = useRef();
   useEffect(() => {
@@ -56,12 +59,15 @@ export const useNotificationsListeners = ({ navigation }) => {
           notification.request.content.data;
 
         if (type === 'match') {
-          dispatch(
-            openNewMatchModal({
-              userData: userData,
-              matchId: conversationId,
-            }),
-          );
+          batch(() => {
+            dispatch(loadMatches(appUser._id));
+            dispatch(
+              openNewMatchModal({
+                userData: userData,
+                matchId: conversationId,
+              }),
+            );
+          });
         }
       });
 
@@ -91,7 +97,7 @@ export const useNotificationsListeners = ({ navigation }) => {
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, [navigation, dispatch]);
+  }, [navigation, dispatch, appUser._id]);
 };
 
 export const sendPushNotification = async notification => {
