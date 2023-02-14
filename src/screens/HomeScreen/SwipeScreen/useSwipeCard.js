@@ -2,7 +2,7 @@ import { saveRelation } from '@store/cardsSlice';
 import { saveMatch } from '@store/matchesSlice';
 import { getCards } from '@store/cardsSlice';
 
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector, useDispatch, batch } from 'react-redux';
 
 const useSwipeCard = isAdCard => {
   const dispatch = useDispatch();
@@ -18,7 +18,10 @@ const useSwipeCard = isAdCard => {
   const onSwipedTop = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (!isAdCard) {
-      dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+      batch(() => {
+        dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
+        dispatch(saveRelation(cardUser._id, appUser._id, 'superlike'));
+      });
     }
     onSwipedHandler(cardNumber);
     const matchId = dispatch(saveMatch(appUser, cardUser));
