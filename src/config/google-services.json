@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "414558379157",
+    "project_id": "blessapp-dce79",
+    "storage_bucket": "blessapp-dce79.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414558379157:android:83fad4ca15cdc4b4e9cf9c",
+        "android_client_info": {
+          "package_name": "br.com.virtualcase.blessapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0khWf-4PFwiRoBkcqu8WX9X_pPGeGorw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "414558379157-jdv2fsfr4tnj8ncasrcs1qab872tn1sv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualcase.blessapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414558379157:android:dd9c7ed0224b6c9be9cf9c",
+        "android_client_info": {
+          "package_name": "com.virtualcase.blessapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "414558379157-omgpi7pj0fkdkfcdll054omd3056198c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.virtualcase.blessapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0khWf-4PFwiRoBkcqu8WX9X_pPGeGorw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "414558379157-fnt8pec8jpf44qmhk383053fcmlme020.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "414558379157-jdv2fsfr4tnj8ncasrcs1qab872tn1sv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualcase.blessapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

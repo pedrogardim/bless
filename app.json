@@ -20,7 +20,7 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "br.com.virtualcase.blessapp"
     },
     "android": {
@@ -28,6 +28,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#eb5a6d"
       },
+      "googleServicesFile": "./src/config/google-services.json",
       "package": "br.com.virtualcase.blessapp"
     },
     "web": {
