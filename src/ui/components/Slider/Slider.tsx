@@ -32,8 +32,33 @@ const Slider = ({
 
   const [value, setValue] = React.useState(sliderValue || 0);
 
-  const handleChange = (v: number | number[]): void =>
-    setValue(valuesMap ? valuesMap[v as number] : v);
+  const rangeThumbDistance = 2;
+
+  const valueWithThumbDistance =
+    typeof value === 'number'
+      ? value
+      : [(value as number[])[0], +(value as number[])[1] + rangeThumbDistance];
+
+  const handleChange = (v: number | number[]): void => {
+    let newValue = v;
+    if (typeof v === 'number' && valuesMap) {
+      newValue = valuesMap[v as number];
+    } else {
+      const previosValue = value as number[];
+      const secondValueMin = previosValue[0] + 1;
+
+      let secondValue = (v as number[])[1] - rangeThumbDistance;
+      if (secondValue < secondValueMin) {
+        secondValue = secondValueMin;
+      }
+      let firstValue = (v as number[])[0];
+      if (firstValue > secondValue - 1) {
+        firstValue = secondValue - 1;
+      }
+      newValue = [firstValue, secondValue];
+    }
+    setValue(newValue);
+  };
 
   const handleSlideComplete = () => {
     setIsScrollBlocked(false);
@@ -45,14 +70,16 @@ const Slider = ({
       animateTransitions
       maximumTrackTintColor={colors.outline}
       minimumValue={min}
-      maximumValue={max}
+      maximumValue={max + (typeof value === 'number' ? 0 : rangeThumbDistance)}
       step={step}
       thumbTintColor={colors.primary}
       minimumTrackTintColor={colors.primary}
       onSlidingStart={() => setIsScrollBlocked(true)}
       onSlidingComplete={handleSlideComplete}
       onValueChange={handleChange}
-      value={valuesMap ? valuesMap.indexOf(value as number) : value}
+      value={
+        valuesMap ? valuesMap.indexOf(value as number) : valueWithThumbDistance
+      }
     />
   );
 
