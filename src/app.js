@@ -28,7 +28,7 @@ export const build = async (opts = {}) => {
 
   app.register(cookie);
   app.register(socketio);
-  app.register(multipart);
+  app.register(multipart, { attachFieldsToBody: true });
   app.register(user, { prefix: '/api/v1/users' });
   app.register(relation, { prefix: '/api/v1/relations' });
   app.register(match, { prefix: '/api/v1/matches' });
