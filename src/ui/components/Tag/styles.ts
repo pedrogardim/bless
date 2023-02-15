@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   tagContainer: {
     height: 32,
     marginTop: 6,
@@ -32,4 +34,4 @@ export default {
   compactText: {
     fontSize: 12,
   },
-};
+});

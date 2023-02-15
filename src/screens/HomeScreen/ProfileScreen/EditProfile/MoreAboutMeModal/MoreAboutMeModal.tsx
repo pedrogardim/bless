@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { View, SafeAreaView, Modal, TouchableOpacity } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,11 +29,14 @@ const MoreAboutMeModal = ({ selection, onChange }: MoreAboutMeModalProps) => {
 
   const [open, setOpen] = useState(false);
 
-  const onSelectorChange = (key: string, value: string[]) => {
-    const newInfo = { ...selection };
-    newInfo[key] = value;
-    onChange(newInfo);
-  };
+  const onSelectorChange = useCallback(
+    (key: string, value: string[]) => {
+      const newInfo = { ...selection };
+      newInfo[key] = value;
+      onChange(newInfo);
+    },
+    [onChange, selection],
+  );
 
   const flattedSelection = useMemo(
     () => Object.values(selection).flat(1),
@@ -114,11 +117,11 @@ const MoreAboutMeModal = ({ selection, onChange }: MoreAboutMeModalProps) => {
                   }
                 >
                   <TagSelector
-                    values={userDataLists[field.key]}
+                    options={userDataLists[field.key]}
                     onChange={(sel: string[]) =>
                       onSelectorChange(field.key, sel)
                     }
-                    initialSelection={selection && selection[field.key]}
+                    selection={selection[field.key]}
                     maxItems={field.maxItems}
                     section="moreAboutMe"
                   />
