@@ -15,14 +15,6 @@ import userDataLists from './optionsLists';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-export const iconsMap = {
-  church: 'cross',
-  education: 'school',
-  civilStatus: 'heart',
-  children: 'baby-face-outline',
-  drink: 'glass-wine',
-};
-
 type Selection = { [key: string]: string[] };
 
 interface MoreAboutMeModalProps {

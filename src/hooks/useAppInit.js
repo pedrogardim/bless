@@ -1,16 +1,12 @@
 import { useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '../../store/appUserSlice';
+import { updateUser } from '../store/appUserSlice';
 
-import {
-  getExpoPushToken,
-  useNotificationsListeners,
-} from '../../utils/notificationsUtils';
+import { getExpoPushToken } from '../utils/notificationsUtils';
 
-import {
-  getLocation,
-  getDistanceFromLatLonInKm,
-} from '../../utils/locationUtils';
+import { getLocation, getDistanceFromLatLonInKm } from '../utils/locationUtils';
+
+import useNotificationsListeners from './useNotificationListeners';
 
 const useAppInit = ({ navigation }) => {
   const dispatch = useDispatch();
