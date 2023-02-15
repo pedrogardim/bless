@@ -53,6 +53,17 @@ export const getCards = userData => async dispatch => {
   }
 };
 
+export const getRelation = (userId, targetUserId) => async dispatch => {
+  try {
+    const response = await axios.get(
+      `${config.apiUrl}/relations/${userId}/${targetUserId}`,
+    );
+    return response.data;
+  } catch (err) {
+    throw new Error(err);
+  }
+};
+
 export const saveRelation = (userId, itemId, type) => async dispatch => {
   try {
     await axios.post(`${config.apiUrl}/relations`, {
