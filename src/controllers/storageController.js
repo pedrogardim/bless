@@ -33,15 +33,18 @@ const uploadGCSProcess = (fileData, route) =>
   });
 
 export const upload = async (req, res) => {
-  const parts = req.parts();
-  let route;
-  for await (const part of parts) {
-    if (!part.file) {
-      route = part.value;
-    } else {
-      return await uploadGCSProcess(part, route);
-    }
-  }
+  // const parts = req.parts();
+  // let route;
+  // for await (const part of parts) {
+  //  if (!part.file) {
+  //    route = part.value;
+  //  } else {
+  //    return await uploadGCSProcess(part, route);
+  //  }
+  //}
+  const image = req.body.image;
+  const route = req.body.route.value
+  return await uploadGCSProcess(image, route);
 };
 
 export const remove = async (req, res) => {
