@@ -79,7 +79,7 @@ const MoreAboutMeModal = ({ selection, onChange }: MoreAboutMeModalProps) => {
           <Text
             style={[
               styles.buttonText,
-              !flattedSelection.length && { color: colors.outline },
+              !flattedSelection.length && { color: colors.tertiary },
             ]}
             numberOfLines={3}
             ellipsizeMode="tail"

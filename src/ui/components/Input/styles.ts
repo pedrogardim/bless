@@ -20,4 +20,7 @@ export default StyleSheet.create({
     flex: 1,
     paddingVertical: 0,
   },
+  multiline: {
+    height: 'auto',
+  },
 });

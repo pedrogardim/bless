@@ -14,11 +14,12 @@ interface InputProps {
   label: string;
   multiline?: boolean;
   value: string;
-  onChange: (text: string) => void;
+  onChange?: (text: string) => void;
   placeholder?: string | null;
   maxLength?: number;
   inputMode?: InputModeOptions;
   keyboardType?: KeyboardTypeOptions;
+  disabled?: boolean;
 }
 
 const Input = ({
@@ -30,24 +31,32 @@ const Input = ({
   maxLength,
   inputMode,
   keyboardType,
+  disabled,
 }: InputProps) => {
   const { colors } = useTheme();
   return (
     <FormSection title={label} compact>
       <View style={styles.inputContainer}>
         <TextInput
-          style={[styles.text, multiline && { height: 'auto' }]}
+          style={[
+            styles.text,
+            multiline && styles.multiline,
+            disabled && {
+              color: colors.tertiary,
+            },
+          ]}
           onChangeText={onChange}
           value={value}
           multiline={multiline}
           maxLength={maxLength}
           placeholder={placeholder as string}
-          placeholderTextColor={colors.outline}
+          placeholderTextColor={colors.tertiary}
           underlineColorAndroid="transparent"
           autoCorrect={false}
           spellCheck={false}
           inputMode={inputMode}
           keyboardType={keyboardType}
+          editable={!disabled}
         />
       </View>
     </FormSection>
