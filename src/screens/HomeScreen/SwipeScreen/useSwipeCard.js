@@ -1,4 +1,4 @@
-import { saveRelation } from '@store/cardsSlice';
+import { getRelation, saveRelation } from '@store/cardsSlice';
 import { saveMatch } from '@store/matchesSlice';
 import { getCards } from '@store/cardsSlice';
 
@@ -24,7 +24,7 @@ const useSwipeCard = isAdCard => {
       });
     }
     onSwipedHandler(cardNumber);
-    const matchId = dispatch(saveMatch(appUser, cardUser));
+    const matchId = await dispatch(saveMatch(appUser, cardUser));
     return matchId;
   };
 
@@ -34,11 +34,14 @@ const useSwipeCard = isAdCard => {
       dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
     }
     onSwipedHandler(cardNumber);
-    if (cardUser.likeBack) {
-      const matchId = dispatch(saveMatch(appUser, cardUser));
+
+    // verifica se cardUser._id deu like back
+    const relationBack = await dispatch(getRelation(cardUser._id, appUser._id));
+    if (relationBack === 'like') {
+      const matchId = await dispatch(saveMatch(appUser, cardUser));
       return matchId;
     }
-    return cardUser.likeBack;
+    return null;
   };
 
   const onSwipedLeft = async cardNumber => {
