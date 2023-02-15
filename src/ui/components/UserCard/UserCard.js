@@ -10,7 +10,7 @@ import styles from './styles';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
-import { Tag } from '../Tag/Tag';
+import Tag from '../Tag/Tag';
 import { birthdayToYearAge } from '../../../utils';
 import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 
