@@ -42,12 +42,11 @@ const useChatConnection = conversation => {
   }, [dispatch, appUser._id, conversation._id]);
 
   const closeConnection = useCallback(() => {
-    // socket.disconnect({
-    //   senderId: appUser._id,
-    // });
     socket.emit('close', {
       senderId: appUser._id,
     });
+    socket.off('message');
+    socket.off('isTyping');
   }, [appUser._id]);
 
   const sendMessage = message => {
