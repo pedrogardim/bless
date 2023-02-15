@@ -10,9 +10,9 @@ import styles from './styles';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
-import { Tag } from '@ui/components';
+import { Tag } from '../Tag/Tag';
 import { birthdayToYearAge } from '../../../utils';
-import { iconsMap } from '../../../screens/HomeScreen/ProfileScreen/EditProfile/MoreAboutMeModal/MoreAboutMeModal';
+import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 
 const UserCard = ({ data }) => {
   const { name, profile, distance_in_meters } = data;

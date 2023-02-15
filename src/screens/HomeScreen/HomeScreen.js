@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,7 +7,7 @@ import ProfileScreen from './ProfileScreen/ProfileScreen';
 import ChatListScreen from './ChatScreen/ChatListScreen/ChatListScreen';
 
 import { useTabsConfig } from './useTabsConfig';
-import useAppInit from './useAppInit';
+import useAppInit from '../../hooks/useAppInit';
 
 const Tab = createMaterialTopTabNavigator();
 

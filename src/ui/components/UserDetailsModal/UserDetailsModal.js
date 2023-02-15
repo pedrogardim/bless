@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { birthdayToYearAge } from '../../../utils';
-import { iconsMap } from '../../../screens/HomeScreen/ProfileScreen/EditProfile/MoreAboutMeModal/MoreAboutMeModal';
+import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 
 import Tag from '../Tag/Tag';
 
