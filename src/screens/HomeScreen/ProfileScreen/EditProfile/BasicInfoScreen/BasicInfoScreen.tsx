@@ -15,6 +15,7 @@ import styles from './styles';
 
 interface User {
   name: string;
+  email: string;
   profile: {
     place: string;
     images: string[];
@@ -41,6 +42,7 @@ const BasicInfoScreen = ({
   const { t } = useTranslation();
   const {
     name,
+    email,
     profile: { images, place, birthday, height, gender },
   } = modifiedUser;
 
@@ -56,6 +58,13 @@ const BasicInfoScreen = ({
         placeholder={t('profile.placeholder.name')}
         value={name}
         onChange={text => updateUserProfile('name', text)}
+      />
+      <Input
+        maxLength={24}
+        label={t('profile.fields.email')}
+        placeholder={t('profile.placeholder.name')}
+        value={email}
+        disabled
       />
       <Input
         maxLength={24}

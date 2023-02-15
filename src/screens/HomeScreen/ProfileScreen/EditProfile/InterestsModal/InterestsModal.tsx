@@ -50,7 +50,7 @@ const InterestsModal = ({ selection, onChange }: InterestsModalProps) => {
           <Text
             style={[
               styles.buttonText,
-              selection?.length === 0 && { color: colors.outline },
+              selection?.length === 0 && { color: colors.tertiary },
             ]}
             numberOfLines={3}
             ellipsizeMode="tail"
