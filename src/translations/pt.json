@@ -40,6 +40,7 @@
       "basicInfo": "Informação Básica",
       "fields": {
         "name": "Nome",
+        "email": "E-mail",
         "place": "Vivo em",
         "gender": "Sexo",
         "height": "Altura",

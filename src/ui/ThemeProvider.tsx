@@ -13,6 +13,7 @@ const blessTheme = {
     background: '#f5f5f5',
     secondaryContainer: '#eb5a6d',
     outline: '#e0e0e0',
+    tertiary: '#B0B0B0',
   },
 };
 
