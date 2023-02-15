@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   container: {
     minWidth: '100%',
     flex: 1,
@@ -8,4 +10,4 @@ export default {
     flexWrap: 'wrap',
     paddingBottom: 16,
   },
-};
+});

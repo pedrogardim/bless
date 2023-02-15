@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { View, TextInput, TouchableOpacity, Modal } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
@@ -25,20 +25,32 @@ const InterestsModal = ({ selection, onChange }: InterestsModalProps) => {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
 
-  const onSelectorChange = (value: string[]) => onChange(value);
+  const onSelectorChange = useCallback(
+    (value: string[]) => onChange(value),
+    [onChange],
+  );
 
-  const localizedAlphabeticSort = (a: string, b: string) =>
-    t(`myInterests.${a}`) < t(`myInterests.${b}`)
-      ? -1
-      : t(`myInterests.${a}`) > t(`myInterests.${b}`)
-      ? 1
-      : 0;
+  const localizedAlphabeticSort = useCallback(
+    (a: string, b: string) =>
+      t(`myInterests.${a}`) < t(`myInterests.${b}`)
+        ? -1
+        : t(`myInterests.${a}`) > t(`myInterests.${b}`)
+        ? 1
+        : 0,
+    [t],
+  );
 
-  const values = hobbiesList
-    .sort(localizedAlphabeticSort)
-    .filter(e =>
-      t(`myInterests.${e}`).toLowerCase().includes(searchValue.toLowerCase()),
-    );
+  const options = useMemo(
+    () =>
+      hobbiesList
+        .sort(localizedAlphabeticSort)
+        .filter(e =>
+          t(`myInterests.${e}`)
+            .toLowerCase()
+            .includes(searchValue.toLowerCase()),
+        ),
+    [localizedAlphabeticSort, t, searchValue],
+  );
 
   return (
     <>
@@ -84,9 +96,9 @@ const InterestsModal = ({ selection, onChange }: InterestsModalProps) => {
             />
           </View>
           <TagSelector
-            values={values}
+            options={options}
             onChange={onSelectorChange}
-            initialSelection={selection && selection}
+            selection={selection}
             maxItems={6}
             section="myInterests"
             contentContainerStyle={{

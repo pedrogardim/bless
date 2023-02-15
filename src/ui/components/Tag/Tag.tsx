@@ -3,9 +3,26 @@ import { View, TouchableOpacity } from 'react-native';
 import { useTheme, Text } from 'react-native-paper';
 import styles from './styles';
 
+//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const Tag = ({ label, selected, onPress, icon, outlined, compact }) => {
+interface TagProps {
+  label: string;
+  selected: boolean;
+  onPress?: () => void;
+  icon: string;
+  outlined: boolean;
+  compact: boolean;
+}
+
+const Tag = ({
+  label,
+  selected,
+  onPress,
+  icon,
+  outlined,
+  compact,
+}: TagProps) => {
   const { colors } = useTheme();
   return (
     <TouchableOpacity onPress={onPress && onPress} disabled={!onPress}>
@@ -34,11 +51,5 @@ const Tag = ({ label, selected, onPress, icon, outlined, compact }) => {
     </TouchableOpacity>
   );
 };
-
-// Tag.propTypes = {
-//   label: PropTypes.string.isRequired,
-//   selected: PropTypes.bool,
-//   onPress: PropTypes.func,
-// };
 
 export default Tag;
