@@ -51,7 +51,7 @@ const OnboardingStack = ({ navigation }) => {
     const userAge = birthdayToYearAge(modifiedUser.profile.birthday);
     const userPreferences = {
       showMe: true,
-      showMan: modifiedUser.profile.gender === 'female',
+      showMen: modifiedUser.profile.gender === 'female',
       showWomen: modifiedUser.profile.gender === 'male',
       distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
