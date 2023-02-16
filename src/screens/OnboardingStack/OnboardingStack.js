@@ -47,7 +47,7 @@ const OnboardingStack = ({ navigation }) => {
     });
   };
 
-  const onOnboardingDone = () => {
+  const onOnboardingDone = async () => {
     const userAge = birthdayToYearAge(modifiedUser.profile.birthday);
     const userPreferences = {
       showMe: true,
@@ -62,7 +62,7 @@ const OnboardingStack = ({ navigation }) => {
       preferences: userPreferences,
     };
 
-    dispatch(updateUser(appUser._id, userData));
+    await dispatch(updateUser(appUser._id, userData));
     navigation.navigate('Home');
   };
 
