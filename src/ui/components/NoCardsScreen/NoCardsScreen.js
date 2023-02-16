@@ -11,9 +11,7 @@ const NoCardsScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
-  const {
-    cards: { isLoading },
-  } = useSelector(state => state.cards);
+  const isLoading = useSelector(state => state.cards.cards.isLoading);
 
   const handleRefresh = () => {
     dispatch(getCards(appUser));
