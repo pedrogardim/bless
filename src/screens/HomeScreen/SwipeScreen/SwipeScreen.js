@@ -74,7 +74,9 @@ const SwipeScreen = () => {
   };
 
   useEffect(() => {
-    dispatch(getCards(appUser));
+    if ('showMe' in appUser.preferences) {
+      dispatch(getCards(appUser));
+    }
   }, [appUser, dispatch]);
 
   if (cards.loading) {
