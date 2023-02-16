@@ -184,38 +184,40 @@ export const getCards = async (req, reply) => {
 
     [
       // busca na tabela de swipes por likes/superlikes
-      {
-        $lookup: {
-          from: 'relations', // other table name
-          let: { uid: '$_id' },
-          pipeline: [
-            { $unwind: '$swipes' },
-            {
-              $match: {
-                $expr: {
-                  $and: [
-                    { $eq: ['$_id', '$$uid'] },
-                    {
-                      $eq: [userId, '$swipes.uid'],
-                    },
-                  ],
-                },
-              },
-            },
-          ],
-          as: 'likes', // alias
-        },
-      },
+      // retirado swipes do filtro, mostrar todo tipo de relation
 
-      // poe likes como campo do objeto
-      {
-        $addFields: { likeBack: { $arrayElemAt: ['$likes.swipes.type', 0] } },
-      },
+      // {
+      //   $lookup: {
+      //     from: 'relations', // other table name
+      //     let: { uid: '$_id' },
+      //     pipeline: [
+      //       { $unwind: '$swipes' },
+      //       {
+      //         $match: {
+      //           $expr: {
+      //             $and: [
+      //               { $eq: ['$_id', '$$uid'] },
+      //               {
+      //                 $eq: [userId, '$swipes.uid'],
+      //               },
+      //             ],
+      //           },
+      //         },
+      //       },
+      //     ],
+      //     as: 'likes', // alias
+      //   },
+      // },
 
-      // exclui dislikes back
-      {
-        $match: { likeBack: { $ne: 'dislike' } },
-      },
+      // // poe likes como campo do objeto
+      // {
+      //   $addFields: { likeBack: { $arrayElemAt: ['$likes.swipes.type', 0] } },
+      // },
+
+      // // exclui dislikes back
+      // {
+      //   $match: { likeBack: { $ne: 'dislike' } },
+      // },
 
       // define que campos devolver
       {
