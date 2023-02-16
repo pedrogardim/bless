@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
 
-export const getRelation = async (req, res) => {
+export const getRelationBack = async (req, res) => {
   try {
     let { userId, targetUserId } = req.params;
 
