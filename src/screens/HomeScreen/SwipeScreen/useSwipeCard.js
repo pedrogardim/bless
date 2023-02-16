@@ -1,4 +1,4 @@
-import { getRelation, saveRelation } from '@store/cardsSlice';
+import { getRelationBack, saveRelation } from '@store/cardsSlice';
 import { saveMatch } from '@store/matchesSlice';
 import { getCards } from '@store/cardsSlice';
 
@@ -36,7 +36,9 @@ const useSwipeCard = isAdCard => {
     onSwipedHandler(cardNumber);
 
     // verifica se cardUser._id deu like back
-    const relationBack = await dispatch(getRelation(cardUser._id, appUser._id));
+    const relationBack = await dispatch(
+      getRelationBack(cardUser._id, appUser._id),
+    );
     if (relationBack === 'like') {
       const matchId = await dispatch(saveMatch(appUser, cardUser));
       return matchId;
