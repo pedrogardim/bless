@@ -11,7 +11,7 @@ const NoMatchesScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
-  const { isLoading } = useSelector(state => state.matches);
+  const isLoading = useSelector(state => state.matches.isLoading);
 
   const handleRefresh = () => {
     dispatch(loadMatches(appUser._id));
