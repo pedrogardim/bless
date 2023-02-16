@@ -1,14 +1,32 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { ScrollView, Image, RefreshControl } from 'react-native';
 import { Text } from 'react-native-paper';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { getCards } from '@store/cardsSlice';
 
 import styles from './styles';
 
 const NoCardsScreen = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { appUser } = useSelector(state => state.appUser);
+  const {
+    cards: { isLoading },
+  } = useSelector(state => state.cards);
+
+  const handleRefresh = () => {
+    dispatch(getCards(appUser));
+  };
+
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      refreshControl={
+        <RefreshControl refreshing={isLoading} onRefresh={handleRefresh} />
+      }
+    >
       <Image
         style={styles.animation}
         source={require('../../../../assets/images/looking.png')}
@@ -19,7 +37,7 @@ const NoCardsScreen = () => {
       <Text variant="bodyMedium" style={styles.text}>
         {t('match.tryDifferentSettings')}
       </Text>
-    </View>
+    </ScrollView>
   );
 };
 

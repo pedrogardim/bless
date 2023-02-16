@@ -5,21 +5,30 @@ import { sendPushNotification } from '../utils/notificationsUtils';
 
 export const matchesSlice = createSlice({
   name: 'matches',
-  initialState: { matches: [] },
+  initialState: { matches: [], isLoading: false },
   reducers: {
     storeMatches(state, action) {
       state.matches = action.payload;
+      state.isLoading = false;
+    },
+    startLoading(state) {
+      state.isLoading = true;
+    },
+    stopLoading(state) {
+      state.isLoading = false;
     },
   },
 });
 
 export const loadMatches = _id => async dispatch => {
   try {
+    dispatch(startLoading());
     const response = await axios.get(
       `${config.apiUrl}/matches/getByUserId/${_id}`,
     );
     await dispatch(storeMatches(response.data));
   } catch (err) {
+    dispatch(stopLoading());
     throw new Error(err);
   }
 };
@@ -47,5 +56,5 @@ export const saveMatch = (user, item) => async dispatch => {
   }
 };
 
-export const { storeMatches } = matchesSlice.actions;
+export const { storeMatches, startLoading, stopLoading } = matchesSlice.actions;
 export default matchesSlice.reducer;
