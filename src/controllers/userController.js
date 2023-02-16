@@ -107,7 +107,7 @@ export const updateUserActivity = async _id => {
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
-    // console.log('Getting cards for ', user);
+    // console.log('>>>>>>>>> Getting cards for ', user);
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
@@ -179,6 +179,10 @@ export const getCards = async (req, reply) => {
           maxDistance: user.preferences.distance * 1000,
           query: query2,
         },
+      });
+    } else {
+      pipeline.push({
+        $match: query2,
       });
     }
 
