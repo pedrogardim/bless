@@ -13,10 +13,10 @@ import { birthdayToYearAge } from '../../../utils';
 
 import styles from './styles';
 
-const ProfileScreen = ({ mainNavigation }) => {
+const ProfileScreen = ({ navigation }) => {
   const { t } = useTranslation();
-  const navigateToDetails = () => mainNavigation.navigate('EditProfile');
-  const navigateToSettings = () => mainNavigation.navigate('Settings');
+  const navigateToDetails = () => navigation.navigate('EditProfile');
+  const navigateToSettings = () => navigation.navigate('Settings');
   const { colors } = useTheme();
 
   const { appUser } = useSelector(state => state.appUser);
