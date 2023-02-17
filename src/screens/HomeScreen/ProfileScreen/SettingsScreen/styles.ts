@@ -7,6 +7,9 @@ export default StyleSheet.create({
     width: '100%',
     paddingHorizontal: 16,
   },
+  contentContainer: {
+    paddingBottom: 128,
+  },
   saveButton: {
     marginTop: 32,
   },
