@@ -81,5 +81,15 @@ export const logoutUser = userData => async dispatch => {
   }
 };
 
+export const deleteUser = userId => async dispatch => {
+  try {
+    dispatch(setUser({}));
+    const response = await axios.delete(`${config.apiUrl}/users/${userId}`);
+    return response.data;
+  } catch (err) {
+    throw new Error(err);
+  }
+};
+
 export const { setUser } = appUserSlice.actions;
 export default appUserSlice.reducer;

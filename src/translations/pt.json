@@ -99,7 +99,10 @@
         "female": "Mulher"
       },
       "save": "Salvar",
-      "deleteAccount": "Deletar conta"
+      "deleteAccount": "Deletar conta",
+      "deleteUser": "Deletar usuário?",
+      "deleteConfirm": "Todas as suas informações, conexões e mensagens serão deletadas! Quer continuar?",
+      "deleteAreYouSure": "Tem certeza?"
     },
     "ui": {
       "settings": "Configurações",
