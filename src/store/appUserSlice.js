@@ -1,9 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
 import { getExpoPushToken } from '../utils/notificationsUtils';
 import { httpRequest, authRequest } from '../utils/http';
+import { setAppStatusVar } from './appStatusSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -30,15 +29,18 @@ export const loginSignup =
     try {
       const response = await httpRequest(
         'auth/loginSignup',
-        {
-          key,
-          userData,
-        },
+        { key, userData },
         'POST',
       );
       if (response.data?.user) {
-        dispatch(setUser(response.data.user));
         await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
+        await dispatch(setUser(response.data.user));
+        dispatch(
+          setAppStatusVar({
+            key: 'tokenExpired',
+            value: false,
+          }),
+        );
       }
     } catch (err) {
       throw new Error(err);
@@ -47,16 +49,7 @@ export const loginSignup =
 
 export const updateUser = (_id, userData) => async dispatch => {
   try {
-    const response = await authRequest(
-      `users/${_id}`,
-      {
-        userData,
-      },
-      'PUT',
-    );
-    if (response.status === '200') {
-      console.log('user changed on db');
-    }
+    await authRequest(`users/${_id}`, { userData }, 'PUT');
     dispatch(setUser(userData));
   } catch (err) {
     throw new Error(err);
@@ -64,19 +57,14 @@ export const updateUser = (_id, userData) => async dispatch => {
 };
 
 export const logoutUser = userData => async dispatch => {
-  dispatch(setUser({}));
+  dispatch(setUser({ ...userData, _id: null }));
   const token = await getExpoPushToken();
   const newUser = {
     ...userData,
     expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
   };
-  const response = await authRequest(`${config.apiUrl}/users/${userData._id}`, {
-    userData: newUser,
-  });
-  if (response.status === '200') {
-    console.log('token removed on db');
-  }
-  // await AsyncStorage.removeItem('jwtToken');
+  await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+  await AsyncStorage.removeItem('jwtToken');
 };
 
 export const { setUser } = appUserSlice.actions;

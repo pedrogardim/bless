@@ -10,7 +10,6 @@ export const messagesSlice = createSlice({
       state.messageCount = action.payload.messageCount;
     },
     pushMessages(state, action) {
-      // console.log('action.payload', ...action.payload);
       state.messages = [...state.messages, ...action.payload.messages];
       state.messageCount = action.payload.messageCount;
     },

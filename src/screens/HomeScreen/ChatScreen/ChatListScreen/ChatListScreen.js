@@ -11,22 +11,23 @@ import ChatListItem from '../ChatListItem/ChatListItem';
 
 import styles from './styles';
 
-const ChatListScreen = ({ mainNavigation }) => {
+const ChatListScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
 
-  const openChat = item =>
-    mainNavigation.navigate('Chat', { matchId: item._id });
+  const openChat = item => navigation.navigate('Chat', { matchId: item._id });
 
   const renderItem = ({ item }) => (
     <ChatListItem onPress={() => openChat(item)} item={item} />
   );
 
   useEffect(() => {
-    dispatch(loadMatches(appUser._id));
+    if (appUser._id) {
+      dispatch(loadMatches(appUser._id));
+    }
   }, [appUser, dispatch]);
 
   if (matches?.length === 0) {
