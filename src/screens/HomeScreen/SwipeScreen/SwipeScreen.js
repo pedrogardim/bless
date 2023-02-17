@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
@@ -6,6 +6,7 @@ import * as Linking from 'expo-linking';
 
 import { getCards } from '@store/cardsSlice';
 import { openNewMatchModal } from '@store/appStatusSlice';
+import { getButtonsFill } from '../../../utils/swipeUtils';
 
 import {
   UserCard,
@@ -26,6 +27,7 @@ const SwipeScreen = () => {
   const { cards } = useSelector(state => state.cards);
 
   const swiperRef = useRef(null);
+  const swipePosition = useRef([0, 0, 0]);
   const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
@@ -45,6 +47,7 @@ const SwipeScreen = () => {
 
   const onSwipedHandler = index => {
     setSwiperCardIndex(index + 1);
+    swipePosition.current = [0, 0, 0];
   };
 
   const onTapCardHandler = cardNumber => {
@@ -67,6 +70,14 @@ const SwipeScreen = () => {
     if (returnedMatchId) {
       openMatchModal(returnedMatchId, cardNumber);
     }
+  };
+
+  const onSwiping = (x, y) => {
+    swipePosition.current = getButtonsFill(x, y);
+  };
+
+  const onSwipedAborted = () => {
+    swipePosition.current = [0, 0, 0];
   };
 
   const onSwipedLeftHandler = cardNumber => {
@@ -120,6 +131,8 @@ const SwipeScreen = () => {
         onSwipedTop={onSwipedTopHandler}
         onSwipedLeft={onSwipedLeftHandler}
         onSwiped={onSwipedHandler}
+        onSwiping={onSwiping}
+        onSwipedAborted={onSwipedAborted}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
       />
@@ -127,6 +140,7 @@ const SwipeScreen = () => {
         swiperRef={swiperRef}
         isSwiperBlocked={isSwiperBlocked}
         isAdCard={isAdCard}
+        swipePosition={swipePosition}
       />
       <UserDetailsModal
         isVisible={showUserDetailModal}
