@@ -20,10 +20,11 @@ import useSwipeCard from './useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
-const SwipeScreen = () => {
+const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
+  const { appStatus } = useSelector(state => state.appStatus);
 
   const swiperRef = useRef(null);
   const swipePosition = useRef([0, 0, 0]);
@@ -84,10 +85,17 @@ const SwipeScreen = () => {
   };
 
   useEffect(() => {
-    if ('showMe' in appUser.preferences) {
+    if (appStatus.tokenExpired) {
+      navigation.navigate('Login');
+      return;
+    }
+    if (!appUser._id) {
+      navigation.navigate('Login');
+      return;
+    } else if ('showMe' in appUser.preferences) {
       dispatch(getCards(appUser));
     }
-  }, [appUser, dispatch]);
+  }, [appStatus.tokenExpired, appUser, navigation, dispatch]);
 
   if (cards.loading) {
     return <Spinner />;
