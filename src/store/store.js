@@ -34,7 +34,7 @@ const rootReducer = combineReducers({
   ads: adsReducer,
 });
 
-const store = configureStore({
+export const store = configureStore({
   reducer: rootReducer,
   middleware: [thunk],
 });
