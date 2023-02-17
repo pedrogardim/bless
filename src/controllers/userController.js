@@ -127,7 +127,7 @@ export const updateUserActivity = async _id => {
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
-    // console.log('>>>>>>>>> Getting cards for ', user);
+    // console.log('>>>>>>>>>  ', user);
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
