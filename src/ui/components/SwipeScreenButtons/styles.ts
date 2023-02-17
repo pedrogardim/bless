@@ -11,13 +11,22 @@ export default StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 40,
   },
-  button_container: {
-    padding: 15,
+  buttonContainer: {
     backgroundColor: 'white',
     borderRadius: 999,
     borderWidth: 1,
     borderColor: '#ddd',
     overflow: 'hidden',
+  },
+  buttonBackground: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    height: '100%',
+    width: '100%',
+  },
+  icon: {
+    margin: 16,
   },
   adButtonContainer: { justifyContent: 'flex-end' },
 });
