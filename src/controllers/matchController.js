@@ -1,6 +1,7 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 import Match from '../models/matchModel.js';
+import Message from '../models/messageModel.js';
 
 export const addMatch = async (req, reply) => {
   try {
@@ -25,6 +26,28 @@ export const addMatch = async (req, reply) => {
   }
 };
 
+export const removeMatch = async (req, reply) => {
+  try {
+    const { _id } = req.params;
+    const deletedMatch = await onRemoveMatch(_id);
+    return deletedMatch;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const onRemoveMatch = async matchId => {
+  try {
+    const deletedMessages = await Message.deleteMany({
+      conersationId: matchId,
+    });
+    const deletedMatch = await Match.deleteOne({ _id: matchId });
+    // console.log(deletedMessages, deletedMatch);
+    return [deletedMessages, deletedMatch];
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
 export const getByUserId = async (req, reply) => {
   try {
     let userId = req.params.userId;
