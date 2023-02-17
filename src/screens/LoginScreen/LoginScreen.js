@@ -19,7 +19,6 @@ const LoginScreen = ({ navigation }) => {
   const isFocused = useIsFocused();
 
   const isUserComplete = !!(
-    appUser?._id &&
     appUser.name &&
     appUser.profile.birthday &&
     appUser.profile.gender &&
