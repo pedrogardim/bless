@@ -1,10 +1,12 @@
 import React, { useRef } from 'react';
-import { TouchableWithoutFeedback, Animated, Easing } from 'react-native';
+import { TouchableWithoutFeedback, Animated, Easing, View } from 'react-native';
 
 // @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
+
+import { hexToRgb } from '../../../utils/swipeUtils';
 
 interface SwipeScreenButtonProps {
   onPress: () => void;
@@ -12,6 +14,7 @@ interface SwipeScreenButtonProps {
   color: string;
   disabled?: boolean;
   size?: number;
+  intensity?: number;
 }
 
 const SwipeScreenButton = ({
@@ -20,6 +23,7 @@ const SwipeScreenButton = ({
   color,
   disabled,
   size = 33,
+  intensity,
 }: SwipeScreenButtonProps) => {
   const scaleValue = useRef(new Animated.Value(0));
 
@@ -48,9 +52,20 @@ const SwipeScreenButton = ({
   return (
     <TouchableWithoutFeedback onPress={handlePress} disabled={disabled}>
       <Animated.View
-        style={[styles.button_container, getButtonStyle(scaleValue.current)]}
+        style={[styles.buttonContainer, getButtonStyle(scaleValue.current)]}
       >
-        <Icon name={icon} color={disabled ? 'darkgray' : color} size={size} />
+        <View
+          style={{
+            ...styles.buttonBackground,
+            backgroundColor: hexToRgb(color, (intensity as number) * 0.8),
+          }}
+        />
+        <Icon
+          name={icon}
+          color={intensity === 1 ? 'white' : disabled ? 'darkgray' : color}
+          size={size}
+          style={styles.icon}
+        />
       </Animated.View>
     </TouchableWithoutFeedback>
   );

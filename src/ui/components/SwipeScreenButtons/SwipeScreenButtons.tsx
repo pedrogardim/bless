@@ -9,6 +9,7 @@ import styles from './styles';
 
 interface SwipeScreenButtonsProps {
   swiperRef: React.MutableRefObject<any>;
+  swipePosition: React.MutableRefObject<number[]>;
   isSwiperBlocked: boolean;
   isAdCard: boolean;
 }
@@ -17,16 +18,29 @@ const SwipeScreenButtons = ({
   swiperRef,
   isSwiperBlocked,
   isAdCard,
+  swipePosition,
 }: SwipeScreenButtonsProps) => {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
+  const [buttonsFill, setButtonsFill] = useState([0, 0, 0]);
 
   useEffect(() => {
     if (buttonsBlocked) {
       setTimeout(() => setButtonsBlocked(false), 350);
     }
   }, [buttonsBlocked]);
+
+  useEffect(() => {
+    const animInterval = setInterval(
+      () => setButtonsFill(swipePosition.current),
+      //60fps
+      1000 / 60,
+    );
+    return () => {
+      clearInterval(animInterval);
+    };
+  }, [swipePosition]);
 
   const handleButtonPress = (action: string) => {
     if (buttonsBlocked || isSwiperBlocked) {
@@ -54,17 +68,20 @@ const SwipeScreenButtons = ({
             onPress={() => handleButtonPress('swipeLeft')}
             icon="close"
             color="#e8315b"
+            intensity={buttonsFill[0]}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeTop')}
             icon="star"
             color="#3c94dc"
             size={23}
+            intensity={buttonsFill[1]}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeRight')}
             icon="heart"
             color="#44d48c"
+            intensity={buttonsFill[2]}
           />
         </>
       )}
