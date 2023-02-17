@@ -36,17 +36,14 @@ const LoginScreen = ({ navigation }) => {
         navigation.navigate('Welcome');
         return;
       }
-      if (appUser?._id) {
-        navigation.navigate(isUserComplete ? 'Home' : 'Onboarding');
+      if (!isUserComplete) {
+        navigation.navigate('Onboarding');
+      }
+      if (appUser?._id && !appStatus.tokenExpired) {
+        navigation.navigate('Swipe');
       }
     }
-  }, [
-    appUser?._id,
-    appStatus.welcomeCompleted,
-    navigation,
-    isUserComplete,
-    isFocused,
-  ]);
+  }, [appUser?._id, appStatus, navigation, isUserComplete, isFocused]);
 
   return (
     <View style={{ ...styles.container }}>
