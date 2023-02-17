@@ -18,6 +18,7 @@ import Slider from './Slider/Slider';
 import Spinner from './Spinner/Spinner';
 import NoCardsScreen from './NoCardsScreen/NoCardsScreen';
 import NoMatchesScreen from './NoMatchesScreen/NoMatchesScreen';
+import Fade from './Fade/Fade';
 
 export {
   FormSection,
@@ -40,4 +41,5 @@ export {
   Spinner,
   NoCardsScreen,
   NoMatchesScreen,
+  Fade,
 };
