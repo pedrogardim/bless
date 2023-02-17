@@ -55,6 +55,9 @@ const SwipeScreen = () => {
 
   const onSwipedTopHandler = async cardNumber => {
     const returnedMatchId = await onSwipedTop(cardNumber);
+    if (isAdCard) {
+      return;
+    }
     openMatchModal(returnedMatchId, cardNumber);
   };
 

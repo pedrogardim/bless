@@ -27,7 +27,7 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
   const distance_label =
     distance_in_meters > 0
       ? t('cards.distance_prefix') +
-        Math.floor(distance_in_meters) +
+        Math.floor(distance_in_meters / 1000) +
         t('cards.distance_suffix')
       : '';
 
