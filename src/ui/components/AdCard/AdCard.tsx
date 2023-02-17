@@ -1,33 +1,52 @@
 import React, { useState, useEffect } from 'react';
-import { View, ImageBackground, Dimensions } from 'react-native';
+import * as Linking from 'expo-linking';
+import { View, ImageBackground } from 'react-native';
+import { Button } from 'react-native-paper';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTheme } from 'react-native-paper';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+//@ts-ignore
 import ProgressCircle from 'react-native-progress/Circle';
+import { useGetCardHeight } from '../../../utils/cardsUtils';
 
 import styles from './styles';
+import { useTranslation } from 'react-i18next';
 
-const AdCard = ({ data, setIsSwiperBlocked, isFocused }) => {
+type AdCardProps = {
+  data: {
+    image: string;
+  };
+  isFocused: boolean;
+  setIsSwiperBlocked: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
+  const { t } = useTranslation();
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const { image } = data;
 
   const [progress, setProgress] = useState(0);
-  const [timer, setTimer] = useState(null);
+  const [timer, setTimer] = useState<
+    undefined | ReturnType<typeof setInterval>
+  >();
+
+  const DUMMY_CARD_LINK = 'https://impd.org.br';
+
+  const onCTATap = () => {
+    Linking.openURL(DUMMY_CARD_LINK);
+  };
 
   const blockingDuration = 8;
 
-  const cardHeight =
-    Dimensions.get('window').height -
-    (64 + 35 + 40 + 48 + insets.top + insets.bottom);
+  const cardHeight = useGetCardHeight();
 
   useEffect(() => {
     if (isFocused) {
       setIsSwiperBlocked(true);
-      const t = setInterval(() => {
+      const interval = setInterval(() => {
         setProgress(prev => prev + 100 / 60 / blockingDuration);
       }, 100 / 60);
-      setTimer(t);
+      setTimer(interval);
     }
   }, [isFocused, setIsSwiperBlocked]);
 
@@ -38,15 +57,21 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }) => {
     }
   }, [progress, setIsSwiperBlocked, timer, isFocused]);
 
-  //((buttons height + total margin) + Swiper total margin + header height + inset)
-
   return (
     <View style={[styles.card, { height: cardHeight }]}>
-      <ImageBackground source={{ uri: image }} style={styles.news_image_style}>
-        {/* <LinearGradient
+      <ImageBackground source={{ uri: image }} style={styles.adCardContent}>
+        <LinearGradient
           colors={['transparent', 'transparent', 'rgba(0,0,0,0.5)']}
           style={styles.gradientOverlay}
-        /> */}
+        />
+        <Button
+          mode="outlined"
+          onPress={onCTATap}
+          style={styles.ctaButton}
+          buttonColor="white"
+        >
+          {t('ui.open')}
+        </Button>
         {progress < 100 && (
           <ProgressCircle
             size={36}

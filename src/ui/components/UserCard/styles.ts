@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   card: {
     width: '100%',
   },
@@ -60,4 +62,4 @@ export default {
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
-};
+});
