@@ -1,44 +1,54 @@
 import React from 'react';
-import { View, ImageBackground, Dimensions } from 'react-native';
+import { View, ImageBackground } from 'react-native';
 import { Text } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
-
+//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
 import Tag from '../Tag/Tag';
 import { birthdayToYearAge } from '../../../utils';
+import { useGetCardHeight } from '../../../utils/cardsUtils';
 import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 
-const UserCard = ({ data }) => {
+type UserCardProps = {
+  data: {
+    name: string;
+    profile: {
+      images: string[];
+      birthday: Date;
+      faithDescription: string;
+      place: string;
+      interests: string[];
+      moreAboutMe: {
+        [key: string]: string[];
+      };
+    };
+    distance_in_meters: number;
+  };
+};
+const UserCard = ({ data }: UserCardProps) => {
   const { name, profile, distance_in_meters } = data;
   const { t } = useTranslation();
-
-  const insets = useSafeAreaInsets();
 
   const distance_label =
     distance_in_meters > 0
       ? t('cards.distance_prefix') +
-        parseInt(distance_in_meters / 1000, 10) +
+        Math.floor(distance_in_meters / 1000) +
         t('cards.distance_suffix')
       : '';
 
-  const cardHeight =
-    Dimensions.get('window').height -
-    (64 + 35 + 40 + 48 + insets.top + insets.bottom);
-
-  //((buttons height + total margin) + Swiper total margin + header height + inset)
+  const cardHeight = useGetCardHeight();
 
   let cardImageSource;
 
   if (profile?.images?.length > 0) {
     cardImageSource = { uri: profile.images[0] };
   } else {
-    cardImageSource = { NoPhoto };
+    cardImageSource = { uri: NoPhoto };
   }
 
   return (

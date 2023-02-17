@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
-import * as Linking from 'expo-linking';
 
 import { getCards } from '@store/cardsSlice';
 import { openNewMatchModal } from '@store/appStatusSlice';
@@ -48,10 +47,7 @@ const SwipeScreen = () => {
   };
 
   const onTapCardHandler = cardNumber => {
-    if (isAdCard) {
-      //DUMMY AD LINK
-      Linking.openURL('https://impd.org.br');
-    } else {
+    if (!isAdCard) {
       setSelectedUser(cards.items[cardNumber]);
       setShowUserDetailModal(true);
     }
@@ -59,6 +55,9 @@ const SwipeScreen = () => {
 
   const onSwipedTopHandler = async cardNumber => {
     const returnedMatchId = await onSwipedTop(cardNumber);
+    if (isAdCard) {
+      return;
+    }
     openMatchModal(returnedMatchId, cardNumber);
   };
 
