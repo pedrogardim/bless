@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import { SafeAreaView, FlatList } from 'react-native';
+import { SafeAreaView, FlatList, Alert } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
-import { loadMatches } from '@store/matchesSlice';
+import { deleteMatch, loadMatches } from '@store/matchesSlice';
 import { NoMatchesScreen } from '@ui/components';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
@@ -21,8 +21,32 @@ const ChatListScreen = ({ mainNavigation }) => {
   const openChat = item =>
     mainNavigation.navigate('Chat', { matchId: item._id });
 
+  const deleteChat = match => {
+    dispatch(deleteMatch(match));
+  };
+
+  const openDeleteAlert = item => {
+    Alert.alert(
+      `${t('match.removeConnectionWith')} ${item.userData.name}?`,
+      t('match.cantConnectAgain'),
+      [
+        { text: t('ui.cancel'), style: 'cancel' },
+
+        {
+          text: t('ui.delete'),
+          onPress: () => deleteChat(item),
+          style: 'destructive',
+        },
+      ],
+    );
+  };
+
   const renderItem = ({ item }) => (
-    <ChatListItem onPress={() => openChat(item)} item={item} />
+    <ChatListItem
+      onPress={() => openChat(item)}
+      onDelete={() => openDeleteAlert(item)}
+      item={item}
+    />
   );
 
   useEffect(() => {
@@ -35,9 +59,6 @@ const ChatListScreen = ({ mainNavigation }) => {
 
   return (
     <SafeAreaView>
-      <Text variant="headlineSmall" style={styles.headerTitle}>
-        {t('chat.myConections')}
-      </Text>
       <FlatList
         style={styles.chatsList}
         data={matches}
@@ -45,6 +66,11 @@ const ChatListScreen = ({ mainNavigation }) => {
         keyExtractor={item => item._id}
         onRefresh={() => dispatch(loadMatches(appUser._id))}
         refreshing={false}
+        ListHeaderComponent={
+          <Text variant="headlineSmall" style={styles.headerTitle}>
+            {t('chat.myConections')}
+          </Text>
+        }
         // TODO: load more functionality
         // ticket BL-70 - https://virtualcase.atlassian.net/browse/BL-70
         // onEndReached={onListEndReached}
