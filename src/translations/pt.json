@@ -33,7 +33,9 @@
       "youAnd": "Você e",
       "areNowConnected": "agora estão conectados!",
       "noOneHere": "Ninguém mais por aqui!",
-      "tryDifferentSettings": " Experimente preferências diferentes, ou espere algum cristão mais perto de você se juntar ao Bless!"
+      "tryDifferentSettings": " Experimente preferências diferentes, ou espere algum cristão mais perto de você se juntar ao Bless!",
+      "removeConnectionWith": "Quer deletar a conexão com",
+      "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!"
     },
     "profile": {
       "myProfile": "Meu perfil",
@@ -104,7 +106,8 @@
       "profile": "Perfil",
       "cancel": "Cancelar",
       "save": "Salvar",
-      "discart": "Descartar"
+      "discart": "Descartar",
+      "delete": "Deletar"
     },
     "subscription": {
       "upgradeToBlessGold": "Melhore a Bless Gold",

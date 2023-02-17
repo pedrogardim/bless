@@ -11,6 +11,11 @@ export const matchesSlice = createSlice({
       state.matches = action.payload;
       state.isLoading = false;
     },
+    removeMatch(state, action) {
+      state.matches = state.matches.filter(
+        match => match._id !== action.payload,
+      );
+    },
     startLoading(state) {
       state.isLoading = true;
     },
@@ -56,5 +61,27 @@ export const saveMatch = (user, item) => async dispatch => {
   }
 };
 
-export const { storeMatches, startLoading, stopLoading } = matchesSlice.actions;
+export const deleteMatch = match => async dispatch => {
+  try {
+    const response = await axios.delete(
+      `${config.apiUrl}/matches/${match._id}`,
+    );
+    await dispatch(removeMatch(match._id));
+    await sendPushNotification({
+      receiverId: match.userData._id,
+      title: 'Ops!',
+      text: `${match.userData.name} removeu a conexão com você`,
+      data: {
+        type: 'matchDelete',
+        conversationId: match._id,
+      },
+    });
+    return response.data._id;
+  } catch (err) {
+    throw new Error(err);
+  }
+};
+
+export const { storeMatches, startLoading, stopLoading, removeMatch } =
+  matchesSlice.actions;
 export default matchesSlice.reducer;
