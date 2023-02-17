@@ -6,8 +6,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
 
-import { hexToRgb } from '../../../utils/swipeUtils';
-
 interface SwipeScreenButtonProps {
   onPress: () => void;
   icon: string;
@@ -57,7 +55,8 @@ const SwipeScreenButton = ({
         <View
           style={{
             ...styles.buttonBackground,
-            backgroundColor: hexToRgb(color, (intensity as number) * 0.8),
+            backgroundColor: color,
+            opacity: (intensity as number) * 0.8,
           }}
         />
         <Icon
