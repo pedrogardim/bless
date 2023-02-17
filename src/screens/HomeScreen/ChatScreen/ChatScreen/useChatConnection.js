@@ -69,7 +69,7 @@ const useChatConnection = conversation => {
     dispatch(loadMatches(appUser._id));
     sendPushNotification({
       receiverId: conversation.userData._id,
-      title: conversation.userData.name,
+      title: appUser.name,
       text: message[0].text,
       data: {
         type: 'message',
