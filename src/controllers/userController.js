@@ -7,6 +7,7 @@ import Relation from '../models/relationModel.js';
 import Match from '../models/matchModel.js';
 
 import { onRemoveMatch } from './matchController.js';
+import { removeFolder } from './storageController.js';
 
 // Get all users
 export const getUsers = async (req, reply) => {
@@ -119,11 +120,13 @@ export const deleteUser = async (req, reply) => {
 
     const removedRelation = await Relation.deleteOne({ _id: userId });
     const removedUser = await User.deleteOne({ _id: userId });
+    const removedImages = await removeFolder(`users/${userId}/`);
 
     return {
-      matches: removedMatches,
-      relation: removedRelation,
-      user: removedUser,
+      removedMatches,
+      removedRelation,
+      removedUser,
+      removedImages,
     };
   } catch (err) {
     throw boom.boomify(err);
