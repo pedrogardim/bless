@@ -3,7 +3,7 @@ export default {
     // flex: 1,
     backgroundColor: '#fff',
   },
-  chatslist: { height: '100%' },
+  chatsList: { height: '100%' },
   headerTitle: {
     height: 65,
     padding: 15,

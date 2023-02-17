@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
 import { useDispatch, useSelector, batch } from 'react-redux';
 import { openNewMatchModal } from '../store/appStatusSlice';
-import { loadMatches } from '@store/matchesSlice';
+import { loadMatches, removeMatch } from '@store/matchesSlice';
 
 const useNotificationsListeners = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -25,6 +25,10 @@ const useNotificationsListeners = ({ navigation }) => {
               }),
             );
           });
+        }
+        if (type === 'matchDelete') {
+          //only local state
+          dispatch(removeMatch(conversationId));
         }
       });
 
