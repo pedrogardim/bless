@@ -16,6 +16,10 @@ const useAppInit = ({ navigation }) => {
   useNotificationsListeners({ navigation });
 
   const initApp = useCallback(async () => {
+    if (!appUser?.id) {
+      return;
+    }
+
     const [location, token] = await Promise.all([
       getLocation(),
       getExpoPushToken(),
@@ -28,6 +32,7 @@ const useAppInit = ({ navigation }) => {
           ...currentLocation.coordinates,
           ...location.coordinates,
         ) > 1);
+
     const needToAddToken =
       token && (!currentPushTokens || !currentPushTokens.includes(token));
 
@@ -46,6 +51,7 @@ const useAppInit = ({ navigation }) => {
     };
 
     dispatch(updateUser(appUser._id, updatedUser));
+    return true;
   }, [appUser, currentLocation, currentPushTokens, dispatch]);
 
   useEffect(() => {

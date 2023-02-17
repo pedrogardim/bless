@@ -1,7 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import config from '../config';
 import { getExpoPushToken } from '../utils/notificationsUtils';
+import { httpRequest, authRequest } from '../utils/http';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -15,7 +17,7 @@ export const appUserSlice = createSlice({
 
 export const loadUser = _id => async dispatch => {
   try {
-    const response = await axios.get(`${config.apiUrl}/users/${_id}`);
+    const response = await authRequest(`users/${_id}`);
     dispatch(setUser(response.data));
   } catch (err) {
     throw new Error(err);
@@ -26,37 +28,32 @@ export const loginSignup =
   ({ key, userData }) =>
   async dispatch => {
     try {
-      const response = await axios.post(`${config.apiUrl}/users/loginSignup`, {
-        key,
-        userData,
-      });
-      if (response.data !== null) {
-        dispatch(setUser(response.data));
+      const response = await httpRequest(
+        'auth/loginSignup',
+        {
+          key,
+          userData,
+        },
+        'POST',
+      );
+      if (response.data?.user) {
+        dispatch(setUser(response.data.user));
+        await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
       }
     } catch (err) {
       throw new Error(err);
     }
   };
 
-const sendCreateUserRequest = async userData => {
-  try {
-    const response = await axios.post(`${config.apiUrl}/users`, { userData });
-    return response.data;
-  } catch (err) {
-    throw new Error(err);
-  }
-};
-
-export const createUser = userData => async dispatch => {
-  const user = await sendCreateUserRequest(userData);
-  dispatch(setUser(user));
-};
-
 export const updateUser = (_id, userData) => async dispatch => {
   try {
-    const response = await axios.put(`${config.apiUrl}/users/${_id}`, {
-      userData,
-    });
+    const response = await authRequest(
+      `users/${_id}`,
+      {
+        userData,
+      },
+      'PUT',
+    );
     if (response.status === '200') {
       console.log('user changed on db');
     }
@@ -73,12 +70,13 @@ export const logoutUser = userData => async dispatch => {
     ...userData,
     expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
   };
-  const response = await axios.put(`${config.apiUrl}/users/${userData._id}`, {
+  const response = await authRequest(`${config.apiUrl}/users/${userData._id}`, {
     userData: newUser,
   });
   if (response.status === '200') {
     console.log('token removed on db');
   }
+  // await AsyncStorage.removeItem('jwtToken');
 };
 
 export const deleteUser = userId => async dispatch => {

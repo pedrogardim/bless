@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
+import { authRequest } from '../utils/http';
 
 export const adsSlice = createSlice({
   name: 'ads',
@@ -14,7 +13,7 @@ export const adsSlice = createSlice({
 
 export const loadAds = _id => async dispatch => {
   try {
-    const response = await axios.get(`${config.apiUrl}/ads`);
+    const response = await authRequest('ads');
     await dispatch(storeAds(response.data));
   } catch (err) {
     throw new Error(err);

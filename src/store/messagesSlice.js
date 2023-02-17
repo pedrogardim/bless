@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
+import { authRequest } from '../utils/http';
 
 export const messagesSlice = createSlice({
   name: 'messages',
@@ -25,8 +24,8 @@ export const loadMessages =
   (conversationId, skip = 0, limit = 50) =>
   async dispatch => {
     try {
-      const response = await axios.get(
-        `${config.apiUrl}/messages/${conversationId}?skip=${skip}&limit=${limit}`,
+      const response = await authRequest(
+        `messages/${conversationId}?skip=${skip}&limit=${limit}`,
       );
       dispatch(storeMessages(response.data));
     } catch (err) {
@@ -38,8 +37,8 @@ export const loadMoreMessages =
   (conversationId, skip = 0, limit = 50) =>
   async dispatch => {
     try {
-      const response = await axios.get(
-        `${config.apiUrl}/messages/${conversationId}?skip=${skip}&limit=${limit}`,
+      const response = await authRequest(
+        `messages/${conversationId}?skip=${skip}&limit=${limit}`,
       );
       dispatch(pushMessages(response.data));
     } catch (err) {
