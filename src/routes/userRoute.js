@@ -8,10 +8,6 @@ import {
   deleteUser,
 } from '../controllers/userController.js';
 
-
-export const user = (fastify, _, done) => {
-  // fastify.addHook('onRequest', request => request.jwtVerify());
-
 export const user = (fastify, _, done) => {
   fastify.addHook('onRequest', request => request.jwtVerify());
 
