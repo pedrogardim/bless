@@ -46,3 +46,14 @@ export const remove = async (req, res) => {
   );
   return await bucket.file(fileName).delete();
 };
+
+export const removeFolder = async folder => {
+  try {
+    const [files] = await bucket.getFiles({ prefix: `${folder}` });
+    return await Promise.allSettled(
+      files.map(file => file.delete({ ignoreNotFound: true })),
+    );
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
