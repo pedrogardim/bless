@@ -6,13 +6,14 @@ import {
   loginSignup,
   getUserBy,
   getCards,
-} from "../controllers/userController.js";
+  deleteUser,
+} from '../controllers/userController.js';
 
 const User = {
-  type: "object",
+  type: 'object',
   properties: {
-    _id: { type: "string" },
-    name: { type: "string" },
+    _id: { type: 'string' },
+    name: { type: 'string' },
   },
 };
 
@@ -20,7 +21,7 @@ const getUsersOpts = {
   schema: {
     response: {
       200: {
-        type: "array",
+        type: 'array',
         users: User,
       },
     },
@@ -31,14 +32,14 @@ const getUsersOpts = {
 export const user = (fastify, _, done) => {
   // fastify.addHook('onRequest', request => request.jwtVerify());
 
-  fastify.get("/", getUsers);
-  fastify.post("/", addUser);
-  fastify.get("/:_id", getUserById);
-  fastify.put("/:_id", updateUser);
-  fastify.get("/getBy/:key/:value", getUserBy);
-
-  fastify.post("/loginSignup", loginSignup);
-  fastify.post("/getCards", getCards);
+  fastify.get('/', getUsers);
+  fastify.post('/', addUser);
+  fastify.get('/:_id', getUserById);
+  fastify.put('/:_id', updateUser);
+  fastify.delete('/:_id', deleteUser);
+  fastify.get('/getBy/:key/:value', getUserBy);
+  fastify.post('/loginSignup', loginSignup);
+  fastify.post('/getCards', getCards);
 
   done();
 };

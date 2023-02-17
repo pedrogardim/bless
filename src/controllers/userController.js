@@ -4,6 +4,9 @@ import moment from 'moment';
 
 import User from '../models/userModel.js';
 import Relation from '../models/relationModel.js';
+import Match from '../models/matchModel.js';
+
+import { onRemoveMatch } from './matchController.js';
 
 // Get all users
 export const getUsers = async (req, reply) => {
@@ -87,6 +90,41 @@ export const updateUser = async (req, reply) => {
       { upsert },
     );
     return user;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const deleteUser = async (req, reply) => {
+  try {
+    const userId = mongoose.Types.ObjectId(req.params._id);
+
+    console.log(userId);
+    const pipeline = [
+      { $match: { match: userId } },
+      { $unwind: '$match' },
+      { $match: { match: { $ne: userId } } },
+      {
+        $project: {
+          _id: 1,
+        },
+      },
+    ];
+
+    const matches = await Match.aggregate(pipeline);
+
+    const removedMatches = await Promise.all(
+      matches.map(m => onRemoveMatch(m._id)),
+    );
+
+    const removedRelation = await Relation.deleteOne({ _id: userId });
+    const removedUser = await User.deleteOne({ _id: userId });
+
+    return {
+      matches: removedMatches,
+      relation: removedRelation,
+      user: removedUser,
+    };
   } catch (err) {
     throw boom.boomify(err);
   }
