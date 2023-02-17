@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
+import { authRequest } from '../utils/http';
 
 const insertAdCards = cardArray => {
   const DUMMY_ADS = [
@@ -34,9 +33,7 @@ export const cardsSlice = createSlice({
 export const getCards = userData => async dispatch => {
   dispatch(setCards({ loading: true }));
   try {
-    const response = await axios.post(`${config.apiUrl}/users/getCards`, {
-      userData,
-    });
+    const response = await authRequest('users/getCards', { userData }, 'POST');
     const { data } = response;
 
     insertAdCards(data.data);
@@ -55,8 +52,8 @@ export const getCards = userData => async dispatch => {
 
 export const getRelationBack = (userId, targetUserId) => async dispatch => {
   try {
-    const response = await axios.get(
-      `${config.apiUrl}/relations/getRelationBack/${userId}/${targetUserId}`,
+    const response = await authRequest(
+      `relations/getRelationBack/${userId}/${targetUserId}`,
     );
     return response.data;
   } catch (err) {
@@ -66,11 +63,15 @@ export const getRelationBack = (userId, targetUserId) => async dispatch => {
 
 export const saveRelation = (userId, itemId, type) => async dispatch => {
   try {
-    await axios.post(`${config.apiUrl}/relations`, {
-      userId,
-      itemId,
-      type,
-    });
+    await authRequest(
+      'relations',
+      {
+        userId,
+        itemId,
+        type,
+      },
+      'POST',
+    );
   } catch (err) {
     throw new Error(err);
   }
