@@ -15,12 +15,15 @@ import { NewMatchModal } from '@ui/components';
 import { getLocales } from 'expo-localization';
 
 export const Stack = createNativeStackNavigator();
+<<<<<<< HEAD
 
 export const navigate = (name: string, params: any) => {
   if (navigationRef.isReady()) {
     navigationRef.navigate(name, params);
   }
 };
+=======
+>>>>>>> 478d7ef (implement jwt token)
 
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();

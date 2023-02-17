@@ -2,10 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
 import { getExpoPushToken } from '../utils/notificationsUtils';
 import { httpRequest, authRequest } from '../utils/http';
-<<<<<<< HEAD
-import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
-=======
->>>>>>> 14792d6 (WIP jwt token)
+import { setAppStatusVar } from './appStatusSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -67,6 +64,7 @@ export const logoutUser = userData => async dispatch => {
     expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
   };
 <<<<<<< HEAD
+<<<<<<< HEAD
   await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
   await AsyncStorage.removeItem('jwtToken');
   dispatch(
@@ -93,6 +91,10 @@ export const deleteUser = userId => async dispatch => {
 >>>>>>> 14792d6 (WIP jwt token)
   }
   // await AsyncStorage.removeItem('jwtToken');
+=======
+  await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+  await AsyncStorage.removeItem('jwtToken');
+>>>>>>> 478d7ef (implement jwt token)
 };
 
 export const { setUser } = appUserSlice.actions;

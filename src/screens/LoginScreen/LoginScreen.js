@@ -30,6 +30,7 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
+<<<<<<< HEAD
     // console.log('>>>>> appUser', appUser);
     // console.log('>>>>> appStatus', appStatus);
     // console.log('>>>>> appUser?._id', appUser?._id);
@@ -47,6 +48,21 @@ const LoginScreen = ({ navigation }) => {
       return;
     }
   }, [appUser, appStatus, navigation, isUserComplete, isFocused]);
+=======
+    if (isFocused) {
+      if (!appStatus.welcomeCompleted) {
+        navigation.navigate('Welcome');
+        return;
+      }
+      if (!isUserComplete) {
+        navigation.navigate('Onboarding');
+      }
+      if (appUser?._id && !appStatus.tokenExpired) {
+        navigation.navigate('Swipe');
+      }
+    }
+  }, [appUser?._id, appStatus, navigation, isUserComplete, isFocused]);
+>>>>>>> 478d7ef (implement jwt token)
 
   return (
     <View style={{ ...styles.container }}>
