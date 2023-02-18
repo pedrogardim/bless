@@ -21,11 +21,6 @@ const ProfileScreen = ({ navigation }) => {
 
   const { appUser } = useSelector(state => state.appUser);
 
-  const {
-    name,
-    profile: { images, birthday },
-  } = appUser;
-
   return (
     <View style={styles.MainContainer}>
       <View style={{ ...styles.container, ...styles.profilePicContainer }}>
@@ -34,10 +29,10 @@ const ProfileScreen = ({ navigation }) => {
             style={styles.imageContainer}
             onPress={navigateToDetails}
           >
-            {images[0] ? (
+            {appUser.profile.images[0] ? (
               <Image
                 style={styles.image}
-                source={{ uri: images[0] }}
+                source={{ uri: appUser.profile.images[0] }}
                 resizeMode="cover"
               />
             ) : (
@@ -58,7 +53,11 @@ const ProfileScreen = ({ navigation }) => {
         </View>
         <View style={styles.nameView}>
           <Text variant="headlineLarge">
-            {`${name}${birthday ? `, ${birthdayToYearAge(birthday)}` : ''}`}
+            {`${appUser.name}${
+              appUser.profile.birthday
+                ? `, ${birthdayToYearAge(appUser.profile.birthday)}`
+                : ''
+            }`}
           </Text>
         </View>
       </View>

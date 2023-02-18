@@ -30,19 +30,22 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
+    console.log('>>>>> appUser', appUser);
+    console.log('>>>>> appStatus', appStatus);
+
     if (isFocused) {
       if (!appStatus.welcomeCompleted) {
         navigation.navigate('Welcome');
         return;
       }
-      if (!isUserComplete) {
+      if (appUser?._id && !isUserComplete) {
         navigation.navigate('Onboarding');
       }
       if (appUser?._id && !appStatus.tokenExpired) {
-        navigation.navigate('Swipe');
+        navigation.navigate('Home');
       }
     }
-  }, [appUser?._id, appStatus, navigation, isUserComplete, isFocused]);
+  }, [appUser, appStatus, navigation, isUserComplete, isFocused]);
 
   return (
     <View style={{ ...styles.container }}>
