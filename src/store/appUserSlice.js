@@ -65,7 +65,12 @@ export const logoutUser = userData => async dispatch => {
   };
   await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
   await AsyncStorage.removeItem('jwtToken');
-  dispatch(clearAppStatus());
+  dispatch(
+    setAppStatusVar({
+      key: 'tokenExpired',
+      value: true,
+    }),
+  );
 };
 
 export const deleteUser = userId => async dispatch => {
