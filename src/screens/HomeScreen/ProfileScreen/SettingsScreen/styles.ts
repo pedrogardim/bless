@@ -15,4 +15,5 @@ export default StyleSheet.create({
     minWidth: '80%',
     alignSelf: 'center',
   },
+  headerBackButton: { marginLeft: -16 },
 });

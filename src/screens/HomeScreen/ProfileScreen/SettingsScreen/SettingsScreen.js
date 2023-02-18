@@ -64,7 +64,7 @@ const SettingScreen = ({ navigation }) => {
     const renderBackButton = props => (
       <HeaderBackButton
         {...props}
-        style={{ marginLeft: -16 }}
+        style={styles.headerBackButton}
         labelVisible={true}
         label={t('navigation.back')}
         onPress={handleNavBack}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallBack } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
