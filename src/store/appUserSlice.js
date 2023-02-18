@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
 import { getExpoPushToken } from '../utils/notificationsUtils';
 import { httpRequest, authRequest } from '../utils/http';
-import { setAppStatusVar } from './appStatusSlice';
+import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -65,6 +65,7 @@ export const logoutUser = userData => async dispatch => {
   };
   await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
   await AsyncStorage.removeItem('jwtToken');
+  dispatch(clearAppStatus());
 };
 
 export const { setUser } = appUserSlice.actions;
