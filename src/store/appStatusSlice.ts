@@ -23,6 +23,9 @@ const appStatusSlice = createSlice({
     setAppStatusVar(state, action: PayloadAction<{ [key: string]: any }>) {
       state.appStatus[action.payload.key] = action.payload.value;
     },
+    clearAppStatus(state) {
+      state.appStatus = {};
+    },
     openNewMatchModal(state, action) {
       state.newMatchModal.open = true;
       state.newMatchModal.userData = action.payload.userData;
@@ -36,6 +39,10 @@ const appStatusSlice = createSlice({
   },
 });
 
-export const { setAppStatusVar, openNewMatchModal, closeNewMatchModal } =
-  appStatusSlice.actions;
+export const {
+  setAppStatusVar,
+  clearAppStatus,
+  openNewMatchModal,
+  closeNewMatchModal,
+} = appStatusSlice.actions;
 export default appStatusSlice.reducer;
