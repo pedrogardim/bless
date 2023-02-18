@@ -13,6 +13,8 @@ import { useTheme } from 'react-native-paper';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { updateUser } from '../../../../store/appUserSlice';
 
+import styles from './styles';
+
 const Stack = createNativeStackNavigator();
 
 const EditProfileStack = ({ navigation }) => {
@@ -65,7 +67,7 @@ const EditProfileStack = ({ navigation }) => {
   const renderBackButton = props => (
     <HeaderBackButton
       {...props}
-      style={{ marginLeft: -16 }}
+      style={styles.headerBackButton}
       labelVisible={true}
       label={t('navigation.back')}
       onPress={handleNavBack}

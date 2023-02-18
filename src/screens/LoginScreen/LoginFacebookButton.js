@@ -74,8 +74,9 @@ const LoginFacebookButton = () => {
       textColor="white"
       style={{ ...styles.button }}
       contentStyle={styles.buttonContent}
-      onPress={() => promptAsync()}>
-      {t('Login with facebook')}
+      onPress={() => promptAsync()}
+    >
+      {t('LoginScreen.facebookButton')}
     </Button>
   );
 };

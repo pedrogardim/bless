@@ -29,7 +29,7 @@ const HomeScreen = ({ navigation, route }) => {
         {props => <SwipeScreen {...props} mainRoute={route} />}
       </Tab.Screen>
       <Tab.Screen name="Chat" options={tabsOptions.chat}>
-        {props => <ChatListScreen {...props} />}
+        {props => <ChatListScreen {...props} mainNavigation={navigation} />}
       </Tab.Screen>
     </Tab.Navigator>
   );
