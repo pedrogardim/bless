@@ -74,7 +74,7 @@ const ChatScreen = ({ route, navigation }) => {
       sendMessageWithImage,
       setIsUploading,
       isCamera,
-      `chat/${matchId._uid}/`,
+      `chat/${matchId}/`,
     );
   };
 
