@@ -1,3 +1,4 @@
+import React from 'react';
 import { View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
@@ -39,7 +40,8 @@ const UpgradeSwiper = () => {
           <View
             style={{ ...styles.activeDot, backgroundColor: colors.primary }}
           />
-        }>
+        }
+      >
         {subscriptionSlides.map((slide, slideIndex) => (
           <View style={styles.slide} key={slide.icon}>
             <View style={styles.slideTitleContainer}>
@@ -61,10 +63,13 @@ const UpgradeSwiper = () => {
         ))}
       </Swiper>
       <Button
+        //TODO: tirar disabled quando colocar plano Premium
+        disabled
         style={styles.upgradeButton}
         onPress={onUpgradeAccount}
         containerColor={colors.primary}
-        mode="contained">
+        mode="contained"
+      >
         {t('subscription.upgradeToBlessGold')}
       </Button>
     </View>

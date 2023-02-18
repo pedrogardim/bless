@@ -11,15 +11,16 @@ import ChatListItem from '../ChatListItem/ChatListItem';
 
 import styles from './styles';
 
-const ChatListScreen = ({ navigation }) => {
+const ChatListScreen = ({ mainNavigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
 
-  const openChat = item => navigation.navigate('Chat', { matchId: item._id });
-
+  const openChat = item => {
+    mainNavigation.navigate('Chat', { matchId: item._id });
+  };
   const renderItem = ({ item }) => (
     <ChatListItem onPress={() => openChat(item)} item={item} />
   );

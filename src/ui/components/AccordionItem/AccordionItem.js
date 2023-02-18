@@ -19,24 +19,24 @@ const AccordionItem = ({ children, title, secondaryText, open, onPress }) => {
   const childHeight = 240;
 
   useEffect(() => {
+    const expand = () => {
+      Animated.timing(animatedValue, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: false,
+      }).start();
+    };
+
+    const shrink = () => {
+      Animated.timing(animatedValue, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: false,
+      }).start();
+    };
+
     open ? expand() : shrink();
-  }, [open]);
-
-  const expand = () => {
-    Animated.timing(animatedValue, {
-      toValue: 1,
-      duration: 200,
-      useNativeDriver: false,
-    }).start();
-  };
-
-  const shrink = () => {
-    Animated.timing(animatedValue, {
-      toValue: 0,
-      duration: 200,
-      useNativeDriver: false,
-    }).start();
-  };
+  }, [open, animatedValue]);
 
   return (
     <View>

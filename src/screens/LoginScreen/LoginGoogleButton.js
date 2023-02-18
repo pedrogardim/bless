@@ -51,7 +51,7 @@ const LoginGoogleButton = () => {
     <Button
       mode="outlined"
       icon="google"
-      textColor="gray"
+      textColor="black"
       style={{ ...styles.button }}
       contentStyle={styles.buttonContent}
       onPress={() => promptAsync()}

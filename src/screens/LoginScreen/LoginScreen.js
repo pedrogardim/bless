@@ -30,9 +30,6 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
-    console.log('>>>>> appUser', appUser);
-    console.log('>>>>> appStatus', appStatus);
-
     if (isFocused) {
       if (!appStatus.welcomeCompleted) {
         navigation.navigate('Welcome');
