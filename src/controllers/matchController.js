@@ -2,6 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Match from '../models/matchModel.js';
 import Message from '../models/messageModel.js';
+import { removeFolder } from './storageController.js';
 
 export const addMatch = async (req, reply) => {
   try {
@@ -42,8 +43,8 @@ export const onRemoveMatch = async matchId => {
       conersationId: matchId,
     });
     const deletedMatch = await Match.deleteOne({ _id: matchId });
-    // console.log(deletedMessages, deletedMatch);
-    return [deletedMessages, deletedMatch];
+    const removeFiles = await removeFolder(`chat/${matchId}/`);
+    return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
     throw boom.boomify(err);
   }
