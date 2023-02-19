@@ -48,6 +48,7 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
     await dispatch(loadMatches(user._id));
     await sendPushNotification({
       receiverId: item._id,
+      //TODO: [BD-155] traduzir textos de PN
       title: 'Um novo Bless!',
       text: `${user.name} e você agora estão conectados!`,
       data: {
@@ -64,12 +65,11 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
 
 export const deleteMatch = match => async dispatch => {
   try {
-    const response = await axios.delete(
-      `${config.apiUrl}/matches/${match._id}`,
-    );
+    const response = await authRequest(`matches/${match._id}`, null, 'DELETE');
     await dispatch(removeMatch(match._id));
     await sendPushNotification({
       receiverId: match.userData._id,
+      //TODO: [BD-155] traduzir textos de PN
       title: 'Ops!',
       text: `${match.userData.name} removeu a conexão com você`,
       data: {

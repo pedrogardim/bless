@@ -16,10 +16,6 @@ const useAppInit = ({ navigation }) => {
   useNotificationsListeners({ navigation });
 
   const initApp = useCallback(async () => {
-    if (!appUser?.id) {
-      return;
-    }
-
     const [location, token] = await Promise.all([
       getLocation(),
       getExpoPushToken(),
