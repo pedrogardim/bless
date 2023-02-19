@@ -13,18 +13,13 @@ import { birthdayToYearAge } from '../../../utils';
 
 import styles from './styles';
 
-const ProfileScreen = ({ mainNavigation }) => {
+const ProfileScreen = ({ navigation }) => {
   const { t } = useTranslation();
-  const navigateToDetails = () => mainNavigation.navigate('EditProfile');
-  const navigateToSettings = () => mainNavigation.navigate('Settings');
+  const navigateToDetails = () => navigation.navigate('EditProfile');
+  const navigateToSettings = () => navigation.navigate('Settings');
   const { colors } = useTheme();
 
   const { appUser } = useSelector(state => state.appUser);
-
-  const {
-    name,
-    profile: { images, birthday },
-  } = appUser;
 
   return (
     <View style={styles.MainContainer}>
@@ -34,10 +29,10 @@ const ProfileScreen = ({ mainNavigation }) => {
             style={styles.imageContainer}
             onPress={navigateToDetails}
           >
-            {images[0] ? (
+            {appUser.profile.images[0] ? (
               <Image
                 style={styles.image}
-                source={{ uri: images[0] }}
+                source={{ uri: appUser.profile.images[0] }}
                 resizeMode="cover"
               />
             ) : (
@@ -58,7 +53,11 @@ const ProfileScreen = ({ mainNavigation }) => {
         </View>
         <View style={styles.nameView}>
           <Text variant="headlineLarge">
-            {`${name}${birthday ? `, ${birthdayToYearAge(birthday)}` : ''}`}
+            {`${appUser.name}${
+              appUser.profile.birthday
+                ? `, ${birthdayToYearAge(appUser.profile.birthday)}`
+                : ''
+            }`}
           </Text>
         </View>
       </View>

@@ -23,7 +23,7 @@ const EmailLoginScreen = ({ navigation }) => {
     });
 
     return unsubscribe;
-  }, []);
+  }, [navigation]);
 
   const handleSignUp = () => {
     auth
@@ -69,7 +69,8 @@ const EmailLoginScreen = ({ navigation }) => {
         </TouchableOpacity>
         <TouchableOpacity
           onPress={handleSignUp}
-          style={[styles.button, styles.buttonOutline]}>
+          style={[styles.button, styles.buttonOutline]}
+        >
           <Text style={styles.buttonOutlineText}>Register</Text>
         </TouchableOpacity>
       </View>

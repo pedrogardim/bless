@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
 import { sendPushNotification } from '../utils/notificationsUtils';
+import { authRequest } from '../utils/http';
 
 export const matchesSlice = createSlice({
   name: 'matches',
@@ -28,9 +27,7 @@ export const matchesSlice = createSlice({
 export const loadMatches = _id => async dispatch => {
   try {
     dispatch(startLoading());
-    const response = await axios.get(
-      `${config.apiUrl}/matches/getByUserId/${_id}`,
-    );
+    const response = await authRequest(`matches/getByUserId/${_id}`);
     await dispatch(storeMatches(response.data));
   } catch (err) {
     dispatch(stopLoading());
@@ -38,15 +35,20 @@ export const loadMatches = _id => async dispatch => {
   }
 };
 
-export const saveMatch = (user, item) => async dispatch => {
+export const saveMatch = (user, item) => async (dispatch, getState) => {
   try {
-    const response = await axios.post(`${config.apiUrl}/matches`, {
-      userId: user._id,
-      itemId: item._id,
-    });
+    const response = await authRequest(
+      'matches',
+      {
+        userId: user._id,
+        itemId: item._id,
+      },
+      'POST',
+    );
     await dispatch(loadMatches(user._id));
     await sendPushNotification({
       receiverId: item._id,
+      //TODO: [BD-155] traduzir textos de PN
       title: 'Um novo Bless!',
       text: `${user.name} e você agora estão conectados!`,
       data: {
@@ -63,12 +65,11 @@ export const saveMatch = (user, item) => async dispatch => {
 
 export const deleteMatch = match => async dispatch => {
   try {
-    const response = await axios.delete(
-      `${config.apiUrl}/matches/${match._id}`,
-    );
+    const response = await authRequest(`matches/${match._id}`, null, 'DELETE');
     await dispatch(removeMatch(match._id));
     await sendPushNotification({
       receiverId: match.userData._id,
+      //TODO: [BD-155] traduzir textos de PN
       title: 'Ops!',
       text: `${match.userData.name} removeu a conexão com você`,
       data: {

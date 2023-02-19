@@ -1,22 +1,20 @@
 import React, { useEffect } from 'react';
 import moment from 'moment';
 
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
   NavigationContainer,
   createNavigationContainerRef,
 } from '@react-navigation/native';
+export const navigationRef = createNavigationContainerRef();
 
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-import { NewMatchModal } from '@ui/components';
-
-import { getLocales } from 'expo-localization';
 import useRoutes from './routes/useRoutes';
 
 import { theme } from './ui/ThemeProvider';
+import { NewMatchModal } from '@ui/components';
+import { getLocales } from 'expo-localization';
 
-const Stack = createNativeStackNavigator();
-const navigationRef = createNavigationContainerRef();
+export const Stack = createNativeStackNavigator();
 
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();

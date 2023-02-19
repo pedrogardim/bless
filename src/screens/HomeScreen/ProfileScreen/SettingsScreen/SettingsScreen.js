@@ -23,8 +23,8 @@ const SettingScreen = ({ navigation }) => {
   );
   const [isModified, setIsModified] = useState(false);
 
-  const logout = () => {
-    dispatch(logoutUser(appUser));
+  const logout = async () => {
+    await dispatch(logoutUser(appUser));
     navigation.navigate('Login');
   };
 
@@ -92,7 +92,7 @@ const SettingScreen = ({ navigation }) => {
     const renderBackButton = props => (
       <HeaderBackButton
         {...props}
-        style={{ marginLeft: -16 }}
+        style={styles.headerBackButton}
         labelVisible={true}
         label={t('navigation.back')}
         onPress={handleNavBack}

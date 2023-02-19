@@ -19,7 +19,6 @@ const LoginScreen = ({ navigation }) => {
   const isFocused = useIsFocused();
 
   const isUserComplete = !!(
-    appUser?._id &&
     appUser.name &&
     appUser.profile.birthday &&
     appUser.profile.gender &&
@@ -31,22 +30,23 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
-    if (isFocused) {
-      if (!appStatus.welcomeCompleted) {
-        navigation.navigate('Welcome');
-        return;
-      }
-      if (appUser?._id) {
-        navigation.navigate(isUserComplete ? 'Home' : 'Onboarding');
-      }
+    // console.log('>>>>> appUser', appUser);
+    // console.log('>>>>> appStatus', appStatus);
+    // console.log('>>>>> appUser?._id', appUser?._id);
+
+    if (!appStatus.welcomeCompleted) {
+      navigation.navigate('Welcome');
+      return;
     }
-  }, [
-    appUser?._id,
-    appStatus.welcomeCompleted,
-    navigation,
-    isUserComplete,
-    isFocused,
-  ]);
+    if (appUser?._id && !isUserComplete) {
+      navigation.navigate('Onboarding');
+      return;
+    }
+    if (appUser?._id && !appStatus.tokenExpired) {
+      navigation.navigate('Home');
+      return;
+    }
+  }, [appUser, appStatus, navigation, isUserComplete, isFocused]);
 
   return (
     <View style={{ ...styles.container }}>

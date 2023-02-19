@@ -1,10 +1,6 @@
-import { Dimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-const { height } = Dimensions.get('window');
-const imageSize = height * 0.14;
-const photoIconSize = imageSize * 0.27;
-
-export default {
+export default StyleSheet.create({
   container: {
     justifyContent: 'center',
     flex: 0.45,
@@ -42,4 +38,4 @@ export default {
     alignSelf: 'center',
     minWidth: '80%',
   },
-};
+});
