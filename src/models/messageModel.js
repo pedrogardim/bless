@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
+import { ObjectId } from '@fastify/mongodb';
 
 // Setup schema
 var messageSchema = mongoose.Schema({
-  conversationId: Object,
+  conversationId: ObjectId,
   text: String,
   createdAt: Date,
   userId: Object,

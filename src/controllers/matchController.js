@@ -40,7 +40,7 @@ export const removeMatch = async (req, reply) => {
 export const onRemoveMatch = async matchId => {
   try {
     const deletedMessages = await Message.deleteMany({
-      conersationId: matchId,
+      conversationId: matchId,
     });
     const deletedMatch = await Match.deleteOne({ _id: matchId });
     const removeFiles = await removeFolder(`chat/${matchId}/`);
