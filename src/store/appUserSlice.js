@@ -77,7 +77,7 @@ export const logoutUser = userData => async dispatch => {
 
 export const deleteUser = userId => async dispatch => {
   try {
-    // console.log('>>>>>>>>>>>> DELETE!!!!!');
+    // TODO: [BD-159] Ao deletar user, relogar com Google, parar o Onboarding no meio, se entrar de novo, usa um _id velho (!!!)
     await dispatch(setUser({}));
     const response = await authRequest(`users/${userId}`, null, 'DELETE');
     await AsyncStorage.removeItem('jwtToken');
