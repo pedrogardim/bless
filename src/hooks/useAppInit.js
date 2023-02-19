@@ -28,6 +28,7 @@ const useAppInit = ({ navigation }) => {
           ...currentLocation.coordinates,
           ...location.coordinates,
         ) > 1);
+
     const needToAddToken =
       token && (!currentPushTokens || !currentPushTokens.includes(token));
 
@@ -46,6 +47,7 @@ const useAppInit = ({ navigation }) => {
     };
 
     dispatch(updateUser(appUser._id, updatedUser));
+    return true;
   }, [appUser, currentLocation, currentPushTokens, dispatch]);
 
   useEffect(() => {

@@ -1,7 +1,8 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
 import { getExpoPushToken } from '../utils/notificationsUtils';
+import { httpRequest, authRequest } from '../utils/http';
+import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -15,7 +16,7 @@ export const appUserSlice = createSlice({
 
 export const loadUser = _id => async dispatch => {
   try {
-    const response = await axios.get(`${config.apiUrl}/users/${_id}`);
+    const response = await authRequest(`users/${_id}`);
     dispatch(setUser(response.data));
   } catch (err) {
     throw new Error(err);
@@ -26,40 +27,29 @@ export const loginSignup =
   ({ key, userData }) =>
   async dispatch => {
     try {
-      const response = await axios.post(`${config.apiUrl}/users/loginSignup`, {
-        key,
-        userData,
-      });
-      if (response.data !== null) {
-        dispatch(setUser(response.data));
+      const response = await httpRequest(
+        'auth/loginSignup',
+        { key, userData },
+        'POST',
+      );
+      if (response.data?.user) {
+        await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
+        await dispatch(setUser(response.data.user));
+        dispatch(
+          setAppStatusVar({
+            key: 'tokenExpired',
+            value: false,
+          }),
+        );
       }
     } catch (err) {
       throw new Error(err);
     }
   };
 
-const sendCreateUserRequest = async userData => {
-  try {
-    const response = await axios.post(`${config.apiUrl}/users`, { userData });
-    return response.data;
-  } catch (err) {
-    throw new Error(err);
-  }
-};
-
-export const createUser = userData => async dispatch => {
-  const user = await sendCreateUserRequest(userData);
-  dispatch(setUser(user));
-};
-
 export const updateUser = (_id, userData) => async dispatch => {
   try {
-    const response = await axios.put(`${config.apiUrl}/users/${_id}`, {
-      userData,
-    });
-    if (response.status === '200') {
-      console.log('user changed on db');
-    }
+    await authRequest(`users/${_id}`, { userData }, 'PUT');
     dispatch(setUser(userData));
   } catch (err) {
     throw new Error(err);
@@ -67,24 +57,31 @@ export const updateUser = (_id, userData) => async dispatch => {
 };
 
 export const logoutUser = userData => async dispatch => {
-  dispatch(setUser({}));
+  dispatch(setUser({ ...userData, _id: null }));
   const token = await getExpoPushToken();
   const newUser = {
     ...userData,
     expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
   };
-  const response = await axios.put(`${config.apiUrl}/users/${userData._id}`, {
-    userData: newUser,
-  });
-  if (response.status === '200') {
-    console.log('token removed on db');
-  }
+
+  await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+  await AsyncStorage.removeItem('jwtToken');
+
+  dispatch(
+    setAppStatusVar({
+      key: 'tokenExpired',
+      value: true,
+    }),
+  );
 };
 
 export const deleteUser = userId => async dispatch => {
   try {
-    dispatch(setUser({}));
-    const response = await axios.delete(`${config.apiUrl}/users/${userId}`);
+    // TODO: [BD-159] Ao deletar user, relogar com Google, parar o Onboarding no meio, se entrar de novo, usa um _id velho (!!!)
+    await dispatch(setUser({}));
+    const response = await authRequest(`users/${userId}`, null, 'DELETE');
+    await AsyncStorage.removeItem('jwtToken');
+    dispatch(clearAppStatus());
     return response.data;
   } catch (err) {
     throw new Error(err);

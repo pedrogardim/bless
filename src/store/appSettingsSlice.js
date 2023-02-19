@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
-import config from '../config';
+import { authRequest } from '../utils/http';
 
 export const appSettingsSlice = createSlice({
   name: 'appSettings',
@@ -14,7 +13,7 @@ export const appSettingsSlice = createSlice({
 
 export const loadSettings = _id => async dispatch => {
   try {
-    const response = await axios.get(`${config.apiUrl}/settings`);
+    const response = await authRequest('settings');
     await dispatch(storeSettings(response.data));
   } catch (err) {
     throw new Error(err);

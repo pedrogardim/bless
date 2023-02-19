@@ -50,7 +50,9 @@ const ChatListScreen = ({ mainNavigation }) => {
   );
 
   useEffect(() => {
-    dispatch(loadMatches(appUser._id));
+    if (appUser._id) {
+      dispatch(loadMatches(appUser._id));
+    }
   }, [appUser, dispatch]);
 
   if (matches?.length === 0) {
