@@ -30,17 +30,21 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
-    if (isFocused) {
-      if (!appStatus.welcomeCompleted) {
-        navigation.navigate('Welcome');
-        return;
-      }
-      if (appUser?._id && !isUserComplete) {
-        navigation.navigate('Onboarding');
-      }
-      if (appUser?._id && !appStatus.tokenExpired) {
-        navigation.navigate('Home');
-      }
+    // console.log('>>>>> appUser', appUser);
+    // console.log('>>>>> appStatus', appStatus);
+    // console.log('>>>>> appUser?._id', appUser?._id);
+
+    if (!appStatus.welcomeCompleted) {
+      navigation.navigate('Welcome');
+      return;
+    }
+    if (appUser?._id && !isUserComplete) {
+      navigation.navigate('Onboarding');
+      return;
+    }
+    if (appUser?._id && !appStatus.tokenExpired) {
+      navigation.navigate('Home');
+      return;
     }
   }, [appUser, appStatus, navigation, isUserComplete, isFocused]);
 
