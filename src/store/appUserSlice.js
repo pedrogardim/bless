@@ -63,24 +63,18 @@ export const logoutUser = userData => async dispatch => {
     ...userData,
     expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
   };
-
-  await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
-  await AsyncStorage.removeItem('jwtToken');
-
-  dispatch(
-    setAppStatusVar({
-      key: 'tokenExpired',
-      value: true,
-    }),
-  );
+  const response = await axios.put(`${config.apiUrl}/users/${userData._id}`, {
+    userData: newUser,
+  });
+  if (response.status === '200') {
+    console.log('token removed on db');
+  }
 };
 
 export const deleteUser = userId => async dispatch => {
   try {
     dispatch(setUser({}));
-    const response = await authRequest(`users/${userId}`, null, 'DELETE');
-    await AsyncStorage.removeItem('jwtToken');
-    dispatch(clearAppStatus());
+    const response = await axios.delete(`${config.apiUrl}/users/${userId}`);
     return response.data;
   } catch (err) {
     throw new Error(err);
