@@ -18,7 +18,7 @@ const ChatListScreen = ({ mainNavigation }) => {
 
   const dispatch = useDispatch();
 
-  const openChat = item => {
+  const openChat = item =>
     mainNavigation.navigate('Chat', { matchId: item._id });
 
   const deleteChat = match => {
