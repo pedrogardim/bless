@@ -53,35 +53,12 @@ export const getUserBy = async (req, reply) => {
   }
 };
 
-export const loginSignup = async (req, reply) => {
-  try {
-    const { key, userData } = req.body;
-    // console.log('loginSignup key, userData', key, userData);
-    const user = await User.findOne({ [key]: userData[key] });
-    if (user === null) {
-      // console.log('>>> creating user...');
-      userData.createdAt = new Date();
-      userData.lastLoginAt = new Date();
-      userData.lastActivityAt = new Date();
-      const createdUser = await User.create(userData);
-      return createdUser;
-    } else {
-      user.lastLoginAt = new Date();
-      user.lastActivityAt = new Date();
-      await User.updateOne({ _id: user._id }, { $set: user });
-      return user;
-    }
-  } catch (err) {
-    throw boom.boomify(err);
-  }
-};
-
 export const updateUser = async (req, reply) => {
   try {
     const _id = req.params._id;
     const userData = req.body.userData;
     userData.lastActivityAt = new Date();
-
+    // console.log('>>>>>>> updateUser', _id, userData);
     const upsert = req.body.upsert || false;
 
     // console.log(_id, userData, upsert);
@@ -148,7 +125,7 @@ export const updateUserActivity = async _id => {
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
-    // console.log('>>>>>>>>> Getting cards for ', user);
+    // console.log('>>>>>>>>>  ', user);
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
@@ -227,61 +204,22 @@ export const getCards = async (req, reply) => {
       });
     }
 
-    [
-      // busca na tabela de swipes por likes/superlikes
-      // retirado swipes do filtro, mostrar todo tipo de relation
-
-      // {
-      //   $lookup: {
-      //     from: 'relations', // other table name
-      //     let: { uid: '$_id' },
-      //     pipeline: [
-      //       { $unwind: '$swipes' },
-      //       {
-      //         $match: {
-      //           $expr: {
-      //             $and: [
-      //               { $eq: ['$_id', '$$uid'] },
-      //               {
-      //                 $eq: [userId, '$swipes.uid'],
-      //               },
-      //             ],
-      //           },
-      //         },
-      //       },
-      //     ],
-      //     as: 'likes', // alias
-      //   },
-      // },
-
-      // // poe likes como campo do objeto
-      // {
-      //   $addFields: { likeBack: { $arrayElemAt: ['$likes.swipes.type', 0] } },
-      // },
-
-      // // exclui dislikes back
-      // {
-      //   $match: { likeBack: { $ne: 'dislike' } },
-      // },
-
-      // define que campos devolver
-      {
-        $project: {
-          _id: 1,
-          name: 1,
-          likeBack: 1,
-          distance_in_meters: 1,
-          'profile.birthday': 1,
-          'profile.bio': 1,
-          'profile.images': 1,
-          'profile.gender': 1,
-          'profile.place': 1,
-          'profile.faithDescription': 1,
-          'profile.moreAboutMe': 1,
-          'profile.interests': 1,
-        },
+    pipeline.push({
+      $project: {
+        _id: 1,
+        name: 1,
+        likeBack: 1,
+        distance_in_meters: 1,
+        'profile.birthday': 1,
+        'profile.bio': 1,
+        'profile.images': 1,
+        'profile.gender': 1,
+        'profile.place': 1,
+        'profile.faithDescription': 1,
+        'profile.moreAboutMe': 1,
+        'profile.interests': 1,
       },
-    ].map(pipe => pipeline.push(pipe));
+    });
 
     // console.log('pipeline');
     // console.dir(pipeline, { depth: null });
