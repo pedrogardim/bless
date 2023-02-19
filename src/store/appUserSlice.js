@@ -77,7 +77,8 @@ export const logoutUser = userData => async dispatch => {
 
 export const deleteUser = userId => async dispatch => {
   try {
-    dispatch(setUser({}));
+    // console.log('>>>>>>>>>>>> DELETE!!!!!');
+    await dispatch(setUser({}));
     const response = await authRequest(`users/${userId}`, null, 'DELETE');
     await AsyncStorage.removeItem('jwtToken');
     dispatch(clearAppStatus());
