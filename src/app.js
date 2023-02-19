@@ -1,13 +1,13 @@
 import fastify from 'fastify';
 import multipart from '@fastify/multipart';
-// import dotenv from 'dotenv';
-// dotenv.config();
+import jwt from '@fastify/jwt';
 
 import socketio from 'fastify-socket.io';
 
 import cookie from '@fastify/cookie';
 import mongoose from 'mongoose';
 
+import { auth } from './routes/authRoute.js';
 import { user } from './routes/userRoute.js';
 import { relation } from './routes/relationRoute.js';
 import { match } from './routes/matchRoute.js';
@@ -27,9 +27,11 @@ export const build = async (opts = {}) => {
   const app = fastify(opts);
 
   app.register(cookie);
+  app.register(jwt, { secret: process.env.JWT_SECRET });
   app.register(socketio);
   app.register(multipart, { attachFieldsToBody: true });
   app.register(user, { prefix: '/api/v1/users' });
+  app.register(auth, { prefix: '/api/v1/auth' });
   app.register(relation, { prefix: '/api/v1/relations' });
   app.register(match, { prefix: '/api/v1/matches' });
   app.register(message, { prefix: '/api/v1/messages' });
