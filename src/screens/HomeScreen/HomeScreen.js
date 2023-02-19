@@ -23,10 +23,22 @@ const HomeScreen = ({ navigation, route }) => {
       style={{ marginTop: insets.top }}
     >
       <Tab.Screen name="Profile" options={tabsOptions.profile}>
-        {props => <ProfileScreen {...props} mainRoute={route} />}
+        {props => (
+          <ProfileScreen
+            {...props}
+            mainNavigation={navigation}
+            mainRoute={route}
+          />
+        )}
       </Tab.Screen>
       <Tab.Screen name="Swipe" options={tabsOptions.home}>
-        {props => <SwipeScreen {...props} mainRoute={route} />}
+        {props => (
+          <SwipeScreen
+            {...props}
+            mainNavigation={navigation}
+            mainRoute={route}
+          />
+        )}
       </Tab.Screen>
       <Tab.Screen name="Chat" options={tabsOptions.chat}>
         {props => (
