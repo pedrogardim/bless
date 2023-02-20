@@ -29,8 +29,7 @@ export const addMatch = async (req, reply) => {
 
 export const removeMatch = async (req, reply) => {
   try {
-    let { _id } = req.params;
-    _id = mongoose.Types.ObjectId(_id);
+    const _id = mongoose.Types.ObjectId(req.params._id);
     const deletedMatch = await onRemoveMatch(_id);
     return deletedMatch;
   } catch (err) {
