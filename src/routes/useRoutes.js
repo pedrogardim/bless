@@ -50,7 +50,7 @@ const useRoutes = () => {
     {
       name: 'Settings',
       component: SettingsScreen,
-      options: { title: t('settings.settings') },
+      options: { title: t('settings.preferences') },
     },
     { name: 'Chat', component: ChatScreen },
   ];

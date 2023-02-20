@@ -65,19 +65,6 @@ const ProfileScreen = ({ navigation }) => {
         <View style={styles.optionView}>
           <View style={styles.buttonContainer}>
             <IconButton
-              icon="cog"
-              mode="contained"
-              iconColor="white"
-              size={32}
-              containerColor={colors.primary}
-              onPress={navigateToSettings}
-            />
-            <Text style={styles.textLabel} variant="labelSmall">
-              {t('ui.settings')}
-            </Text>
-          </View>
-          <View style={styles.buttonContainer}>
-            <IconButton
               icon="account"
               mode="contained"
               iconColor="white"
@@ -87,6 +74,19 @@ const ProfileScreen = ({ navigation }) => {
             />
             <Text style={styles.textLabel} variant="labelSmall">
               {t('ui.profile')}
+            </Text>
+          </View>
+          <View style={styles.buttonContainer}>
+            <IconButton
+              icon="cog"
+              mode="contained"
+              iconColor="white"
+              size={32}
+              containerColor={colors.primary}
+              onPress={navigateToSettings}
+            />
+            <Text style={styles.textLabel} variant="labelSmall">
+              {t('ui.preferences')}
             </Text>
           </View>
         </View>
