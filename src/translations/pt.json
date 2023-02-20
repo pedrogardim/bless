@@ -32,8 +32,9 @@
       "keepSwiping": "Continue buscando",
       "youAnd": "Você e",
       "areNowConnected": "agora estão conectados!",
-      "noOneHere": "Ninguém mais por aqui!",
-      "tryDifferentSettings": " Experimente preferências diferentes, ou espere algum cristão mais perto de você se juntar ao Bless!",
+      "noOneHere": "Ninguém por aqui 🙁",
+      "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Bless!",
+      "changePreferences": "Alterar Preferências",
       "removeConnectionWith": "Quer deletar a conexão com",
       "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!"
     },
@@ -81,7 +82,7 @@
       "years": "anos"
     },
     "settings": {
-      "settings": "Configurações",
+      "preferences": "Preferências",
       "showMe": "Mostre-me no Bless",
       "showMen": "Mostrar Homens",
       "showWomen": "Mostrar Mulheres",
@@ -105,7 +106,7 @@
       "deleteAreYouSure": "Tem certeza?"
     },
     "ui": {
-      "settings": "Configurações",
+      "preferences": "Preferências",
       "profile": "Perfil",
       "cancel": "Cancelar",
       "save": "Salvar",

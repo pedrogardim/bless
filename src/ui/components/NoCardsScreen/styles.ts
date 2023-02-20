@@ -21,6 +21,10 @@ export default StyleSheet.create({
   },
   text: {
     textAlign: 'center',
-    marginBottom: 64,
+    marginBottom: 24,
+  },
+  button: {
+    textAlign: 'center',
+    marginBottom: 48,
   },
 });
