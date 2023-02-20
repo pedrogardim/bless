@@ -91,6 +91,7 @@ const SwipeScreenButtons = ({
           icon="arrow-right"
           color={colors.primary}
           disabled={isSwiperBlocked}
+          intensity={0}
         />
       )}
     </View>
