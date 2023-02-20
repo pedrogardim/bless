@@ -29,7 +29,8 @@ export const addMatch = async (req, reply) => {
 
 export const removeMatch = async (req, reply) => {
   try {
-    const { _id } = req.params;
+    let { _id } = req.params;
+    _id = mongoose.Types.ObjectId(_id);
     const deletedMatch = await onRemoveMatch(_id);
     return deletedMatch;
   } catch (err) {
@@ -39,12 +40,11 @@ export const removeMatch = async (req, reply) => {
 
 export const onRemoveMatch = async matchId => {
   try {
-    const removeFiles = await removeFolder(`chat/${matchId}/`);
-    matchId = mongoose.Types.ObjectId(matchId);
     const deletedMessages = await Message.deleteMany({
       conversationId: matchId,
     });
     const deletedMatch = await Match.deleteOne({ _id: matchId });
+    const removeFiles = await removeFolder(`chat/${matchId}/`);
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
     throw boom.boomify(err);
