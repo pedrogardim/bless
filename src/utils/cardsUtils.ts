@@ -1,12 +1,19 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const useGetCardHeight = () => {
-  const insets = useSafeAreaInsets();
-  //((buttons height + total margin) + Swiper total margin + header height + inset)
+  const { top, bottom } = useSafeAreaInsets();
+
+  //Android bottom nav bar height. Will be 0 for IOS
+  const bottomNavBarH =
+    Dimensions.get('screen').height -
+    Dimensions.get('window').height -
+    (StatusBar.currentHeight || 0);
+
+  // Tab header = 48px
+  // Vertical margin = 8 * 2 = 16px;
 
   return (
-    Dimensions.get('window').height -
-    (64 + 35 + 40 + 48 + insets.top + insets.bottom)
+    Dimensions.get('screen').height - (16 + 48 + top + bottom + bottomNavBarH)
   );
 };
