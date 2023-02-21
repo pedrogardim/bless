@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { TouchableOpacity, View } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
-import { View } from 'react-native';
+import { useTheme, Text, Avatar } from 'react-native-paper';
 import {
   GiftedChat,
   LoadEarlier,
@@ -8,25 +9,25 @@ import {
   Send,
   Actions,
 } from 'react-native-gifted-chat';
-import { useTheme, Text, Avatar } from 'react-native-paper';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useChatConnection from './useChatConnection';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
+import useChatConnection from './useChatConnection';
 import { loadMoreMessages } from '@store/messagesSlice';
-import { pickOrTakePictureAsync } from '../../../../utils/mediaUtils';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
-import { Spinner } from '@ui/components';
+import { Spinner, UserDetailsModal } from '@ui/components';
 
 const ChatScreen = ({ route, navigation }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { messages, messageCount } = useSelector(state => state.messages);
+  const { messages, messageCount, isLoading } = useSelector(
+    state => state.messages,
+  );
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
   const { matchId } = route.params;
@@ -36,47 +37,31 @@ const ChatScreen = ({ route, navigation }) => {
       [matchId, matches],
     ) || {};
 
-  const { sendMessage, typingText } = useChatConnection({
-    _id: matchId,
-    userData,
-  });
+  const { sendMessage, typingText, sendImage, isUploading, completeUserData } =
+    useChatConnection({
+      matchId,
+      userData,
+    });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
+  const [isUserModalOpen, setIsUserModalOpen] = useState(false);
 
   useEffect(() => {
     const renderChatHeader = () => (
-      <View style={styles.headerTitle}>
-        <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
-        <Text style={styles.headerText}>{userData?.name}</Text>
-      </View>
+      <TouchableOpacity
+        style={styles.headerTitle}
+        onPress={() => setIsUserModalOpen(true)}
+      >
+        <View style={styles.headerTitle}>
+          <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
+          <Text style={styles.headerText}>{userData?.name}</Text>
+        </View>
+      </TouchableOpacity>
     );
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
     });
   }, [navigation, userData]);
-
-  const handlePickImage = isCamera => {
-    const sendMessageWithImage = url => {
-      sendMessage([
-        {
-          //this id is temp, only for the sender, on reload, message will take MongoDB id
-          _id: Math.random(),
-          user: {
-            _id: appUser._id,
-          },
-          image: url,
-          createdAt: new Date(),
-        },
-      ]);
-    };
-    pickOrTakePictureAsync(
-      sendMessageWithImage,
-      setIsUploading,
-      isCamera,
-      `chat/${matchId}/`,
-    );
-  };
 
   const renderBubble = props => (
     <Bubble
@@ -97,8 +82,8 @@ const ChatScreen = ({ route, navigation }) => {
     <Actions
       {...props}
       options={{
-        [t('profile.photoSelector.launchCamera')]: () => handlePickImage(true),
-        [t('profile.photoSelector.fromGallery')]: () => handlePickImage(false),
+        [t('profile.photoSelector.launchCamera')]: () => sendImage(true),
+        [t('profile.photoSelector.fromGallery')]: () => sendImage(false),
         [t('ui.cancel')]: () => {},
       }}
       icon={renderCameraIcon}
@@ -126,7 +111,7 @@ const ChatScreen = ({ route, navigation }) => {
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
-      {isUploading && <Spinner />}
+      {(isUploading || isLoading) && <Spinner />}
       <GiftedChat
         messages={messages}
         onSend={sendMessage}
@@ -147,6 +132,13 @@ const ChatScreen = ({ route, navigation }) => {
         isLoadingEarlier={isLoadingEarlier}
         renderLoadEarlier={myLoadEarlier}
       />
+      {completeUserData && (
+        <UserDetailsModal
+          isVisible={isUserModalOpen}
+          user={completeUserData}
+          onClose={() => setIsUserModalOpen(false)}
+        />
+      )}
     </View>
   );
 };
