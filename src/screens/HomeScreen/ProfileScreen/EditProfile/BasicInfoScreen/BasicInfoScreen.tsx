@@ -47,7 +47,10 @@ const BasicInfoScreen = ({
   } = modifiedUser;
 
   return (
-    <KeyboardAwareScrollView style={styles.container}>
+    <KeyboardAwareScrollView
+      style={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
       <PhotoSelector
         images={images}
         onChange={imgs => updateUserProfile('images', imgs)}

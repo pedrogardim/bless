@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import { useTheme } from 'react-native-paper';
+import { useTranslation } from 'react-i18next';
 import SwipeScreenButton from './SwipeScreenButton';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +13,7 @@ interface SwipeScreenButtonsProps {
   swipePosition: React.MutableRefObject<number[]>;
   isSwiperBlocked: boolean;
   isAdCard: boolean;
+  onCTATap: () => void;
 }
 
 const SwipeScreenButtons = ({
@@ -19,8 +21,10 @@ const SwipeScreenButtons = ({
   isSwiperBlocked,
   isAdCard,
   swipePosition,
+  onCTATap,
 }: SwipeScreenButtonsProps) => {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
   const [buttonsFill, setButtonsFill] = useState([0, 0, 0]);
@@ -43,6 +47,9 @@ const SwipeScreenButtons = ({
   }, [swipePosition]);
 
   const handleButtonPress = (action: string) => {
+    if (action === 'openAd') {
+      onCTATap();
+    }
     if (buttonsBlocked || isSwiperBlocked) {
       return;
     }
@@ -50,7 +57,9 @@ const SwipeScreenButtons = ({
       swiperRef.current[action]();
       setButtonsBlocked(true);
     } else {
-      swiperRef.current.swipeLeft();
+      if (action === 'skipAd') {
+        swiperRef.current.swipeLeft();
+      }
     }
   };
 
@@ -74,7 +83,7 @@ const SwipeScreenButtons = ({
             onPress={() => handleButtonPress('swipeTop')}
             icon="star"
             color="#3c94dc"
-            size={23}
+            size={48}
             intensity={buttonsFill[1]}
           />
           <SwipeScreenButton
@@ -86,13 +95,23 @@ const SwipeScreenButtons = ({
         </>
       )}
       {isAdCard && (
-        <SwipeScreenButton
-          onPress={() => handleButtonPress('skipAd')}
-          icon="arrow-right"
-          color={colors.primary}
-          disabled={isSwiperBlocked}
-          intensity={0}
-        />
+        <>
+          <SwipeScreenButton
+            onPress={() => handleButtonPress('openAd')}
+            text={t('ui.open')}
+            color={colors.primary}
+            intensity={0}
+          />
+          {!isSwiperBlocked && (
+            <SwipeScreenButton
+              onPress={() => handleButtonPress('skipAd')}
+              icon="arrow-right"
+              color={colors.primary}
+              disabled={isSwiperBlocked}
+              intensity={0}
+            />
+          )}
+        </>
       )}
     </View>
   );
