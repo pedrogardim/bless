@@ -6,15 +6,22 @@ import { loadMatches } from '@store/matchesSlice';
 import { useSelector, useDispatch } from 'react-redux';
 import { sendPushNotification } from '../../../../utils/notificationsUtils';
 
+import { pickOrTakePictureAsync } from '../../../../utils/mediaUtils';
+import { authRequest } from '../../../../utils/http';
+import { useFocusEffect } from '@react-navigation/native';
+import { clearChat } from '@store/messagesSlice';
+
 const socket = io(config.socketUrl);
 
-const useChatConnection = conversation => {
-  const [typingText, setTypingText] = useState(socket.connected);
+const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();
+  const [typingText, setTypingText] = useState(socket.connected);
+  const [completeUserData, setCompleteUserData] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
 
   const initConnection = useCallback(() => {
-    dispatch(loadMessages(conversation._id));
+    dispatch(loadMessages(matchId));
 
     socket.emit('init', {
       senderId: appUser._id,
@@ -39,7 +46,7 @@ const useChatConnection = conversation => {
     socket.on('isTyping', message => {
       setTypingText(message.text);
     });
-  }, [dispatch, appUser._id, conversation._id]);
+  }, [dispatch, appUser._id, matchId]);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', {
@@ -52,9 +59,9 @@ const useChatConnection = conversation => {
   const sendMessage = message => {
     socket.emit('message', {
       ...message[0],
-      conversationId: conversation._id,
+      conversationId: matchId,
       senderId: appUser._id,
-      receiverId: conversation.userData._id,
+      receiverId: userData._id,
       createdAt: new Date(),
       msgId: message[0]._id,
       messageType: message[0].image ? 'image' : null,
@@ -68,15 +75,50 @@ const useChatConnection = conversation => {
     dispatch(addMessage(newMessage));
     dispatch(loadMatches(appUser._id));
     sendPushNotification({
-      receiverId: conversation.userData._id,
+      receiverId: userData._id,
       title: appUser.name,
       text: message[0].text,
       data: {
         type: 'message',
-        conversationId: conversation._id,
+        conversationId: matchId,
         userData: appUser,
       },
     });
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      const getCompleteUser = async () => {
+        const response = await authRequest(`users/${userData._id}`);
+        setCompleteUserData(response.data);
+      };
+      getCompleteUser();
+      return () => {
+        dispatch(clearChat());
+      };
+    }, [dispatch, userData._id]),
+  );
+
+  const sendImage = isCamera => {
+    const sendMessageWithImage = url => {
+      sendMessage([
+        {
+          //this id is temp, only for the sender, on reload, message will take MongoDB id
+          _id: Math.random(),
+          user: {
+            _id: appUser._id,
+          },
+          image: url,
+          createdAt: new Date(),
+        },
+      ]);
+    };
+    pickOrTakePictureAsync(
+      sendMessageWithImage,
+      setIsUploading,
+      isCamera,
+      `chat/${matchId}/`,
+    );
   };
 
   useEffect(() => {
@@ -86,7 +128,13 @@ const useChatConnection = conversation => {
     };
   }, [initConnection, closeConnection, appUser]);
 
-  return { sendMessage, typingText };
+  return {
+    sendMessage,
+    typingText,
+    sendImage,
+    isUploading,
+    completeUserData,
+  };
 };
 
 export default useChatConnection;
