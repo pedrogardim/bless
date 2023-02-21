@@ -67,16 +67,6 @@ export const deleteMatch = match => async dispatch => {
   try {
     const response = await authRequest(`matches/${match._id}`, null, 'DELETE');
     await dispatch(removeMatch(match._id));
-    await sendPushNotification({
-      receiverId: match.userData._id,
-      //TODO: [BD-155] traduzir textos de PN
-      title: 'Ops!',
-      text: `${match.userData.name} removeu a conexão com você`,
-      data: {
-        type: 'matchDelete',
-        conversationId: match._id,
-      },
-    });
     return response.data._id;
   } catch (err) {
     throw new Error(err);
