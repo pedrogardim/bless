@@ -64,6 +64,7 @@ const EditProfileScreen = ({
     <KeyboardAwareScrollView
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
+      keyboardShouldPersistTaps="handled"
     >
       <ProfileCard onPress={navigateToBasicInfo} user={modifiedUser} />
       <Input
