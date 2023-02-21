@@ -111,7 +111,8 @@ const OnboardingStep = ({
         style={styles.genderButton}
         contentStyle={styles.genderButtonContent}
         icon={`human-${gender}`}
-        onPress={() => onChange(gender)}>
+        onPress={() => onChange(gender)}
+      >
         {t(`onboarding.gender.${gender}`)}
       </Button>
     ));
@@ -132,7 +133,9 @@ const OnboardingStep = ({
   return (
     <ScrollView
       contentContainerStyle={styles.scrollStyle}
-      style={styles.container}>
+      style={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={[styles.title, { color: colors.primary }]}>
         {t(`onboarding.${screen}.title`)}
       </Text>
@@ -159,7 +162,8 @@ const OnboardingStep = ({
           style={[
             styles.button,
             //!validateField().isValid && styles.invalidButton,
-          ]}>
+          ]}
+        >
           {t(
             `onboarding.${
               screen === 'rules'
