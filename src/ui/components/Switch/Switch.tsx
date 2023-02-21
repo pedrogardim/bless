@@ -16,11 +16,10 @@ const Switch = ({ label, value, onChange }: SwitchProps) => {
     <View style={styles.container}>
       <Text>{label}</Text>
       <NativeSwitch
-        trackColor={{ true: colors.primaryContainer, false: '#E8E9E9' }}
+        trackColor={{ true: colors.primaryContainer, false: colors.outline }}
         thumbColor={colors.primary}
         value={value}
         onValueChange={onChange}
-        // style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
       />
     </View>
   );
