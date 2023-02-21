@@ -109,13 +109,13 @@ const SettingScreen = ({ navigation }) => {
       contentContainerStyle={styles.contentContainer}
       scrollEnabled={!isScrollBlocked}
     >
-      <Section title={t('settings.visibility')}>
+      <Section title={t('settings.discovery')}>
         <Switch
           label={t('settings.showMe')}
           value={preferences.showMe}
           onChange={v => updatePreferences('showMe', v)}
         />
-        {/* <Switch
+        <Switch
           label={t('settings.showMen')}
           value={preferences.showMen}
           onChange={v => updatePreferences('showMen', v)}
@@ -124,7 +124,7 @@ const SettingScreen = ({ navigation }) => {
           label={t('settings.showWomen')}
           value={preferences.showWomen}
           onChange={v => updatePreferences('showWomen', v)}
-        /> */}
+        />
       </Section>
       <Slider
         title={t('settings.distanceRadius')}
