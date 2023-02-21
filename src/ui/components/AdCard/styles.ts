@@ -9,14 +9,14 @@ export default StyleSheet.create({
     justifyContent: 'flex-end',
     borderRadius: 15,
     overflow: 'hidden',
-    backgroundColor: 'white',
     height: '100%',
+    paddingBottom: 64 + 24,
+    backgroundColor: 'black',
   },
   gradientOverlay: {
     position: 'absolute',
     height: '100%',
     width: '100%',
   },
-  ctaButton: { marginBottom: 16, alignSelf: 'center' },
   progress: { position: 'absolute', top: 8, right: 8 },
 });
