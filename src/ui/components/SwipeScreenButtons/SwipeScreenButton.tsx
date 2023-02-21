@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { TouchableWithoutFeedback, Animated, Easing, View } from 'react-native';
+import { TouchableWithoutFeedback, Animated, Easing } from 'react-native';
+import { Text } from 'react-native-paper';
 
 // @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -8,11 +9,12 @@ import styles from './styles';
 
 interface SwipeScreenButtonProps {
   onPress: () => void;
-  icon: string;
+  icon?: string;
   color: string;
   disabled?: boolean;
   size?: number;
   intensity?: number;
+  text?: string | null;
 }
 
 const SwipeScreenButton = ({
@@ -20,8 +22,9 @@ const SwipeScreenButton = ({
   icon,
   color,
   disabled,
-  size = 33,
+  size = 64,
   intensity,
+  text,
 }: SwipeScreenButtonProps) => {
   const scaleValue = useRef(new Animated.Value(0));
 
@@ -47,24 +50,49 @@ const SwipeScreenButton = ({
     };
   };
 
+  const getBgOpacity = (value: Animated.Value) => {
+    const scale = value.interpolate({
+      inputRange: [0, 0.5, 0.7, 1],
+      outputRange: [0, 0.5, 0.7, 0].map(v => v + (intensity as number) * 0.8),
+    });
+    return {
+      opacity: scale,
+    };
+  };
+
   return (
     <TouchableWithoutFeedback onPress={handlePress} disabled={disabled}>
       <Animated.View
-        style={[styles.buttonContainer, getButtonStyle(scaleValue.current)]}
+        style={[
+          styles.buttonContainer,
+          getButtonStyle(scaleValue.current),
+          { borderColor: disabled ? 'darkgray' : color, width: size },
+          !!text && { borderWidth: 0 },
+        ]}
       >
-        <View
+        <Animated.View
           style={{
             ...styles.buttonBackground,
             backgroundColor: color,
-            opacity: (intensity as number) * 0.8,
+            ...getBgOpacity(scaleValue.current),
           }}
         />
-        <Icon
-          name={icon}
-          color={intensity === 1 ? 'white' : disabled ? 'darkgray' : color}
-          size={size}
-          style={styles.icon}
-        />
+        {text ? (
+          <Text
+            style={{
+              color: intensity === 1 ? 'black' : disabled ? 'darkgray' : color,
+              fontSize: size / 3,
+            }}
+          >
+            {text}
+          </Text>
+        ) : (
+          <Icon
+            name={icon}
+            color={intensity === 1 ? 'black' : disabled ? 'darkgray' : color}
+            size={size / 2}
+          />
+        )}
       </Animated.View>
     </TouchableWithoutFeedback>
   );

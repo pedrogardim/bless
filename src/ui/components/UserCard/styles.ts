@@ -4,18 +4,20 @@ export default StyleSheet.create({
   card: {
     width: '100%',
   },
-  news_image_style: {
+  cardContent: {
     flexDirection: 'column',
     justifyContent: 'flex-end',
-    borderRadius: 15,
     overflow: 'hidden',
-    backgroundColor: 'white',
+    backgroundColor: 'black',
     height: '100%',
+    paddingBottom: 64 + 24,
+    borderRadius: 16,
   },
   gradientOverlay: {
     position: 'absolute',
     height: '100%',
     width: '100%',
+    borderRadius: 16,
   },
   name_info_container: {
     padding: 20,

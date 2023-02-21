@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './styles';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+//@ts-ignore
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
 import Tag from '../Tag/Tag';
 import { birthdayToYearAge } from '../../../utils';
@@ -53,9 +54,10 @@ const UserCard = ({ data }: UserCardProps) => {
 
   return (
     <View style={[styles.card, { height: cardHeight }]}>
-      <ImageBackground source={cardImageSource} style={styles.news_image_style}>
+      <ImageBackground source={cardImageSource} style={styles.cardContent}>
         <LinearGradient
-          colors={['transparent', 'transparent', 'rgba(0,0,0,0.5)']}
+          colors={['transparent', 'black']}
+          locations={[0.6, 0.8]}
           style={styles.gradientOverlay}
         />
         <View style={styles.userDetailContainer}>
