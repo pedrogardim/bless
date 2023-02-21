@@ -5,17 +5,17 @@
     },
     "WelcomeScreen": {
       "header1": "Bless",
-      "text1": "Conheça alguém com os mesmos valores que os seus, perto de você.",
+      "text1": "Conheça alguém com os mesmos valores que os seus, perto de você ou em qualquer lugar!",
       "header2": "Se expresse!",
-      "text2": "Monte um perfil baseado em sua fé e gostos para que outros possam te conhecer!",
-      "header3": "Converse!",
-      "text3": "Bata um papo com as pessoas que você encontrar.",
+      "text2": "Monte seu perfil tendo como base sua fé e interesses pessoais, para que outros possam saber mais sobre você",
+      "header3": "Converse",
+      "text3": "Bata um papo com as pessoas que encontrar!",
       "header4": "Encontro Cristão",
-      "text4": "Nunca foi tão fácil encontrar aquela pessoa que você sempre buscou!",
+      "text4": "Nunca foi tão fácil encontrar aquela pessoa especial que você sempre procurou!",
       "skip": "Continuar"
     },
     "LoginScreen": {
-      "title": "Para entrar no Bless é muito fácil!\nEscolha uma das maneiras abaixo:",
+      "title": "Entrar no Bless é muito fácil\nEscolha uma das opções abaixo:",
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email",
