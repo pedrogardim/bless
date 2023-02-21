@@ -105,9 +105,11 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
               ))}
             </View>
           )}
-          <View style={styles.bioView}>
-            <Text style={styles.bioText}>"{profile?.bio}"</Text>
-          </View>
+          {profile?.bio && (
+            <View style={styles.bioView}>
+              <Text style={styles.bioText}>"{profile?.bio}"</Text>
+            </View>
+          )}
 
           <View style={styles.instagramView}>
             {profile?.images.map((image, index) => (
