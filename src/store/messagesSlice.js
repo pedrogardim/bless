@@ -3,7 +3,7 @@ import { authRequest } from '../utils/http';
 
 export const messagesSlice = createSlice({
   name: 'messages',
-  initialState: { messages: [], messageCount: 0 },
+  initialState: { messages: [], messageCount: 0, isLoading: true },
   reducers: {
     storeMessages(state, action) {
       state.messages = action.payload.messages;
@@ -16,18 +16,27 @@ export const messagesSlice = createSlice({
     addMessage(state, action) {
       state.messages = [action.payload, ...state.messages];
     },
+    clearChat(state) {
+      state.messages = [];
+    },
+    setIsLoading(state, action) {
+      state.isLoading = action.payload;
+    },
   },
 });
 
 export const loadMessages =
   (conversationId, skip = 0, limit = 50) =>
   async dispatch => {
+    dispatch(setIsLoading(true));
     try {
       const response = await authRequest(
         `messages/${conversationId}?skip=${skip}&limit=${limit}`,
       );
       dispatch(storeMessages(response.data));
+      dispatch(setIsLoading(false));
     } catch (err) {
+      dispatch(setIsLoading(false));
       throw new Error(err);
     }
   };
@@ -45,6 +54,11 @@ export const loadMoreMessages =
     }
   };
 
-export const { storeMessages, addMessage, pushMessages } =
-  messagesSlice.actions;
+export const {
+  storeMessages,
+  addMessage,
+  pushMessages,
+  clearChat,
+  setIsLoading,
+} = messagesSlice.actions;
 export default messagesSlice.reducer;
