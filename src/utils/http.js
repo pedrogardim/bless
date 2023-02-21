@@ -18,7 +18,7 @@ export const httpRequest = async (url, data = null, method = 'GET') => {
 
 export const authRequest = async (url, data = null, method = 'GET') => {
   try {
-    console.log('>>>>>>>>>>>> authRequest', url, data, method);
+    // console.log('>>>>>>>>>>>> authRequest', url, data, method);
     const jwtToken = await AsyncStorage.getItem('jwtToken');
 
     const options = {
