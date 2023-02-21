@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { openURL } from 'expo-linking';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
@@ -36,6 +37,12 @@ const SwipeScreen = ({ navigation }) => {
   const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
 
   const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
+
+  const DUMMY_CARD_LINK = 'https://impd.org.br';
+
+  const onCTATap = () => {
+    openURL(DUMMY_CARD_LINK);
+  };
 
   const openMatchModal = (matchId, cardNumber) =>
     dispatch(
@@ -131,7 +138,8 @@ const SwipeScreen = ({ navigation }) => {
         showSecondCard={true}
         animateOverlayLabelsOpacity={true}
         containerStyle={styles.swiperContainer}
-        cardVerticalMargin={20}
+        cardVerticalMargin={8}
+        cardHorizontalMargin={8}
         cardStyle={styles.card}
         onTapCard={onTapCardHandler}
         onSwipedRight={onSwipedRightHandler}
@@ -148,6 +156,7 @@ const SwipeScreen = ({ navigation }) => {
         isSwiperBlocked={isSwiperBlocked}
         isAdCard={isAdCard}
         swipePosition={swipePosition}
+        onCTATap={onCTATap}
       />
       <UserDetailsModal
         isVisible={showUserDetailModal}
