@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { View } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
+import { useTheme, Text, Avatar } from 'react-native-paper';
 import {
   GiftedChat,
   LoadEarlier,
@@ -8,13 +9,13 @@ import {
   Send,
   Actions,
 } from 'react-native-gifted-chat';
-import { useTheme, Text, Avatar } from 'react-native-paper';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useChatConnection from './useChatConnection';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useFocusEffect } from '@react-navigation/native';
 
-import { loadMoreMessages } from '@store/messagesSlice';
+import useChatConnection from './useChatConnection';
+import { loadMoreMessages, clearChat } from '@store/messagesSlice';
 import { pickOrTakePictureAsync } from '../../../../utils/mediaUtils';
 
 import styles from './styles';
@@ -26,7 +27,9 @@ const ChatScreen = ({ route, navigation }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { messages, messageCount } = useSelector(state => state.messages);
+  const { messages, messageCount, isLoading } = useSelector(
+    state => state.messages,
+  );
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
   const { matchId } = route.params;
@@ -42,6 +45,14 @@ const ChatScreen = ({ route, navigation }) => {
   });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        dispatch(clearChat());
+      };
+    }, [dispatch]),
+  );
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -126,7 +137,7 @@ const ChatScreen = ({ route, navigation }) => {
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
-      {isUploading && <Spinner />}
+      {(isUploading || isLoading) && <Spinner />}
       <GiftedChat
         messages={messages}
         onSend={sendMessage}
