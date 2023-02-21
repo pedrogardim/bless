@@ -10,7 +10,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Switch, FormSection as Section, Slider } from '@ui/components';
 
 import styles from './styles';
-import { updateUser, logoutUser, deleteUser } from '@store/appUserSlice';
+
+import { updateUser } from '@store/appUserSlice';
 
 const SettingScreen = ({ navigation }) => {
   const { t } = useTranslation();
@@ -22,39 +23,6 @@ const SettingScreen = ({ navigation }) => {
     JSON.parse(JSON.stringify(appUser.preferences)),
   );
   const [isModified, setIsModified] = useState(false);
-
-  const logout = async () => {
-    await dispatch(logoutUser(appUser));
-    navigation.navigate('Login');
-  };
-
-  const openDeleteAlert = item => {
-    Alert.alert(t('settings.deleteUser'), t('settings.deleteConfirm'), [
-      { text: t('ui.cancel'), style: 'cancel' },
-
-      {
-        text: t('ui.delete'),
-        onPress: openDeleteConfimationAlert,
-        style: 'destructive',
-      },
-    ]);
-  };
-
-  const openDeleteConfimationAlert = item => {
-    Alert.alert(t('settings.deleteUser'), t('settings.deleteAreYouSure'), [
-      { text: t('ui.cancel'), style: 'cancel' },
-      {
-        text: t('ui.delete'),
-        onPress: () => removeUser(),
-        style: 'destructive',
-      },
-    ]);
-  };
-
-  const removeUser = () => {
-    navigation.navigate('Login');
-    dispatch(deleteUser(appUser._id));
-  };
 
   const updatePreferences = (key, value) => {
     setIsModified(true);
@@ -158,12 +126,6 @@ const SettingScreen = ({ navigation }) => {
         onPress={saveSettings}
       >
         {t('settings.save')}
-      </Button>
-      <Button style={styles.button} textColor="gray" onPress={logout}>
-        {t('auth.logout')}
-      </Button>
-      <Button style={styles.button} onPress={openDeleteAlert}>
-        {t('settings.deleteAccount')}
       </Button>
     </ScrollView>
   );

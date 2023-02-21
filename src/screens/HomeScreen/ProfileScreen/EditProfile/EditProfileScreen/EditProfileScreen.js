@@ -1,12 +1,12 @@
 import React from 'react';
+import { Alert } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { Button } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
-import { useTranslation } from 'react-i18next';
-import { useTheme } from 'react-native-paper';
-
-import { Button } from 'react-native-paper';
-
 import { Input, ProfileCard } from '@ui/components';
+import { logoutUser, deleteUser } from '@store/appUserSlice';
 
 import InterestsModal from '../InterestsModal/InterestsModal';
 import MoreAboutMeModal from '../MoreAboutMeModal/MoreAboutMeModal';
@@ -19,13 +19,46 @@ const EditProfileScreen = ({
   saveUserChanges,
   navigation,
 }) => {
+  const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { colors } = useTheme();
 
   const { faithDescription, bio, job, interests, moreAboutMe } =
     modifiedUser.profile;
 
   const navigateToBasicInfo = () => navigation.navigate('BasicInfo');
+
+  const logout = async () => {
+    await dispatch(logoutUser(modifiedUser));
+    navigation.navigate('Login');
+  };
+
+  const openDeleteAlert = item => {
+    Alert.alert(t('settings.deleteUser'), t('settings.deleteConfirm'), [
+      { text: t('ui.cancel'), style: 'cancel' },
+
+      {
+        text: t('ui.delete'),
+        onPress: openDeleteConfimationAlert,
+        style: 'destructive',
+      },
+    ]);
+  };
+
+  const openDeleteConfimationAlert = item => {
+    Alert.alert(t('settings.deleteUser'), t('settings.deleteAreYouSure'), [
+      { text: t('ui.cancel'), style: 'cancel' },
+      {
+        text: t('ui.delete'),
+        onPress: () => removeUser(),
+        style: 'destructive',
+      },
+    ]);
+  };
+
+  const removeUser = () => {
+    navigation.navigate('Login');
+    dispatch(deleteUser(modifiedUser._id));
+  };
 
   return (
     <KeyboardAwareScrollView
@@ -65,8 +98,18 @@ const EditProfileScreen = ({
         selection={moreAboutMe}
         onChange={sel => updateUserProfile('moreAboutMe', sel)}
       />
-      <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
+      <Button
+        mode="contained"
+        style={[styles.button, styles.saveButton]}
+        onPress={saveUserChanges}
+      >
         {t('settings.save')}
+      </Button>
+      <Button style={styles.button} textColor="gray" onPress={logout}>
+        {t('auth.logout')}
+      </Button>
+      <Button style={styles.button} onPress={openDeleteAlert}>
+        {t('settings.deleteAccount')}
       </Button>
     </KeyboardAwareScrollView>
   );
