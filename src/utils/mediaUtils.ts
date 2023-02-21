@@ -36,6 +36,9 @@ export async function pickOrTakePictureAsync(
       return;
     }
   }
+
+  setIsUploading(true);
+
   const result = await (isCamera
     ? launchCameraAsync()
     : launchImageLibraryAsync());
@@ -54,7 +57,6 @@ export async function pickOrTakePictureAsync(
     imgForm.append('image', image);
 
     try {
-      setIsUploading(true);
       const urlResponse = await axios.post(
         `${config.apiUrl}/storage/upload`,
         imgForm,
@@ -72,6 +74,8 @@ export async function pickOrTakePictureAsync(
       setIsUploading(false);
       Alert.alert('Erro ao carregar foto');
     }
+  } else {
+    setIsUploading(false);
   }
 }
 
