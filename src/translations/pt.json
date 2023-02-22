@@ -36,7 +36,11 @@
       "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Bless!",
       "changePreferences": "Alterar Preferências",
       "removeConnectionWith": "Quer deletar a conexão com",
-      "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!"
+      "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!",
+      "dailyLimit": "Limite Alcançado!",
+      "freePlanLimit": "Com o plano grátis só é possível ver 10 pessoas ao dia.",
+      "toSeeMorePeople": "para ver mais pessoas",
+      "comeBackTomorrow": "Volte amanhã ou"
     },
     "profile": {
       "myProfile": "Meu perfil",
