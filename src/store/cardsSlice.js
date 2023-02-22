@@ -1,6 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { authRequest } from '../utils/http';
-import { setAppStatusVar } from './appStatusSlice';
+import {
+  setAppStatusVar,
+  updateSwipeStatus,
+  decrementSwipeCount,
+} from './appStatusSlice';
 
 const insertAdCards = cardArray => {
   const DUMMY_ADS = [
@@ -36,8 +40,9 @@ export const getCards = userData => async dispatch => {
   try {
     const response = await authRequest('users/getCards', { userData }, 'POST');
     const { data } = response;
+    dispatch(updateSwipeStatus(data.swipeStatus));
 
-    insertAdCards(data.data);
+    // insertAdCards(data.data);
 
     dispatch(
       setCards({
@@ -82,6 +87,7 @@ export const saveRelation = (userId, itemId, type) => async dispatch => {
       },
       'POST',
     );
+    dispatch(decrementSwipeCount());
   } catch (err) {
     throw new Error(err);
   }

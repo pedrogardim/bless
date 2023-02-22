@@ -60,6 +60,7 @@ const OnboardingStack = ({ navigation }) => {
     const userData = {
       ...modifiedUser,
       preferences: userPreferences,
+      plan: 'free',
     };
 
     await dispatch(updateUser(appUser._id, userData));

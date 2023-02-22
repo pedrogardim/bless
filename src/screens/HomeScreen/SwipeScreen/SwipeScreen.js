@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { openURL } from 'expo-linking';
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +15,7 @@ import {
   SwipeScreenButtons,
   UserDetailsModal,
   NoCardsScreen,
+  SwipeLimitScreen,
   Spinner,
 } from '@ui/components';
 
@@ -26,7 +27,7 @@ const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
-  const { appStatus } = useSelector(state => state.appStatus);
+  const { appStatus, swipeStatus } = useSelector(state => state.appStatus);
   const { bottom } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
@@ -109,6 +110,10 @@ const SwipeScreen = ({ navigation }) => {
 
   if (cards.loading) {
     return <Spinner />;
+  }
+
+  if (swipeStatus?.swipesLeft <= 0) {
+    return <SwipeLimitScreen />;
   }
 
   if (cards.items.length === 0) {
