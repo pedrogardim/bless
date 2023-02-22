@@ -5,7 +5,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from 'react-native-paper';
 //@ts-ignore
 import ProgressCircle from 'react-native-progress/Circle';
-import { useGetCardHeight } from '../../../utils/cardsUtils';
 
 import styles from './styles';
 
@@ -28,8 +27,6 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
 
   const blockingDuration = 8;
 
-  const cardHeight = useGetCardHeight();
-
   useEffect(() => {
     if (isFocused) {
       setIsSwiperBlocked(true);
@@ -48,7 +45,7 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
   }, [progress, setIsSwiperBlocked, timer, isFocused]);
 
   return (
-    <View style={[styles.card, { height: cardHeight }]}>
+    <View style={styles.card}>
       <ImageBackground source={{ uri: image }} style={styles.adCardContent}>
         <LinearGradient
           colors={['transparent', 'black']}
