@@ -42,7 +42,7 @@ export const getCards = userData => async dispatch => {
     const { data } = response;
     dispatch(updateSwipeStatus(data.swipeStatus));
 
-    // insertAdCards(data.data);
+    insertAdCards(data.data);
 
     dispatch(
       setCards({
