@@ -43,7 +43,7 @@ const EditProfileStack = ({ navigation }) => {
         newUser.profile[key] = value;
         let isMale = newUser.profile.gender === 'male';
         newUser.preferences.showMen = !isMale;
-        newUser.preferences.showWoman = isMale;
+        newUser.preferences.showWomen = isMale;
       }
       return newUser;
     });
