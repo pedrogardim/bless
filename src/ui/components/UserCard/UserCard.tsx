@@ -12,7 +12,6 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import NoPhoto from '../../../../assets/images/no-photo.jpg';
 import Tag from '../Tag/Tag';
 import { birthdayToYearAge } from '../../../utils';
-import { useGetCardHeight } from '../../../utils/cardsUtils';
 import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 
 type UserCardProps = {
@@ -42,8 +41,6 @@ const UserCard = ({ data }: UserCardProps) => {
         t('cards.distance_suffix')
       : '';
 
-  const cardHeight = useGetCardHeight();
-
   let cardImageSource;
 
   if (profile?.images?.length > 0) {
@@ -53,7 +50,7 @@ const UserCard = ({ data }: UserCardProps) => {
   }
 
   return (
-    <View style={[styles.card, { height: cardHeight }]}>
+    <View style={styles.card}>
       <ImageBackground source={cardImageSource} style={styles.cardContent}>
         <LinearGradient
           colors={['transparent', 'black']}
