@@ -3,6 +3,7 @@ import { openURL } from 'expo-linking';
 import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getCards } from '@store/cardsSlice';
 import { openNewMatchModal } from '@store/appStatusSlice';
@@ -26,6 +27,7 @@ const SwipeScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
   const { appStatus } = useSelector(state => state.appStatus);
+  const { bottom } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
   const swipePosition = useRef([0, 0, 0]);
@@ -33,6 +35,7 @@ const SwipeScreen = ({ navigation }) => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
+  const [cardHeight, setCardHeight] = useState(0);
 
   const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
 
@@ -112,6 +115,18 @@ const SwipeScreen = ({ navigation }) => {
     return <NoCardsScreen />;
   }
 
+  //Olhar Confluence
+  if (cardHeight === 0) {
+    return (
+      <View
+        style={styles.container}
+        onLayout={e => setCardHeight(e.nativeEvent.layout.height - 16 - bottom)}
+      >
+        <Spinner />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <DeckSwiper
@@ -131,7 +146,6 @@ const SwipeScreen = ({ navigation }) => {
             <UserCard data={data} />
           )
         }
-        cardIndex={0}
         backgroundColor="white"
         stackSize={3}
         infinite={false}
@@ -140,7 +154,7 @@ const SwipeScreen = ({ navigation }) => {
         containerStyle={styles.swiperContainer}
         cardVerticalMargin={8}
         cardHorizontalMargin={8}
-        cardStyle={styles.card}
+        cardStyle={{ ...styles.card, height: cardHeight }}
         onTapCard={onTapCardHandler}
         onSwipedRight={onSwipedRightHandler}
         onSwipedTop={onSwipedTopHandler}
@@ -151,6 +165,7 @@ const SwipeScreen = ({ navigation }) => {
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
       />
+
       <SwipeScreenButtons
         swiperRef={swiperRef}
         isSwiperBlocked={isSwiperBlocked}
