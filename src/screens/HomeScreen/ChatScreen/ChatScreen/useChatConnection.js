@@ -15,7 +15,7 @@ const socket = io(config.socketUrl);
 
 const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();
-  const [typingText, setTypingText] = useState(socket.connected);
+  const [typingText, setTypingText] = useState(false);
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
@@ -23,9 +23,7 @@ const useChatConnection = ({ matchId, userData }) => {
   const initConnection = useCallback(() => {
     dispatch(loadMessages(matchId));
 
-    socket.emit('init', {
-      senderId: appUser._id,
-    });
+    socket.emit('init', matchId);
 
     socket.on('message', message => {
       const newMessage = {
@@ -42,18 +40,11 @@ const useChatConnection = ({ matchId, userData }) => {
       dispatch(loadMatches(appUser._id));
       setTypingText(null);
     });
-
-    socket.on('isTyping', message => {
-      setTypingText(message.text);
-    });
   }, [dispatch, appUser._id, matchId]);
 
   const closeConnection = useCallback(() => {
-    socket.emit('close', {
-      senderId: appUser._id,
-    });
+    socket.emit('close', matchId);
     socket.off('message');
-    socket.off('isTyping');
   }, [appUser._id]);
 
   const sendMessage = message => {
