@@ -227,6 +227,21 @@ export const getCards = async (req, reply) => {
     // console.time('getCards');
 
     const cards = await User.aggregate(pipeline).limit(25);
+
+    //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
+    //buscar os sem localização que cumprem o query2 (gênero)
+    if (
+      cards.length === 0 &&
+      user.location &&
+      user.preferences.distance === 99999
+    ) {
+      const noLocationQuery = await User.find({
+        ...query2,
+        location: { $exists: false },
+      }).limit(25);
+
+      return { data: noLocationQuery, count: noLocationQuery.length };
+    }
     // console.log(cards.length);
     // console.timeEnd('getCards');
     return { data: cards, count: cards.length };
