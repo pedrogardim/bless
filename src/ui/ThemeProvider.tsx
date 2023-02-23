@@ -15,6 +15,7 @@ const blessTheme = {
     secondaryContainer: '#eb5a6d',
     outline: '#e0e0e0',
     tertiary: '#B0B0B0',
+    success: '#00CC00',
   },
 };
 

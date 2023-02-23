@@ -20,12 +20,32 @@ const useChatConnection = ({ matchId, userData }) => {
   const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
 
+  useEffect(() => {
+    initConnection();
+    return () => {
+      closeConnection();
+    };
+  }, [initConnection, closeConnection, appUser]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const getCompleteUser = async () => {
+        const response = await authRequest(`users/${userData._id}`);
+        setCompleteUserData(response.data);
+      };
+      getCompleteUser();
+      return () => {
+        dispatch(clearChat());
+      };
+    }, [dispatch, userData._id]),
+  );
+
   const initConnection = useCallback(() => {
     dispatch(loadMessages(matchId));
 
     socket.emit('init', matchId);
 
-    socket.on('message', message => {
+    socket.on('newMessage', message => {
       const newMessage = {
         createdAt: message.createdAt,
         text: message.text,
@@ -45,7 +65,7 @@ const useChatConnection = ({ matchId, userData }) => {
   const closeConnection = useCallback(() => {
     socket.emit('close', matchId);
     socket.off('message');
-  }, [appUser._id]);
+  }, [matchId]);
 
   const sendMessage = message => {
     socket.emit('message', {
@@ -77,19 +97,6 @@ const useChatConnection = ({ matchId, userData }) => {
     });
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      const getCompleteUser = async () => {
-        const response = await authRequest(`users/${userData._id}`);
-        setCompleteUserData(response.data);
-      };
-      getCompleteUser();
-      return () => {
-        dispatch(clearChat());
-      };
-    }, [dispatch, userData._id]),
-  );
-
   const sendImage = isCamera => {
     const sendMessageWithImage = url => {
       sendMessage([
@@ -112,19 +119,23 @@ const useChatConnection = ({ matchId, userData }) => {
     );
   };
 
-  useEffect(() => {
-    initConnection();
-    return () => {
-      closeConnection();
-    };
-  }, [initConnection, closeConnection, appUser]);
+  const answerCall = data => {
+    socket.emit('answerCall', data);
+  };
+
+  const sendCall = data => {
+    socket.emit('call', data);
+  };
 
   return {
     sendMessage,
     typingText,
     sendImage,
+
     isUploading,
     completeUserData,
+    sendCall,
+    answerCall,
   };
 };
 
