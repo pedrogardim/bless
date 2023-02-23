@@ -27,7 +27,7 @@ const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
-  const { appStatus, swipeStatus } = useSelector(state => state.appStatus);
+  const { appStatus } = useSelector(state => state.appStatus);
   const { bottom } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
@@ -112,7 +112,7 @@ const SwipeScreen = ({ navigation }) => {
     return <Spinner />;
   }
 
-  if (swipeStatus?.swipesLeft <= 0) {
+  if (appStatus.swipesLeft <= 0) {
     return <SwipeLimitScreen />;
   }
 

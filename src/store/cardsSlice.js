@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { authRequest } from '../utils/http';
 import {
   setAppStatusVar,
-  updateSwipeStatus,
+  updateSwipesLeft,
   decrementSwipeCount,
 } from './appStatusSlice';
 
@@ -40,7 +40,7 @@ export const getCards = userData => async dispatch => {
   try {
     const response = await authRequest('users/getCards', { userData }, 'POST');
     const { data } = response;
-    dispatch(updateSwipeStatus(data.swipeStatus));
+    dispatch(updateSwipesLeft(data.swipesLeft));
 
     insertAdCards(data.data);
 
