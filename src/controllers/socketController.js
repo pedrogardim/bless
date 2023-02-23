@@ -17,21 +17,36 @@ export const socketHandler = async socket => {
       console.log(`connect_error due to ${err.message}`);
     });
 
-    socket.on('init', matchId => {
+    // Chat
+    socket.on('init', roomId => {
       // console.log('>>>>>>>> socket join', matchId);
-      socket.join(matchId);
+      socket.join(roomId);
     });
 
     socket.on('message', message => {
-      socket.to(message.conversationId).emit('message', message);
+      socket.to(message.conversationId).emit('newMessage', message);
       // console.log(" ('>>>>>>>> message received", message);
 
       onAddMessage(message);
     });
 
-    socket.on('close', matchId => {
+    // VideoChat
+    socket.on('call', ({ roomId, rtcMessage }) => {
+      socket.to(roomId).emit('newCall', { rtcMessage });
+    });
+
+    socket.on('endCall', roomId => {
+      console.log('>>>>>>>> endCall', roomId);
+      socket.to(roomId).emit('endCall');
+    });
+
+    socket.on('answerCall', roomId => {
+      socket.to(roomId).emit('answerCall');
+    });
+
+    socket.on('close', roomId => {
       // console.log('>>>>>>>> socket leave', matchId);
-      socket.leave(matchId);
+      socket.leave(roomId);
     });
   } catch (err) {
     throw boom.boomify(err);
