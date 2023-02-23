@@ -8,7 +8,7 @@ import Match from '../models/matchModel.js';
 
 import { onRemoveMatch } from './matchController.js';
 import { removeFolder } from './storageController.js';
-import { checkFreeUserCanSwipe } from './relationController.js';
+import { getFreeUserSwipesLeft } from './relationController.js';
 import { getDailySwipesLimit } from './settingsController.js';
 
 const dailySwipesLimit = getDailySwipesLimit();
@@ -144,13 +144,13 @@ export const getCards = async (req, reply) => {
 
     const plan = await checkUserPlan(userId);
 
-    let limitCheck;
+    let swipesLeft;
 
     if (plan === 'free' || !plan) {
-      limitCheck = await checkFreeUserCanSwipe(userId);
+      swipesLeft = await getFreeUserSwipesLeft(userId);
 
-      if (limitCheck.swipesLeft <= 0) {
-        return { data: [], swipeStatus: limitCheck };
+      if (swipesLeft <= 0) {
+        return { data: [], swipesLeft };
       }
     }
     // query 1 - swipes dados pelo user - para nao aparecer novamente
@@ -264,11 +264,11 @@ export const getCards = async (req, reply) => {
         location: { $exists: false },
       }).limit(dailySwipesLimit);
 
-      return { data: noLocationQuery, swipeStatus: limitCheck };
+      return { data: noLocationQuery, swipesLeft };
     }
     // console.log(cards.length);
     // console.timeEnd('getCards');
-    return { data: cards, swipeStatus: limitCheck };
+    return { data: cards, swipesLeft };
   } catch (err) {
     throw boom.boomify(err);
   }
