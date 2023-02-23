@@ -5,7 +5,7 @@ import moment from 'moment';
 import User from '../models/userModel.js';
 import Relation from '../models/relationModel.js';
 
-import { checkFreeUserCanSwipe } from './relationController.js';
+import { getFreeUserSwipesLeft } from './relationController.js';
 import { getDailySwipesLimit } from './settingsController.js';
 import { updateUserActivity, checkUserPlan } from './userController.js';
 import { insertAdCards } from './adController.js';
@@ -21,13 +21,13 @@ export const getCards = async (req, reply) => {
 
     const plan = await checkUserPlan(userId);
 
-    let limitCheck = 'unlimited';
+    let swipesLeft = 'unlimited';
 
     if (plan === 'free' || !plan) {
-      limitCheck = await checkFreeUserCanSwipe(userId);
+      swipesLeft = await getFreeUserSwipesLeft(userId);
 
-      if (limitCheck.swipesLeft <= 0) {
-        return { data: [], swipeStatus: limitCheck };
+      if (swipesLeft <= 0) {
+        return { data: [], swipesLeft };
       }
     }
     // query 1 - swipes dados pelo user - para nao aparecer novamente
@@ -145,14 +145,14 @@ export const getCards = async (req, reply) => {
         await insertAdCards(noLocationQuery);
       }
 
-      return { data: noLocationQuery, swipeStatus: limitCheck };
+      return { data: noLocationQuery, swipesLeft };
     }
 
     if (plan === 'free' || !plan) {
       await insertAdCards(cards);
     }
 
-    return { data: cards, swipeStatus: limitCheck };
+    return { data: cards, swipesLeft };
   } catch (err) {
     throw boom.boomify(err);
   }
