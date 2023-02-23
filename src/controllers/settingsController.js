@@ -11,3 +11,5 @@ export const getSettings = async (req, res) => {
 };
 
 export const getDailySwipesLimit = () => +process.env.DAILY_SWIPES;
+
+export const getInsertCardsInterval = () => +process.env.INSERT_CARD_INTERVAL;
