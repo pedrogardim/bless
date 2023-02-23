@@ -3,8 +3,6 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 interface appStatusState {
   appStatus: {
     [key: string]: any;
-  };
-  swipeStatus: {
     swipesLeft: number;
   };
   newMatchModal: {
@@ -19,22 +17,25 @@ interface appStatusState {
 const appStatusSlice = createSlice({
   name: 'appStatus',
   initialState: {
-    appStatus: {},
-    swipeStatus: {},
+    appStatus: {
+      swipesLeft: 10,
+    },
     newMatchModal: { open: false, matchId: null, userData: {} },
   } as appStatusState,
   reducers: {
     setAppStatusVar(state, action: PayloadAction<{ [key: string]: any }>) {
       state.appStatus[action.payload.key] = action.payload.value;
     },
-    updateSwipeStatus(state, action) {
-      state.swipeStatus = action.payload;
+    updateSwipesLeft(state, action) {
+      state.appStatus.swipesLeft = action.payload;
     },
     decrementSwipeCount(state) {
-      state.swipeStatus.swipesLeft--;
+      state.appStatus.swipesLeft--;
     },
     clearAppStatus(state) {
-      state.appStatus = {};
+      state.appStatus = {
+        swipesLeft: 10,
+      };
     },
     openNewMatchModal(state, action) {
       state.newMatchModal.open = true;
@@ -54,7 +55,7 @@ export const {
   clearAppStatus,
   openNewMatchModal,
   closeNewMatchModal,
-  updateSwipeStatus,
+  updateSwipesLeft,
   decrementSwipeCount,
 } = appStatusSlice.actions;
 export default appStatusSlice.reducer;
