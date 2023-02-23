@@ -19,6 +19,7 @@ import { loadMoreMessages } from '@store/messagesSlice';
 import styles from './styles';
 import 'dayjs/locale/pt';
 import { Spinner, UserDetailsModal } from '@ui/components';
+import VideoChatModal from '../VideoChatModal/VideoChatModal';
 
 const ChatScreen = ({ route, navigation }) => {
   const dispatch = useDispatch();
@@ -44,6 +45,8 @@ const ChatScreen = ({ route, navigation }) => {
     });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
+  const [isVideoCallOpen, setIsVideoCallOpen] = useState(false);
+  const [callState, setCallState] = useState('OUTGOING_CALL');
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -60,6 +63,16 @@ const ChatScreen = ({ route, navigation }) => {
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
+      headerRight: props => (
+        <Icon
+          name="video"
+          color={colors.primary}
+          size={26}
+          onPress={() => {
+            setIsVideoCallOpen(true);
+          }}
+        />
+      ),
     });
   }, [navigation, userData]);
 
@@ -139,6 +152,13 @@ const ChatScreen = ({ route, navigation }) => {
           onClose={() => setIsUserModalOpen(false)}
         />
       )}
+      <VideoChatModal
+        isVisible={isVideoCallOpen}
+        callState={callState}
+        matchId={matchId}
+        userData={userData}
+        onClose={() => setIsVideoCallOpen(false)}
+      />
     </View>
   );
 };
