@@ -44,7 +44,7 @@ export const addRelation = async (req, res) => {
   }
 };
 
-export const checkFreeUserCanSwipe = async userId => {
+export const getFreeUserSwipesLeft = async userId => {
   const dayAgoDate = new Date(Date.now() - 24 * 3600 * 1000);
   try {
     const relation = await Relation.aggregate([
@@ -63,7 +63,7 @@ export const checkFreeUserCanSwipe = async userId => {
     ]);
 
     const swipesLeft = getDailySwipesLimit() - relation.length;
-    return { swipesLeft };
+    return swipesLeft;
   } catch (err) {
     throw boom.boomify(err);
   }
