@@ -22,11 +22,12 @@ const useChatConnection = ({ matchId, userData }) => {
   const { appUser } = useSelector(state => state.appUser);
 
   useEffect(() => {
-    initConnection();
+    initConnectionChat();
+    initConnectionVideo();
     return () => {
       closeConnection();
     };
-  }, [initConnection, closeConnection, appUser]);
+  }, [initConnectionChat, initConnectionVideo, closeConnection, appUser]);
 
   useFocusEffect(
     useCallback(() => {
@@ -41,7 +42,7 @@ const useChatConnection = ({ matchId, userData }) => {
     }, [dispatch, userData._id]),
   );
 
-  const initConnection = useCallback(() => {
+  const initConnectionChat = useCallback(() => {
     dispatch(loadMessages(matchId));
 
     socket.emit('init', matchId);
@@ -61,7 +62,9 @@ const useChatConnection = ({ matchId, userData }) => {
       dispatch(loadMatches(appUser._id));
       setTypingText(null);
     });
+  }, [dispatch, appUser._id, matchId]);
 
+  const initConnectionVideo = useCallback(() => {
     socket.on('newCall', () => {
       console.log('>>>>>>>> newCall');
       setCallState('INCOMING_CALL');
@@ -76,11 +79,14 @@ const useChatConnection = ({ matchId, userData }) => {
       console.log('>>>>>>>> recebido endCall');
       setCallState(null);
     });
-  }, [dispatch, appUser._id, matchId]);
+  }, []);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', matchId);
-    socket.off('message');
+    socket.off('newMessage');
+    socket.off('newCall');
+    socket.off('answerCall');
+    socket.off('endCall');
   }, [matchId]);
 
   const sendMessage = message => {
@@ -136,7 +142,7 @@ const useChatConnection = ({ matchId, userData }) => {
   };
 
   const sendCall = () => {
-    socket.emit('call', { roomId: matchId, rtcMessage: '' });
+    socket.emit('newCall', { roomId: matchId, rtcMessage: '' });
     setCallState('OUTGOING_CALL');
   };
 
