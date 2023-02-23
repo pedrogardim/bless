@@ -46,7 +46,7 @@ const ChatScreen = ({ route, navigation }) => {
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
   const [isVideoCallOpen, setIsVideoCallOpen] = useState(false);
-  const [callState, setCallState] = useState('OUTGOING_CALL');
+  const [callState, setCallState] = useState(null);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -69,7 +69,7 @@ const ChatScreen = ({ route, navigation }) => {
           color={colors.primary}
           size={26}
           onPress={() => {
-            setIsVideoCallOpen(true);
+            setCallState('VIDEO_CALL');
           }}
         />
       ),
@@ -157,7 +157,7 @@ const ChatScreen = ({ route, navigation }) => {
         callState={callState}
         matchId={matchId}
         userData={userData}
-        onClose={() => setIsVideoCallOpen(false)}
+        onClose={() => setCallState(null)}
       />
     </View>
   );

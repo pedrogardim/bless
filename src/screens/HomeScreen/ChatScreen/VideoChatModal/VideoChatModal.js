@@ -1,62 +1,61 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal } from 'react-native';
 import OutgoingCallScreen from './OutgoingCallScreen';
 import IncomingCallScreen from './IncomingCallScreen';
+import VideoCallScreen from './VideoCallScreen';
 
-import 'dayjs/locale/pt';
+const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
+
+const VideoChatModal = ({ callState, matchId, userData, onClose }) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  const onCallEnd = () => {
+    onClose();
+  };
+  const onAnswerCall = () => {
+    onClose();
+  };
+
+  useEffect(() => {
+    setIsVisible(videoStates.indexOf(callState) >= 0);
+  }, [callState]);
+
+  console.log(callState);
+
+  return (
+    <Modal animationType="slide" visible={isVisible}>
+      <RenderVideoComponent
+        callState={callState}
+        userData={userData}
+        onCallEnd={onCallEnd}
+        onAnswerCall={onAnswerCall}
+      />
+    </Modal>
+  );
+};
 
 const RenderVideoComponent = ({
   callState,
   userData,
-  onCallEndHandler,
-  onAnswerCallHandler,
+  onCallEnd,
+  onAnswerCall,
 }) => {
   switch (callState) {
     case 'INCOMING_CALL':
       return (
         <IncomingCallScreen
           userData={userData}
-          onAnswerCall={onAnswerCallHandler}
-          onCallEnd={onCallEndHandler}
+          onAnswerCall={onAnswerCall}
+          onCallEnd={onCallEnd}
         />
       );
     case 'OUTGOING_CALL':
-      return (
-        <OutgoingCallScreen userData={userData} onCallEnd={onCallEndHandler} />
-      );
+      return <OutgoingCallScreen userData={userData} onCallEnd={onCallEnd} />;
     case 'VIDEO_CALL':
-      // return WebrtcRoomScreen();
-      break;
+      return <VideoCallScreen userData={userData} onCallEnd={onCallEnd} />;
     default:
       return null;
   }
-};
-
-const VideoChatModal = ({
-  isVisible,
-  callState,
-  matchId,
-  userData,
-  onClose,
-}) => {
-  const onCallEndHandler = () => {
-    onClose();
-  };
-  const onAnswerCallHandler = () => {
-    onClose();
-  };
-
-  console.log(callState);
-  return (
-    <Modal animationType="slide" visible={isVisible}>
-      <RenderVideoComponent
-        callState={callState}
-        userData={userData}
-        onCallEndHandler={onCallEndHandler}
-        onAnswerCallHandler={onAnswerCallHandler}
-      />
-    </Modal>
-  );
 };
 
 export default VideoChatModal;
