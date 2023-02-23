@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 interface appStatusState {
   appStatus: {
     [key: string]: any;
-    swipesLeft: number;
+    swipesLeft: number | string;
   };
   newMatchModal: {
     open: boolean;
@@ -30,7 +30,9 @@ const appStatusSlice = createSlice({
       state.appStatus.swipesLeft = action.payload;
     },
     decrementSwipeCount(state) {
-      state.appStatus.swipesLeft--;
+      if (state.appStatus.swipesLeft !== 'unlimited') {
+        (state.appStatus.swipesLeft as number)--;
+      }
     },
     clearAppStatus(state) {
       state.appStatus = {
