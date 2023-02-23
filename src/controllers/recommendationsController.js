@@ -127,7 +127,7 @@ export const getCards = async (req, reply) => {
 
     // console.time('getCards');
 
-    const cards = await User.aggregate(pipeline).limit(dailySwipesLimit);
+    let cards = await User.aggregate(pipeline).limit(dailySwipesLimit);
 
     //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
     //buscar os sem localização que cumprem o query2 (gênero)
@@ -136,20 +136,20 @@ export const getCards = async (req, reply) => {
       user.location &&
       user.preferences.distance === 99999
     ) {
-      const noLocationQuery = await User.find({
+      cards = await User.find({
         ...query2,
         location: { $exists: false },
       }).limit(dailySwipesLimit);
 
       if (plan === 'free' || !plan) {
-        await insertAdCards(noLocationQuery);
+        cards = await insertAdCards(cards);
       }
 
-      return { data: noLocationQuery, swipesLeft };
+      return { data: cards, swipesLeft };
     }
 
     if (plan === 'free' || !plan) {
-      await insertAdCards(cards);
+      cards = await insertAdCards(cards);
     }
 
     return { data: cards, swipesLeft };
