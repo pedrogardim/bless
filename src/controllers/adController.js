@@ -18,8 +18,7 @@ export const getAdsForUser = async arrLength => {
     const ads = await Ad.aggregate([
       { $match: { active: true, validThru: { $gt: new Date() } } },
       { $project: { imageUrl: 1, linkUrl: 1 } },
-    ]).limit(Math.floor(arrLength / adInterval));
-    console.log(ads);
+    ]).limit(Math.ceil(arrLength / adInterval));
     return ads;
   } catch (err) {
     throw boom.boomify(err);
@@ -29,13 +28,17 @@ export const getAdsForUser = async arrLength => {
 export const insertAdCards = async cardArray => {
   const ads = await getAdsForUser(cardArray.length);
 
-  cardArray.forEach((_, index) => {
-    if (index % (adInterval + 1) === adInterval) {
-      console.log((index - 1) / adInterval);
-      cardArray.splice(index, 0, {
-        adCard: true,
-        ...ads[Math.floor(Math.random() * ads.length)],
-      });
+  const newArray = [];
+  let adIndex = 0;
+
+  for (let index = 0; index < cardArray.length; index++) {
+    const hasToInsertAd = index % adInterval === adInterval - 1;
+    newArray.push(cardArray[index]);
+    if (hasToInsertAd) {
+      newArray.push({ adCard: true, ...ads[adIndex] });
+      adIndex++;
     }
-  });
+  }
+
+  return newArray;
 };
