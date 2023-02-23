@@ -9,3 +9,5 @@ export const getSettings = async (req, res) => {
     throw boom.boomify(err);
   }
 };
+
+export const getDailySwipesLimit = () => +process.env.DAILY_SWIPES;
