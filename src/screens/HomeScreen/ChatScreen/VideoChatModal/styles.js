@@ -1,7 +1,6 @@
 export default {
   container: {
     flex: 1,
-    backgroundColor: '#000',
     padding: 0,
     width: '100%',
     height: '100%',
@@ -22,6 +21,15 @@ export default {
     justifyContent: 'center',
     alignItems: 'center',
   },
+  myVideoContainer: {
+    width: '30%',
+    height: '20%',
+    position: 'absolute',
+    right: '5%',
+    bottom: '16%',
+    backgroundColor: 'white',
+    opacity: 0.65,
+  },
   headerText: {
     fontSize: 16,
     color: '#D0D4DD',
@@ -33,6 +41,14 @@ export default {
     textAlign: 'center',
   },
   buttonsContainer: {
+    width: '80%',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  },
+  videoCallButtonsContainer: {
+    position: 'absolute',
+    bottom: '7%',
     width: '80%',
     flexDirection: 'row',
     justifyContent: 'space-around',
