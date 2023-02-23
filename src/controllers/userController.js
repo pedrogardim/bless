@@ -8,6 +8,10 @@ import Match from '../models/matchModel.js';
 
 import { onRemoveMatch } from './matchController.js';
 import { removeFolder } from './storageController.js';
+import { getFreeUserSwipesLeft } from './relationController.js';
+import { getDailySwipesLimit } from './settingsController.js';
+
+const dailySwipesLimit = getDailySwipesLimit();
 
 // Get all users
 export const getUsers = async (req, reply) => {
@@ -122,6 +126,15 @@ export const updateUserActivity = async _id => {
   }
 };
 
+export const checkUserPlan = async userId => {
+  try {
+    const result = await User.findOne({ _id: userId }).select('plan');
+    return result.plan;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
 export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
@@ -129,6 +142,17 @@ export const getCards = async (req, reply) => {
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
+    const plan = await checkUserPlan(userId);
+
+    let swipesLeft;
+
+    if (plan === 'free' || !plan) {
+      swipesLeft = await getFreeUserSwipesLeft(userId);
+
+      if (swipesLeft <= 0) {
+        return { data: [], swipesLeft };
+      }
+    }
     // query 1 - swipes dados pelo user - para nao aparecer novamente
     const query1 = { _id: user._id };
 
@@ -226,7 +250,7 @@ export const getCards = async (req, reply) => {
 
     // console.time('getCards');
 
-    const cards = await User.aggregate(pipeline).limit(25);
+    const cards = await User.aggregate(pipeline).limit(dailySwipesLimit);
 
     //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
     //buscar os sem localização que cumprem o query2 (gênero)
@@ -238,13 +262,13 @@ export const getCards = async (req, reply) => {
       const noLocationQuery = await User.find({
         ...query2,
         location: { $exists: false },
-      }).limit(25);
+      }).limit(dailySwipesLimit);
 
-      return { data: noLocationQuery, count: noLocationQuery.length };
+      return { data: noLocationQuery, swipesLeft };
     }
     // console.log(cards.length);
     // console.timeEnd('getCards');
-    return { data: cards, count: cards.length };
+    return { data: cards, swipesLeft };
   } catch (err) {
     throw boom.boomify(err);
   }
