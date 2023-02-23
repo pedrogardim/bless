@@ -136,7 +136,9 @@
       "inputPlaceholder": "Comece a escrever...",
       "peopleYouMatchWillAppearHere": "As pessoas com quem você conectar aparecerão aqui!",
       "loadMoreMessages": "Carregar mais mensagens",
-      "myConections": "Minhas conexões"
+      "myConections": "Minhas conexões",
+      "startingVideoChat": "Iniciando video chat com...",
+      "wantsToStartVideoChat": "quer iniciar un video chat"
     },
     "onboarding": {
       "rules": {

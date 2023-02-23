@@ -36,7 +36,7 @@ export default {
   },
   receiverName: {
     fontSize: 36,
-    marginTop: 12,
+    marginVertical: 12,
     color: '#ffff',
     textAlign: 'center',
   },

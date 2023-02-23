@@ -15,7 +15,7 @@ const OutgoingCallScreen = ({ navigation, userData, onEndCall }) => {
     <ImageBackground source={{ uri: pictureURL }} style={styles.container}>
       <View style={styles.gradientOverlay} />
       <View style={styles.headerContainer}>
-        <Text style={styles.headerText}>Calling to...</Text>
+        <Text style={styles.headerText}>{t('chat.startingVideoChat')}</Text>
         <Text style={styles.receiverName}>{userData.name}</Text>
       </View>
       <IconButton
