@@ -6,15 +6,14 @@ import VideoCallScreen from './VideoCallScreen';
 
 const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
 
-const VideoChatModal = ({ callState, matchId, userData, onClose }) => {
+const VideoChatModal = ({
+  callState,
+  matchId,
+  userData,
+  onEndCall,
+  onAnswerCall,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
-
-  const onCallEnd = () => {
-    onClose();
-  };
-  const onAnswerCall = () => {
-    onClose();
-  };
 
   useEffect(() => {
     setIsVisible(videoStates.indexOf(callState) >= 0);
@@ -27,7 +26,7 @@ const VideoChatModal = ({ callState, matchId, userData, onClose }) => {
       <RenderVideoComponent
         callState={callState}
         userData={userData}
-        onCallEnd={onCallEnd}
+        onEndCall={onEndCall}
         onAnswerCall={onAnswerCall}
       />
     </Modal>
@@ -37,7 +36,7 @@ const VideoChatModal = ({ callState, matchId, userData, onClose }) => {
 const RenderVideoComponent = ({
   callState,
   userData,
-  onCallEnd,
+  onEndCall,
   onAnswerCall,
 }) => {
   switch (callState) {
@@ -46,13 +45,13 @@ const RenderVideoComponent = ({
         <IncomingCallScreen
           userData={userData}
           onAnswerCall={onAnswerCall}
-          onCallEnd={onCallEnd}
+          onEndCall={onEndCall}
         />
       );
     case 'OUTGOING_CALL':
-      return <OutgoingCallScreen userData={userData} onCallEnd={onCallEnd} />;
+      return <OutgoingCallScreen userData={userData} onEndCall={onEndCall} />;
     case 'VIDEO_CALL':
-      return <VideoCallScreen userData={userData} onCallEnd={onCallEnd} />;
+      return <VideoCallScreen userData={userData} onEndCall={onEndCall} />;
     default:
       return null;
   }

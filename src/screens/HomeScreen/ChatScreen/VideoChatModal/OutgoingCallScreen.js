@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
-const OutgoingCallScreen = ({ navigation, userData, onCallEnd }) => {
+const OutgoingCallScreen = ({ navigation, userData, onEndCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -23,8 +23,8 @@ const OutgoingCallScreen = ({ navigation, userData, onCallEnd }) => {
         mode="contained"
         iconColor={colors.onBackground}
         containerColor={colors.primary}
-        size={36}
-        onPress={() => onCallEnd()}
+        size={42}
+        onPress={() => onEndCall()}
       />
     </ImageBackground>
   );

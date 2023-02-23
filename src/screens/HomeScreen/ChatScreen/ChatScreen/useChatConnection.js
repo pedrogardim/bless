@@ -18,6 +18,7 @@ const useChatConnection = ({ matchId, userData }) => {
   const [typingText, setTypingText] = useState(false);
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [callState, setCallState] = useState(null);
   const { appUser } = useSelector(state => state.appUser);
 
   useEffect(() => {
@@ -59,6 +60,21 @@ const useChatConnection = ({ matchId, userData }) => {
       dispatch(addMessage(newMessage));
       dispatch(loadMatches(appUser._id));
       setTypingText(null);
+    });
+
+    socket.on('newCall', () => {
+      console.log('>>>>>>>> newCall');
+      setCallState('INCOMING_CALL');
+    });
+
+    socket.on('answerCall', () => {
+      console.log('>>>>>>>> newCall');
+      setCallState('VIDEO_CALL');
+    });
+
+    socket.on('endCall', () => {
+      console.log('>>>>>>>> recebido endCall');
+      setCallState(null);
     });
   }, [dispatch, appUser._id, matchId]);
 
@@ -119,23 +135,31 @@ const useChatConnection = ({ matchId, userData }) => {
     );
   };
 
-  const answerCall = data => {
-    socket.emit('answerCall', data);
+  const sendCall = () => {
+    socket.emit('call', { roomId: matchId, rtcMessage: '' });
+    setCallState('OUTGOING_CALL');
   };
 
-  const sendCall = data => {
-    socket.emit('call', data);
+  const answerCall = data => {
+    socket.emit('answerCall', matchId);
+    setCallState('VIDEO_CALL');
+  };
+
+  const endCall = () => {
+    socket.emit('endCall', matchId);
+    setCallState(null);
   };
 
   return {
     sendMessage,
     typingText,
     sendImage,
-
     isUploading,
     completeUserData,
+    callState,
     sendCall,
     answerCall,
+    endCall,
   };
 };
 

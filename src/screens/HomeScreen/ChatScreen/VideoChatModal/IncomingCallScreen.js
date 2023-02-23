@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
-const IncomingCallScreen = ({ userData, onCallEnd, onAnswerCall }) => {
+const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -24,15 +24,15 @@ const IncomingCallScreen = ({ userData, onCallEnd, onAnswerCall }) => {
           mode="contained"
           iconColor={colors.onBackground}
           containerColor={colors.primary}
-          size={36}
-          onPress={() => onCallEnd()}
+          size={42}
+          onPress={() => onEndCall()}
         />
         <IconButton
           icon="phone"
           mode="contained"
           iconColor={colors.onBackground}
           containerColor={colors.success}
-          size={36}
+          size={42}
           onPress={() => onAnswerCall()}
         />
       </View>

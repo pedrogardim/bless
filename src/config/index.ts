@@ -21,8 +21,8 @@ const urlSettings = {
   },
   // backend local
   development: {
-    apiUrl: 'http://192.168.1.40:8080/api/v1',
-    socketUrl: 'http://192.168.1.40:8080',
+    apiUrl: 'http://192.168.1.46:8080/api/v1',
+    socketUrl: 'http://192.168.1.46:8080',
   },
 };
 
