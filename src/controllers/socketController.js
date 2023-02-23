@@ -31,12 +31,12 @@ export const socketHandler = async socket => {
     });
 
     // VideoChat
-    socket.on('call', ({ roomId, rtcMessage }) => {
+    socket.on('newCall', ({ roomId, rtcMessage }) => {
       socket.to(roomId).emit('newCall', { rtcMessage });
     });
 
     socket.on('endCall', roomId => {
-      console.log('>>>>>>>> endCall', roomId);
+      // console.log('>>>>>>>> endCall', roomId);
       socket.to(roomId).emit('endCall');
     });
 
