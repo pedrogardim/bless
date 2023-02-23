@@ -38,15 +38,22 @@ const ChatScreen = ({ route, navigation }) => {
       [matchId, matches],
     ) || {};
 
-  const { sendMessage, typingText, sendImage, isUploading, completeUserData } =
-    useChatConnection({
-      matchId,
-      userData,
-    });
+  const {
+    sendMessage,
+    typingText,
+    sendImage,
+    isUploading,
+    completeUserData,
+    callState,
+    sendCall,
+    endCall,
+    answerCall,
+  } = useChatConnection({
+    matchId,
+    userData,
+  });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
-  const [isVideoCallOpen, setIsVideoCallOpen] = useState(false);
-  const [callState, setCallState] = useState(null);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -63,18 +70,18 @@ const ChatScreen = ({ route, navigation }) => {
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
-      headerRight: props => (
+      headerRight: () => (
         <Icon
           name="video"
           color={colors.primary}
           size={26}
           onPress={() => {
-            setCallState('VIDEO_CALL');
+            sendCall();
           }}
         />
       ),
     });
-  }, [navigation, userData]);
+  }, [navigation, userData, colors, sendCall]);
 
   const renderBubble = props => (
     <Bubble
@@ -153,11 +160,11 @@ const ChatScreen = ({ route, navigation }) => {
         />
       )}
       <VideoChatModal
-        isVisible={isVideoCallOpen}
         callState={callState}
         matchId={matchId}
         userData={userData}
-        onClose={() => setCallState(null)}
+        onEndCall={endCall}
+        onAnswerCall={answerCall}
       />
     </View>
   );

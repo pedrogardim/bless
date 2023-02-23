@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
-const VideoCallScreen = ({ userData, onCallEnd, onAnswerCall }) => {
+const VideoCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -14,32 +14,32 @@ const VideoCallScreen = ({ userData, onCallEnd, onAnswerCall }) => {
   return (
     <View style={styles.container}>
       <ImageBackground source={{ uri: pictureURL }} style={styles.container} />
-      <View style={styles.myVideoContainer}></View>
+      <View style={styles.myVideoContainer} />
       <View style={styles.videoCallButtonsContainer}>
         <IconButton
           icon="phone-hangup"
           mode="contained"
           iconColor={colors.background}
           containerColor={colors.primary}
-          size={30}
-          onPress={() => onCallEnd()}
+          size={36}
+          onPress={() => onEndCall()}
         />
         <IconButton
           icon="microphone"
           iconColor={colors.background}
-          size={30}
+          size={36}
           onPress={() => {}}
         />
         <IconButton
           icon="video"
           iconColor={colors.background}
-          size={30}
+          size={36}
           onPress={() => {}}
         />
         <IconButton
           icon="camera-flip-outline"
           iconColor={colors.background}
-          size={30}
+          size={36}
           onPress={() => {}}
         />
       </View>
