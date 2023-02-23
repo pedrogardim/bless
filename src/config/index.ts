@@ -21,13 +21,13 @@ const urlSettings = {
   },
   // backend local
   development: {
-    apiUrl: 'http://192.168.1.52:8080/api/v1',
-    socketUrl: 'http://192.168.1.52:8080',
+    apiUrl: 'http://192.168.1.40:8080/api/v1',
+    socketUrl: 'http://192.168.1.40:8080',
   },
 };
 
-const env = 'development';
-// const env = 'production';
+// const env = 'development';
+const env = 'production';
 
 // const config: Config = settings[env];
 
