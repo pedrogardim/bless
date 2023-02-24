@@ -5,6 +5,7 @@ import {
   updateSwipesLeft,
   decrementSwipeCount,
 } from './appStatusSlice';
+import { loadMatches } from './matchesSlice';
 
 export const cardsSlice = createSlice({
   name: 'cards',
@@ -58,7 +59,7 @@ export const getRelationBack = (userId, targetUserId) => async dispatch => {
 
 export const saveRelation = (userId, itemId, type) => async dispatch => {
   try {
-    await authRequest(
+    const res = await authRequest(
       'relations',
       {
         userId,
@@ -68,6 +69,22 @@ export const saveRelation = (userId, itemId, type) => async dispatch => {
       'POST',
     );
     dispatch(decrementSwipeCount());
+  } catch (err) {
+    throw new Error(err);
+  }
+};
+
+export const undoRelation = (userId, itemId, matchId) => async dispatch => {
+  try {
+    const response = await authRequest(
+      'relations/undoRelation',
+      { userId, itemId, matchId },
+      'PUT',
+    );
+    if (matchId) {
+      dispatch(loadMatches(userId));
+    }
+    return response;
   } catch (err) {
     throw new Error(err);
   }
