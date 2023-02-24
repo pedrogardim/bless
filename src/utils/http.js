@@ -1,7 +1,11 @@
+import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import i18n from 'i18next';
 import axios from 'axios';
 import config from '../config';
+
+//para evitar mostrar varios alertas emcima de outros
+let isAlertVisible = false;
 
 export const httpRequest = async (url, data = null, method = 'GET') => {
   try {
@@ -12,6 +16,7 @@ export const httpRequest = async (url, data = null, method = 'GET') => {
     });
     return response;
   } catch (err) {
+    showErrorMessage(err);
     throw new Error(err);
   }
 };
@@ -30,6 +35,21 @@ export const authRequest = async (url, data = null, method = 'GET') => {
     const response = await axios(options);
     return response;
   } catch (err) {
+    showErrorMessage(err);
     throw new Error(err);
+  }
+};
+
+const showErrorMessage = err => {
+  if (!isAlertVisible) {
+    Alert.alert(i18n.t(`errorMessages.${err.code}`), null, [
+      {
+        text: 'OK',
+        onPress: () => {
+          isAlertVisible = false;
+        },
+      },
+    ]);
+    isAlertVisible = true;
   }
 };
