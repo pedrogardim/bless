@@ -40,8 +40,13 @@ export const socketHandler = async socket => {
       socket.to(roomId).emit('endCall');
     });
 
-    socket.on('answerCall', roomId => {
-      socket.to(roomId).emit('answerCall');
+    socket.on('answerCall', ({ roomId, rtcMessage }) => {
+      socket.to(roomId).emit('callAnswered', { rtcMessage });
+    });
+
+    socket.on('ICEcandidate', ({ roomId, rtcMessage }) => {
+      console.log('>>>>>>>> ICEcandidate', roomId, rtcMessage);
+      socket.to(roomId).emit('ICEcandidate', { rtcMessage });
     });
 
     socket.on('close', roomId => {
