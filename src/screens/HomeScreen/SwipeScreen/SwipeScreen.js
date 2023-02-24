@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { openURL } from 'expo-linking';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -42,10 +42,8 @@ const SwipeScreen = ({ navigation }) => {
 
   const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
 
-  const DUMMY_CARD_LINK = 'https://impd.org.br';
-
   const onCTATap = () => {
-    openURL(DUMMY_CARD_LINK);
+    openURL(cards.items[swiperCardIndex].linkUrl);
   };
 
   const openMatchModal = (matchId, cardNumber) =>
