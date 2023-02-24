@@ -10,7 +10,7 @@ import styles from './styles';
 
 type AdCardProps = {
   data: {
-    image: string;
+    imageUrl: string;
   };
   isFocused: boolean;
   setIsSwiperBlocked: React.Dispatch<React.SetStateAction<boolean>>;
@@ -18,7 +18,7 @@ type AdCardProps = {
 
 const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
   const { colors } = useTheme();
-  const { image } = data;
+  const { imageUrl } = data;
 
   const [progress, setProgress] = useState(0);
   const [timer, setTimer] = useState<
@@ -46,7 +46,7 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
 
   return (
     <View style={styles.card}>
-      <ImageBackground source={{ uri: image }} style={styles.adCardContent}>
+      <ImageBackground source={{ uri: imageUrl }} style={styles.adCardContent}>
         <LinearGradient
           colors={['transparent', 'black']}
           locations={[0.7, 0.87]}
