@@ -6,23 +6,6 @@ import {
   decrementSwipeCount,
 } from './appStatusSlice';
 
-const insertAdCards = cardArray => {
-  const DUMMY_ADS = [
-    'https://example.com/redacted-photo.jpg',
-    'https://example.com/redacted-photo.jpg',
-    'https://example.com/redacted-photo.jpg',
-  ];
-
-  cardArray.forEach(
-    (_, index) =>
-      index % 4 === 3 &&
-      cardArray.splice(index, 0, {
-        adCard: true,
-        image: DUMMY_ADS[Math.floor(Math.random() * DUMMY_ADS.length)],
-      }),
-  );
-};
-
 export const cardsSlice = createSlice({
   name: 'cards',
   initialState: {
@@ -41,9 +24,6 @@ export const getCards = userData => async dispatch => {
     const response = await authRequest('users/getCards', { userData }, 'POST');
     const { data } = response;
     dispatch(updateSwipesLeft(data.swipesLeft));
-
-    insertAdCards(data.data);
-
     dispatch(
       setCards({
         items: data.data || [],

@@ -1,10 +1,9 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { Text } from 'react-native-paper';
-//@ts-ignore
-import ActionSheet from 'react-native-actionsheet';
 
 import { useTranslation } from 'react-i18next';
+import { useActionSheet } from '@expo/react-native-action-sheet';
 
 import styles from './styles';
 
@@ -24,27 +23,26 @@ const Select = ({
   onSelect,
 }: SelectProps) => {
   const opt = displayOptions || options;
-  const actionSheetRef = React.createRef();
   const { t } = useTranslation();
+  const { showActionSheetWithOptions } = useActionSheet();
 
-  const handleSelect = (index: number) => {
-    index < options.length && onSelect(options[index]);
+  const handleSelect = (index: number | undefined) => {
+    (index as number) < options.length && onSelect(options[index as number]);
   };
 
+  const openActionSheet = () =>
+    showActionSheetWithOptions(
+      {
+        options: [...opt.map(e => t(e)), t('ui.cancel')],
+        cancelButtonIndex: opt.length,
+      },
+      handleSelect,
+    );
+
   return (
-    <TouchableOpacity
-      onPress={() => (actionSheetRef.current as any).show()}
-      style={styles.button}
-    >
+    <TouchableOpacity onPress={openActionSheet} style={styles.button}>
       <Text style={styles.text}>{label}</Text>
       <Text style={styles.text}>{t(opt[options.indexOf(value)])}</Text>
-      <ActionSheet
-        ref={actionSheetRef}
-        title={label}
-        options={[...opt.map(e => t(e)), t('ui.cancel')]}
-        cancelButtonIndex={opt.length}
-        onPress={handleSelect}
-      />
     </TouchableOpacity>
   );
 };

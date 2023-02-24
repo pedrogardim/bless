@@ -1,12 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { TouchableHighlight, View, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 // @ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-// @ts-ignore
-import ActionSheet from 'react-native-actionsheet';
+import { useActionSheet } from '@expo/react-native-action-sheet';
 
 import {
   pickOrTakePictureAsync,
@@ -19,6 +18,7 @@ import Spinner from '../Spinner/Spinner';
 interface PhotoSelectorProps {
   images: string[];
   onChange: (images: string[]) => void;
+  showActionSheetWithOptions: any;
 }
 
 //useState approach caused setItemAsMain function using an old state
@@ -26,8 +26,7 @@ let lastSelectedItemIndex: null | number = null;
 
 const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
   const { t } = useTranslation();
-  const photoDialogActionSheetRef = useRef(null);
-  const photoUploadDialogActionSheetRef = useRef(null);
+  const { showActionSheetWithOptions } = useActionSheet();
   const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector((state: any) => state.appUser);
 
@@ -52,34 +51,57 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
     }
   };
 
-  const onItemPress = (index: number) => {
-    const options = photoDialogActionSheetRef.current as any;
-    const uploadOptions = photoUploadDialogActionSheetRef.current as any;
-
+  const onGalleryItemPress = (index: number) => {
     lastSelectedItemIndex = index;
-    index < images.length ? options.show() : uploadOptions.show();
+    index < images.length ? openPhotoOptions() : openPhotoUploadOptions();
   };
 
-  const onPhotoDialogDone = (index: number) => {
-    switch (index) {
-      case 0:
-        setItemAsMain();
-        return;
-      case 1:
-        removeImage();
-        return;
+  const openPhotoUploadOptions = () => {
+    const options = [
+      t('profile.photoSelector.launchCamera'),
+      t('profile.photoSelector.fromGallery'),
+      t('ui.cancel'),
+    ];
 
-      default:
-    }
-  };
-
-  const onPhotoUploadDialogDone = (index: number) =>
-    pickOrTakePictureAsync(
-      onImageUploaded,
-      setIsUploading,
-      index === 0 ? true : false,
-      `users/${appUser._id}/`,
+    showActionSheetWithOptions(
+      { options, cancelButtonIndex: 2 },
+      selectedIndex => {
+        if (selectedIndex === 2) {
+          return;
+        }
+        pickOrTakePictureAsync(
+          onImageUploaded,
+          setIsUploading,
+          selectedIndex === 0 ? true : false,
+          `users/${appUser._id}/`,
+        );
+      },
     );
+  };
+  const openPhotoOptions = () => {
+    const options = [
+      t('profile.photoSelector.makeMain'),
+      t('profile.photoSelector.removePhoto'),
+      t('ui.cancel'),
+    ];
+
+    showActionSheetWithOptions(
+      { options, destructiveButtonIndex: 1, cancelButtonIndex: 2 },
+      selectedIndex => {
+        switch (selectedIndex) {
+          case 0:
+            setItemAsMain();
+            return;
+          case 1:
+            removeImage();
+            return;
+
+          default:
+            return;
+        }
+      },
+    );
+  };
 
   return (
     <>
@@ -89,7 +111,7 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
           <TouchableHighlight
             key={index}
             style={[styles.item, isUploading && styles.inactive]}
-            onPress={() => onItemPress(index)}
+            onPress={() => onGalleryItemPress(index)}
           >
             {item ? (
               <Image style={styles.itemImage} source={{ uri: item }} />
@@ -99,29 +121,6 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
           </TouchableHighlight>
         ))}
       </View>
-      <ActionSheet
-        ref={photoDialogActionSheetRef}
-        title={t('profile.photoSelector.modifyPhoto')}
-        options={[
-          t('profile.photoSelector.makeMain'),
-          t('profile.photoSelector.removePhoto'),
-          t('ui.cancel'),
-        ]}
-        cancelButtonIndex={2}
-        destructiveButtonIndex={1}
-        onPress={onPhotoDialogDone}
-      />
-      <ActionSheet
-        ref={photoUploadDialogActionSheetRef}
-        title={t('profile.photoSelector.photoUpload')}
-        options={[
-          t('profile.photoSelector.launchCamera'),
-          t('profile.photoSelector.fromGallery'),
-          t('ui.cancel'),
-        ]}
-        cancelButtonIndex={2}
-        onPress={onPhotoUploadDialogDone}
-      />
     </>
   );
 };
