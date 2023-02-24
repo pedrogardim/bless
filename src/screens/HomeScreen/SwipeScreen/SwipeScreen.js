@@ -6,7 +6,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getCards } from '@store/cardsSlice';
-import { openNewMatchModal } from '@store/appStatusSlice';
 import { getButtonsFill } from '../../../utils/swipeUtils';
 
 import {
@@ -31,32 +30,25 @@ const SwipeScreen = ({ navigation }) => {
   const { bottom } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
-  const swipePosition = useRef([0, 0, 0]);
+  const swipePosition = useRef([0, 0]);
   const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
-  const [swiperCardIndex, setSwiperCardIndex] = useState(0);
   const [cardHeight, setCardHeight] = useState(0);
+  const [buttonsBlocked, setButtonsBlocked] = useState(false);
 
-  const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
-
-  const { onSwipedLeft, onSwipedRight, onSwipedTop } = useSwipeCard(isAdCard);
+  const {
+    onSwipedLeft,
+    onSwipedRight,
+    onSwipedTop,
+    onSwiped,
+    onUndo,
+    swiperCardIndex,
+    isAdCard,
+  } = useSwipeCard({ setButtonsBlocked, swipePosition, swiperRef });
 
   const onCTATap = () => {
     openURL(cards.items[swiperCardIndex].linkUrl);
-  };
-
-  const openMatchModal = (matchId, cardNumber) =>
-    dispatch(
-      openNewMatchModal({
-        userData: cards.items[cardNumber],
-        matchId: matchId,
-      }),
-    );
-
-  const onSwipedHandler = index => {
-    setSwiperCardIndex(index + 1);
-    swipePosition.current = [0, 0, 0];
   };
 
   const onTapCardHandler = cardNumber => {
@@ -66,31 +58,12 @@ const SwipeScreen = ({ navigation }) => {
     }
   };
 
-  const onSwipedTopHandler = async cardNumber => {
-    const returnedMatchId = await onSwipedTop(cardNumber);
-    if (isAdCard) {
-      return;
-    }
-    openMatchModal(returnedMatchId, cardNumber);
-  };
-
-  const onSwipedRightHandler = async cardNumber => {
-    const returnedMatchId = await onSwipedRight(cardNumber);
-    if (returnedMatchId) {
-      openMatchModal(returnedMatchId, cardNumber);
-    }
-  };
-
-  const onSwiping = (x, y) => {
-    swipePosition.current = getButtonsFill(x, y);
+  const onSwiping = x => {
+    swipePosition.current = getButtonsFill(x);
   };
 
   const onSwipedAborted = () => {
-    swipePosition.current = [0, 0, 0];
-  };
-
-  const onSwipedLeftHandler = cardNumber => {
-    onSwipedLeft(cardNumber);
+    swipePosition.current = [0, 0];
   };
 
   useEffect(() => {
@@ -136,7 +109,7 @@ const SwipeScreen = ({ navigation }) => {
         ref={swiperRef}
         animateCardOpacity={true}
         horizontalSwipe={!isSwiperBlocked}
-        verticalSwipe={!isSwiperBlocked}
+        verticalSwipe={false}
         cards={cards.items}
         renderCard={(data, index) =>
           data.adCard ? (
@@ -159,11 +132,11 @@ const SwipeScreen = ({ navigation }) => {
         cardHorizontalMargin={8}
         cardStyle={{ ...styles.card, height: cardHeight }}
         onTapCard={onTapCardHandler}
-        onSwipedRight={onSwipedRightHandler}
-        onSwipedTop={onSwipedTopHandler}
-        onSwipedLeft={onSwipedLeftHandler}
-        onSwiped={onSwipedHandler}
+        onSwipedRight={onSwipedRight}
+        onSwipedTop={onSwipedTop}
+        onSwipedLeft={onSwipedLeft}
         onSwiping={onSwiping}
+        onSwiped={onSwiped}
         onSwipedAborted={onSwipedAborted}
         swipeBackCard={true}
         overlayLabels={swipeOverlays}
@@ -171,10 +144,13 @@ const SwipeScreen = ({ navigation }) => {
 
       <SwipeScreenButtons
         swiperRef={swiperRef}
-        isSwiperBlocked={isSwiperBlocked}
         isAdCard={isAdCard}
         swipePosition={swipePosition}
         onCTATap={onCTATap}
+        triggerUndo={onUndo}
+        isSwiperBlocked={isSwiperBlocked}
+        buttonsBlocked={buttonsBlocked}
+        setButtonsBlocked={setButtonsBlocked}
       />
       <UserDetailsModal
         isVisible={showUserDetailModal}

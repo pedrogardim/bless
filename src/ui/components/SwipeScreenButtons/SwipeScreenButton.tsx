@@ -15,6 +15,7 @@ interface SwipeScreenButtonProps {
   size?: number;
   intensity?: number;
   text?: string | null;
+  blocked?: boolean;
 }
 
 const SwipeScreenButton = ({
@@ -23,8 +24,9 @@ const SwipeScreenButton = ({
   color,
   disabled,
   size = 64,
-  intensity,
+  intensity = 0,
   text,
+  blocked,
 }: SwipeScreenButtonProps) => {
   const scaleValue = useRef(new Animated.Value(0));
 
@@ -61,7 +63,10 @@ const SwipeScreenButton = ({
   };
 
   return (
-    <TouchableWithoutFeedback onPress={handlePress} disabled={disabled}>
+    <TouchableWithoutFeedback
+      onPress={handlePress}
+      disabled={disabled || blocked}
+    >
       <Animated.View
         style={[
           styles.buttonContainer,

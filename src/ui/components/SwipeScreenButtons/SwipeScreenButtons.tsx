@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View } from 'react-native';
+import { View, Alert } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import SwipeScreenButton from './SwipeScreenButton';
@@ -7,33 +7,34 @@ import SwipeScreenButton from './SwipeScreenButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
+import { useSelector } from 'react-redux';
 
 interface SwipeScreenButtonsProps {
   swiperRef: React.MutableRefObject<any>;
   swipePosition: React.MutableRefObject<number[]>;
-  isSwiperBlocked: boolean;
   isAdCard: boolean;
   onCTATap: () => void;
+  triggerUndo: () => void;
+  isSwiperBlocked: boolean;
+  buttonsBlocked: boolean;
+  setButtonsBlocked: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const SwipeScreenButtons = ({
   swiperRef,
-  isSwiperBlocked,
   isAdCard,
   swipePosition,
   onCTATap,
+  triggerUndo,
+  isSwiperBlocked,
+  buttonsBlocked,
+  setButtonsBlocked,
 }: SwipeScreenButtonsProps) => {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const [buttonsBlocked, setButtonsBlocked] = useState(false);
-  const [buttonsFill, setButtonsFill] = useState([0, 0, 0]);
-
-  useEffect(() => {
-    if (buttonsBlocked) {
-      setTimeout(() => setButtonsBlocked(false), 350);
-    }
-  }, [buttonsBlocked]);
+  const { appUser } = useSelector((state: any) => state.appUser);
+  const [buttonsFill, setButtonsFill] = useState([0, 0]);
 
   useEffect(() => {
     const animInterval = setInterval(
@@ -53,9 +54,22 @@ const SwipeScreenButtons = ({
     if (buttonsBlocked || isSwiperBlocked) {
       return;
     }
+
     if (!isAdCard) {
-      swiperRef.current[action]();
-      setButtonsBlocked(true);
+      if (
+        (appUser.plan === 'free' || !appUser.plan) &&
+        (action === 'undo' || action === 'swipeTop')
+      ) {
+        //temp alert
+        Alert.alert('Mude para o plano Gold para poder fazer  isso!');
+        return;
+      }
+      if (action === 'undo') {
+        triggerUndo();
+      } else {
+        swiperRef.current[action]();
+        setButtonsBlocked(true);
+      }
     } else {
       if (action === 'skipAd') {
         swiperRef.current.swipeLeft();
@@ -74,23 +88,33 @@ const SwipeScreenButtons = ({
       {!isAdCard && (
         <>
           <SwipeScreenButton
+            onPress={() => handleButtonPress('undo')}
+            icon="arrow-u-left-top"
+            color="#ea7efc"
+            blocked={buttonsBlocked}
+            size={48}
+          />
+          <SwipeScreenButton
             onPress={() => handleButtonPress('swipeLeft')}
             icon="close"
             color="#e8315b"
             intensity={buttonsFill[0]}
+            blocked={buttonsBlocked}
+          />
+
+          <SwipeScreenButton
+            onPress={() => handleButtonPress('swipeRight')}
+            icon="heart"
+            color="#44d48c"
+            intensity={buttonsFill[1]}
+            blocked={buttonsBlocked}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeTop')}
             icon="star"
             color="#3c94dc"
             size={48}
-            intensity={buttonsFill[1]}
-          />
-          <SwipeScreenButton
-            onPress={() => handleButtonPress('swipeRight')}
-            icon="heart"
-            color="#44d48c"
-            intensity={buttonsFill[2]}
+            blocked={buttonsBlocked}
           />
         </>
       )}
