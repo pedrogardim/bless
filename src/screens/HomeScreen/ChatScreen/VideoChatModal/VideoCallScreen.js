@@ -1,20 +1,43 @@
 import React from 'react';
 import { View, ImageBackground } from 'react-native';
 import { useTheme, Text, IconButton } from 'react-native-paper';
+import { RTCView } from 'react-native-webrtc';
 import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
-const VideoCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
-  const { t } = useTranslation();
+const VideoCallScreen = ({
+  userData,
+  onEndCall,
+  onAnswerCall,
+  localStream,
+  remoteStream,
+  switchCamera,
+  toggleCamera,
+  toggleMic,
+}) => {
   const { colors } = useTheme();
 
   const pictureURL = userData.profileImage;
 
+  console.log('localStream', userData.name, localStream?.toURL());
+  console.log('remoteStream', userData.name, remoteStream?.toURL());
   return (
     <View style={styles.container}>
-      <ImageBackground source={{ uri: pictureURL }} style={styles.container} />
-      <View style={styles.myVideoContainer} />
+      {remoteStream && (
+        <RTCView
+          objectFit={'cover'}
+          style={styles.remoteStreamContainer}
+          streamURL={remoteStream.toURL()}
+        />
+      )}
+      {localStream && (
+        <RTCView
+          objectFit={'cover'}
+          style={styles.localStreamContainer}
+          streamURL={localStream.toURL()}
+        />
+      )}
       <View style={styles.videoCallButtonsContainer}>
         <IconButton
           icon="phone-hangup"
@@ -40,7 +63,9 @@ const VideoCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
           icon="camera-flip-outline"
           iconColor={colors.background}
           size={36}
-          onPress={() => {}}
+          onPress={() => {
+            switchCamera();
+          }}
         />
       </View>
     </View>

@@ -21,14 +21,21 @@ export default {
     justifyContent: 'center',
     alignItems: 'center',
   },
-  myVideoContainer: {
+  localStreamContainer: {
     width: '30%',
     height: '20%',
     position: 'absolute',
     right: '5%',
-    bottom: '16%',
-    backgroundColor: 'white',
-    opacity: 0.65,
+    bottom: '20%',
+    zIndex: 2,
+  },
+  remoteStreamContainer: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    zIndex: 1,
   },
   headerText: {
     fontSize: 16,
@@ -53,5 +60,6 @@ export default {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
+    zIndex: 3,
   },
 };
