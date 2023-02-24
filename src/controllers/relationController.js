@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
 import { getDailySwipesLimit } from './settingsController.js';
+import { onRemoveMatch } from './matchController.js';
 
 export const getRelationBack = async (req, res) => {
   try {
@@ -64,6 +65,27 @@ export const getFreeUserSwipesLeft = async userId => {
 
     const swipesLeft = getDailySwipesLimit() - relation.length;
     return swipesLeft;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const undoRelation = async (req, res) => {
+  try {
+    let { userId, itemId, matchId } = req.body;
+    userId = mongoose.Types.ObjectId(userId);
+    itemId = mongoose.Types.ObjectId(itemId);
+
+    const relation = await Relation.updateOne(
+      { _id: userId },
+      { $pull: { swipes: { uid: itemId } } },
+    );
+
+    if (matchId) {
+      await onRemoveMatch(matchId);
+    }
+
+    return relation;
   } catch (err) {
     throw boom.boomify(err);
   }
