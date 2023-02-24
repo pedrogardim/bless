@@ -14,7 +14,16 @@ const VideoChatModal = ({
   callState,
   setCallState,
 }) => {
-  const { startCall, answerCall, endCall } = useVideoChatConnection({
+  const {
+    startCall,
+    answerCall,
+    endCall,
+    localStream,
+    remoteStream,
+    switchCamera,
+    toggleCamera,
+    toggleMic,
+  } = useVideoChatConnection({
     socket,
     matchId,
     setCallState,
@@ -26,6 +35,10 @@ const VideoChatModal = ({
     }
   }, [callState, startCall]);
 
+  useEffect(() => {
+    console.log('===== socket', socket);
+  }, [socket]);
+
   console.log('callState', callState);
 
   const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
@@ -36,6 +49,11 @@ const VideoChatModal = ({
         userData={userData}
         onEndCall={endCall}
         onAnswerCall={answerCall}
+        localStream={localStream}
+        remoteStream={remoteStream}
+        switchCamera={switchCamera}
+        toggleCamera={toggleCamera}
+        toggleMic={toggleMic}
       />
     </Modal>
   );
@@ -46,6 +64,11 @@ const RenderVideoComponent = ({
   userData,
   onEndCall,
   onAnswerCall,
+  localStream,
+  remoteStream,
+  switchCamera,
+  toggleCamera,
+  toggleMic,
 }) => {
   switch (callState) {
     case 'INCOMING_CALL':
@@ -59,7 +82,17 @@ const RenderVideoComponent = ({
     case 'OUTGOING_CALL':
       return <OutgoingCallScreen userData={userData} onEndCall={onEndCall} />;
     case 'VIDEO_CALL':
-      return <VideoCallScreen userData={userData} onEndCall={onEndCall} />;
+      return (
+        <VideoCallScreen
+          userData={userData}
+          onEndCall={onEndCall}
+          localStream={localStream}
+          remoteStream={remoteStream}
+          switchCamera={switchCamera}
+          toggleCamera={toggleCamera}
+          toggleMic={toggleMic}
+        />
+      );
     default:
       return null;
   }

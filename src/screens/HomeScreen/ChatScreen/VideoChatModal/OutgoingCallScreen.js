@@ -21,7 +21,7 @@ const OutgoingCallScreen = ({ navigation, userData, onEndCall }) => {
       <IconButton
         icon="phone-hangup"
         mode="contained"
-        iconColor={colors.onBackground}
+        iconColor={colors.background}
         containerColor={colors.primary}
         size={42}
         onPress={() => onEndCall()}

@@ -22,7 +22,7 @@ const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
         <IconButton
           icon="phone-hangup"
           mode="contained"
-          iconColor={colors.onBackground}
+          iconColor={colors.background}
           containerColor={colors.primary}
           size={42}
           onPress={() => onEndCall()}
@@ -30,7 +30,7 @@ const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
         <IconButton
           icon="phone"
           mode="contained"
-          iconColor={colors.onBackground}
+          iconColor={colors.background}
           containerColor={colors.success}
           size={42}
           onPress={() => onAnswerCall()}
