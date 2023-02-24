@@ -3,31 +3,39 @@ import { Modal } from 'react-native';
 import OutgoingCallScreen from './OutgoingCallScreen';
 import IncomingCallScreen from './IncomingCallScreen';
 import VideoCallScreen from './VideoCallScreen';
+import useVideoChatConnection from './useVideoChatConnection';
 
 const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
 
 const VideoChatModal = ({
-  callState,
+  socket,
   matchId,
   userData,
-  onEndCall,
-  onAnswerCall,
+  callState,
+  setCallState,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const { startCall, answerCall, endCall } = useVideoChatConnection({
+    socket,
+    matchId,
+    setCallState,
+  });
 
   useEffect(() => {
-    setIsVisible(videoStates.indexOf(callState) >= 0);
-  }, [callState]);
+    if (callState === 'OUTGOING_CALL') {
+      startCall();
+    }
+  }, [callState, startCall]);
 
-  console.log(callState);
+  console.log('callState', callState);
 
+  const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
   return (
-    <Modal animationType="slide" visible={isVisible}>
+    <Modal animationType="slide" visible={checkIsVisible()}>
       <RenderVideoComponent
         callState={callState}
         userData={userData}
-        onEndCall={onEndCall}
-        onAnswerCall={onAnswerCall}
+        onEndCall={endCall}
+        onAnswerCall={answerCall}
       />
     </Modal>
   );

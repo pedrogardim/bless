@@ -44,16 +44,14 @@ const ChatScreen = ({ route, navigation }) => {
     sendImage,
     isUploading,
     completeUserData,
-    callState,
-    sendCall,
-    endCall,
-    answerCall,
+    socket,
   } = useChatConnection({
     matchId,
     userData,
   });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
+  const [callState, setCallState] = useState(null);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -76,12 +74,12 @@ const ChatScreen = ({ route, navigation }) => {
           color={colors.primary}
           size={26}
           onPress={() => {
-            sendCall();
+            setCallState('OUTGOING_CALL');
           }}
         />
       ),
     });
-  }, [navigation, userData, colors, sendCall]);
+  }, [navigation, userData, colors]);
 
   const renderBubble = props => (
     <Bubble
@@ -161,10 +159,10 @@ const ChatScreen = ({ route, navigation }) => {
       )}
       <VideoChatModal
         callState={callState}
+        setCallState={setCallState}
         matchId={matchId}
         userData={userData}
-        onEndCall={endCall}
-        onAnswerCall={answerCall}
+        socket={socket}
       />
     </View>
   );

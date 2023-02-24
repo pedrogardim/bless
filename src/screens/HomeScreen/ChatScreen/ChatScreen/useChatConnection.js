@@ -18,16 +18,14 @@ const useChatConnection = ({ matchId, userData }) => {
   const [typingText, setTypingText] = useState(false);
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [callState, setCallState] = useState(null);
   const { appUser } = useSelector(state => state.appUser);
 
   useEffect(() => {
     initConnectionChat();
-    initConnectionVideo();
     return () => {
       closeConnection();
     };
-  }, [initConnectionChat, initConnectionVideo, closeConnection, appUser]);
+  }, [initConnectionChat, closeConnection, appUser]);
 
   useFocusEffect(
     useCallback(() => {
@@ -64,29 +62,9 @@ const useChatConnection = ({ matchId, userData }) => {
     });
   }, [dispatch, appUser._id, matchId]);
 
-  const initConnectionVideo = useCallback(() => {
-    socket.on('newCall', () => {
-      console.log('>>>>>>>> newCall');
-      setCallState('INCOMING_CALL');
-    });
-
-    socket.on('answerCall', () => {
-      console.log('>>>>>>>> newCall');
-      setCallState('VIDEO_CALL');
-    });
-
-    socket.on('endCall', () => {
-      console.log('>>>>>>>> recebido endCall');
-      setCallState(null);
-    });
-  }, []);
-
   const closeConnection = useCallback(() => {
     socket.emit('close', matchId);
     socket.off('newMessage');
-    socket.off('newCall');
-    socket.off('answerCall');
-    socket.off('endCall');
   }, [matchId]);
 
   const sendMessage = message => {
@@ -141,31 +119,13 @@ const useChatConnection = ({ matchId, userData }) => {
     );
   };
 
-  const sendCall = () => {
-    socket.emit('newCall', { roomId: matchId, rtcMessage: '' });
-    setCallState('OUTGOING_CALL');
-  };
-
-  const answerCall = data => {
-    socket.emit('answerCall', matchId);
-    setCallState('VIDEO_CALL');
-  };
-
-  const endCall = () => {
-    socket.emit('endCall', matchId);
-    setCallState(null);
-  };
-
   return {
+    socket,
     sendMessage,
     typingText,
     sendImage,
     isUploading,
     completeUserData,
-    callState,
-    sendCall,
-    answerCall,
-    endCall,
   };
 };
 
