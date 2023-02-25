@@ -6,8 +6,8 @@ import SwipeScreen from './SwipeScreen/SwipeScreen';
 import ProfileScreen from './ProfileScreen/ProfileScreen';
 import ChatListScreen from './ChatScreen/ChatListScreen/ChatListScreen';
 
-import { useTabsConfig } from './useTabsConfig';
-import useAppInit from '../../hooks/useAppInit';
+import { useTabsConfig } from '@hooks/useTabsConfig';
+import useAppInit from '@hooks/useAppInit';
 
 const Tab = createMaterialTopTabNavigator();
 

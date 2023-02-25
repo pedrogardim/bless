@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import useChatConnection from './useChatConnection';
+import useChatConnection from '@hooks/useChatConnection';
 import { loadMoreMessages } from '@store/messagesSlice';
 
 import styles from './styles';
