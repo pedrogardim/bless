@@ -1,45 +1,46 @@
 import React, { useEffect, useState } from 'react';
-import { Modal } from 'react-native';
 import OutgoingCallScreen from './OutgoingCallScreen';
 import IncomingCallScreen from './IncomingCallScreen';
-import VideoCallScreen from './VideoCallScreen';
-import useVideoChatConnection from './useVideoChatConnection';
+import CallScreen from './CallScreen';
+// import useVideoChatConnection from './useVideoChatConnection';
 
 const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
 
-const VideoChatModal = ({
-  socket,
-  matchId,
-  userData,
-  callState,
-  setCallState,
-}) => {
-  const {
-    startCall,
-    answerCall,
-    endCall,
-    localStream,
-    remoteStream,
-    switchCamera,
-    toggleCamera,
-    toggleMic,
-  } = useVideoChatConnection({
-    socket,
-    matchId,
-    setCallState,
-  });
+const VideoChatScreen = () =>
+  // {
+  // socket,
+  // matchId,
+  // userData,
+  // callState,
+  // setCallState,
+  // }
+  {
+    const callState = 'OUTGOING_CALL';
+    // const {
+    //   startCall,
+    //   answerCall,
+    //   endCall,
+    //   localStream,
+    //   remoteStream,
+    //   switchCamera,
+    //   toggleCamera,
+    //   toggleMic,
+    // } = useVideoChatConnection({
+    //   socket,
+    //   matchId,
+    //   setCallState,
+    // });
 
-  useEffect(() => {
-    if (callState === 'OUTGOING_CALL') {
-      startCall();
-    }
-  }, [callState, startCall]);
+    // useEffect(() => {
+    //   if (callState === 'OUTGOING_CALL') {
+    //     startCall();
+    //   }
+    // }, [callState, startCall]);
 
-  console.log('callState', callState);
+    // console.log('callState', callState);
 
-  const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
-  return (
-    <Modal animationType="slide" visible={checkIsVisible()}>
+    const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
+    return (
       <RenderVideoComponent
         callState={callState}
         userData={userData}
@@ -51,9 +52,8 @@ const VideoChatModal = ({
         toggleCamera={toggleCamera}
         toggleMic={toggleMic}
       />
-    </Modal>
-  );
-};
+    );
+  };
 
 const RenderVideoComponent = ({
   callState,
@@ -79,7 +79,7 @@ const RenderVideoComponent = ({
       return <OutgoingCallScreen userData={userData} onEndCall={onEndCall} />;
     case 'VIDEO_CALL':
       return (
-        <VideoCallScreen
+        <CallScreen
           userData={userData}
           onEndCall={onEndCall}
           localStream={localStream}
@@ -94,4 +94,4 @@ const RenderVideoComponent = ({
   }
 };
 
-export default VideoChatModal;
+export default VideoChatScreen;
