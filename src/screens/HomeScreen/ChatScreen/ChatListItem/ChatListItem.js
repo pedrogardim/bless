@@ -31,6 +31,14 @@ const ChatListItem = ({ item, onPress, onDelete }) => {
     </RectButton>
   );
 
+  const truncateMessage = (message, truncateChars = 25) => {
+    message = message?.replace(/\n/g, '');
+    if (message.length > truncateChars) {
+      return message.substring(0, truncateChars) + '...';
+    }
+    return message;
+  };
+
   if (item && item.userData) {
     return (
       <GestureHandlerRootView style={styles.gestureView}>
@@ -48,7 +56,9 @@ const ChatListItem = ({ item, onPress, onDelete }) => {
                 <Text variant="titleMedium" style={styles.title}>
                   {item.userData.name}
                 </Text>
-                <Text variant="bodyMedium">{item.lastMessage?.text}</Text>
+                <Text variant="bodyMedium">
+                  {truncateMessage(item.lastMessage?.text)}
+                </Text>
               </View>
               <Text variant="bodySmall">{_sentDate(item.lastMessage)}</Text>
             </RectButton>
