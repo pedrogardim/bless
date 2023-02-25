@@ -18,7 +18,7 @@ import {
   Spinner,
 } from '@ui/components';
 
-import useSwipeCard from './useSwipeCard';
+import useSwipeCard from '@hooks/useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
 
