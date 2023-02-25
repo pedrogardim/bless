@@ -14,6 +14,7 @@ module.exports = function (api) {
           alias: {
             '@store': './src/store',
             '@ui': './src/ui',
+            '@hooks': './src/hooks',
           },
         },
       ],
