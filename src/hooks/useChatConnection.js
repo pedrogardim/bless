@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import io from 'socket.io-client';
-import config from '../../../../config';
+import config from '../config';
 import { loadMessages, addMessage } from '@store/messagesSlice';
 import { loadMatches } from '@store/matchesSlice';
 import { useSelector, useDispatch } from 'react-redux';
-import { sendPushNotification } from '../../../../utils/notificationsUtils';
+import { sendPushNotification } from '../utils/notificationsUtils';
 
-import { pickOrTakePictureAsync } from '../../../../utils/mediaUtils';
-import { authRequest } from '../../../../utils/http';
+import { pickOrTakePictureAsync } from '../utils/mediaUtils';
+import { authRequest } from '../utils/http';
 import { useFocusEffect } from '@react-navigation/native';
 import { clearChat } from '@store/messagesSlice';
 
