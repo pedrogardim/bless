@@ -1,25 +1,73 @@
-import { getRelationBack, saveRelation } from '@store/cardsSlice';
-import { saveMatch } from '@store/matchesSlice';
-import { getCards } from '@store/cardsSlice';
-
+import { useState } from 'react';
 import { useSelector, useDispatch, batch } from 'react-redux';
 
-const useSwipeCard = isAdCard => {
+import { getRelationBack, saveRelation } from '@store/cardsSlice';
+import { saveMatch } from '@store/matchesSlice';
+import { getCards, undoRelation } from '@store/cardsSlice';
+import { openNewMatchModal } from '@store/appStatusSlice';
+
+const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
+  const { matches } = useSelector(state => state.matches);
+  const [undoTriggered, setUndoTriggered] = useState(false);
+  const [swiperCardIndex, setSwiperCardIndex] = useState(0);
 
-  const onSwipedHandler = cardNumber => {
+  const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
+
+  const openMatchModal = (matchId, cardNumber) =>
+    dispatch(
+      openNewMatchModal({
+        userData: cards.items[cardNumber],
+        matchId: matchId,
+      }),
+    );
+
+  const undoSwipe = async () => {
+    const matchToUndo = matches.find(
+      match => match.userData._id === cards.items[swiperCardIndex - 1]._id,
+    )?._id;
+
+    await dispatch(
+      undoRelation(
+        appUser._id,
+        cards.items[swiperCardIndex - 1]._id,
+        matchToUndo,
+      ),
+    );
+    setSwiperCardIndex(prev => prev - 1);
+    setButtonsBlocked(false);
+    setUndoTriggered(false);
+  };
+
+  const onUndo = () => {
+    if (swiperCardIndex === 0) {
+      setButtonsBlocked(false);
+      return;
+    }
+    setUndoTriggered(true);
+    setButtonsBlocked(true);
+    swiperRef.current.swipeBack();
+  };
+
+  const onSwiped = cardNumber => {
+    swipePosition.current = [0, 0];
     if (cardNumber === cards.items.length - 1) {
       dispatch(getCards(appUser));
     }
+    if (undoTriggered) {
+      undoSwipe();
+      return;
+    }
+    setSwiperCardIndex(cardNumber + 1);
+    setButtonsBlocked(false);
   };
 
   const onSwipedTop = async cardNumber => {
     const cardUser = cards.items[cardNumber];
 
     if (isAdCard) {
-      onSwipedHandler(cardNumber);
       return;
     }
 
@@ -28,20 +76,18 @@ const useSwipeCard = isAdCard => {
       await dispatch(saveRelation(cardUser._id, appUser._id, 'superlike'));
     });
 
-    onSwipedHandler(cardNumber);
-
     const matchId = await dispatch(saveMatch(appUser, cardUser));
+
+    openMatchModal(matchId, cardNumber);
     return matchId;
   };
 
   const onSwipedRight = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (isAdCard) {
-      onSwipedHandler(cardNumber);
       return;
     }
     await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
-    onSwipedHandler(cardNumber);
 
     // verifica se cardUser._id deu like back
     const relationBack = await dispatch(
@@ -49,6 +95,8 @@ const useSwipeCard = isAdCard => {
     );
     if (relationBack === 'like') {
       const matchId = await dispatch(saveMatch(appUser, cardUser));
+      openMatchModal(matchId, cardNumber);
+
       return matchId;
     }
     return null;
@@ -57,15 +105,21 @@ const useSwipeCard = isAdCard => {
   const onSwipedLeft = async cardNumber => {
     const cardUser = cards.items[cardNumber];
     if (isAdCard) {
-      onSwipedHandler(cardNumber);
       return;
     }
     await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
-    onSwipedHandler(cardNumber);
     return false;
   };
 
-  return { onSwipedTop, onSwipedLeft, onSwipedRight };
+  return {
+    onSwipedTop,
+    onSwipedLeft,
+    onSwipedRight,
+    onSwiped,
+    onUndo,
+    swiperCardIndex,
+    isAdCard,
+  };
 };
 
 export default useSwipeCard;
