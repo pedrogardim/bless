@@ -86,7 +86,12 @@ const ChatScreen = ({ route, navigation }) => {
       {...props}
       wrapperStyle={{
         right: {
-          backgroundColor: colors.primary,
+          backgroundColor: colors.primaryContainer,
+        },
+      }}
+      textStyle={{
+        right: {
+          color: colors.onBackground,
         },
       }}
     />
