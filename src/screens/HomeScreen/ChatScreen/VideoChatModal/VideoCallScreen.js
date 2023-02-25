@@ -20,8 +20,8 @@ const VideoCallScreen = ({
 
   const pictureURL = userData.profileImage;
 
-  console.log('localStream', userData.name, localStream?.toURL());
-  console.log('remoteStream', userData.name, remoteStream?.toURL());
+  console.log('localStream', userData.name, localStream);
+  console.log('remoteStream', userData.name, remoteStream);
   return (
     <View style={styles.container}>
       {remoteStream && (
@@ -51,13 +51,17 @@ const VideoCallScreen = ({
           icon="microphone"
           iconColor={colors.background}
           size={36}
-          onPress={() => {}}
+          onPress={() => {
+            toggleMic();
+          }}
         />
         <IconButton
           icon="video"
           iconColor={colors.background}
           size={36}
-          onPress={() => {}}
+          onPress={() => {
+            toggleCamera();
+          }}
         />
         <IconButton
           icon="camera-flip-outline"

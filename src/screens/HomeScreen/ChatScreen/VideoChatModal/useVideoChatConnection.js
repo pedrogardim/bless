@@ -1,16 +1,15 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import {
   mediaDevices,
   RTCPeerConnection,
-  RTCView,
   RTCIceCandidate,
   RTCSessionDescription,
 } from 'react-native-webrtc';
 
-import { sendPushNotification } from '../../../../utils/notificationsUtils';
+// import { sendPushNotification } from '../../../../utils/notificationsUtils';
 
 const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
-  const [localStream, setlocalStream] = useState(null);
+  const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
   const [localMicOn, setlocalMicOn] = useState(true);
   const [localWebcamOn, setlocalWebcamOn] = useState(true);
@@ -31,19 +30,21 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
   useEffect(() => {
     initConnectionVideo();
     return () => {
-      closeConnection();
+      closeConnectionVideo();
     };
-  }, [initConnectionVideo, closeConnection]);
+  }, [initConnectionVideo, closeConnectionVideo]);
 
   const initConnectionVideo = useCallback(() => {
+    console.log('====== initConnectionVideo');
+
     socket.on('newCall', data => {
-      console.log('>>>>>>>> newCall');
+      console.log('>>> newCall');
       remoteRTCMessage.current = data.rtcMessage;
       setCallState('INCOMING_CALL');
     });
 
     socket.on('callAnswered', data => {
-      console.log('>>>>>>>> recebido answerCall');
+      console.log('>>> recebido answerCall');
       remoteRTCMessage.current = data.rtcMessage;
       peerConnection.current.setRemoteDescription(
         new RTCSessionDescription(remoteRTCMessage.current),
@@ -52,7 +53,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
     });
 
     socket.on('ICEcandidate', data => {
-      console.log('>>>>>>>> Recebido ICEcandidate', data);
+      console.log('>>> Recebido ICEcandidate', data);
 
       let message = data.rtcMessage;
 
@@ -69,13 +70,14 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
             console.log('SUCCESS', data);
           })
           .catch(err => {
-            console.log('Error', err);
+            console.log('====== Error', err);
           });
       }
     });
 
     socket.on('endCall', async () => {
-      console.log('>>>>>>>> recebido endCall');
+      console.log('>>> recebido endCall');
+      disableLocalStream();
       setCallState(null);
     });
 
@@ -86,8 +88,8 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
       for (let i = 0; i < sourceInfos.length; i++) {
         const sourceInfo = sourceInfos[i];
         if (
-          sourceInfo.kind == 'videoinput' &&
-          sourceInfo.facing == (isFront ? 'user' : 'environment')
+          sourceInfo.kind === 'videoinput' &&
+          sourceInfo.facing === (isFront ? 'user' : 'environment')
         ) {
           videoSourceId = sourceInfo.deviceId;
         }
@@ -99,7 +101,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
           video: {
             mandatory: {
               minWidth: 500, // Provide your own width, height and frame rate here
-              minHeight: 300,
+              minHeight: 500,
               minFrameRate: 30,
             },
             facingMode: isFront ? 'user' : 'environment',
@@ -108,14 +110,14 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
         })
         .then(stream => {
           // Got stream!
-
-          setlocalStream(stream);
+          setLocalStream(stream);
 
           // setup stream listening
           peerConnection.current.addStream(stream);
         })
         .catch(error => {
           // Log error
+          console.log('====== GetMediaError');
         });
     });
 
@@ -135,12 +137,17 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
           },
         });
       } else {
-        console.log('End of candidates.');
+        console.log('====== End of candidates.');
       }
     };
   }, []);
 
-  const closeConnection = useCallback(() => {
+  const closeConnectionVideo = useCallback(() => {
+    console.log('====== closeConnectionVideo');
+    peerConnection.current.removeStream(localStream);
+    peerConnection.current.removeStream(remoteStream);
+    setLocalStream(null);
+    setRemoteStream(null);
     socket.off('newCall');
     socket.off('answerCall');
     socket.off('endCall');
@@ -173,9 +180,8 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
   };
 
   const endCall = async () => {
-    // peerConnection.current.close();
-    setlocalStream(null);
     console.log('>>>>>>>> emit endCall');
+    disableLocalStream();
     socket.emit('endCall', matchId);
     setCallState(null);
   };
@@ -198,6 +204,15 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
     localStream.getAudioTracks().forEach(track => {
       localMicOn ? (track.enabled = false) : (track.enabled = true);
     });
+  };
+
+  const disableLocalStream = () => {
+    try {
+      localStream.getVideoTracks().forEach(track => track.stop());
+      localStream.getAudioTracks().forEach(track => track.stop);
+    } catch (err) {
+      console.log('>>>>>> disableLocalStream err', err);
+    }
   };
 
   return {
