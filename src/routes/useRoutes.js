@@ -4,6 +4,7 @@ import LoginScreen from '../screens/LoginScreen/LoginScreen';
 import EditProfileStack from '../screens/HomeScreen/ProfileScreen/EditProfile/EditProfileStack';
 import SettingsScreen from '../screens/HomeScreen/ProfileScreen/SettingsScreen/SettingsScreen';
 import ChatScreen from '../screens/HomeScreen/ChatScreen/ChatScreen/ChatScreen';
+import VideoChatScreen from '../screens/HomeScreen/ChatScreen/VideoChatScreen/OutgoingCallScreen';
 import OnboardingStack from '../screens/OnboardingStack/OnboardingStack';
 
 import { useTranslation } from 'react-i18next';
@@ -53,6 +54,11 @@ const useRoutes = () => {
       options: { title: t('settings.preferences') },
     },
     { name: 'Chat', component: ChatScreen },
+    {
+      name: 'VideoChat',
+      component: VideoChatScreen,
+      options: { headerShown: false },
+    },
   ];
 
   return { screenOptions, routes };

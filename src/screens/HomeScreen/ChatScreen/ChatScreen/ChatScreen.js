@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
-import { useTheme, Text, Avatar } from 'react-native-paper';
+import { useTheme, Text, Avatar, IconButton } from 'react-native-paper';
 import {
   GiftedChat,
   LoadEarlier,
@@ -12,14 +12,14 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useIsFocused } from '@react-navigation/native';
 
 import useChatConnection from '@hooks/useChatConnection';
-import { loadMoreMessages } from '@store/messagesSlice';
+import { loadMoreMessages, loadMessages } from '@store/messagesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
 import { Spinner, UserDetailsModal } from '@ui/components';
-import VideoChatModal from '../VideoChatModal/VideoChatModal';
 
 const ChatScreen = ({ route, navigation }) => {
   const dispatch = useDispatch();
@@ -31,6 +31,8 @@ const ChatScreen = ({ route, navigation }) => {
   );
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
+  const isFocused = useIsFocused();
+
   const { matchId } = route.params;
   const { userData } =
     useMemo(
@@ -38,20 +40,18 @@ const ChatScreen = ({ route, navigation }) => {
       [matchId, matches],
     ) || {};
 
-  const {
-    sendMessage,
-    typingText,
-    sendImage,
-    isUploading,
-    completeUserData,
-    socket,
-  } = useChatConnection({
-    matchId,
-    userData,
-  });
+  const { sendMessage, typingText, sendImage, isUploading, completeUserData } =
+    useChatConnection({
+      matchId,
+      userData,
+    });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
-  const [callState, setCallState] = useState(null);
+
+  useEffect(() => {
+    // Recarrega mensagens quando volta do VideoChat
+    isFocused && dispatch(loadMessages(matchId));
+  }, [isFocused, dispatch, matchId]);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -59,22 +59,21 @@ const ChatScreen = ({ route, navigation }) => {
         style={styles.headerTitle}
         onPress={() => setIsUserModalOpen(true)}
       >
-        <View style={styles.headerTitle}>
-          <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
-          <Text style={styles.headerText}>{userData?.name}</Text>
-        </View>
+        <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
+        <Text style={styles.headerText}>{userData?.name}</Text>
       </TouchableOpacity>
     );
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
       headerRight: () => (
-        <Icon
-          name="video"
-          color={colors.primary}
+        <IconButton
+          style={styles.iconButton}
+          icon="video"
+          iconColor={colors.primary}
           size={26}
           onPress={() => {
-            setCallState('OUTGOING_CALL');
+            navigation.navigate('VideoChat');
           }}
         />
       ),
@@ -142,9 +141,7 @@ const ChatScreen = ({ route, navigation }) => {
         renderSend={renderSend}
         renderActions={renderActions}
         locale="pt"
-        user={{
-          _id: appUser._id,
-        }}
+        user={{ _id: appUser._id }}
         isTyping={typingText}
         wrapInSafeArea={false}
         bottomOffset={insets.bottom}
@@ -162,13 +159,6 @@ const ChatScreen = ({ route, navigation }) => {
           onClose={() => setIsUserModalOpen(false)}
         />
       )}
-      <VideoChatModal
-        callState={callState}
-        setCallState={setCallState}
-        matchId={matchId}
-        userData={userData}
-        socket={socket}
-      />
     </View>
   );
 };
