@@ -35,10 +35,6 @@ const VideoChatModal = ({
     }
   }, [callState, startCall]);
 
-  useEffect(() => {
-    console.log('===== socket', socket);
-  }, [socket]);
-
   console.log('callState', callState);
 
   const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
