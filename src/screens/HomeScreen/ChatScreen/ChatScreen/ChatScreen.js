@@ -12,10 +12,9 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useIsFocused } from '@react-navigation/native';
 
 import useChatConnection from '@hooks/useChatConnection';
-import { loadMoreMessages, loadMessages } from '@store/messagesSlice';
+import { loadMoreMessages } from '@store/messagesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
@@ -31,7 +30,6 @@ const ChatScreen = ({ route, navigation }) => {
   );
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
-  const isFocused = useIsFocused();
 
   const { matchId } = route.params;
   const { userData } =
@@ -47,11 +45,6 @@ const ChatScreen = ({ route, navigation }) => {
     });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
-
-  useEffect(() => {
-    // Recarrega mensagens quando volta do VideoChat
-    isFocused && dispatch(loadMessages(matchId));
-  }, [isFocused, dispatch, matchId]);
 
   useEffect(() => {
     const renderChatHeader = () => (
