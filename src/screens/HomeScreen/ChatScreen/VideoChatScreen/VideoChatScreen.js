@@ -2,58 +2,56 @@ import React, { useEffect, useState } from 'react';
 import OutgoingCallScreen from './OutgoingCallScreen';
 import IncomingCallScreen from './IncomingCallScreen';
 import CallScreen from './CallScreen';
-// import useVideoChatConnection from './useVideoChatConnection';
+import useVideoChatConnection from '@hooks/useVideoChatConnection';
 
 const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
 
-const VideoChatScreen = () =>
-  // {
-  // socket,
-  // matchId,
-  // userData,
-  // callState,
-  // setCallState,
-  // }
-  {
-    const callState = 'OUTGOING_CALL';
-    // const {
-    //   startCall,
-    //   answerCall,
-    //   endCall,
-    //   localStream,
-    //   remoteStream,
-    //   switchCamera,
-    //   toggleCamera,
-    //   toggleMic,
-    // } = useVideoChatConnection({
-    //   socket,
-    //   matchId,
-    //   setCallState,
-    // });
+const VideoChatScreen = ({ navigation, route }) => {
+  const { matchId, userData, initialCallState, rtcMessage } = route.params;
+  const [callState, setCallState] = useState(initialCallState);
+  const {
+    startCall,
+    answerCall,
+    endCall,
+    localStream,
+    remoteStream,
+    switchCamera,
+    toggleCamera,
+    toggleMic,
+  } = useVideoChatConnection({
+    matchId,
+    userData,
+    setCallState,
+    rtcMessage,
+  });
 
-    // useEffect(() => {
-    //   if (callState === 'OUTGOING_CALL') {
-    //     startCall();
-    //   }
-    // }, [callState, startCall]);
+  useEffect(() => {
+    if (callState === 'OUTGOING_CALL') {
+      startCall();
+    }
+  }, [callState, startCall]);
 
-    // console.log('callState', callState);
+  console.log('callState', userData.name, callState);
 
-    const checkIsVisible = () => videoStates.indexOf(callState) >= 0;
-    return (
-      <RenderVideoComponent
-        callState={callState}
-        userData={userData}
-        onEndCall={endCall}
-        onAnswerCall={answerCall}
-        localStream={localStream}
-        remoteStream={remoteStream}
-        switchCamera={switchCamera}
-        toggleCamera={toggleCamera}
-        toggleMic={toggleMic}
-      />
-    );
+  const onEndCall = () => {
+    endCall();
+    navigation.goBack();
   };
+
+  return (
+    <RenderVideoComponent
+      callState={callState}
+      userData={userData}
+      onEndCall={onEndCall}
+      onAnswerCall={answerCall}
+      localStream={localStream}
+      remoteStream={remoteStream}
+      switchCamera={switchCamera}
+      toggleCamera={toggleCamera}
+      toggleMic={toggleMic}
+    />
+  );
+};
 
 const RenderVideoComponent = ({
   callState,

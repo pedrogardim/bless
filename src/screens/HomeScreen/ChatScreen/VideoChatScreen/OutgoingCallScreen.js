@@ -5,21 +5,20 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
-const OutgoingCallScreen = ({ navigation, userData, onEndCall }) => {
+const OutgoingCallScreen = ({ userData, onEndCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
   console.log('outgoing render');
 
-  // const pictureURL = userData.profileImage;
-  const pictureURL = '';
+  const pictureURL = userData.profileImage;
 
   return (
-    <View source={{ uri: pictureURL }} style={styles.container}>
+    <ImageBackground source={{ uri: pictureURL }} style={styles.container}>
       <View style={styles.gradientOverlay} />
       <View style={styles.headerContainer}>
         <Text style={styles.headerText}>{t('chat.startingVideoChat')}</Text>
-        {/* <Text style={styles.receiverName}>{userData.name}</Text> */}
+        <Text style={styles.receiverName}>{userData.name}</Text>
       </View>
       <IconButton
         icon="phone-hangup"
@@ -27,10 +26,9 @@ const OutgoingCallScreen = ({ navigation, userData, onEndCall }) => {
         iconColor={colors.background}
         containerColor={colors.primary}
         size={42}
-        // onPress={() => onEndCall()}
-        onPress={() => navigation.goBack()}
+        onPress={() => onEndCall()}
       />
-    </View>
+    </ImageBackground>
   );
 };
 

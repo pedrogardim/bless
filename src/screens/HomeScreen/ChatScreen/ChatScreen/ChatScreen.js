@@ -66,7 +66,11 @@ const ChatScreen = ({ route, navigation }) => {
           iconColor={colors.primary}
           size={26}
           onPress={() => {
-            navigation.navigate('VideoChat');
+            navigation.navigate('VideoChat', {
+              initialCallState: 'OUTGOING_CALL',
+              matchId,
+              userData,
+            });
           }}
         />
       ),

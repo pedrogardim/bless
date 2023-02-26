@@ -1,16 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
-import io from 'socket.io-client';
-import config from '../config';
+import { useSelector, useDispatch } from 'react-redux';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+
 import { loadMessages, addMessage } from '@store/messagesSlice';
 import { loadMatches } from '@store/matchesSlice';
-import { useSelector, useDispatch } from 'react-redux';
-import { sendPushNotification } from '../utils/notificationsUtils';
-
-import { pickOrTakePictureAsync } from '../utils/mediaUtils';
-import { authRequest } from '../utils/http';
-import { useFocusEffect } from '@react-navigation/native';
 import { clearChat } from '@store/messagesSlice';
 
+import { sendPushNotification } from '../utils/notificationsUtils';
+import { pickOrTakePictureAsync } from '../utils/mediaUtils';
+import { authRequest } from '../utils/http';
+
+import io from 'socket.io-client';
+import config from '../config';
 const socket = io(config.socketUrl);
 
 const useChatConnection = ({ matchId, userData }) => {
@@ -19,6 +20,7 @@ const useChatConnection = ({ matchId, userData }) => {
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
+  const navigation = useNavigation();
 
   useEffect(() => {
     initConnectionChat();
@@ -57,6 +59,16 @@ const useChatConnection = ({ matchId, userData }) => {
       dispatch(addMessage(newMessage));
       dispatch(loadMatches(appUser._id));
       setTypingText(null);
+    });
+
+    socket.on('newCall', ({ rtcMessage }) => {
+      console.log('>>> newCall no chat', userData.name);
+      navigation.navigate('VideoChat', {
+        initialCallState: 'INCOMING_CALL',
+        matchId,
+        userData,
+        rtcMessage,
+      });
     });
   }, [dispatch, appUser._id, matchId]);
 
