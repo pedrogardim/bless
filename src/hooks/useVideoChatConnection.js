@@ -6,9 +6,18 @@ import {
   RTCSessionDescription,
 } from 'react-native-webrtc';
 
-// import { sendPushNotification } from '../../../../utils/notificationsUtils';
+import io from 'socket.io-client';
+import config from '../config';
+const socket = io(config.socketUrl);
 
-const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
+// import { sendPushNotification } from '../utils/notificationsUtils';
+
+const useVideoChatConnection = ({
+  matchId,
+  userData,
+  setCallState,
+  rtcMessage,
+}) => {
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
   const [localMicOn, setlocalMicOn] = useState(true);
@@ -16,7 +25,13 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
 
   let remoteRTCMessage = useRef(null);
 
-  console.log('>>>>> criando peerConnection');
+  if (rtcMessage) {
+    console.log('>>> rtcMessage', userData.name);
+    // se hook é chamado com rtcMessage, é por que vem de um navigation INCOMING_CALL
+    remoteRTCMessage.current = rtcMessage;
+  }
+
+  console.log('>>>>> criando peerConnection', userData.name);
   const peerConnection = useRef(
     new RTCPeerConnection({
       iceServers: [
@@ -35,16 +50,16 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
   }, [initConnectionVideo, closeConnectionVideo]);
 
   const initConnectionVideo = useCallback(() => {
-    console.log('====== initConnectionVideo');
+    console.log('====== initConnectionVideo', userData.name);
 
     socket.on('newCall', data => {
-      console.log('>>> newCall');
+      console.log('>>> newCall no video', userData.name);
       remoteRTCMessage.current = data.rtcMessage;
       setCallState('INCOMING_CALL');
     });
 
     socket.on('callAnswered', data => {
-      console.log('>>> recebido answerCall');
+      console.log('>>> recebido answerCall', userData.name);
       remoteRTCMessage.current = data.rtcMessage;
       peerConnection.current.setRemoteDescription(
         new RTCSessionDescription(remoteRTCMessage.current),
@@ -53,7 +68,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
     });
 
     socket.on('ICEcandidate', data => {
-      console.log('>>> Recebido ICEcandidate', data);
+      console.log('>>> Recebido ICEcandidate', userData.name, data);
 
       let message = data.rtcMessage;
 
@@ -67,16 +82,16 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
             }),
           )
           .then(data => {
-            console.log('SUCCESS', data);
+            console.log('SUCCESS', userData.name, data);
           })
           .catch(err => {
-            console.log('====== Error', err);
+            console.log('====== Error', userData.name, err);
           });
       }
     });
 
     socket.on('endCall', async () => {
-      console.log('>>> recebido endCall');
+      console.log('>>> recebido endCall', userData.name);
       disableLocalStream();
       setCallState(null);
     });
@@ -117,7 +132,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
         })
         .catch(error => {
           // Log error
-          console.log('====== GetMediaError');
+          console.log('====== GetMediaError', userData.name);
         });
     });
 
@@ -137,13 +152,13 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
           },
         });
       } else {
-        console.log('====== End of candidates.');
+        console.log('====== End of candidates.', userData.name);
       }
     };
   }, []);
 
   const closeConnectionVideo = useCallback(() => {
-    console.log('====== closeConnectionVideo');
+    console.log('====== closeConnectionVideo', userData.name);
     peerConnection.current.removeStream(localStream);
     peerConnection.current.removeStream(remoteStream);
     setLocalStream(null);
@@ -161,7 +176,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
     const sessionDescription = await peerConnection.current.createOffer();
     await peerConnection.current.setLocalDescription(sessionDescription);
     socket.emit('newCall', { roomId: matchId, rtcMessage: sessionDescription });
-    console.log('>>>>>>>> emit newCall');
+    console.log('>>>>>>>> emit newCall', userData.name);
     setCallState('OUTGOING_CALL');
   };
 
@@ -175,12 +190,12 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
       roomId: matchId,
       rtcMessage: sessionDescription,
     });
-    console.log('>>>>>>>> emit answerCall');
+    console.log('>>>>>>>> emit answerCall', userData.name);
     setCallState('VIDEO_CALL');
   };
 
   const endCall = async () => {
-    console.log('>>>>>>>> emit endCall');
+    console.log('>>>>>>>> emit endCall', userData.name);
     disableLocalStream();
     socket.emit('endCall', matchId);
     setCallState(null);
@@ -211,7 +226,7 @@ const useVideoChatConnection = ({ socket, matchId, setCallState }) => {
       localStream.getVideoTracks().forEach(track => track.stop());
       localStream.getAudioTracks().forEach(track => track.stop);
     } catch (err) {
-      console.log('>>>>>> disableLocalStream err', err);
+      console.log('>>>>>> disableLocalStream err', userData.name, err);
     }
   };
 
