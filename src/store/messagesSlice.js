@@ -18,6 +18,7 @@ export const messagesSlice = createSlice({
     },
     clearChat(state) {
       state.messages = [];
+      state.messageCount = 0;
     },
     setIsLoading(state, action) {
       state.isLoading = action.payload;

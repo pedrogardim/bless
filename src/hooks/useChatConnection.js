@@ -34,13 +34,11 @@ const useChatConnection = ({ matchId, userData }) => {
         setCompleteUserData(response.data);
       };
       getCompleteUser();
-      return () => {
-        dispatch(clearChat());
-      };
-    }, [dispatch, userData._id]),
+    }, [userData._id]),
   );
 
   const initConnectionChat = useCallback(() => {
+    dispatch(clearChat());
     dispatch(loadMessages(matchId));
 
     socket.emit('init', matchId);
