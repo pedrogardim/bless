@@ -1,6 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useContext, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+
+import { SocketContext } from '../context/socket';
 
 import { loadMessages, addMessage } from '@store/messagesSlice';
 import { loadMatches } from '@store/matchesSlice';
@@ -10,17 +12,15 @@ import { sendPushNotification } from '../utils/notificationsUtils';
 import { pickOrTakePictureAsync } from '../utils/mediaUtils';
 import { authRequest } from '../utils/http';
 
-import io from 'socket.io-client';
-import config from '../config';
-const socket = io(config.socketUrl);
-
 const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();
   const [typingText, setTypingText] = useState(false);
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
+
   const { appUser } = useSelector(state => state.appUser);
   const navigation = useNavigation();
+  const socket = useContext(SocketContext);
 
   useEffect(() => {
     initConnectionChat();

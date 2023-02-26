@@ -4,8 +4,6 @@ import IncomingCallScreen from './IncomingCallScreen';
 import CallScreen from './CallScreen';
 import useVideoChatConnection from '@hooks/useVideoChatConnection';
 
-const videoStates = ['INCOMING_CALL', 'OUTGOING_CALL', 'VIDEO_CALL'];
-
 const VideoChatScreen = ({ navigation, route }) => {
   const { matchId, userData, initialCallState, rtcMessage } = route.params;
   const [callState, setCallState] = useState(initialCallState);
@@ -27,11 +25,19 @@ const VideoChatScreen = ({ navigation, route }) => {
 
   useEffect(() => {
     if (callState === 'OUTGOING_CALL') {
+      console.log('>>> startCall por useEffect callState OUT', userData.name);
       startCall();
     }
-  }, [callState, startCall]);
+    if (!callState) {
+      console.log('>>> endCall por useEffect callState null', userData.name);
+      endCall();
+      navigation.goBack();
+    }
+  }, [callState, startCall, endCall, userData, navigation]);
 
   console.log('callState', userData.name, callState);
+  console.log('localStream', userData.name, localStream);
+  console.log('remoteStream', userData.name, remoteStream);
 
   const onEndCall = () => {
     endCall();
