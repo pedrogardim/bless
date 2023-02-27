@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
-import { useTheme, Text, Avatar } from 'react-native-paper';
+import { useTheme, Text, Avatar, IconButton } from 'react-native-paper';
 import {
   GiftedChat,
   LoadEarlier,
@@ -30,6 +30,7 @@ const ChatScreen = ({ route, navigation }) => {
   );
   const { appUser } = useSelector(state => state.appUser);
   const { matches } = useSelector(state => state.matches);
+
   const { matchId } = route.params;
   const { userData } =
     useMemo(
@@ -51,17 +52,30 @@ const ChatScreen = ({ route, navigation }) => {
         style={styles.headerTitle}
         onPress={() => setIsUserModalOpen(true)}
       >
-        <View style={styles.headerTitle}>
-          <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
-          <Text style={styles.headerText}>{userData?.name}</Text>
-        </View>
+        <Avatar.Image size={32} source={{ uri: userData?.profileImage }} />
+        <Text style={styles.headerText}>{userData?.name}</Text>
       </TouchableOpacity>
     );
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
+      headerRight: () => (
+        <IconButton
+          style={styles.iconButton}
+          icon="video"
+          iconColor={colors.primary}
+          size={26}
+          onPress={() => {
+            navigation.navigate('VideoChat', {
+              initialCallState: 'OUTGOING_CALL',
+              matchId,
+              userData,
+            });
+          }}
+        />
+      ),
     });
-  }, [navigation, userData]);
+  }, [navigation, userData, colors]);
 
   const renderBubble = props => (
     <Bubble
@@ -124,9 +138,7 @@ const ChatScreen = ({ route, navigation }) => {
         renderSend={renderSend}
         renderActions={renderActions}
         locale="pt"
-        user={{
-          _id: appUser._id,
-        }}
+        user={{ _id: appUser._id }}
         isTyping={typingText}
         wrapInSafeArea={false}
         bottomOffset={insets.bottom}
