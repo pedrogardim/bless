@@ -6,11 +6,15 @@ import User from '../models/userModel.js';
 import Relation from '../models/relationModel.js';
 
 import { getFreeUserSwipesLeft } from './relationController.js';
-import { getDailySwipesLimit } from './settingsController.js';
+import {
+  getDailySwipesLimit,
+  getInsertCardsInterval,
+} from './settingsController.js';
 import { updateUserActivity, checkUserPlan } from './userController.js';
 import { insertAdCards } from './adController.js';
 
 const dailySwipesLimit = getDailySwipesLimit();
+const adInterval = getInsertCardsInterval();
 
 export const getCards = async (req, reply) => {
   try {
@@ -141,14 +145,14 @@ export const getCards = async (req, reply) => {
         location: { $exists: false },
       }).limit(dailySwipesLimit);
 
-      if (plan === 'free' || !plan) {
+      if ((cards.length > adInterval && plan === 'free') || !plan) {
         cards = await insertAdCards(cards);
       }
 
       return { data: cards, swipesLeft };
     }
 
-    if (plan === 'free' || !plan) {
+    if ((cards.length > adInterval && plan === 'free') || !plan) {
       cards = await insertAdCards(cards);
     }
 
