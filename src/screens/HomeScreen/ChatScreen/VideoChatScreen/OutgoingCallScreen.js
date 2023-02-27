@@ -9,8 +9,6 @@ const OutgoingCallScreen = ({ userData, onEndCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
-  console.log('outgoing render');
-
   const pictureURL = userData.profileImage;
 
   return (
@@ -25,7 +23,7 @@ const OutgoingCallScreen = ({ userData, onEndCall }) => {
         mode="contained"
         iconColor={colors.background}
         containerColor={colors.primary}
-        size={42}
+        size={45}
         onPress={() => onEndCall()}
       />
     </ImageBackground>

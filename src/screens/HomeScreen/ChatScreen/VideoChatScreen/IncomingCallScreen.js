@@ -24,7 +24,7 @@ const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
           mode="contained"
           iconColor={colors.background}
           containerColor={colors.primary}
-          size={42}
+          size={45}
           onPress={() => onEndCall()}
         />
         <IconButton
@@ -32,7 +32,7 @@ const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
           mode="contained"
           iconColor={colors.background}
           containerColor={colors.success}
-          size={42}
+          size={45}
           onPress={() => onAnswerCall()}
         />
       </View>

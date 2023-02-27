@@ -18,13 +18,13 @@ const useVideoChatConnection = ({
   const socket = useContext(SocketContext);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
-  const [localMicOn, setlocalMicOn] = useState(true);
-  const [localWebcamOn, setlocalWebcamOn] = useState(true);
+  const [localMicOn, setLocalMicOn] = useState(true);
+  const [localWebcamOn, setLocalWebcamOn] = useState(true);
+  const [remoteWebcamOn, setRemoteWebcamOn] = useState(true);
 
   let remoteRTCMessage = useRef(null);
 
   if (rtcMessage) {
-    console.log('>>> rtcMessage', userData.name);
     // se hook é chamado com rtcMessage, é por que vem de um navigation INCOMING_CALL
     remoteRTCMessage.current = rtcMessage;
   }
@@ -39,12 +39,6 @@ const useVideoChatConnection = ({
     }),
   );
 
-  console.log(
-    '>>>>> criando peerConnection',
-    userData.name,
-    peerConnection.current,
-  );
-
   useEffect(() => {
     initConnectionVideo();
     return () => {
@@ -53,16 +47,13 @@ const useVideoChatConnection = ({
   }, [initConnectionVideo, closeConnectionVideo]);
 
   const initConnectionVideo = useCallback(() => {
-    console.log('====== initConnectionVideo', userData.name);
-
     // socket.on('newCall', data => {
-    //   console.log('>>> newCall no video', userData.name);
+    //   console.log(userData.name.padStart(20,' '),'>>> newCall no video');
     //   remoteRTCMessage.current = data.rtcMessage;
     //   setCallState('INCOMING_CALL');
     // });
 
     socket.on('callAnswered', data => {
-      console.log('>>> recebido answerCall', userData.name);
       remoteRTCMessage.current = data.rtcMessage;
       peerConnection.current.setRemoteDescription(
         new RTCSessionDescription(remoteRTCMessage.current),
@@ -71,8 +62,6 @@ const useVideoChatConnection = ({
     });
 
     socket.on('ICEcandidate', data => {
-      console.log('>>> Recebido ICEcandidate', userData.name, data);
-
       let message = data.rtcMessage;
 
       if (peerConnection.current) {
@@ -85,19 +74,25 @@ const useVideoChatConnection = ({
             }),
           )
           .then(data => {
-            console.log('SUCCESS', userData.name, data);
+            // console.log('>>> SUCCESS');
           })
           .catch(err => {
-            console.log('====== Error', userData.name, err);
+            console.log(userData.name.padStart(20, ' '), '----- Error', err);
           });
       }
     });
 
     socket.on('endCall', async () => {
-      console.log('>>> recebido endCall', userData.name);
+      console.log(userData.name.padStart(20, ' '), '>>> recebido endCall');
       peerConnection.current.close();
       setCallState(null);
     });
+
+    socket.on('setRemoteCam', remoteWebcamState => {
+      setRemoteWebcamOn(remoteWebcamState);
+    });
+
+    socket.emit('setRemoteCam', { matchId, localWebcamOn });
 
     let isFront = true;
 
@@ -129,14 +124,12 @@ const useVideoChatConnection = ({
         .then(stream => {
           // Got stream!
           setLocalStream(stream);
-
-          console.log('====== GetMedia OK', userData.name);
           // setup stream listening
           peerConnection.current.addStream(stream);
         })
         .catch(error => {
           // Log error
-          console.log('====== GetMediaError', userData.name);
+          console.log('----- GetMediaError');
         });
     });
 
@@ -156,15 +149,13 @@ const useVideoChatConnection = ({
           },
         });
       } else {
-        console.log('====== End of candidates.', userData.name);
+        // console.log('>>> End of candidates.');
       }
     };
   }, []);
 
   const closeConnectionVideo = useCallback(() => {
-    console.log('====== closeConnectionVideo', userData.name);
     peerConnection.current.close();
-    socket.off('newCall');
     socket.off('answerCall');
     socket.off('endCall');
   }, []);
@@ -177,7 +168,6 @@ const useVideoChatConnection = ({
     const sessionDescription = await peerConnection.current.createOffer();
     await peerConnection.current.setLocalDescription(sessionDescription);
     socket.emit('newCall', { roomId: matchId, rtcMessage: sessionDescription });
-    console.log('>>>>>>>> emit newCall', userData.name);
     setCallState('OUTGOING_CALL');
   };
 
@@ -191,13 +181,10 @@ const useVideoChatConnection = ({
       roomId: matchId,
       rtcMessage: sessionDescription,
     });
-    console.log('>>>>>>>> emit answerCall', userData.name);
     setCallState('VIDEO_CALL');
   };
 
   const endCall = async () => {
-    console.log('>>>>>>>> emit endCall', userData.name);
-    // disableLocalStream();
     socket.emit('endCall', matchId);
     setCallState(null);
   };
@@ -209,14 +196,18 @@ const useVideoChatConnection = ({
   };
 
   const toggleCamera = () => {
-    localWebcamOn ? setlocalWebcamOn(false) : setlocalWebcamOn(true);
+    socket.emit('setRemoteCam', {
+      roomId: matchId,
+      remoteWebcamState: !localWebcamOn,
+    });
+    setLocalWebcamOn(!localWebcamOn);
     localStream.getVideoTracks().forEach(track => {
       localWebcamOn ? (track.enabled = false) : (track.enabled = true);
     });
   };
 
   const toggleMic = () => {
-    localMicOn ? setlocalMicOn(false) : setlocalMicOn(true);
+    localMicOn ? setLocalMicOn(false) : setLocalMicOn(true);
     localStream.getAudioTracks().forEach(track => {
       localMicOn ? (track.enabled = false) : (track.enabled = true);
     });
@@ -231,6 +222,9 @@ const useVideoChatConnection = ({
     toggleMic,
     localStream,
     remoteStream,
+    localMicOn,
+    localWebcamOn,
+    remoteWebcamOn,
   };
 };
 

@@ -1,44 +1,50 @@
 import React from 'react';
 import { View, ImageBackground } from 'react-native';
-import { useTheme, Text, IconButton } from 'react-native-paper';
+import { useTheme, IconButton } from 'react-native-paper';
 import { RTCView } from 'react-native-webrtc';
-import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 
 const VideoCallScreen = ({
   userData,
   onEndCall,
-  onAnswerCall,
   localStream,
   remoteStream,
   switchCamera,
   toggleCamera,
   toggleMic,
+  localMicOn,
+  localWebcamOn,
+  remoteWebcamOn,
 }) => {
   const { colors } = useTheme();
 
   const pictureURL = userData.profileImage;
-
-  console.log('localStream', userData.name, localStream);
-  console.log('remoteStream', userData.name, remoteStream);
   return (
     <View style={styles.container}>
-      {remoteStream && (
+      {remoteStream && remoteWebcamOn ? (
         <RTCView
           objectFit={'cover'}
           style={styles.remoteStreamContainer}
           streamURL={remoteStream.toURL()}
         />
+      ) : (
+        <ImageBackground
+          source={{ uri: pictureURL }}
+          resizeMode="cover"
+          style={styles.remoteThumbContainer}
+          imageStyle={styles.remoteThumb}
+        />
       )}
-      {localStream && (
+      {localStream && localWebcamOn ? (
         <RTCView
           objectFit={'cover'}
           style={styles.localStreamContainer}
           streamURL={localStream.toURL()}
         />
-      )}
+      ) : null}
       <View style={styles.videoCallButtonsContainer}>
+        <View style={styles.videoCallButtonsBackground} />
         <IconButton
           icon="phone-hangup"
           mode="contained"
@@ -48,7 +54,7 @@ const VideoCallScreen = ({
           onPress={() => onEndCall()}
         />
         <IconButton
-          icon="microphone"
+          icon={localMicOn ? 'microphone' : 'microphone-off'}
           iconColor={colors.background}
           size={36}
           onPress={() => {
@@ -56,7 +62,7 @@ const VideoCallScreen = ({
           }}
         />
         <IconButton
-          icon="video"
+          icon={localWebcamOn ? 'video' : 'video-off'}
           iconColor={colors.background}
           size={36}
           onPress={() => {
