@@ -202,6 +202,10 @@
       "atLeastOneImage": "Por favor, escolha ao menos uma foto",
       "cantBeEmpty": "Este campo não pode estar vazio"
     },
+    "errorMessages": {
+      "ERR_NETWORK": "Ops! Parece que a sua conexão não é estável. Tente novamente mais tarde.",
+      "ERR_BAD_RESPONSE": "Ops! Ocorreu um erro. Tente novamente mais tarde."
+    },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
