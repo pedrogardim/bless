@@ -33,8 +33,8 @@ const ChatListItem = ({ item, onPress, onDelete }) => {
 
   const truncateMessage = (message, truncateChars = 25) => {
     message = message?.replace(/\n/g, '');
-    if (message.length > truncateChars) {
-      return message.substring(0, truncateChars) + '...';
+    if (message?.length > truncateChars) {
+      return message?.substring(0, truncateChars) + '...';
     }
     return message;
   };
