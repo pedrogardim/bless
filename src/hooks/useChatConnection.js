@@ -1,31 +1,51 @@
-import { useState, useEffect, useCallback } from 'react';
-import io from 'socket.io-client';
-import config from '../config';
+import { useState, useContext, useEffect, useCallback } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+
+import { SocketContext } from '../context/socket';
+
 import { loadMessages, addMessage } from '@store/messagesSlice';
 import { loadMatches } from '@store/matchesSlice';
-import { useSelector, useDispatch } from 'react-redux';
-import { sendPushNotification } from '../utils/notificationsUtils';
-
-import { pickOrTakePictureAsync } from '../utils/mediaUtils';
-import { authRequest } from '../utils/http';
-import { useFocusEffect } from '@react-navigation/native';
 import { clearChat } from '@store/messagesSlice';
 
-const socket = io(config.socketUrl);
+import { sendPushNotification } from '../utils/notificationsUtils';
+import { pickOrTakePictureAsync } from '../utils/mediaUtils';
+import { authRequest } from '../utils/http';
 
 const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();
   const [typingText, setTypingText] = useState(false);
   const [completeUserData, setCompleteUserData] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-  const { appUser } = useSelector(state => state.appUser);
 
-  const initConnection = useCallback(() => {
+  const { appUser } = useSelector(state => state.appUser);
+  const navigation = useNavigation();
+  const socket = useContext(SocketContext);
+
+  useEffect(() => {
+    initConnectionChat();
+    return () => {
+      closeConnection();
+    };
+  }, [initConnectionChat, closeConnection, appUser]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const getCompleteUser = async () => {
+        const response = await authRequest(`users/${userData._id}`);
+        setCompleteUserData(response.data);
+      };
+      getCompleteUser();
+    }, [userData._id]),
+  );
+
+  const initConnectionChat = useCallback(() => {
+    dispatch(clearChat());
     dispatch(loadMessages(matchId));
 
     socket.emit('init', matchId);
 
-    socket.on('message', message => {
+    socket.on('newMessage', message => {
       const newMessage = {
         createdAt: message.createdAt,
         text: message.text,
@@ -40,12 +60,21 @@ const useChatConnection = ({ matchId, userData }) => {
       dispatch(loadMatches(appUser._id));
       setTypingText(null);
     });
+
+    socket.on('newCall', ({ rtcMessage }) => {
+      navigation.navigate('VideoChat', {
+        initialCallState: 'INCOMING_CALL',
+        matchId,
+        userData,
+        rtcMessage,
+      });
+    });
   }, [dispatch, appUser._id, matchId]);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', matchId);
-    socket.off('message');
-  }, [appUser._id]);
+    socket.off('newMessage');
+  }, [matchId]);
 
   const sendMessage = message => {
     socket.emit('message', {
@@ -77,19 +106,6 @@ const useChatConnection = ({ matchId, userData }) => {
     });
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      const getCompleteUser = async () => {
-        const response = await authRequest(`users/${userData._id}`);
-        setCompleteUserData(response.data);
-      };
-      getCompleteUser();
-      return () => {
-        dispatch(clearChat());
-      };
-    }, [dispatch, userData._id]),
-  );
-
   const sendImage = isCamera => {
     const sendMessageWithImage = url => {
       sendMessage([
@@ -112,14 +128,8 @@ const useChatConnection = ({ matchId, userData }) => {
     );
   };
 
-  useEffect(() => {
-    initConnection();
-    return () => {
-      closeConnection();
-    };
-  }, [initConnection, closeConnection, appUser]);
-
   return {
+    socket,
     sendMessage,
     typingText,
     sendImage,

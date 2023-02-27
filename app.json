@@ -42,6 +42,7 @@
       "eas": {
         "projectId": "30651fdf-8a55-4cd8-81c0-a4aa927d56df"
       }
-    }
+    },
+    "plugins": ["@config-plugins/react-native-webrtc"]
   }
 }
