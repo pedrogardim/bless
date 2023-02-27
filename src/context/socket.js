@@ -7,7 +7,6 @@ export const socket = socketio.connect(config.socketUrl);
 export const SocketContext = React.createContext();
 
 export const SocketProvider = props => {
-  console.log('>> SocketProvider');
   return (
     <SocketContext.Provider value={socket}>
       {props.children}
