@@ -1,4 +1,6 @@
 import mongoose from 'mongoose';
+import boom from 'boom';
+
 import Ad from '../models/adModel.js';
 import { getInsertCardsInterval } from './settingsController.js';
 
