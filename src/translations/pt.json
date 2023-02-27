@@ -203,8 +203,7 @@
       "cantBeEmpty": "Este campo não pode estar vazio"
     },
     "errorMessages": {
-      "ERR_NETWORK": "Ops! Parece que a sua conexão não é estável. Tente novamente mais tarde.",
-      "ERR_BAD_RESPONSE": "Ops! Ocorreu um erro. Tente novamente mais tarde."
+      "err_network": "Ops! Ocorreu um erro.\nTente novamente mais tarde."
     },
     "myInterests": {
       "airsoft": "Airsoft",
