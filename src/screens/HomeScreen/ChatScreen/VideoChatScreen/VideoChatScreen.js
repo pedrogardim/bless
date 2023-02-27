@@ -16,6 +16,9 @@ const VideoChatScreen = ({ navigation, route }) => {
     switchCamera,
     toggleCamera,
     toggleMic,
+    localMicOn,
+    localWebcamOn,
+    remoteWebcamOn,
   } = useVideoChatConnection({
     matchId,
     userData,
@@ -25,19 +28,13 @@ const VideoChatScreen = ({ navigation, route }) => {
 
   useEffect(() => {
     if (callState === 'OUTGOING_CALL') {
-      console.log('>>> startCall por useEffect callState OUT', userData.name);
       startCall();
     }
     if (!callState) {
-      console.log('>>> endCall por useEffect callState null', userData.name);
       endCall();
       navigation.goBack();
     }
   }, [callState, startCall, endCall, userData, navigation]);
-
-  console.log('callState', userData.name, callState);
-  console.log('localStream', userData.name, localStream);
-  console.log('remoteStream', userData.name, remoteStream);
 
   const onEndCall = () => {
     endCall();
@@ -55,6 +52,9 @@ const VideoChatScreen = ({ navigation, route }) => {
       switchCamera={switchCamera}
       toggleCamera={toggleCamera}
       toggleMic={toggleMic}
+      localMicOn={localMicOn}
+      localWebcamOn={localWebcamOn}
+      remoteWebcamOn={remoteWebcamOn}
     />
   );
 };
@@ -69,6 +69,9 @@ const RenderVideoComponent = ({
   switchCamera,
   toggleCamera,
   toggleMic,
+  localMicOn,
+  localWebcamOn,
+  remoteWebcamOn,
 }) => {
   switch (callState) {
     case 'INCOMING_CALL':
@@ -91,6 +94,9 @@ const RenderVideoComponent = ({
           switchCamera={switchCamera}
           toggleCamera={toggleCamera}
           toggleMic={toggleMic}
+          localMicOn={localMicOn}
+          localWebcamOn={localWebcamOn}
+          remoteWebcamOn={remoteWebcamOn}
         />
       );
     default:

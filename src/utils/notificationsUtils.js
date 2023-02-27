@@ -23,7 +23,7 @@ export const getExpoPushToken = async () => {
       finalStatus = status;
     }
     if (finalStatus !== 'granted') {
-      Alert.alert('Failed to get push token for push notification!');
+      Alert.alert('Por favor ative as Notificações');
       return;
     }
     token = (await Notifications.getExpoPushTokenAsync()).data;

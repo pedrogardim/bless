@@ -62,7 +62,6 @@ const useChatConnection = ({ matchId, userData }) => {
     });
 
     socket.on('newCall', ({ rtcMessage }) => {
-      console.log('>>> newCall no chat', userData.name);
       navigation.navigate('VideoChat', {
         initialCallState: 'INCOMING_CALL',
         matchId,
