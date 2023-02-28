@@ -1,5 +1,3 @@
-import axios from 'axios';
-import config from '../config';
 import moment from 'moment';
 import { Alert } from 'react-native';
 import {
@@ -10,6 +8,8 @@ import {
 } from 'expo-image-picker';
 import Constants from 'expo-constants';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
+
+import { authRequest } from './http';
 
 const compressImage = async (image: ImagePickerAsset) => {
   const newHeight = image.height > 1920 ? 1920 : image.height;
@@ -57,16 +57,10 @@ export async function pickOrTakePictureAsync(
     imgForm.append('image', image);
 
     try {
-      const urlResponse = await axios.post(
-        `${config.apiUrl}/storage/upload`,
-        imgForm,
-        {
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'multipart/form-data',
-          },
-        },
-      );
+      const urlResponse = await authRequest('storage/upload', imgForm, 'POST', {
+        Accept: 'application/json',
+        'Content-Type': 'multipart/form-data',
+      });
 
       setIsUploading(false);
       onImageUploaded(urlResponse.data);
@@ -80,9 +74,7 @@ export async function pickOrTakePictureAsync(
 }
 
 export const removeFileFromStorage = async (fileUrl: string) => {
-  const response = await axios.post(`${config.apiUrl}/storage/remove`, {
-    fileUrl,
-  });
+  const response = await authRequest('storage/remove', { fileUrl }, 'POST');
   return response.status === 200;
 };
 
