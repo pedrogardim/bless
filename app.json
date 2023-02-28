@@ -46,8 +46,7 @@
       }
     },
     "plugins": [
-      "@config-plugins/react-native-webrtc",
-      "expo-localization"
+      "@config-plugins/react-native-webrtc"
     ]
   }
 }
