@@ -38,11 +38,11 @@ const LoginScreen = ({ navigation }) => {
       navigation.navigate('Welcome');
       return;
     }
-    if (appUser?._id && !isUserComplete) {
+    if (appUser?._id && !isUserComplete && isFocused) {
       navigation.navigate('Onboarding');
       return;
     }
-    if (appUser?._id && !appStatus.tokenExpired) {
+    if (appUser?._id && !appStatus.tokenExpired && isFocused) {
       navigation.navigate('Home');
       return;
     }

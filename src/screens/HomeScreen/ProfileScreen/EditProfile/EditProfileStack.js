@@ -13,6 +13,8 @@ import { useTheme } from 'react-native-paper';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { updateUser } from '../../../../store/appUserSlice';
 
+import checkValidation from '../../../../utils/checkValidation';
+
 import styles from './styles';
 
 const Stack = createNativeStackNavigator();
@@ -26,6 +28,7 @@ const EditProfileStack = ({ navigation }) => {
     JSON.parse(JSON.stringify(appUser)),
   );
   const [isModified, setIsModified] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const saveUserChanges = () => {
     dispatch(updateUser(appUser._id, modifiedUser));
@@ -33,8 +36,23 @@ const EditProfileStack = ({ navigation }) => {
     navigation.navigate('Home');
   };
 
+  const hasErrors = Object.keys(fieldErrors).length > 0;
+
   const updateUserProfile = (key, value) => {
     setIsModified(true);
+
+    let validation = checkValidation(key, value);
+
+    setFieldErrors(prev => {
+      let newErrors = { ...prev };
+      if (!validation.isValid) {
+        newErrors[key] = t(`validation.${validation.error}`);
+      } else {
+        delete newErrors[key];
+      }
+      return newErrors;
+    });
+
     setModifiedUser(prev => {
       const newUser = { ...prev };
       if (key === 'name') {
@@ -72,6 +90,7 @@ const EditProfileStack = ({ navigation }) => {
       {...props}
       style={styles.headerBackButton}
       labelVisible={true}
+      disabled={hasErrors}
       label={t('navigation.back')}
       onPress={handleNavBack}
     />
@@ -101,6 +120,7 @@ const EditProfileStack = ({ navigation }) => {
             modifiedUser={modifiedUser}
             updateUserProfile={updateUserProfile}
             saveUserChanges={saveUserChanges}
+            fieldErrors={fieldErrors}
           />
         )}
       </Stack.Screen>
@@ -116,6 +136,7 @@ const EditProfileStack = ({ navigation }) => {
             modifiedUser={modifiedUser}
             updateUserProfile={updateUserProfile}
             saveUserChanges={saveUserChanges}
+            fieldErrors={fieldErrors}
           />
         )}
       </Stack.Screen>

@@ -18,12 +18,15 @@ const EditProfileScreen = ({
   updateUserProfile,
   saveUserChanges,
   navigation,
+  fieldErrors,
 }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
   const { faithDescription, bio, job, interests, moreAboutMe } =
     modifiedUser.profile;
+
+  const hasErrors = Object.keys(fieldErrors).length > 0;
 
   const navigateToBasicInfo = () => navigation.navigate('BasicInfo');
 
@@ -73,6 +76,7 @@ const EditProfileScreen = ({
         placeholder={t('profile.placeholder.faithDescription')}
         value={faithDescription}
         onChange={text => updateUserProfile('faithDescription', text)}
+        error={fieldErrors.faithDescription}
       />
       <Input
         multiline
@@ -102,6 +106,7 @@ const EditProfileScreen = ({
         mode="contained"
         style={[styles.button, styles.saveButton]}
         onPress={saveUserChanges}
+        disabled={hasErrors}
       >
         {t('settings.save')}
       </Button>

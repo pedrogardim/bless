@@ -28,4 +28,5 @@ export default StyleSheet.create({
   icon: {
     margin: 4,
   },
+  errorMessage: { fontSize: 10, marginLeft: 8 },
 });

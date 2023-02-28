@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
-import { Button, Text } from 'react-native-paper';
+import { Button, Text, useTheme } from 'react-native-paper';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import DateTimePicker, {
@@ -15,6 +15,7 @@ interface DatePickerProps {
   onChange: (newDate: string) => void;
   label?: string;
   inline?: boolean;
+  error?: string;
 }
 
 const DatePicker = ({
@@ -22,7 +23,9 @@ const DatePicker = ({
   onChange,
   label,
   inline,
+  error,
 }: DatePickerProps) => {
+  const { colors } = useTheme();
   const [date, setDate] = useState(initialDate || new Date());
 
   const isIOS = Platform.OS === 'ios';
@@ -73,28 +76,35 @@ const DatePicker = ({
     );
   } else {
     content = (
-      <FormSection title={label} compact>
-        {isIOS && (
-          <View style={styles.iosFormContainer}>
-            <DateTimePicker
-              locale="pt-BR"
-              value={new Date(date)}
-              mode="date"
-              display="default"
-              onChange={onDateChange}
-            />
-          </View>
+      <>
+        <FormSection title={label} compact>
+          {isIOS && (
+            <View style={styles.iosFormContainer}>
+              <DateTimePicker
+                locale="pt-BR"
+                value={new Date(date)}
+                mode="date"
+                display="default"
+                onChange={onDateChange}
+              />
+            </View>
+          )}
+          {!isIOS && (
+            <TouchableOpacity
+              style={styles.formContainer}
+              onPress={openAndroidPicker}
+            >
+              <Text style={styles.text}>{dateString}</Text>
+              <Icon size={20} name="chevron-right" styles={styles.icon} />
+            </TouchableOpacity>
+          )}
+        </FormSection>
+        {error && (
+          <Text style={{ ...styles.errorMessage, color: colors.primary }}>
+            {error}
+          </Text>
         )}
-        {!isIOS && (
-          <TouchableOpacity
-            style={styles.formContainer}
-            onPress={openAndroidPicker}
-          >
-            <Text style={styles.text}>{dateString}</Text>
-            <Icon size={20} name="chevron-right" styles={styles.icon} />
-          </TouchableOpacity>
-        )}
-      </FormSection>
+      </>
     );
   }
 
