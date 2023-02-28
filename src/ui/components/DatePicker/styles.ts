@@ -1,18 +1,14 @@
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
-  formContainer: {
+  button: {
+    borderBottomColor: '#f5f5f5',
     alignItems: 'center',
-    textAlignVertical: 'top',
-    paddingVertical: 12,
+    height: 42,
     flexDirection: 'row',
-    paddingHorizontal: 16,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: '#e0e0e0',
-    backgroundColor: 'white',
-    minHeight: 50,
+    borderBottomWidth: 0,
     justifyContent: 'space-between',
+    paddingHorizontal: 15,
   },
   iosFormContainer: {
     width: '100%',
@@ -21,7 +17,6 @@ export default StyleSheet.create({
   },
   text: {
     fontSize: 14,
-    height: '100%',
     flex: 1,
     fontWeight: '500',
   },
@@ -29,4 +24,9 @@ export default StyleSheet.create({
     margin: 4,
   },
   errorMessage: { fontSize: 10, marginLeft: 8 },
+  modal: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    justifyContent: 'center',
+  },
 });
