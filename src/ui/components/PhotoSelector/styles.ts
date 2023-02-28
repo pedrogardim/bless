@@ -29,4 +29,5 @@ export default StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+  errorMessage: { fontSize: 10, marginLeft: 8 },
 });

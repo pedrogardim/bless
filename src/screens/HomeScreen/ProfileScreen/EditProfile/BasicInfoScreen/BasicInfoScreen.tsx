@@ -1,7 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { Button } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
+import {
+  HeaderBackButton,
+  HeaderBackButtonProps,
+} from '@react-navigation/elements';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import {
   Input,
@@ -25,19 +30,22 @@ interface User {
   };
 }
 
-interface BasicInfoScreenProps {
+interface BasicInfoScreenProps extends NativeStackScreenProps<{}> {
   modifiedUser: User;
   updateUserProfile: (
     key: string,
     value: string | Date | string[] | number,
   ) => void;
   saveUserChanges: () => void;
+  fieldErrors: { [key: string]: string };
 }
 
 const BasicInfoScreen = ({
+  navigation,
   modifiedUser,
   updateUserProfile,
   saveUserChanges,
+  fieldErrors,
 }: BasicInfoScreenProps) => {
   const { t } = useTranslation();
   const {
@@ -45,6 +53,27 @@ const BasicInfoScreen = ({
     email,
     profile: { images, place, birthday, height, gender },
   } = modifiedUser;
+
+  const hasErrors = Object.keys(fieldErrors).length > 0;
+
+  useEffect(() => {
+    const basicInfoHasErrors = Object.keys(fieldErrors).some(e =>
+      ['images', 'place', 'name', 'birthday'].includes(e),
+    );
+
+    const renderBackButton = (props: HeaderBackButtonProps) => (
+      <HeaderBackButton
+        {...props}
+        style={styles.headerBackButton}
+        onPress={() => navigation.goBack()}
+        labelVisible={true}
+        label={t('navigation.back') as string}
+        disabled={basicInfoHasErrors}
+      />
+    );
+
+    navigation.setOptions({ headerLeft: renderBackButton });
+  }, [fieldErrors, navigation, t]);
 
   return (
     <KeyboardAwareScrollView
@@ -54,6 +83,7 @@ const BasicInfoScreen = ({
       <PhotoSelector
         images={images}
         onChange={imgs => updateUserProfile('images', imgs)}
+        error={fieldErrors.images}
       />
       <Input
         maxLength={24}
@@ -61,6 +91,7 @@ const BasicInfoScreen = ({
         placeholder={t('profile.placeholder.name')}
         value={name}
         onChange={text => updateUserProfile('name', text)}
+        error={fieldErrors.name}
       />
       <Input
         maxLength={24}
@@ -75,11 +106,13 @@ const BasicInfoScreen = ({
         placeholder={t('profile.placeholder.place')}
         value={place}
         onChange={text => updateUserProfile('place', text)}
+        error={fieldErrors.place}
       />
       <DatePicker
         label={t('profile.fields.birthday') as string}
         initialDate={birthday}
         onChange={(date: Date) => updateUserProfile('birthday', date)}
+        error={fieldErrors.birthday}
       />
       <FormSection title={t('profile.fields.gender')} compact>
         <Select
@@ -102,7 +135,12 @@ const BasicInfoScreen = ({
         inputMode="numeric"
         keyboardType="numeric"
       />
-      <Button mode="contained" style={styles.button} onPress={saveUserChanges}>
+      <Button
+        mode="contained"
+        style={styles.button}
+        onPress={saveUserChanges}
+        disabled={hasErrors}
+      >
         {t('settings.save')}
       </Button>
     </KeyboardAwareScrollView>

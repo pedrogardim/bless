@@ -12,4 +12,5 @@ export default StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 32,
   },
+  headerBackButton: { marginLeft: -16 },
 });

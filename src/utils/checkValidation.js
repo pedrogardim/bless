@@ -1,17 +1,17 @@
-const checkValidation = (type, value) => {
+const checkValidation = (key, value) => {
   let error = null;
-  if (type === 'rules' || type === 'permissions') {
+  if (key === 'rules' || key === 'permissions') {
     return { isValid: true };
   }
-  if (type === 'name' || type === 'place') {
+  if (key === 'name' || key === 'place') {
     if (value?.length < 3) {
-      error = `${type}TooShort`;
+      error = `${key}TooShort`;
     }
     if (value?.length >= 25) {
-      error = `${type}TooLong`;
+      error = `${key}TooLong`;
     }
   }
-  if (type === 'faithDescription') {
+  if (key === 'faithDescription') {
     if (value?.length <= 3) {
       error = 'descriptionTooShort';
     }
@@ -19,10 +19,10 @@ const checkValidation = (type, value) => {
       error = 'descriptionTooLong';
     }
   }
-  if (type === 'images' && (!value || value.length === 0)) {
+  if (key === 'images' && (!value || value.length === 0)) {
     error = 'atLeastOneImage';
   }
-  if (type === 'birthday') {
+  if (key === 'birthday') {
     let isUnder18 =
       new Date(value) >
       new Date(new Date().setFullYear(new Date().getFullYear() - 18));

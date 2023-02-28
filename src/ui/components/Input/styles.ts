@@ -10,6 +10,7 @@ export default StyleSheet.create({
     paddingHorizontal: 16,
     minHeight: 42,
     width: '100%',
+    borderRadius: 16,
   },
   placeholderTextColor: {
     color: '#e0e0e0',
@@ -23,4 +24,5 @@ export default StyleSheet.create({
   multiline: {
     height: 'auto',
   },
+  errorMessage: { fontSize: 10, marginLeft: 8 },
 });

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TouchableHighlight, View, Image } from 'react-native';
+import { Text, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -18,14 +19,15 @@ import Spinner from '../Spinner/Spinner';
 interface PhotoSelectorProps {
   images: string[];
   onChange: (images: string[]) => void;
-  showActionSheetWithOptions: any;
+  error?: string;
 }
 
 //useState approach caused setItemAsMain function using an old state
 let lastSelectedItemIndex: null | number = null;
 
-const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
+const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { showActionSheetWithOptions } = useActionSheet();
   const [isUploading, setIsUploading] = useState(false);
   const { appUser } = useSelector((state: any) => state.appUser);
@@ -121,6 +123,11 @@ const PhotoSelector = ({ images, onChange }: PhotoSelectorProps) => {
           </TouchableHighlight>
         ))}
       </View>
+      {error && (
+        <Text style={{ ...styles.errorMessage, color: colors.primary }}>
+          {error}
+        </Text>
+      )}
     </>
   );
 };
