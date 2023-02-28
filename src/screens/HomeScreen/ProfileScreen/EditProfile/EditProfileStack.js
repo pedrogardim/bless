@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 
@@ -28,7 +28,10 @@ const EditProfileStack = ({ navigation }) => {
     JSON.parse(JSON.stringify(appUser)),
   );
   const [isModified, setIsModified] = useState(false);
+  const [hasToSaveImages, setHasToSaveImages] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+
+  const hasErrors = Object.keys(fieldErrors).length > 0;
 
   const saveUserChanges = () => {
     dispatch(updateUser(appUser._id, modifiedUser));
@@ -36,7 +39,18 @@ const EditProfileStack = ({ navigation }) => {
     navigation.navigate('Home');
   };
 
-  const hasErrors = Object.keys(fieldErrors).length > 0;
+  useEffect(() => {
+    //update modifiedUser on appUser updated
+    setModifiedUser(JSON.parse(JSON.stringify(appUser)));
+  }, [appUser]);
+
+  useEffect(() => {
+    if (hasToSaveImages) {
+      dispatch(updateUser(appUser._id, modifiedUser));
+      setIsModified(false);
+      setHasToSaveImages(false);
+    }
+  }, [hasToSaveImages, dispatch, appUser._id, modifiedUser]);
 
   const updateUserProfile = (key, value) => {
     setIsModified(true);
@@ -65,6 +79,9 @@ const EditProfileStack = ({ navigation }) => {
       }
       return newUser;
     });
+    if (key === 'images') {
+      setHasToSaveImages(true);
+    }
   };
 
   const handleNavBack = () => {
