@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
-import { Button, Text, useTheme } from 'react-native-paper';
+import {
+  Button,
+  Text,
+  useTheme,
+  IconButton,
+  Dialog,
+  Provider,
+  Portal,
+} from 'react-native-paper';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import DateTimePicker, {
@@ -9,6 +17,9 @@ import DateTimePicker, {
 
 import styles from './styles';
 import FormSection from '../FormSection/FormSection';
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
+
+import Fade from '../Fade/Fade';
 
 interface DatePickerProps {
   initialDate: Date;
@@ -27,6 +38,8 @@ const DatePicker = ({
 }: DatePickerProps) => {
   const { colors } = useTheme();
   const [date, setDate] = useState(initialDate || new Date());
+  //only for IOS
+  const [modalOpen, setModalOpen] = useState(false);
 
   const isIOS = Platform.OS === 'ios';
 
@@ -43,7 +56,10 @@ const DatePicker = ({
       // locale: 'pt-BR',
       value: new Date(date),
       onChange: onDateChange,
+      display: 'spinner',
     });
+
+  const openIOSPicker = () => setModalOpen(true);
 
   const onDateChange = (_: any, selectedDate: Date | undefined) => {
     const currentDate = selectedDate;
@@ -57,15 +73,13 @@ const DatePicker = ({
     content = (
       <View>
         {isIOS && (
-          <View style={styles.formContainer}>
-            <DateTimePicker
-              locale="pt-BR"
-              value={new Date(date)}
-              mode="date"
-              display="spinner"
-              onChange={onDateChange}
-            />
-          </View>
+          <DateTimePicker
+            locale="pt-BR"
+            value={new Date(date)}
+            mode="date"
+            display="spinner"
+            onChange={onDateChange}
+          />
         )}
         {!isIOS && (
           <Button mode="outlined" onPress={openAndroidPicker}>
@@ -78,27 +92,33 @@ const DatePicker = ({
     content = (
       <>
         <FormSection title={label} compact>
-          {isIOS && (
-            <View style={styles.iosFormContainer}>
-              <DateTimePicker
-                locale="pt-BR"
-                value={new Date(date)}
-                mode="date"
-                display="default"
-                onChange={onDateChange}
-              />
-            </View>
-          )}
-          {!isIOS && (
-            <TouchableOpacity
-              style={styles.formContainer}
-              onPress={openAndroidPicker}
-            >
-              <Text style={styles.text}>{dateString}</Text>
-              <Icon size={20} name="chevron-right" styles={styles.icon} />
-            </TouchableOpacity>
-          )}
+          <TouchableOpacity
+            style={styles.button}
+            onPress={isIOS ? openIOSPicker : openAndroidPicker}
+          >
+            <Text style={styles.text}>{dateString}</Text>
+            <Icon size={20} name="chevron-right" styles={styles.icon} />
+          </TouchableOpacity>
         </FormSection>
+        {isIOS && (
+          <Portal>
+            <Dialog
+              visible={modalOpen}
+              onDismiss={() => setModalOpen(false)}
+              style={styles.modal}
+            >
+              <Dialog.Content>
+                <DateTimePicker
+                  locale="pt-BR"
+                  value={new Date(date)}
+                  mode="date"
+                  display="spinner"
+                  onChange={onDateChange}
+                />
+              </Dialog.Content>
+            </Dialog>
+          </Portal>
+        )}
         {error && (
           <Text style={{ ...styles.errorMessage, color: colors.primary }}>
             {error}
