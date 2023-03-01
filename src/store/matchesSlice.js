@@ -21,6 +21,13 @@ export const matchesSlice = createSlice({
     stopLoading(state) {
       state.isLoading = false;
     },
+    updateLastMessage(state, action) {
+      const { matchId, message } = action.payload;
+      const matchToUpdateIndex = state.matches.findIndex(
+        match => match._id === matchId,
+      );
+      state.matches[matchToUpdateIndex].lastMessage = message;
+    },
   },
 });
 
@@ -73,6 +80,11 @@ export const deleteMatch = match => async dispatch => {
   }
 };
 
-export const { storeMatches, startLoading, stopLoading, removeMatch } =
-  matchesSlice.actions;
+export const {
+  storeMatches,
+  startLoading,
+  stopLoading,
+  removeMatch,
+  updateLastMessage,
+} = matchesSlice.actions;
 export default matchesSlice.reducer;

@@ -5,7 +5,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { SocketContext } from '../context/socket';
 
 import { loadMessages, addMessage } from '@store/messagesSlice';
-import { loadMatches } from '@store/matchesSlice';
+import { updateLastMessage } from '@store/matchesSlice';
 import { clearChat } from '@store/messagesSlice';
 
 import { sendPushNotification } from '../utils/notificationsUtils';
@@ -57,7 +57,16 @@ const useChatConnection = ({ matchId, userData }) => {
         location: message.location,
       };
       dispatch(addMessage(newMessage));
-      dispatch(loadMatches(appUser._id));
+      dispatch(
+        updateLastMessage({
+          matchId,
+          message: {
+            text: message.text,
+            userId: message.senderId,
+            createdAt: message.createdAt,
+          },
+        }),
+      );
       setTypingText(null);
     });
 
@@ -69,12 +78,12 @@ const useChatConnection = ({ matchId, userData }) => {
         rtcMessage,
       });
     });
-  }, [dispatch, appUser._id, matchId]);
+  }, [dispatch, matchId, socket, navigation, userData]);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', matchId);
     socket.off('newMessage');
-  }, [matchId]);
+  }, [matchId, socket]);
 
   const sendMessage = message => {
     socket.emit('message', {
@@ -93,7 +102,16 @@ const useChatConnection = ({ matchId, userData }) => {
       sent: true,
     };
     dispatch(addMessage(newMessage));
-    dispatch(loadMatches(appUser._id));
+    dispatch(
+      updateLastMessage({
+        matchId,
+        message: {
+          text: message[0].text,
+          userId: appUser._id,
+          createdAt: new Date(),
+        },
+      }),
+    );
     sendPushNotification({
       receiverId: userData._id,
       title: appUser.name,
