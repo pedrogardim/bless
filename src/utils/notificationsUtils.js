@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { authRequest } from './http';
@@ -22,7 +21,7 @@ export const getExpoPushToken = async () => {
       finalStatus = status;
     }
     if (finalStatus !== 'granted') {
-      Alert.alert('Por favor ative as Notificações');
+      // Alert.alert('Por favor ative as Notificações');
       return;
     }
     token = (await Notifications.getExpoPushTokenAsync()).data;
