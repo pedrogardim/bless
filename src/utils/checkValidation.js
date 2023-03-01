@@ -1,6 +1,11 @@
 const checkValidation = (key, value) => {
   let error = null;
-  if (key === 'rules' || key === 'permissions') {
+  if (
+    key === 'rules' ||
+    key === 'startUsing' ||
+    key === 'location' ||
+    key === 'notifications'
+  ) {
     return { isValid: true };
   }
   if (key === 'name' || key === 'place') {

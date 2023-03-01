@@ -10,6 +10,7 @@ export default {
     alignItems: 'center',
     justifyContent: 'flex-start',
     flexDirection: 'column',
+    flex: 1,
   },
   textContainer: {
     marginBottom: 16,
@@ -141,5 +142,14 @@ export default {
   },
   invalidText: {
     color: 'red',
+  },
+  illustration: {
+    resizeMode: 'contain',
+    height: '40%',
+    width: '100%',
+  },
+  spinnerContainer: {
+    height: 64,
+    width: 64,
   },
 };
