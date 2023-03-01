@@ -1,7 +1,10 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
-
+import twilio from 'twilio';
 import User from '../models/userModel.js';
+
+const AccessToken = twilio.jwt.AccessToken;
+const VideoGrant = AccessToken.VideoGrant;
 
 export const loginSignup = async (fastify, req, reply) => {
   try {
@@ -49,6 +52,64 @@ export const updateUserActivity = async _id => {
       { $set: { lastActivityAt: new Date() } },
     );
     return result;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+const twilioClient = twilio(
+  process.env.TWILIO_API_KEY_SID,
+  process.env.TWILIO_API_KEY_SECRET,
+  { accountSid: process.env.TWILIO_ACCOUNT_SID },
+);
+
+const findOrCreateRoom = async roomId => {
+  try {
+    // see if the room exists already. If it doesn't, this will throw
+    // error 20404.
+    await twilioClient.video.rooms(roomId).fetch();
+  } catch (error) {
+    // the room was not found, so create it
+    if (error.code == 20404) {
+      await twilioClient.video.rooms.create({
+        uniqueName: roomId,
+        type: 'go',
+      });
+    } else {
+      // let other errors bubble up
+      throw error;
+    }
+  }
+};
+
+const getAccessToken = (roomId, userId) => {
+  const token = new AccessToken(
+    process.env.TWILIO_ACCOUNT_SID,
+    process.env.TWILIO_API_KEY_SID,
+    process.env.TWILIO_API_KEY_SECRET,
+    { identity: userId },
+  ); // Set the Identity of this token
+
+  const videoGrant = new VideoGrant({
+    room: roomId,
+  });
+
+  token.addGrant(videoGrant);
+  return token.toJwt();
+};
+
+export const joinVideoRoom = async (req, reply) => {
+  try {
+    let { roomId, userId } = req.params;
+
+    if (!roomId || !userId) {
+      return reply.status(500).send('Username and room parameter is required');
+    }
+
+    findOrCreateRoom(roomId);
+
+    const token = getAccessToken(roomId, userId);
+    return token;
   } catch (err) {
     throw boom.boomify(err);
   }
