@@ -18,9 +18,7 @@
       "fallbackToCacheTimeout": 0,
       "url": "https://u.expo.dev/6e85c609-cbba-40ff-a35c-af96815566c6"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "br.com.virtualcase.blessapp"
@@ -44,9 +42,6 @@
       "eas": {
         "projectId": "30651fdf-8a55-4cd8-81c0-a4aa927d56df"
       }
-    },
-    "plugins": [
-      "@config-plugins/react-native-webrtc"
-    ]
+    }
   }
 }

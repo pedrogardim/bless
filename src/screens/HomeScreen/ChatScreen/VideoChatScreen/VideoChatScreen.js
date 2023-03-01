@@ -1,107 +1,93 @@
 import React, { useEffect, useState } from 'react';
+import { TwilioVideo } from 'react-native-twilio-video-webrtc';
 import OutgoingCallScreen from './OutgoingCallScreen';
 import IncomingCallScreen from './IncomingCallScreen';
 import CallScreen from './CallScreen';
 import useVideoChatConnection from '@hooks/useVideoChatConnection';
 
 const VideoChatScreen = ({ navigation, route }) => {
-  const { matchId, userData, initialCallState, rtcMessage } = route.params;
+  const { matchId, userData, initialCallState } = route.params;
   const [callState, setCallState] = useState(initialCallState);
   const {
-    startCall,
-    answerCall,
-    endCall,
-    localStream,
-    remoteStream,
-    switchCamera,
-    toggleCamera,
-    toggleMic,
-    localMicOn,
-    localWebcamOn,
-    remoteWebcamOn,
+    videoTracks,
+    twilioVideo,
+    onStartCall,
+    onAnswerCall,
+    onEndCall,
+    onRoomDidConnect,
+    onRoomDidDisconnect,
+    onRoomDidFailToConnect,
+    onParticipantAddedVideoTrack,
+    onParticipantRemovedVideoTrack,
+    onNetworkLevelChanged,
+    onDominantSpeakerDidChange,
+    onSwitchCamera,
+    onDisableCamera,
+    onMicMute,
+    isLocalAudioEnabled,
+    isLocalCamEnabled,
+    isRemoteCamEnabled,
   } = useVideoChatConnection({
     matchId,
     userData,
     setCallState,
-    rtcMessage,
   });
 
   useEffect(() => {
     if (callState === 'OUTGOING_CALL') {
-      startCall();
+      onStartCall();
     }
     if (!callState) {
-      endCall();
+      onEndCall();
       navigation.goBack();
     }
-  }, [callState, startCall, endCall, userData, navigation]);
+  }, [callState, onStartCall, onEndCall, userData, navigation]);
 
-  const onEndCall = () => {
-    endCall();
+  const onEndCallHandler = () => {
+    onEndCall();
     navigation.goBack();
   };
 
   return (
-    <RenderVideoComponent
-      callState={callState}
-      userData={userData}
-      onEndCall={onEndCall}
-      onAnswerCall={answerCall}
-      localStream={localStream}
-      remoteStream={remoteStream}
-      switchCamera={switchCamera}
-      toggleCamera={toggleCamera}
-      toggleMic={toggleMic}
-      localMicOn={localMicOn}
-      localWebcamOn={localWebcamOn}
-      remoteWebcamOn={remoteWebcamOn}
-    />
-  );
-};
+    <>
+      <TwilioVideo
+        ref={twilioVideo}
+        onRoomDidConnect={onRoomDidConnect}
+        onRoomDidDisconnect={onRoomDidDisconnect}
+        onRoomDidFailToConnect={onRoomDidFailToConnect}
+        onParticipantAddedVideoTrack={onParticipantAddedVideoTrack}
+        onParticipantRemovedVideoTrack={onParticipantRemovedVideoTrack}
+        onNetworkQualityLevelsChanged={onNetworkLevelChanged}
+        onDominantSpeakerDidChange={onDominantSpeakerDidChange}
+      />
 
-const RenderVideoComponent = ({
-  callState,
-  userData,
-  onEndCall,
-  onAnswerCall,
-  localStream,
-  remoteStream,
-  switchCamera,
-  toggleCamera,
-  toggleMic,
-  localMicOn,
-  localWebcamOn,
-  remoteWebcamOn,
-}) => {
-  switch (callState) {
-    case 'INCOMING_CALL':
-      return (
+      {callState === 'INCOMING_CALL' && (
         <IncomingCallScreen
           userData={userData}
           onAnswerCall={onAnswerCall}
-          onEndCall={onEndCall}
+          onEndCall={onEndCallHandler}
         />
-      );
-    case 'OUTGOING_CALL':
-      return <OutgoingCallScreen userData={userData} onEndCall={onEndCall} />;
-    case 'VIDEO_CALL':
-      return (
+      )}
+
+      {callState === 'OUTGOING_CALL' && (
+        <OutgoingCallScreen userData={userData} onEndCall={onEndCallHandler} />
+      )}
+
+      {callState === 'VIDEO_CALL' && (
         <CallScreen
           userData={userData}
-          onEndCall={onEndCall}
-          localStream={localStream}
-          remoteStream={remoteStream}
-          switchCamera={switchCamera}
-          toggleCamera={toggleCamera}
-          toggleMic={toggleMic}
-          localMicOn={localMicOn}
-          localWebcamOn={localWebcamOn}
-          remoteWebcamOn={remoteWebcamOn}
+          videoTracks={videoTracks}
+          onEndCall={onEndCallHandler}
+          onSwitchCamera={onSwitchCamera}
+          onDisableCamera={onDisableCamera}
+          onMicMute={onMicMute}
+          isLocalAudioEnabled={isLocalAudioEnabled}
+          isLocalCamEnabled={isLocalCamEnabled}
+          isRemoteCamEnabled={isRemoteCamEnabled}
         />
-      );
-    default:
-      return null;
-  }
+      )}
+    </>
+  );
 };
 
 export default VideoChatScreen;

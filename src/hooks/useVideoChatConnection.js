@@ -1,43 +1,18 @@
 import { useRef, useContext, useState, useEffect, useCallback } from 'react';
-import {
-  mediaDevices,
-  RTCPeerConnection,
-  RTCIceCandidate,
-  RTCSessionDescription,
-} from 'react-native-webrtc';
+import { Alert, PermissionsAndroid, Platform } from 'react-native';
 import { SocketContext } from '../context/socket';
+import { httpRequest } from '../utils/http';
 
 // import { sendPushNotification } from '../utils/notificationsUtils';
 
-const useVideoChatConnection = ({
-  matchId,
-  userData,
-  setCallState,
-  rtcMessage,
-}) => {
+const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
   const socket = useContext(SocketContext);
-  const [localStream, setLocalStream] = useState(null);
-  const [remoteStream, setRemoteStream] = useState(null);
-  const [localMicOn, setLocalMicOn] = useState(true);
-  const [localWebcamOn, setLocalWebcamOn] = useState(true);
-  const [remoteWebcamOn, setRemoteWebcamOn] = useState(true);
+  const [isLocalAudioEnabled, setIsLocalAudioEnabled] = useState(true);
+  const [isLocalCamEnabled, setIsLocalCamEnabled] = useState(true);
+  const [isRemoteCamEnabled, setIsRemoteCamEnabled] = useState(true);
+  const [videoTracks, setVideoTracks] = useState(new Map());
 
-  let remoteRTCMessage = useRef(null);
-
-  if (rtcMessage) {
-    // se hook é chamado com rtcMessage, é por que vem de um navigation INCOMING_CALL
-    remoteRTCMessage.current = rtcMessage;
-  }
-
-  const peerConnection = useRef(
-    new RTCPeerConnection({
-      iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'stun:stun2.l.google.com:19302' },
-      ],
-    }),
-  );
+  const twilioVideo = useRef(null);
 
   useEffect(() => {
     initConnectionVideo();
@@ -47,184 +22,209 @@ const useVideoChatConnection = ({
   }, [initConnectionVideo, closeConnectionVideo]);
 
   const initConnectionVideo = useCallback(() => {
-    // socket.on('newCall', data => {
-    //   console.log(userData.name.padStart(20,' '),'>>> newCall no video');
-    //   remoteRTCMessage.current = data.rtcMessage;
-    //   setCallState('INCOMING_CALL');
-    // });
-
-    socket.on('callAnswered', data => {
-      remoteRTCMessage.current = data.rtcMessage;
-      peerConnection.current.setRemoteDescription(
-        new RTCSessionDescription(remoteRTCMessage.current),
-      );
+    socket.on('callAnswered', () => {
+      // console.log(userData.name.padStart(20, ' '), '>>> callAnswered');
       setCallState('VIDEO_CALL');
     });
 
-    socket.on('ICEcandidate', data => {
-      let message = data.rtcMessage;
-
-      if (peerConnection.current) {
-        peerConnection?.current
-          .addIceCandidate(
-            new RTCIceCandidate({
-              candidate: message.candidate,
-              sdpMid: message.id,
-              sdpMLineIndex: message.label,
-            }),
-          )
-          .then(data => {
-            // console.log('>>> SUCCESS');
-          })
-          .catch(err => {
-            console.log(userData.name.padStart(20, ' '), '----- Error', err);
-          });
-      }
-    });
-
     socket.on('endCall', async () => {
-      console.log(userData.name.padStart(20, ' '), '>>> recebido endCall');
-      peerConnection.current.close();
+      // console.log(userData.name.padStart(20, ' '), '>>> recebido endCall');
+      twilioVideo.current?.disconnect();
       setCallState(null);
     });
 
-    socket.on('setRemoteCam', remoteWebcamState => {
-      setRemoteWebcamOn(remoteWebcamState);
+    socket.on('setRemoteCam', remoteCamState => {
+      console.log(
+        userData.name.padStart(20, ' '),
+        '>>> setRemoteCam',
+        remoteCamState,
+      );
+      setIsRemoteCamEnabled(remoteCamState);
     });
-
-    socket.emit('setRemoteCam', { matchId, localWebcamOn });
-
-    let isFront = true;
-
-    mediaDevices.enumerateDevices().then(sourceInfos => {
-      let videoSourceId;
-      for (let i = 0; i < sourceInfos.length; i++) {
-        const sourceInfo = sourceInfos[i];
-        if (
-          sourceInfo.kind === 'videoinput' &&
-          sourceInfo.facing === (isFront ? 'user' : 'environment')
-        ) {
-          videoSourceId = sourceInfo.deviceId;
-        }
-      }
-
-      mediaDevices
-        .getUserMedia({
-          audio: true,
-          video: {
-            mandatory: {
-              minWidth: 500, // Provide your own width, height and frame rate here
-              minHeight: 500,
-              minFrameRate: 30,
-            },
-            facingMode: isFront ? 'user' : 'environment',
-            optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
-          },
-        })
-        .then(stream => {
-          // Got stream!
-          setLocalStream(stream);
-          // setup stream listening
-          peerConnection.current.addStream(stream);
-        })
-        .catch(error => {
-          // Log error
-          console.log('----- GetMediaError');
-        });
-    });
-
-    peerConnection.current.onaddstream = event => {
-      setRemoteStream(event.stream);
-    };
-
-    // Setup ice handling
-    peerConnection.current.onicecandidate = event => {
-      if (event.candidate) {
-        sendICEcandidate({
-          roomId: matchId,
-          rtcMessage: {
-            label: event.candidate.sdpMLineIndex,
-            id: event.candidate.sdpMid,
-            candidate: event.candidate.candidate,
-          },
-        });
-      } else {
-        // console.log('>>> End of candidates.');
-      }
-    };
   }, []);
 
   const closeConnectionVideo = useCallback(() => {
-    peerConnection.current.close();
-    socket.off('answerCall');
+    // console.log(userData.name.padStart(20, ' '), '>>> closeConnectionVideo');
+    twilioVideo.current?.disconnect();
+    socket.off('callAnswered');
     socket.off('endCall');
+    socket.off('setRemoteCam');
   }, []);
 
-  const sendICEcandidate = data => {
-    socket.emit('ICEcandidate', data);
+  const startTwilio = async () => {
+    if (Platform.OS === 'android') {
+      await _requestAudioPermission();
+      await _requestCameraPermission();
+    }
+    const token = await fetchToken();
+    if (!token) {
+      return;
+    }
+    twilioVideo.current.connect({
+      accessToken: token,
+      enableNetworkQualityReporting: true,
+      dominantSpeakerEnabled: true,
+    });
   };
 
-  const startCall = async () => {
-    const sessionDescription = await peerConnection.current.createOffer();
-    await peerConnection.current.setLocalDescription(sessionDescription);
-    socket.emit('newCall', { roomId: matchId, rtcMessage: sessionDescription });
+  const onStartCall = () => {
+    // console.log(userData.name.padStart(20, ' '), '>>> onStartCall');
+    startTwilio();
+    socket.emit('newCall', { roomId: matchId });
     setCallState('OUTGOING_CALL');
   };
 
-  const answerCall = async () => {
-    peerConnection.current.setRemoteDescription(
-      new RTCSessionDescription(remoteRTCMessage.current),
-    );
-    const sessionDescription = await peerConnection.current.createAnswer();
-    await peerConnection.current.setLocalDescription(sessionDescription);
-    socket.emit('answerCall', {
-      roomId: matchId,
-      rtcMessage: sessionDescription,
-    });
+  const onAnswerCall = async () => {
+    // console.log(userData.name.padStart(20, ' '), '>>> onAnswerCall');
+    startTwilio();
+    socket.emit('answerCall', { roomId: matchId });
     setCallState('VIDEO_CALL');
   };
 
-  const endCall = async () => {
-    socket.emit('endCall', matchId);
+  const onEndCall = async () => {
+    twilioVideo.current?.disconnect();
+    socket.emit('endCall', { roomId: matchId });
+    // setCallState(null);
+  };
+
+  const fetchToken = async () => {
+    try {
+      const response = await httpRequest(
+        `auth/joinVideoRoom/${matchId}/${userData.name}`,
+      );
+      return response.data;
+    } catch (error) {
+      console.log('error fetching token', error);
+      return null;
+    }
+  };
+
+  const onMicMute = () => {
+    twilioVideo.current
+      .setLocalAudioEnabled(!isLocalAudioEnabled)
+      .then(isEnabled => setIsLocalAudioEnabled(isEnabled));
+  };
+
+  const onDisableCamera = () => {
+    twilioVideo.current
+      .setLocalVideoEnabled(!isLocalCamEnabled)
+      .then(isEnabled => {
+        socket.emit('setRemoteCam', {
+          roomId: matchId,
+          remoteCamState: isEnabled,
+        });
+        setIsLocalCamEnabled(isEnabled);
+      });
+  };
+
+  const onSwitchCamera = () => {
+    twilioVideo.current.flipCamera();
+  };
+
+  const onRoomDidConnect = () => {
+    // console.log(userData.name.padStart(20, ' '), '>>> onRoomDidConnect');
+  };
+
+  const onRoomDidDisconnect = ({ error }) => {
+    console.log(
+      userData.name.padStart(20, ' '),
+      '>>> onRoomDidDisconnect error',
+      error,
+    );
     setCallState(null);
   };
 
-  const switchCamera = () => {
-    localStream.getVideoTracks().forEach(track => {
-      track._switchCamera();
-    });
+  const onRoomDidFailToConnect = error => {
+    console.log(
+      userData.name.padStart(20, ' '),
+      '>>> onRoomDidFailToConnect error',
+      error,
+    );
+    setCallState(null);
   };
 
-  const toggleCamera = () => {
-    socket.emit('setRemoteCam', {
-      roomId: matchId,
-      remoteWebcamState: !localWebcamOn,
-    });
-    setLocalWebcamOn(!localWebcamOn);
-    localStream.getVideoTracks().forEach(track => {
-      localWebcamOn ? (track.enabled = false) : (track.enabled = true);
-    });
+  const onParticipantAddedVideoTrack = ({ participant, track }) => {
+    // console.log('onParticipantAddedVideoTrack: ', participant, track);
+    setVideoTracks(
+      new Map([
+        ...videoTracks,
+        [
+          track.trackSid,
+          { participantSid: participant.sid, videoTrackSid: track.trackSid },
+        ],
+      ]),
+    );
   };
 
-  const toggleMic = () => {
-    localMicOn ? setLocalMicOn(false) : setLocalMicOn(true);
-    localStream.getAudioTracks().forEach(track => {
-      localMicOn ? (track.enabled = false) : (track.enabled = true);
+  const onParticipantRemovedVideoTrack = ({ participant, track }) => {
+    // console.log('onParticipantRemovedVideoTrack: ', participant, track);
+    const vTracks = new Map(videoTracks);
+    vTracks.delete(track.trackSid);
+    setVideoTracks(vTracks);
+  };
+
+  const onNetworkLevelChanged = ({ participant, isLocalUser, quality }) => {
+    console.log(
+      'Participant',
+      participant,
+      'isLocalUser',
+      isLocalUser,
+      'quality',
+      quality,
+    );
+  };
+
+  const onDominantSpeakerDidChange = ({ roomName, roomSid, participant }) => {
+    console.log(
+      'onDominantSpeakerDidChange',
+      `roomName: ${roomName}`,
+      `roomSid: ${roomSid}`,
+      'participant:',
+      participant,
+    );
+  };
+
+  const _requestAudioPermission = () => {
+    return PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+      {
+        title: 'Need permission to access microphone',
+        message:
+          'To run this demo we need permission to access your microphone',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK',
+      },
+    );
+  };
+
+  const _requestCameraPermission = () => {
+    return PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA, {
+      title: 'Need permission to access camera',
+      message: 'To run this demo we need permission to access your camera',
+      buttonNegative: 'Cancel',
+      buttonPositive: 'OK',
     });
   };
 
   return {
-    startCall,
-    answerCall,
-    endCall,
-    switchCamera,
-    toggleCamera,
-    toggleMic,
-    localStream,
-    remoteStream,
-    localMicOn,
-    localWebcamOn,
-    remoteWebcamOn,
+    videoTracks,
+    twilioVideo,
+    onStartCall,
+    onAnswerCall,
+    onEndCall,
+    onMicMute,
+    onSwitchCamera,
+    onDisableCamera,
+    onRoomDidConnect,
+    onRoomDidDisconnect,
+    onRoomDidFailToConnect,
+    onParticipantAddedVideoTrack,
+    onParticipantRemovedVideoTrack,
+    onNetworkLevelChanged,
+    onDominantSpeakerDidChange,
+    isLocalAudioEnabled,
+    isLocalCamEnabled,
+    isRemoteCamEnabled,
   };
 };
 

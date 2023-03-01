@@ -43,7 +43,7 @@ const useChatConnection = ({ matchId, userData }) => {
     dispatch(clearChat());
     dispatch(loadMessages(matchId));
 
-    socket.emit('init', matchId);
+    socket.emit('init', { roomId: matchId });
 
     socket.on('newMessage', message => {
       const newMessage = {
@@ -70,24 +70,25 @@ const useChatConnection = ({ matchId, userData }) => {
       setTypingText(null);
     });
 
-    socket.on('newCall', ({ rtcMessage }) => {
+    socket.on('newCall', () => {
+      console.log(userData.name.padStart(20, ' '), '>>> newCall');
       navigation.navigate('VideoChat', {
         initialCallState: 'INCOMING_CALL',
         matchId,
         userData,
-        rtcMessage,
       });
     });
   }, [dispatch, matchId, socket, navigation, userData]);
 
   const closeConnection = useCallback(() => {
-    socket.emit('close', matchId);
+    socket.emit('close', { roomId: matchId });
     socket.off('newMessage');
   }, [matchId, socket]);
 
   const sendMessage = message => {
     socket.emit('message', {
       ...message[0],
+      roomId: matchId,
       conversationId: matchId,
       senderId: appUser._id,
       receiverId: userData._id,
