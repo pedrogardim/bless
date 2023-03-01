@@ -22,7 +22,9 @@ const onboardingSteps = [
   'place',
   'images',
   'faithDescription',
-  'permissions',
+  'location',
+  'notifications',
+  'startUsing',
 ];
 
 const OnboardingStack = ({ navigation }) => {
@@ -38,8 +40,8 @@ const OnboardingStack = ({ navigation }) => {
   const updateUserProfile = (key, value) => {
     setModifiedUser(prev => {
       const newUser = { ...prev };
-      if (key === 'name') {
-        newUser.name = value;
+      if (key === 'name' || key === 'location' || key === 'expoPushTokens') {
+        newUser[key] = value;
       } else {
         newUser.profile[key] = value;
       }

@@ -4,15 +4,19 @@ import {
   View,
   ScrollView,
   TouchableWithoutFeedback,
+  Image,
 } from 'react-native';
 import { useTheme, Button, Text } from 'react-native-paper';
-import { PhotoSelector, DatePicker } from '@ui/components';
+import { PhotoSelector, DatePicker, Spinner } from '@ui/components';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { useTranslation } from 'react-i18next';
 
 import checkValidation from '../../utils/checkValidation';
+
+import { getExpoPushToken } from '../../utils/notificationsUtils';
+import { getLocation } from '../../utils/locationUtils';
 
 import styles from './styles';
 
@@ -25,6 +29,7 @@ const OnboardingStep = ({
   updateUserProfile,
 }) => {
   const [errorMessage, setErrorMessage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
@@ -40,27 +45,52 @@ const OnboardingStep = ({
     }
   };
 
-  const handleButtonPress = () => {
+  const handleButtonPress = async () => {
+    if (screen === 'location') {
+      setIsLoading(true);
+      const userLocation = await getLocation();
+      setIsLoading(false);
+      if (userLocation) {
+        updateUserProfile('location', userLocation);
+      }
+    }
+    if (screen === 'notifications') {
+      setIsLoading(true);
+      const userToken = await getExpoPushToken();
+      setIsLoading(false);
+      if (userToken) {
+        updateUserProfile('expoPushTokens', [userToken]);
+      }
+    }
     toNextScreen({ index, stepsNavigation: navigation });
   };
 
-  const onChange = value => {
+  const onChange = newValue => {
     setErrorMessage(null);
-    updateUserProfile(screen, value);
+    updateUserProfile(screen, newValue);
   };
 
   let content = (
-    <TextInput
-      autoFocus
-      style={[styles.input, { borderColor: colors.outline }]}
-      placeholder={t(`onboarding.${screen}.placeholder`)}
-      placeholderTextColor="#aaaaaa"
-      onChangeText={text => onChange(text)}
-      value={value}
-      underlineColorAndroid="transparent"
-      autoCorrect={false}
-      spellCheck={false}
-    />
+    <>
+      <TextInput
+        autoFocus
+        style={[styles.input, { borderColor: colors.outline }]}
+        placeholder={t(`onboarding.${screen}.placeholder`)}
+        placeholderTextColor="#aaaaaa"
+        onChangeText={text => onChange(text)}
+        value={value}
+        underlineColorAndroid="transparent"
+        autoCorrect={false}
+        spellCheck={false}
+      />
+      {i18n.exists(`onboarding.${screen}.description`) && (
+        <View style={styles.fieldDescriptionContainer}>
+          <Text style={styles.fieldDescriptionText}>
+            {t(`onboarding.${screen}.description`)}
+          </Text>
+        </View>
+      )}
+    </>
   );
 
   if (screen === 'rules') {
@@ -76,29 +106,25 @@ const OnboardingStep = ({
     ));
   }
 
-  if (screen === 'permissions') {
+  if (screen === 'startUsing') {
+    content = (
+      <Image
+        style={styles.illustration}
+        source={require('../../../assets/images/startUsing.png')}
+      />
+    );
+  }
+  if (screen === 'location' || screen === 'notifications') {
     content = (
       <>
         <Text style={styles.conditionsText}>
-          {t('onboarding.permissions.text')}
+          {t(`onboarding.${screen}.text`)}
         </Text>
-        {['Location', 'Notification'].map((perm, i) => (
-          <View style={styles.textContainer} key={i}>
-            <Icon
-              style={styles.tickIcon}
-              name={perm === 'Location' ? 'map-marker' : 'bell'}
-              color={colors.primary}
-              size={20}
-            />
-            <Text style={[styles.subTitle, { color: colors.primary }]}>
-              {t(`onboarding.permissions.activate${perm}`)}
-            </Text>
-            <View style={styles.flexWrap} />
-            <Text style={styles.text}>
-              {t(`onboarding.permissions.text${perm}`)}
-            </Text>
+        {isLoading && (
+          <View style={styles.spinnerContainer}>
+            <Spinner />
           </View>
-        ))}
+        )}
       </>
     );
   }
@@ -140,13 +166,6 @@ const OnboardingStep = ({
         {t(`onboarding.${screen}.title`)}
       </Text>
       {content}
-      {i18n.exists(`onboarding.${screen}.description`) && (
-        <View style={styles.fieldDescriptionContainer}>
-          <Text style={styles.fieldDescriptionText}>
-            {t(`onboarding.${screen}.description`)}
-          </Text>
-        </View>
-      )}
       {errorMessage && (
         <View style={styles.fieldDescriptionContainer}>
           <Text style={styles.invalidText}>
@@ -159,16 +178,24 @@ const OnboardingStep = ({
           disabled={!validateField().isValid}
           onPress={handleButtonPress}
           mode="contained"
-          style={[
-            styles.button,
-            //!validateField().isValid && styles.invalidButton,
-          ]}
+          icon={
+            screen === 'location'
+              ? 'map-marker'
+              : screen === 'notifications'
+              ? 'bell'
+              : null
+          }
+          style={styles.button}
         >
           {t(
             `onboarding.${
               screen === 'rules'
                 ? 'accept'
-                : screen === 'permissions'
+                : screen === 'location'
+                ? 'activateLocation'
+                : screen === 'notifications'
+                ? 'activateNotifications'
+                : screen === 'startUsing'
                 ? 'startUsingBless'
                 : 'next'
             }`,

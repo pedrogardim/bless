@@ -175,17 +175,22 @@
         "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo.",
         "placeholder": "Ex: Eu amo Jesus, Pentecostal 🙌"
       },
-      "permissions": {
-        "title": "Uma última coisa...",
-        "text": "Como último passo, agora pediremos:",
-        "activateLocation": "Ativar Localização",
-        "activateNotification": "Ativar Notificações",
-        "textLocation": "Para que possamos encontrar a pessoa perfeita perto de você!",
-        "textNotification": "Para que possamos te avisar quando você conecte com alguma pessoa!"
+      "location": {
+        "title": "Ativar localização",
+        "text": "Agora pediremos que você nos permita saber a sua localização, assim podemos te mostrar as pessoas que estão mais perto de você, e também mostrar você a elas!\n\nCaso não ativar, você continuará podendo usar o Bless, porém verá pessoas que estão longe de você, e será mais difícial conectar com outros usuários."
+      },
+      "notifications": {
+        "title": "Ativar notificação",
+        "text": "Para uma melhor experiência, permita-nos enviar notificações a você, assim te podemos avisar quando você conecte com alguma pessoa nova, ou quando receba alguma mensagem.\n\n Da mesma forma, você pode usar o Bless sem notificações."
+      },
+      "startUsing": {
+        "title": "Tudo pronto!"
       },
       "accept": "Aceitar",
       "next": "Próximo",
       "startUsingBless": "Comece a usar o Bless!",
+      "activateLocation": "Ativar localização",
+      "activateNotifications": "Ativar notificações",
       "backDialog": {
         "title": "Desconectar da conta atual?",
         "text": "Ao voltar, você desconectará da sua conta atual."
