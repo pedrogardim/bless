@@ -42,12 +42,12 @@ const VideoCallScreen = ({
           imageStyle={styles.remoteThumb}
         />
       )}
-      {/* {isLocalCamEnabled ? ( */}
-      <TwilioVideoLocalView
-        enabled={true}
-        style={styles.localStreamContainer}
-      />
-      {/* ) : null} */}
+      {isLocalCamEnabled && (
+        <TwilioVideoLocalView
+          enabled={true}
+          style={styles.localStreamContainer}
+        />
+      )}
       <View style={styles.videoCallButtonsContainer}>
         <View style={styles.videoCallButtonsBackground} />
         <IconButton
