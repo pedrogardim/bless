@@ -1,33 +1,39 @@
 import React from 'react';
 import { View, ImageBackground } from 'react-native';
 import { useTheme, IconButton } from 'react-native-paper';
-import { RTCView } from 'react-native-webrtc';
+import {
+  TwilioVideoLocalView,
+  TwilioVideoParticipantView,
+} from 'react-native-twilio-video-webrtc';
 
 import styles from './styles';
 
 const VideoCallScreen = ({
   userData,
+  videoTracks,
   onEndCall,
-  localStream,
-  remoteStream,
-  switchCamera,
-  toggleCamera,
-  toggleMic,
-  localMicOn,
-  localWebcamOn,
-  remoteWebcamOn,
+  onSwitchCamera,
+  onDisableCamera,
+  onMicMute,
+  isLocalAudioEnabled,
+  isLocalCamEnabled,
+  isRemoteCamEnabled,
 }) => {
   const { colors } = useTheme();
 
   const pictureURL = userData.profileImage;
   return (
     <View style={styles.container}>
-      {remoteStream && remoteWebcamOn ? (
-        <RTCView
-          objectFit={'cover'}
-          style={styles.remoteStreamContainer}
-          streamURL={remoteStream.toURL()}
-        />
+      {isRemoteCamEnabled ? (
+        Array.from(videoTracks, ([trackSid, trackIdentifier]) => {
+          return (
+            <TwilioVideoParticipantView
+              style={styles.remoteStreamContainer}
+              key={trackSid}
+              trackIdentifier={trackIdentifier}
+            />
+          );
+        })
       ) : (
         <ImageBackground
           source={{ uri: pictureURL }}
@@ -36,13 +42,12 @@ const VideoCallScreen = ({
           imageStyle={styles.remoteThumb}
         />
       )}
-      {localStream && localWebcamOn ? (
-        <RTCView
-          objectFit={'cover'}
-          style={styles.localStreamContainer}
-          streamURL={localStream.toURL()}
-        />
-      ) : null}
+      {/* {isLocalCamEnabled ? ( */}
+      <TwilioVideoLocalView
+        enabled={true}
+        style={styles.localStreamContainer}
+      />
+      {/* ) : null} */}
       <View style={styles.videoCallButtonsContainer}>
         <View style={styles.videoCallButtonsBackground} />
         <IconButton
@@ -51,31 +56,25 @@ const VideoCallScreen = ({
           iconColor={colors.background}
           containerColor={colors.primary}
           size={36}
-          onPress={() => onEndCall()}
+          onPress={onEndCall}
         />
         <IconButton
-          icon={localMicOn ? 'microphone' : 'microphone-off'}
+          icon={isLocalAudioEnabled ? 'microphone' : 'microphone-off'}
           iconColor={colors.background}
           size={36}
-          onPress={() => {
-            toggleMic();
-          }}
+          onPress={onMicMute}
         />
         <IconButton
-          icon={localWebcamOn ? 'video' : 'video-off'}
+          icon={isLocalCamEnabled ? 'video' : 'video-off'}
           iconColor={colors.background}
           size={36}
-          onPress={() => {
-            toggleCamera();
-          }}
+          onPress={onDisableCamera}
         />
         <IconButton
           icon="camera-flip-outline"
           iconColor={colors.background}
           size={36}
-          onPress={() => {
-            switchCamera();
-          }}
+          onPress={onSwitchCamera}
         />
       </View>
     </View>
