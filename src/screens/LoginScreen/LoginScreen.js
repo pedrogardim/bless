@@ -55,7 +55,7 @@ const LoginScreen = ({ navigation }) => {
         {t('LoginScreen.title')}
       </Text>
       <LoginGoogleButton />
-      <LoginFacebookButton />
+      {/* <LoginFacebookButton /> */}
       <View style={styles.noteView}>
         <Text varian="bodySmall" style={styles.noteText}>
           {t('LoginScreen.agreeText')}{' '}

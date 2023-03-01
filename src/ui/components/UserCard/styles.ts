@@ -51,6 +51,7 @@ export default StyleSheet.create({
     fontWeight: '400',
     color: 'white',
     backgroundColor: 'transparent',
+    marginRight: 32,
   },
   detailBtn: {
     position: 'absolute',

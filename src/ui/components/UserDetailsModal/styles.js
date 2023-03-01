@@ -74,6 +74,7 @@ export default StyleSheet.create({
   },
   text: {
     paddingLeft: 10,
+    marginRight: 32,
     fontSize: 16,
     backgroundColor: 'transparent',
   },

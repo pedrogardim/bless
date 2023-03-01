@@ -67,7 +67,7 @@ const UserCard = ({ data }: UserCardProps) => {
           {profile?.faithDescription && (
             <View style={styles.txtBox}>
               <Icon style={styles.icon} name="cross" size={20} color="white" />
-              <Text style={styles.label}>
+              <Text style={styles.label} numberOfLines={1} ellipsizeMode="tail">
                 {profile?.faithDescription || ''}
               </Text>
             </View>
@@ -80,9 +80,13 @@ const UserCard = ({ data }: UserCardProps) => {
                 size={20}
                 color="white"
               />
-              <Text style={styles.label}>
+              <Text
+                style={styles.label}
+                numberOfLines={1}
+                ellipsizeMode="middle"
+              >
                 {profile?.place}
-                {profile?.place && distance_in_meters && ', '}
+                {!!(profile?.place && distance_in_meters) && ', '}
                 {distance_label}
               </Text>
             </View>

@@ -73,13 +73,23 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
             {profile?.faithDescription && (
               <View style={styles.itemView}>
                 <Icon name="cross" size={20} />
-                <Text style={styles.text}>{profile?.faithDescription}</Text>
+                <Text
+                  style={styles.text}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                >
+                  {profile?.faithDescription}
+                </Text>
               </View>
             )}
             {(profile?.place || distance_in_meters) && (
               <View style={styles.itemView}>
                 <Icon name="map-marker" size={20} color="black" />
-                <Text style={styles.label}>
+                <Text
+                  style={styles.text}
+                  numberOfLines={1}
+                  ellipsizeMode="middle"
+                >
                   {profile?.place}
                   {profile?.place && distance_in_meters && ', '}
                   {distance_label}

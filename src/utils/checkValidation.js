@@ -8,12 +8,20 @@ const checkValidation = (key, value) => {
   ) {
     return { isValid: true };
   }
-  if (key === 'name' || key === 'place') {
+  if (key === 'name') {
     if (value?.length < 3) {
-      error = `${key}TooShort`;
+      error = 'nameTooShort';
     }
     if (value?.length >= 25) {
-      error = `${key}TooLong`;
+      error = 'nameTooLong';
+    }
+  }
+  if (key === 'place') {
+    if (value?.length < 3) {
+      error = 'placeTooShort';
+    }
+    if (value?.length >= 50) {
+      error = 'placeTooLong';
     }
   }
   if (key === 'faithDescription') {
