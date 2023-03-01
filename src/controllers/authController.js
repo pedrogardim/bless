@@ -71,7 +71,7 @@ const findOrCreateRoom = async roomId => {
   } catch (error) {
     // the room was not found, so create it
     if (error.code == 20404) {
-      await twilioClient.video.rooms.create({
+      await twilioClient.video.v1.rooms.create({
         uniqueName: roomId,
         type: 'go',
       });
