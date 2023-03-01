@@ -86,7 +86,6 @@ const BasicInfoScreen = ({
         error={fieldErrors.images}
       />
       <Input
-        maxLength={24}
         label={t('profile.fields.name')}
         placeholder={t('profile.placeholder.name')}
         value={name}
@@ -94,14 +93,12 @@ const BasicInfoScreen = ({
         error={fieldErrors.name}
       />
       <Input
-        maxLength={24}
         label={t('profile.fields.email')}
         placeholder={t('profile.placeholder.name')}
         value={email}
         disabled
       />
       <Input
-        maxLength={24}
         label={t('profile.fields.place')}
         placeholder={t('profile.placeholder.place')}
         value={place}
@@ -127,7 +124,6 @@ const BasicInfoScreen = ({
         />
       </FormSection>
       <Input
-        maxLength={24}
         label={t('profile.fields.height')}
         placeholder={t('profile.placeholder.height')}
         value={height}

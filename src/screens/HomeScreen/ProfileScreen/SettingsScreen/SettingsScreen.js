@@ -116,10 +116,10 @@ const SettingScreen = ({ navigation }) => {
         onChange={v => updatePreferences('ageRange', v)}
       />
 
-      <Section title={t('settings.pushNotifications')}>
+      {/* <Section title={t('settings.pushNotifications')}>
         <Switch label={t('settings.notifications.newMatches')} />
         <Switch label={t('settings.notifications.messages')} />
-      </Section>
+      </Section> */}
       <Button
         style={[styles.button, styles.saveButton]}
         mode="contained"
