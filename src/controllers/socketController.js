@@ -17,43 +17,38 @@ export const socketHandler = async socket => {
     });
 
     // Chat
-    socket.on('init', roomId => {
+    socket.on('init', ({ roomId }) => {
       // console.log('>>>>>>>> socket join', roomId);
       socket.join(roomId);
     });
 
     socket.on('message', message => {
-      socket.to(message.conversationId).emit('newMessage', message);
+      socket.to(message.roomId).emit('newMessage', message);
       // console.log(" ('>>>>>>>> message received", message);
       onAddMessage(message);
     });
 
     // VideoChat
-    socket.on('newCall', ({ roomId, rtcMessage }) => {
+    socket.on('newCall', ({ roomId }) => {
       // console.log('>>>>>>>> newCall', roomId);
-      socket.to(roomId).emit('newCall', { rtcMessage });
+      socket.to(roomId).emit('newCall');
     });
 
-    socket.on('endCall', roomId => {
+    socket.on('endCall', ({ roomId }) => {
       // console.log('>>>>>>>> endCall', roomId);
       socket.to(roomId).emit('endCall');
     });
 
-    socket.on('answerCall', ({ roomId, rtcMessage }) => {
-      socket.to(roomId).emit('callAnswered', { rtcMessage });
+    socket.on('answerCall', ({ roomId }) => {
+      socket.to(roomId).emit('callAnswered');
     });
 
-    socket.on('setRemoteCam', ({ roomId, remoteWebcamState }) => {
-      // console.log('>>>>>>>> setRemoteCam', remoteWebcamState);
-      socket.to(roomId).emit('setRemoteCam', remoteWebcamState);
+    socket.on('setRemoteCam', ({ roomId, remoteCamState }) => {
+      // console.log('>>>>>>>> setRemoteCam', remoteCamState);
+      socket.to(roomId).emit('setRemoteCam', remoteCamState);
     });
 
-    socket.on('ICEcandidate', ({ roomId, rtcMessage }) => {
-      // console.log('>>>>>>>> ICEcandidate', roomId);
-      socket.to(roomId).emit('ICEcandidate', { rtcMessage });
-    });
-
-    socket.on('close', roomId => {
+    socket.on('close', ({ roomId }) => {
       // console.log('>>>>>>>> socket leave', roomId);
       socket.leave(roomId);
     });
