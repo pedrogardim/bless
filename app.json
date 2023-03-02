@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bless-app",
+    "name": "Bless",
     "slug": "bless-app",
     "version": "0.1.0",
     "currentFullName": "@virtualcase-apps/bless-app",
@@ -8,7 +8,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
-    "scheme": "br.com.virtualcase.blessapp",
+    "scheme": "io.virtualcase.blessapp",
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",
@@ -21,7 +21,7 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "br.com.virtualcase.blessapp"
+      "bundleIdentifier": "io.virtualcase.blessapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -29,18 +29,18 @@
         "backgroundColor": "#eb5a6d"
       },
       "googleServicesFile": "./src/config/google-services.json",
-      "package": "br.com.virtualcase.blessapp"
+      "package": "io.virtualcase.blessapp"
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
     },
-    "owner": "virtualcase-apps",
+    "owner": "virtualcase-tech",
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
     "extra": {
       "eas": {
-        "projectId": "30651fdf-8a55-4cd8-81c0-a4aa927d56df"
+        "projectId": "1abf519a-a2e5-4aab-993c-9d105a29c2b7"
       }
     }
   }
