@@ -23,6 +23,7 @@ const LoginGoogleButton = () => {
     androidClientId,
     iosClientId,
     expoClientId,
+    useProxy: true,
   });
 
   useEffect(() => {
