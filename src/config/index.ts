@@ -16,8 +16,8 @@ interface Config {
 const urlSettings = {
   // backend in Google Cloud Platform
   production: {
-    apiUrl: 'https://bless-servers.uc.r.appspot.com/api/v1',
-    socketUrl: 'https://bless-servers.uc.r.appspot.com/',
+    apiUrl: 'https://bless-app-servers.uk.r.appspot.com/api/v1',
+    socketUrl: 'https://bless-app-servers.uk.r.appspot.com/',
   },
   // backend local
   development: {
@@ -34,16 +34,16 @@ const env = 'production';
 const config: Config = {
   googleCredentials: {
     androidClientId:
-      '65477860540-uopoeshe7mskq3fbvrhfqubnj0fmbj1r.apps.googleusercontent.com',
+      '643180477291-6vmh1ouh9681kb8pf7alqqmfm0llrmus.apps.googleusercontent.com',
     iosClientId:
-      '65477860540-bm6ni9lit9fkrhkor9qvlabsqf1rp49p.apps.googleusercontent.com',
+      '643180477291-v6rvfgarjoup3se0rq8l9nk5j8blv3fa.apps.googleusercontent.com',
     expoClientId:
-      '65477860540-tpotth7l1uhmrdkj2hqqrel95dvtr2sh.apps.googleusercontent.com',
+      '643180477291-ibkiphgt0atig2h6ifnbo0krtjqlrug0.apps.googleusercontent.com',
   },
   facebookCredentials: {
-    appId: '694630401831865',
+    appId: 'REDACTED',
     clientSecret: 'REDACTED',
-    redirectURI: 'https://auth.expo.io/@virtualcase-apps/bless-app',
+    redirectURI: 'https://auth.expo.io/@virtualcase-tech/bless-app',
   },
   ...urlSettings[env],
 };

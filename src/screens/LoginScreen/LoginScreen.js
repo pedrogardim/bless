@@ -51,9 +51,9 @@ const LoginScreen = ({ navigation }) => {
   return (
     <View style={{ ...styles.container }}>
       <Image source={blessLogo} style={styles.logo} resizeMode="contain" />
-      <Text variant="bodyMedium" style={styles.title}>
+      {/* <Text variant="bodyMedium" style={styles.title}>
         {t('LoginScreen.title')}
-      </Text>
+      </Text> */}
       <LoginGoogleButton />
       {/* <LoginFacebookButton /> */}
       <View style={styles.noteView}>
