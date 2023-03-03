@@ -26,6 +26,10 @@
       "login": "Iniciar Sessão",
       "logout": "Desconectar"
     },
+    "legal": {
+      "termsAndConditions": "Termos e condições",
+      "privacy": "Privacidade"
+    },
     "match": {
       "talkToHim": "Converse com ele",
       "talkToHer": "Converse com ela",
@@ -121,6 +125,20 @@
     },
     "subscription": {
       "upgradeToBlessGold": "Melhore a Bless Gold",
+      "blessGold": "Bless Gold",
+      "features": {
+        "unlimitedPeople": "Veja pessoas ilimitadas",
+        "removeAds": "Remova anúncion",
+        "undoActions": "Desfaça suas ações",
+        "instantBless": "Bless instanâneo",
+        "seeLikes": "Veja quem gosta de você",
+        "changeYourLocation": "Mude sua localização"
+      },
+      "periods": {
+        "month": "Mês",
+        "months": "Meses",
+        "year": "Ano"
+      },
       "slides": {
         "header1": "Seja Gold",
         "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnia VIP e mais.",
@@ -130,7 +148,9 @@
         "text3": "Destaque-se de outros usuários com a insígnia VIP.",
         "header4": "Acesso Ilimitado",
         "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
-      }
+      },
+      "cheapest": "Mais econômico!",
+      "autoCharge": "Débito automático. Cancele a qualquer momento.\n"
     },
     "chat": {
       "inputPlaceholder": "Comece a escrever...",

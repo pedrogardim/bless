@@ -3,3 +3,6 @@ export const birthdayToYearAge = (date: Date): number => {
   const age = new Date(new Date().getTime() - timestamp);
   return Math.abs(age.getUTCFullYear() - 1970);
 };
+
+export const formatBRL = (v: number | undefined) =>
+  v ? ('R$' + v).replace('.', ',') : '';
