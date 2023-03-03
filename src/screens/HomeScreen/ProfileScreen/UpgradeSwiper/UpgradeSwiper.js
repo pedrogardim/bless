@@ -1,10 +1,12 @@
 import React from 'react';
+import { useDispatch } from 'react-redux';
 import { View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
+import { openUpgradePlanModal } from '@store/appStatusSlice';
 
 import styles from './styles';
 
@@ -26,8 +28,8 @@ const subscriptionSlides = [
 const UpgradeSwiper = () => {
   const { t } = useTranslation();
   const { colors } = useTheme();
-
-  const onUpgradeAccount = () => {};
+  const dispatch = useDispatch();
+  const onUpgradeAccount = () => dispatch(openUpgradePlanModal());
 
   return (
     <View style={styles.container}>
@@ -63,8 +65,6 @@ const UpgradeSwiper = () => {
         ))}
       </Swiper>
       <Button
-        //TODO: tirar disabled quando colocar plano Premium
-        disabled
         style={styles.upgradeButton}
         onPress={onUpgradeAccount}
         containerColor={colors.primary}

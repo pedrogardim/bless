@@ -12,6 +12,7 @@ interface appStatusState {
       [key: string]: any;
     };
   };
+  upgradePlanModalOpen: boolean;
 }
 
 const appStatusSlice = createSlice({
@@ -21,6 +22,7 @@ const appStatusSlice = createSlice({
       swipesLeft: 10,
     },
     newMatchModal: { open: false, matchId: null, userData: {} },
+    upgradePlanModalOpen: false,
   } as appStatusState,
   reducers: {
     setAppStatusVar(state, action: PayloadAction<{ [key: string]: any }>) {
@@ -49,6 +51,12 @@ const appStatusSlice = createSlice({
       state.newMatchModal.userData = {};
       state.newMatchModal.matchId = null;
     },
+    openUpgradePlanModal(state) {
+      state.upgradePlanModalOpen = true;
+    },
+    closeUpgradePlanModal(state) {
+      state.upgradePlanModalOpen = false;
+    },
   },
 });
 
@@ -59,5 +67,7 @@ export const {
   closeNewMatchModal,
   updateSwipesLeft,
   decrementSwipeCount,
+  openUpgradePlanModal,
+  closeUpgradePlanModal,
 } = appStatusSlice.actions;
 export default appStatusSlice.reducer;
