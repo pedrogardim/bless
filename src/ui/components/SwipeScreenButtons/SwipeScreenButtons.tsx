@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Alert } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
+import { View } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import SwipeScreenButton from './SwipeScreenButton';
@@ -7,7 +8,7 @@ import SwipeScreenButton from './SwipeScreenButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
-import { useSelector } from 'react-redux';
+import { openUpgradePlanModal } from '@store/appStatusSlice';
 
 interface SwipeScreenButtonsProps {
   swiperRef: React.MutableRefObject<any>;
@@ -30,6 +31,7 @@ const SwipeScreenButtons = ({
   buttonsBlocked,
   setButtonsBlocked,
 }: SwipeScreenButtonsProps) => {
+  const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -60,8 +62,7 @@ const SwipeScreenButtons = ({
         (appUser.plan === 'free' || !appUser.plan) &&
         (action === 'undo' || action === 'swipeTop')
       ) {
-        //temp alert
-        Alert.alert('Mude para o plano Gold para poder fazer  isso!');
+        dispatch(openUpgradePlanModal());
         return;
       }
       if (action === 'undo') {
