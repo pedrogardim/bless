@@ -83,7 +83,7 @@ const SwipeScreen = ({ navigation }) => {
     return <Spinner />;
   }
 
-  if (appStatus.swipesLeft <= 0) {
+  if (true) {
     return <SwipeLimitScreen />;
   }
 
