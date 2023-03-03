@@ -11,6 +11,7 @@ const blessTheme = {
   colors: {
     primary: '#eb5a6d',
     primaryContainer: '#f9aab6',
+    secondary: '#FEA57B',
     background: '#f5f5f5',
     secondaryContainer: '#eb5a6d',
     outline: '#e0e0e0',

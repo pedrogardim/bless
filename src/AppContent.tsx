@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import moment from 'moment';
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -11,13 +12,17 @@ export const navigationRef = createNavigationContainerRef();
 import useRoutes from './routes/useRoutes';
 
 import { theme } from './ui/ThemeProvider';
-import { NewMatchModal } from '@ui/components';
+import { NewMatchModal, UpgradePlanModal } from '@ui/components';
 import { getLocales } from 'expo-localization';
 
 export const Stack = createNativeStackNavigator();
 
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();
+  const {
+    upgradePlanModalOpen,
+    newMatchModal: { open: newMatchModalOpen },
+  } = useSelector((state: any) => state.appStatus);
 
   useEffect(() => {
     moment.locale(getLocales()[0].languageCode);
@@ -37,7 +42,8 @@ const AppContent = () => {
           ))}
         </Stack.Navigator>
       </NavigationContainer>
-      <NewMatchModal navigation={navigationRef} />
+      {newMatchModalOpen && <NewMatchModal navigation={navigationRef} />}
+      {upgradePlanModalOpen && <UpgradePlanModal />}
     </>
   );
 };
