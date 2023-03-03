@@ -11,6 +11,10 @@ interface Config {
     clientSecret: string;
     redirectURI: string;
   };
+  legalLinks: {
+    termsUrl: string;
+    privacyUrl: string;
+  };
 }
 
 const urlSettings = {
@@ -31,6 +35,11 @@ const env = 'production';
 
 // const config: Config = settings[env];
 
+const legalLinks = {
+  termsUrl: 'https://virtualcase.io/termsandconditions',
+  privacyUrl: 'https://virtualcase.io/privacy',
+};
+
 const config: Config = {
   googleCredentials: {
     androidClientId:
@@ -46,6 +55,7 @@ const config: Config = {
     redirectURI: 'https://auth.expo.io/@virtualcase-tech/bless-app',
   },
   ...urlSettings[env],
+  legalLinks,
 };
 
 export default config;
