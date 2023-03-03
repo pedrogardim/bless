@@ -19,9 +19,10 @@ export const Stack = createNativeStackNavigator();
 
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();
-  const { upgradePlanModalOpen, newMatchModal } = useSelector(
-    (state: any) => state.appStatus,
-  );
+  const {
+    upgradePlanModalOpen,
+    newMatchModal: { open: newMatchModalOpen },
+  } = useSelector((state: any) => state.appStatus);
 
   useEffect(() => {
     moment.locale(getLocales()[0].languageCode);
@@ -41,7 +42,7 @@ const AppContent = () => {
           ))}
         </Stack.Navigator>
       </NavigationContainer>
-      {newMatchModal.open && <NewMatchModal navigation={navigationRef} />}
+      {newMatchModalOpen && <NewMatchModal navigation={navigationRef} />}
       {upgradePlanModalOpen && <UpgradePlanModal />}
     </>
   );
