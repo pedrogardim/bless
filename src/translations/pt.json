@@ -121,7 +121,8 @@
       "save": "Salvar",
       "discart": "Descartar",
       "open": "Abrir",
-      "delete": "Deletar"
+      "delete": "Deletar",
+      "ok": "OK"
     },
     "subscription": {
       "upgradeToBlessGold": "Melhore a Bless Gold",
