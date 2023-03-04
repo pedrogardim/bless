@@ -1,14 +1,6 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
-import {
-  Button,
-  Text,
-  useTheme,
-  IconButton,
-  Dialog,
-  Provider,
-  Portal,
-} from 'react-native-paper';
+import { Button, Text, useTheme, Dialog, Portal } from 'react-native-paper';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import DateTimePicker, {
@@ -17,9 +9,8 @@ import DateTimePicker, {
 
 import styles from './styles';
 import FormSection from '../FormSection/FormSection';
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
-import Fade from '../Fade/Fade';
+import { useTranslation } from 'react-i18next';
 
 interface DatePickerProps {
   initialDate: Date;
@@ -36,6 +27,7 @@ const DatePicker = ({
   inline,
   error,
 }: DatePickerProps) => {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const [date, setDate] = useState(initialDate || new Date());
   //only for IOS
@@ -116,6 +108,11 @@ const DatePicker = ({
                   onChange={onDateChange}
                 />
               </Dialog.Content>
+              <Dialog.Actions>
+                <Button onPress={() => setModalOpen(false)}>
+                  {t('ui.ok')}
+                </Button>
+              </Dialog.Actions>
             </Dialog>
           </Portal>
         )}
