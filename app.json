@@ -8,7 +8,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
-    "scheme": ["io.virtualcase.blessapp", "fb1225907895006040"],
+    "scheme": "bless-app",
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",
@@ -42,6 +42,7 @@
       "eas": {
         "projectId": "1abf519a-a2e5-4aab-993c-9d105a29c2b7"
       }
-    }
+    },
+    "plugins": ["expo-localization"]
   }
 }
