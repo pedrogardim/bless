@@ -163,6 +163,20 @@ const OnboardingStep = ({
       keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.title, { color: colors.primary }]}>
+        {(screen === 'location' || screen === 'notifications') && (
+          <>
+            <Icon
+              name={
+                screen === 'location'
+                  ? 'map-marker'
+                  : screen === 'notifications'
+                  ? 'bell'
+                  : null
+              }
+              size={26}
+            />{' '}
+          </>
+        )}
         {t(`onboarding.${screen}.title`)}
       </Text>
       {content}
@@ -178,23 +192,12 @@ const OnboardingStep = ({
           disabled={!validateField().isValid}
           onPress={handleButtonPress}
           mode="contained"
-          icon={
-            screen === 'location'
-              ? 'map-marker'
-              : screen === 'notifications'
-              ? 'bell'
-              : null
-          }
           style={styles.button}
         >
           {t(
             `onboarding.${
               screen === 'rules'
                 ? 'accept'
-                : screen === 'location'
-                ? 'activateLocation'
-                : screen === 'notifications'
-                ? 'activateNotifications'
                 : screen === 'startUsing'
                 ? 'startUsingBless'
                 : 'next'

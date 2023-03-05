@@ -31,7 +31,10 @@ const AppContent = () => {
   return (
     <>
       <NavigationContainer theme={theme} ref={navigationRef}>
-        <Stack.Navigator initialRouteName="Login" screenOptions={screenOptions}>
+        <Stack.Navigator
+          initialRouteName="Onboarding"
+          screenOptions={screenOptions}
+        >
           {routes.map(route => (
             <Stack.Screen
               key={route.name}
