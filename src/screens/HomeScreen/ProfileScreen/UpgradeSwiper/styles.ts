@@ -22,7 +22,7 @@ export default StyleSheet.create({
   slideIcon: {
     width: 20,
     height: 20,
-    tintColor: 'tomato',
+    color: 'tomato',
     marginHorizontal: 8,
   },
   slideText: {
