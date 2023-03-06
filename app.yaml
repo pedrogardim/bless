@@ -5,7 +5,7 @@ env: flex
 env_variables:
   MONGODB_URI: REDACTED
   GCP_PROJECT_ID: 'bless-app-servers'
-  GCP_BUCKET_NAME: 'bless-storage'
+  GCP_BUCKET_NAME: 'bless-app-storage'
   JWT_SECRET: 'REDACTED'
   DAILY_SWIPES: 100
   INSERT_CARD_INTERVAL: 3
