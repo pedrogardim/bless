@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, ImageBackground } from 'react-native';
 import { useTheme, Text, IconButton } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
+import { Audio } from 'expo-av';
+import incomingCallSound from '../../../../../assets/sounds/incoming-call.mp3';
 
 import styles from './styles';
 
@@ -9,7 +11,23 @@ const IncomingCallScreen = ({ userData, onEndCall, onAnswerCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
+  let soundPlay = useRef();
+
   const pictureURL = userData.profileImage;
+
+  async function playSound() {
+    const { sound } = await Audio.Sound.createAsync(incomingCallSound);
+    soundPlay.current = sound;
+    await soundPlay.current.playAsync();
+  }
+
+  playSound();
+
+  React.useEffect(() => {
+    return () => {
+      soundPlay.current?.unloadAsync();
+    };
+  }, []);
 
   return (
     <ImageBackground source={{ uri: pictureURL }} style={styles.container}>
