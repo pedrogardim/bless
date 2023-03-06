@@ -225,7 +225,7 @@
       "descriptionTooShort": "A frase inserida é muito curta",
       "descriptionTooLong": "A frase inserida é muito longa",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Bless!",
-      "atLeastOneImage": "Por favor, escolha ao menos uma foto",
+      "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto.",
       "cantBeEmpty": "Este campo não pode estar vazio"
     },
     "errorMessages": {
