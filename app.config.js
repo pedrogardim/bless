@@ -18,11 +18,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://bless-app-servers.uk.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://bless-app-servers.uk.r.appspot.com/';
+  Config.apiUrl = 'https://bless-backend.uc.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://bless-backend.uc.r.appspot.com/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://bless-app-servers.uk.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://bless-app-servers.uk.r.appspot.com/';
+  Config.apiUrl = 'https://bless-backend.uc.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://bless-backend.uc.r.appspot.com/';
 }
 
 export default {
