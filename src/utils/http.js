@@ -1,8 +1,10 @@
 import { Alert } from 'react-native';
+import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from 'i18next';
 import axios from 'axios';
-import config from '../config';
+
+const { apiUrl } = Constants.expoConfig.extra;
 
 //para evitar mostrar varios alertas emcima de outros
 let isAlertVisible = false;
@@ -11,7 +13,7 @@ export const httpRequest = async (url, data = null, method = 'GET') => {
   try {
     const response = await axios({
       method,
-      url: `${config.apiUrl}/${url}`,
+      url: `${apiUrl}/${url}`,
       data,
     });
     return response;
@@ -32,7 +34,7 @@ export const authRequest = async (
     const jwtToken = await AsyncStorage.getItem('jwtToken');
 
     const options = {
-      url: `${config.apiUrl}/${url}`,
+      url: `${apiUrl}/${url}`,
       method,
       data,
       headers: { Authorization: `Bearer ${jwtToken}`, ...headers },

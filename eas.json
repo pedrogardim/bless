@@ -5,13 +5,19 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "APP_ENV": "development"
+      }
     },
     "development-simulator": {
       "developmentClient": true,
       "distribution": "internal",
       "ios": {
         "simulator": true
+      },
+      "env": {
+        "APP_ENV": "development"
       }
     },
     "preview": {
@@ -21,6 +27,9 @@
       },
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "APP_ENV": "staging"
       }
     },
     "production": {
@@ -28,7 +37,7 @@
         "resourceClass": "m1-medium"
       },
       "env": {
-        "API_URL": "https://api.production.com"
+        "APP_ENV": "production"
       }
     }
   },
