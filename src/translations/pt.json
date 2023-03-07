@@ -237,6 +237,12 @@
       "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
       "inputPlaceholder": "Explique um pouco o ocorrido"
     },
+    "notification": {
+      "newBless": {
+        "title": "Um novo Bless!",
+        "areNowConnected": "e você agora estão conectados!"
+      }
+    },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
