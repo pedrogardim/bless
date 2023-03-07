@@ -231,6 +231,12 @@
     "errorMessages": {
       "err_network": "Ops! Ocorreu um erro.\nTente novamente mais tarde."
     },
+    "report": {
+      "report": "Denunciar",
+      "reportThisUser": "Denunciar este usuário",
+      "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
+      "inputPlaceholder": "Explique um pouco o ocorrido"
+    },
     "myInterests": {
       "airsoft": "Airsoft",
       "anime": "Anime",
