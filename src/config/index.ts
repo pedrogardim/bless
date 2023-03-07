@@ -30,8 +30,8 @@ const urlSettings = {
   },
 };
 
-// const env = 'development';
-const env = 'production';
+const env = 'development';
+// const env = 'production';
 
 // const config: Config = settings[env];
 
