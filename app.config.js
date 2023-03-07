@@ -5,7 +5,6 @@ let Config = {
   socketUrl: process.env.API_SERVER_URL,
   termsUrl: 'https://virtualcase.io/termsandconditions',
   privacyUrl: 'https://virtualcase.io/privacy',
-  test: process.env.GOOGLE_ANDROID_CLIENT_ID,
   googleCredentials: {
     androidClientId: process.env.GOOGLE_ANDROID_CLIENT_ID,
     iosClientId: process.env.GOOGLE_IOS_CLIENT_ID,
