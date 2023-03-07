@@ -1,4 +1,5 @@
 import { onAddMessage } from './messageController.js';
+import { completeRoom } from './authController.js';
 
 const sockets = {};
 export const socketMiddleware = (socket, next) => {
@@ -37,6 +38,7 @@ export const socketHandler = async socket => {
     socket.on('endCall', ({ roomId }) => {
       // console.log('>>>>>>>> endCall', roomId);
       socket.to(roomId).emit('endCall');
+      completeRoom(roomId);
     });
 
     socket.on('answerCall', ({ roomId }) => {

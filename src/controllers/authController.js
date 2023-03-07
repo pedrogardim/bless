@@ -71,14 +71,27 @@ const findOrCreateRoom = async roomId => {
   } catch (error) {
     // the room was not found, so create it
     if (error.code == 20404) {
-      await twilioClient.video.v1.rooms.create({
-        uniqueName: roomId,
-        type: 'go',
-      });
+      try {
+        await twilioClient.video.v1.rooms.create({
+          uniqueName: roomId,
+          type: 'go',
+        });
+      } catch (error) {
+        console.log(error);
+      }
     } else {
       // let other errors bubble up
       throw error;
     }
+  }
+};
+
+export const completeRoom = async roomId => {
+  try {
+    // close room and disconnectes all participants
+    await twilioClient.video.v1.rooms(roomId).update({ status: 'completed' });
+  } catch (error) {
+    console.log(error);
   }
 };
 
