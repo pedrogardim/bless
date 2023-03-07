@@ -1,5 +1,5 @@
 import Report from '../models/reportModel.js';
-import { onRemoveMatch } from './matchController.js';
+import Match from '../models/matchModel.js';
 
 export const reportUser = async (req, res) => {
   const { targetId, reporterId, message, matchId } = req.body;
@@ -8,9 +8,10 @@ export const reportUser = async (req, res) => {
     reporterId,
     message,
     createdAt: new Date(),
+    ...(matchId && { matchId }),
   });
   if (matchId) {
-    await onRemoveMatch(matchId);
+    await Match.deleteOne({ _id: matchId });
   }
   return report;
 };
