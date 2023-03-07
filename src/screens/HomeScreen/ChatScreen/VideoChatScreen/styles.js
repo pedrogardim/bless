@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-export default {
+export default StyleSheet.create({
   container: {
     flex: 1,
     height: '100%',
@@ -87,4 +88,4 @@ export default {
     opacity: 0.2,
     borderRadius: 20,
   },
-};
+});
