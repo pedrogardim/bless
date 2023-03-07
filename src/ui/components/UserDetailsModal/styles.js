@@ -147,4 +147,7 @@ export default StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 8,
   },
+  reportButton: {
+    margin: 16,
+  },
 });
