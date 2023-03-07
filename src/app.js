@@ -16,6 +16,7 @@ import { push } from './routes/pushRoute.js';
 import { settings } from './routes/settingsRoute.js';
 import { ad } from './routes/adRoute.js';
 import { storage } from './routes/storageRoute.js';
+import { report } from './routes/reportRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
 mongoose
@@ -39,6 +40,7 @@ export const build = async (opts = {}) => {
   app.register(settings, { prefix: '/api/v1/settings' });
   app.register(ad, { prefix: '/api/v1/ads' });
   app.register(storage, { prefix: '/api/v1/storage' });
+  app.register(report, { prefix: '/api/v1/report' });
 
   await app.ready();
   app.io.on('connect', socketHandler);
