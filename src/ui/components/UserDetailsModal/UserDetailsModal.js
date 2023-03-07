@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, TouchableOpacity, Image, Modal } from 'react-native';
-import { Text } from 'react-native-paper';
+import { Button, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,9 +14,17 @@ import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
 import Tag from '../Tag/Tag';
 
 import styles from './styles';
+import ReportDialog from '../ReportDialog/ReportDialog';
 
-const UserDetailsModal = ({ user, isVisible, onClose }) => {
+const UserDetailsModal = ({
+  user,
+  isVisible,
+  onClose,
+  onReported,
+  matchId,
+}) => {
   const { t } = useTranslation();
+  const [reportDialogOpen, setReportDialogOpen] = useState(false);
 
   const { name, profile, distance_in_meters } = user || {};
 
@@ -135,8 +143,25 @@ const UserDetailsModal = ({ user, isVisible, onClose }) => {
               </TouchableOpacity>
             ))}
           </View>
+          <Button
+            mode="outlined"
+            style={styles.reportButton}
+            onPress={() => setReportDialogOpen(true)}
+          >
+            {t('report.reportThisUser')}
+          </Button>
         </ScrollView>
       </View>
+      <ReportDialog
+        user={user}
+        open={reportDialogOpen}
+        onClose={() => setReportDialogOpen(false)}
+        onReported={() => {
+          onClose();
+          onReported();
+        }}
+        matchId={matchId}
+      />
     </Modal>
   );
 };
