@@ -1,0 +1,76 @@
+import 'dotenv/config';
+
+let Config = {
+  apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
+  socketUrl: process.env.API_SERVER_URL,
+  termsUrl: 'https://virtualcase.io/termsandconditions',
+  privacyUrl: 'https://virtualcase.io/privacy',
+  googleCredentials: {
+    androidClientId: process.env.GOOGLE_ANDROID_CLIENT_ID,
+    iosClientId: process.env.GOOGLE_IOS_CLIENT_ID,
+    expoClientId: process.env.GOOGLE_EXPO_CLIENT_ID,
+  },
+  facebookCredentials: {
+    appId: process.env.FACEBOOK_APP_ID,
+    clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+    redirectURI: process.env.FACEBOOK_REDIRECT_URI,
+  },
+};
+
+if (process.env.APP_ENV === 'production') {
+  Config.apiUrl = 'https://bless-app-servers.uk.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://bless-app-servers.uk.r.appspot.com/';
+} else if (process.env.APP_ENV === 'staging') {
+  Config.apiUrl = 'https://bless-app-servers.uk.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://bless-app-servers.uk.r.appspot.com/';
+}
+
+export default {
+  expo: {
+    name: 'Bless',
+    slug: 'bless-app',
+    version: '0.1.0',
+    currentFullName: '@virtualcase-tech/bless-app',
+    originalFullName: '@virtualcase-tech/bless-app',
+    orientation: 'portrait',
+    icon: './assets/images/icon.png',
+    userInterfaceStyle: 'light',
+    scheme: 'bless-app',
+    splash: {
+      image: './assets/images/splash.png',
+      resizeMode: 'contain',
+      backgroundColor: '#eb5a6d',
+    },
+    updates: {
+      fallbackToCacheTimeout: 0,
+      url: 'https://u.expo.dev/6e85c609-cbba-40ff-a35c-af96815566c6',
+    },
+    assetBundlePatterns: ['**/*'],
+    ios: {
+      supportsTablet: false,
+      bundleIdentifier: 'io.virtualcase.blessapp',
+    },
+    android: {
+      adaptiveIcon: {
+        foregroundImage: './assets/images/adaptive-icon.png',
+        backgroundColor: '#eb5a6d',
+      },
+      googleServicesFile: './src/config/google-services.json',
+      package: 'io.virtualcase.blessapp',
+    },
+    web: {
+      favicon: './assets/images/favicon.png',
+    },
+    owner: 'virtualcase-tech',
+    runtimeVersion: {
+      policy: 'sdkVersion',
+    },
+    plugins: ['expo-localization', 'expo-av'],
+    extra: {
+      eas: {
+        projectId: '1abf519a-a2e5-4aab-993c-9d105a29c2b7',
+      },
+      ...Config,
+    },
+  },
+};
