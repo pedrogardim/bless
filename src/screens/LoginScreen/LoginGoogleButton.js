@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
@@ -6,7 +7,6 @@ import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
 
-import config from '../../config';
 import styles from './styles';
 
 WebBrowser.maybeCompleteAuthSession();
@@ -15,7 +15,8 @@ const LoginGoogleButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const { androidClientId, iosClientId } = config.googleCredentials;
+  const { androidClientId, iosClientId } =
+    Constants.expoConfig.extra.googleCredentials;
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
