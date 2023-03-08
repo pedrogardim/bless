@@ -1,4 +1,5 @@
 import 'dotenv/config';
+var packagejson = require('./package.json');
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
@@ -30,7 +31,7 @@ module.exports = () => {
     expo: {
       name: 'Bless',
       slug: 'bless-app',
-      version: '0.1.0',
+      version: packagejson.version,
       currentFullName: '@virtualcase-tech/bless-app',
       originalFullName: '@virtualcase-tech/bless-app',
       orientation: 'portrait',
@@ -49,7 +50,7 @@ module.exports = () => {
       assetBundlePatterns: ['**/*'],
       ios: {
         supportsTablet: false,
-        bundleIdentifier: 'io.virtualcase.blessapp',
+        bundleIdentifier: 'io.virtualcase.bless',
       },
       android: {
         adaptiveIcon: {
