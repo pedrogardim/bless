@@ -1,5 +1,7 @@
-import React, { useEffect } from 'react';
-import { View, Image } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import Constants from 'expo-constants';
+
+import { View, Image, Platform } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -7,14 +9,21 @@ import { useIsFocused } from '@react-navigation/native';
 import Constants from 'expo-constants';
 import { openURL } from 'expo-linking';
 
+import Purchases from 'react-native-purchases';
+
 import LoginGoogleButton from './LoginGoogleButton';
-import LoginFacebookButton from './LoginFacebookButton';
+// import LoginFacebookButton from './LoginFacebookButton';
 
 import blessLogo from '../../../assets/images/bless-logo-color.png';
 
 import styles from './styles';
 
+const { iosRevCatKey, androidRevCatKey } =
+  Constants.expoConfig.extra.revenuecatCredentials;
+
 const LoginScreen = ({ navigation }) => {
+  const [currentOffering, setCurrentOffering] = useState(null);
+
   const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
   const { t } = useTranslation();
@@ -32,6 +41,22 @@ const LoginScreen = ({ navigation }) => {
     appUser.profile.images[0] &&
     !isNaN(appUser.preferences.distance)
   );
+
+  useEffect(() => {
+    const fetchData = async () => {
+      Purchases.setLogLevel(true);
+      if (Platform.OS === 'android') {
+        await Purchases.configure({ apiKey: androidRevCatKey });
+      } else {
+        await Purchases.configure({ apiKey: iosRevCatKey });
+      }
+
+      const offerings = await Purchases.getOfferings();
+      setCurrentOffering(offerings.current);
+    };
+
+    fetchData().catch(console.log);
+  }, []);
 
   useEffect(() => {
     // console.log('>>>>> appUser', appUser);
@@ -78,6 +103,9 @@ const LoginScreen = ({ navigation }) => {
           </Text>
         </Text>
       </View>
+      {currentOffering?.availablePackages.map(pkg => {
+        return <Text>{pkg.product.identifier}</Text>;
+      })}
     </View>
   );
 };
