@@ -1,16 +1,11 @@
 import React, { useEffect } from 'react';
+import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
-
 import * as Facebook from 'expo-auth-session/providers/facebook';
-
 import { ResponseType } from 'expo-auth-session';
-
 import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
-
 import { useTranslation } from 'react-i18next';
-
-import config from '../../config';
 
 import styles from './styles';
 
@@ -18,7 +13,8 @@ const LoginFacebookButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const { appId, clientSecret, redirectURI } = config.facebookCredentials;
+  const { appId, clientSecret, redirectURI } =
+    Constants.expoConfig.extra.facebookCredentials;
 
   const [request, response, promptAsync] = Facebook.useAuthRequest({
     clientId: appId,

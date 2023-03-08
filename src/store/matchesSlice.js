@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import { createSlice } from '@reduxjs/toolkit';
 import { sendPushNotification } from '../utils/notificationsUtils';
 import { authRequest } from '../utils/http';
@@ -55,9 +56,8 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
     await dispatch(loadMatches(user._id));
     await sendPushNotification({
       receiverId: item._id,
-      //TODO: [BD-155] traduzir textos de PN
-      title: 'Um novo Bless!',
-      text: `${user.name} e você agora estão conectados!`,
+      title: t('notification.newBless.title'),
+      text: `${user.name} ${t('notification.newBless.areNowConnected')}`,
       data: {
         type: 'match',
         conversationId: response.data._id,

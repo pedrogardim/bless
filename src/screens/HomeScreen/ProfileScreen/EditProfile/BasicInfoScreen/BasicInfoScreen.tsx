@@ -127,7 +127,9 @@ const BasicInfoScreen = ({
         label={t('profile.fields.height')}
         placeholder={t('profile.placeholder.height')}
         value={height}
-        onChange={value => updateUserProfile('height', value)}
+        onChange={value =>
+          updateUserProfile('height', value.replace(/[^0-9]/g, ''))
+        }
         inputMode="numeric"
         keyboardType="numeric"
       />
