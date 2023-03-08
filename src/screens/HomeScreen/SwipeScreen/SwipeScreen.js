@@ -156,6 +156,7 @@ const SwipeScreen = ({ navigation }) => {
         isVisible={showUserDetailModal}
         user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
+        onReported={() => swiperRef.current.swipeLeft()}
       />
     </View>
   );
