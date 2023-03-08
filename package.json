@@ -1,6 +1,6 @@
 {
   "name": "bless",
-  "version": "1.0.0",
+  "version": "0.1.2",
   "scripts": {
     "start": "expo start",
     "dev-client": "expo start --dev-client",
