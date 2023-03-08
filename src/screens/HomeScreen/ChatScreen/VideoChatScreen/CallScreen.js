@@ -21,33 +21,46 @@ const VideoCallScreen = ({
 }) => {
   const { colors } = useTheme();
 
+  console.log(userData.name, videoTracks, videoTracks);
+
   const pictureURL = userData.profileImage;
   return (
     <View style={styles.container}>
-      {isRemoteCamEnabled ? (
+      {isRemoteCamEnabled &&
         Array.from(videoTracks, ([trackSid, trackIdentifier]) => {
           return (
-            <TwilioVideoParticipantView
-              style={styles.remoteStreamContainer}
-              key={trackSid}
-              trackIdentifier={trackIdentifier}
-            />
+            <>
+              <TwilioVideoParticipantView
+                style={styles.remoteStreamContainer}
+                key={trackSid}
+                trackIdentifier={trackIdentifier}
+              />
+              {isLocalCamEnabled && (
+                <TwilioVideoLocalView
+                  enabled={true}
+                  style={styles.localStreamContainer}
+                />
+              )}
+            </>
           );
-        })
-      ) : (
-        <ImageBackground
-          source={{ uri: pictureURL }}
-          resizeMode="cover"
-          style={styles.remoteThumbContainer}
-          imageStyle={styles.remoteThumb}
-        />
+        })}
+      {!isRemoteCamEnabled && (
+        <>
+          <ImageBackground
+            source={{ uri: pictureURL }}
+            resizeMode="cover"
+            style={styles.remoteThumbContainer}
+            imageStyle={styles.remoteThumb}
+          />
+          {isLocalCamEnabled && (
+            <TwilioVideoLocalView
+              enabled={true}
+              style={styles.localStreamContainer}
+            />
+          )}
+        </>
       )}
-      {isLocalCamEnabled && (
-        <TwilioVideoLocalView
-          enabled={true}
-          style={styles.localStreamContainer}
-        />
-      )}
+
       <View style={styles.videoCallButtonsContainer}>
         <View style={styles.videoCallButtonsBackground} />
         <IconButton

@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import useChatConnection from '@hooks/useChatConnection';
 import { loadMoreMessages } from '@store/messagesSlice';
+import { loadMatches } from '@store/matchesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
@@ -128,6 +129,11 @@ const ChatScreen = ({ route, navigation }) => {
     <LoadEarlier {...props} label={t('chat.loadMoreMessages')} />
   );
 
+  const onUserReported = () => {
+    navigation.navigate('Home');
+    dispatch(loadMatches(appUser._id));
+  };
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       {(isUploading || isLoading) && <Spinner />}
@@ -154,6 +160,8 @@ const ChatScreen = ({ route, navigation }) => {
           isVisible={isUserModalOpen}
           user={completeUserData}
           onClose={() => setIsUserModalOpen(false)}
+          onReported={onUserReported}
+          matchId={matchId}
         />
       )}
     </View>

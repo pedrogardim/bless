@@ -129,9 +129,9 @@
       "blessGold": "Bless Gold",
       "features": {
         "unlimitedPeople": "Veja pessoas ilimitadas",
-        "removeAds": "Remova anúncion",
+        "removeAds": "Remova anúncios",
         "undoActions": "Desfaça suas ações",
-        "instantBless": "Bless instanâneo",
+        "instantBless": "Bless instantâneo",
         "seeLikes": "Veja quem gosta de você",
         "changeYourLocation": "Mude sua localização"
       },
@@ -208,7 +208,7 @@
         "title": "Tudo pronto!"
       },
       "accept": "Aceitar",
-      "next": "Próximo",
+      "next": "Continuar",
       "startUsingBless": "Comece a usar o Bless!",
       "activateLocation": "Ativar localização",
       "activateNotifications": "Ativar notificações",
@@ -225,11 +225,23 @@
       "descriptionTooShort": "A frase inserida é muito curta",
       "descriptionTooLong": "A frase inserida é muito longa",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Bless!",
-      "atLeastOneImage": "Por favor, escolha ao menos uma foto",
+      "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto.",
       "cantBeEmpty": "Este campo não pode estar vazio"
     },
     "errorMessages": {
       "err_network": "Ops! Ocorreu um erro.\nTente novamente mais tarde."
+    },
+    "report": {
+      "report": "Denunciar",
+      "reportThisUser": "Denunciar este usuário",
+      "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
+      "inputPlaceholder": "Explique um pouco o ocorrido"
+    },
+    "notification": {
+      "newBless": {
+        "title": "Um novo Bless!",
+        "areNowConnected": "e você agora estão conectados!"
+      }
     },
     "myInterests": {
       "airsoft": "Airsoft",

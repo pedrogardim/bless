@@ -1,4 +1,5 @@
 import React from 'react';
+import Constants from 'expo-constants';
 import { useDispatch, useSelector } from 'react-redux';
 import { View, TouchableOpacity, Modal, Image } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
@@ -11,8 +12,6 @@ import { closeUpgradePlanModal } from '@store/appStatusSlice';
 
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-
-import config from '../../../config';
 
 import { billingPlans, features } from './billingPlans';
 import { formatBRL } from '../../../utils';
@@ -27,7 +26,7 @@ const UpgradePlanModal = () => {
 
   const insets = useSafeAreaInsets();
 
-  const { termsUrl, privacyUrl } = config.legalLinks;
+  const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
   const onClose = () => dispatch(closeUpgradePlanModal());
 
