@@ -19,8 +19,7 @@
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email",
-      "agreeText": "Ao se registrar, você está de acordo com nossos",
-      "agreeText2": "termos de uso e privacidade"
+      "agreeText": "Ao se registrar, você está de acordo com nossos "
     },
     "auth": {
       "login": "Iniciar Sessão",
