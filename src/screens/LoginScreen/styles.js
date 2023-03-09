@@ -38,12 +38,13 @@ export default {
     top: 20,
   },
   noteText: {
-    marginBottom: 10,
-    marginTop: 10,
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'gray',
     textAlign: 'center',
   },
-
-  textUnderline: {
+  link: {
     textDecorationLine: 'underline',
+    textDecorationStyle: 'solid',
   },
 };
