@@ -23,7 +23,6 @@ export default {
     height: 20,
     width: 20,
     marginRight: 8,
-    tintColor: 'gray',
   },
   flexWrap: {
     width: '100%',
