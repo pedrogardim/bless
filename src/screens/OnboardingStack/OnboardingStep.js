@@ -78,7 +78,7 @@ const OnboardingStep = ({
         placeholder={t(`onboarding.${screen}.placeholder`)}
         placeholderTextColor="#aaaaaa"
         onChangeText={text => onChange(text)}
-        value={value}
+        value={typeof value === 'string' ? value : ''}
         underlineColorAndroid="transparent"
         autoCorrect={false}
         spellCheck={false}

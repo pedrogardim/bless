@@ -42,8 +42,6 @@ export default StyleSheet.create({
   icon: {
     width: 20,
     height: 20,
-    tintColor: 'white',
-    resizeMode: 'contain',
   },
   label: {
     paddingLeft: 10,
