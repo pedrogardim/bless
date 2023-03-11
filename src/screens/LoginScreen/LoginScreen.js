@@ -4,6 +4,8 @@ import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
+import Constants from 'expo-constants';
+import { openURL } from 'expo-linking';
 
 import LoginGoogleButton from './LoginGoogleButton';
 import LoginFacebookButton from './LoginFacebookButton';
@@ -17,6 +19,8 @@ const LoginScreen = ({ navigation }) => {
   const { appStatus } = useSelector(state => state.appStatus);
   const { t } = useTranslation();
   const isFocused = useIsFocused();
+
+  const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
   const isUserComplete = !!(
     appUser.name &&
@@ -57,10 +61,20 @@ const LoginScreen = ({ navigation }) => {
       <LoginGoogleButton />
       {/* <LoginFacebookButton /> */}
       <View style={styles.noteView}>
-        <Text varian="bodySmall" style={styles.noteText}>
-          {t('LoginScreen.agreeText')}{' '}
-          <Text style={styles.textUnderline}>
-            {t('LoginScreen.agreeText2')}.
+        <Text style={styles.noteText}>
+          {t('LoginScreen.agreeText')}
+          <Text
+            style={[styles.noteText, styles.link]}
+            onPress={() => openURL(termsUrl)}
+          >
+            {t('legal.termsAndConditions')}
+          </Text>
+          {' & '}
+          <Text
+            style={[styles.noteText, styles.link]}
+            onPress={() => openURL(privacyUrl)}
+          >
+            {t('legal.privacy')}
           </Text>
         </Text>
       </View>
