@@ -26,7 +26,7 @@ const UpgradePlanModal = () => {
 
   const insets = useSafeAreaInsets();
 
-  const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
+  const { termsUrl, privacyUrl } = (Constants.expoConfig as any).extra;
 
   const onClose = () => dispatch(closeUpgradePlanModal());
 
