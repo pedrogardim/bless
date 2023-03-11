@@ -18,7 +18,7 @@ const useRoutes = () => {
     headerTintColor: colors.primary,
     headerBackTitle: t('navigation.back'),
     headerTitleStyle: {
-      color: 'dimGray',
+      color: colors.onBackground,
     },
   };
 
