@@ -58,7 +58,7 @@ module.exports = () => {
           backgroundColor: '#eb5a6d',
         },
         googleServicesFile: './src/config/google-services.json',
-        package: 'io.virtualcase.blessapp',
+        package: 'io.virtualcase.bless',
       },
       web: {
         favicon: './assets/images/favicon.png',
