@@ -21,6 +21,8 @@ import styles from './styles';
 const { iosRevCatKey, androidRevCatKey } =
   Constants.expoConfig.extra.revenuecatCredentials;
 
+console.log(iosRevCatKey);
+
 const LoginScreen = ({ navigation }) => {
   const [currentOffering, setCurrentOffering] = useState(null);
 
@@ -42,21 +44,21 @@ const LoginScreen = ({ navigation }) => {
     !isNaN(appUser.preferences.distance)
   );
 
-  useEffect(() => {
-    const fetchData = async () => {
-      Purchases.setLogLevel(true);
-      if (Platform.OS === 'android') {
-        await Purchases.configure({ apiKey: androidRevCatKey });
-      } else {
-        await Purchases.configure({ apiKey: iosRevCatKey });
-      }
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     Purchases.setLogLevel(true);
+  //     if (Platform.OS === 'android') {
+  //       await Purchases.configure({ apiKey: androidRevCatKey });
+  //     } else {
+  //       await Purchases.configure({ apiKey: iosRevCatKey });
+  //     }
 
-      const offerings = await Purchases.getOfferings();
-      setCurrentOffering(offerings.current);
-    };
+  //     const offerings = await Purchases.getOfferings();
+  //     setCurrentOffering(offerings.current);
+  //   };
 
-    fetchData().catch(console.log);
-  }, []);
+  //   fetchData().catch(console.log);
+  // }, []);
 
   useEffect(() => {
     // console.log('>>>>> appUser', appUser);
