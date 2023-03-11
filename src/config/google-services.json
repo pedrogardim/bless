@@ -7,18 +7,18 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:643180477291:android:d82c9311a98c81f0096a2e",
+        "mobilesdk_app_id": "1:643180477291:android:0701f69a8c7d49f9096a2e",
         "android_client_info": {
-          "package_name": "io.virtualcase.blessapp"
+          "package_name": "io.virtualcase.bless"
         }
       },
       "oauth_client": [
         {
-          "client_id": "643180477291-6vmh1ouh9681kb8pf7alqqmfm0llrmus.apps.googleusercontent.com",
+          "client_id": "643180477291-pipjn5nphpsftj015jindf0ljlhcq2if.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "io.virtualcase.blessapp",
-            "certificate_hash": "1e488c193b6b6598be47c0c2fc352ead843d7095"
+            "package_name": "io.virtualcase.bless",
+            "certificate_hash": "791d38d4f3efc27c21af4f955fb125418df8f915"
           }
         },
         {
@@ -42,7 +42,8 @@
               "client_id": "643180477291-v6rvfgarjoup3se0rq8l9nk5j8blv3fa.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "io.virtualcase.blessapp"
+                "bundle_id": "io.virtualcase.bless",
+                "app_store_id": "6446126311"
               }
             }
           ]
