@@ -6,7 +6,7 @@ import Swiper from 'react-native-swiper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
-import { openUpgradePlanModal } from '@store/appStatusSlice';
+import { openPayWallModalModal } from '@store/appStatusSlice';
 
 import styles from './styles';
 
@@ -29,7 +29,7 @@ const UpgradeSwiper = () => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const dispatch = useDispatch();
-  const onUpgradeAccount = () => dispatch(openUpgradePlanModal());
+  const onUpgradeAccount = () => dispatch(openPayWallModalModal());
 
   return (
     <View style={styles.container}>

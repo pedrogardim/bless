@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
+import { Platform } from 'react-native';
+
 import { useSelector } from 'react-redux';
 import moment from 'moment';
+import Purchases from 'react-native-purchases';
+import Constants from 'expo-constants';
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
@@ -12,20 +16,29 @@ export const navigationRef = createNavigationContainerRef();
 import useRoutes from './routes/useRoutes';
 
 import { theme } from './ui/ThemeProvider';
-import { NewMatchModal, UpgradePlanModal } from '@ui/components';
+import { NewMatchModal, PayWallModal } from '@ui/components';
 import { getLocales } from 'expo-localization';
 
 export const Stack = createNativeStackNavigator();
 
+const { iosRevCatKey, androidRevCatKey } =
+  Constants.expoConfig.extra.revenuecatCredentials;
+
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();
   const {
-    upgradePlanModalOpen,
+    payWallModalOpen,
     newMatchModal: { open: newMatchModalOpen },
   } = useSelector((state: any) => state.appStatus);
 
   useEffect(() => {
     moment.locale(getLocales()[0].languageCode);
+    Purchases.setDebugLogsEnabled(true);
+    if (Platform.OS === 'android') {
+      Purchases.configure({ apiKey: androidRevCatKey });
+    } else {
+      Purchases.configure({ apiKey: iosRevCatKey });
+    }
   }, []);
 
   return (
@@ -43,7 +56,7 @@ const AppContent = () => {
         </Stack.Navigator>
       </NavigationContainer>
       {newMatchModalOpen && <NewMatchModal navigation={navigationRef} />}
-      {upgradePlanModalOpen && <UpgradePlanModal />}
+      {payWallModalOpen && <PayWallModal />}
     </>
   );
 };

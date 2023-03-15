@@ -4,7 +4,7 @@ import { Text, Button } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { getCards } from '@store/cardsSlice';
-import { openUpgradePlanModal } from '@store/appStatusSlice';
+import { openPayWallModalModal } from '@store/appStatusSlice';
 
 import styles from './styles';
 
@@ -37,7 +37,10 @@ const SwipeLimitScreen = () => {
       <Text variant="bodyMedium" style={styles.marginText}>
         {t('match.comeBackTomorrow')}
       </Text>
-      <Button mode="contained" onPress={() => dispatch(openUpgradePlanModal())}>
+      <Button
+        mode="contained"
+        onPress={() => dispatch(openPayWallModalModal())}
+      >
         {t('subscription.upgradeToBlessGold')}
       </Button>
     </ScrollView>

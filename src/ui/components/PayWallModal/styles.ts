@@ -35,6 +35,8 @@ export default StyleSheet.create({
     alignItems: 'flex-end',
     marginTop: 16,
     minHeight: 190,
+    paddingLeft: 12,
+    paddingRight: 12,
     height: '33%',
   },
   optBackground: {
@@ -46,8 +48,9 @@ export default StyleSheet.create({
   },
   pricingOptions: {
     flex: 1,
-    height: '100%',
+    height: '80%',
     margin: 4,
+    marginBottom: 20,
     borderRadius: 16,
   },
   pricingOptionContent: {
