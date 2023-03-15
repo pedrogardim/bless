@@ -1,39 +1,68 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Constants from 'expo-constants';
 import { useDispatch, useSelector } from 'react-redux';
 import { View, TouchableOpacity, Modal, Image } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
+import Purchases from 'react-native-purchases';
 import { LinearGradient } from 'expo-linear-gradient';
 import { openURL } from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { closeUpgradePlanModal } from '@store/appStatusSlice';
+import { closePayWallModalModal } from '@store/appStatusSlice';
 
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import { billingPlans, features } from './billingPlans';
-import { formatBRL } from '../../../utils';
+import { features } from './billingPlans';
 
 import styles from './styles';
 
-const UpgradePlanModal = () => {
+const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
+
+const PayWallModal = () => {
+  const [currentOffering, setCurrentOffering] = useState(null);
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { upgradePlanModalOpen } = useSelector((state: any) => state.appStatus);
+  const { payWallModalOpen } = useSelector((state: any) => state.appStatus);
   const dispatch = useDispatch();
 
   const insets = useSafeAreaInsets();
 
-  const { termsUrl, privacyUrl } = (Constants.expoConfig as any).extra;
+  const onClose = () => dispatch(closePayWallModalModal());
 
-  const onClose = () => dispatch(closeUpgradePlanModal());
+  const fetchOfferings = async () => {
+    try {
+      const offerings = await Purchases.getOfferings();
+      setCurrentOffering(offerings.current);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const buyPackage = async pack => {
+    try {
+      const { customerInfo, productIdentifier } =
+        await Purchases.purchasePackage(pack);
+      // if (typeof customerInfo.entitlements.active.gold !== 'undefined') {
+      console.log(customerInfo, productIdentifier);
+      onClose();
+      // }
+    } catch (e) {
+      if (!e.userCancelled) {
+        console.log(e);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchOfferings();
+  }, []);
 
   return (
     <Modal
       animationType="slide"
-      visible={upgradePlanModalOpen}
+      visible={payWallModalOpen}
       style={{ backgroundColor: colors.background }}
     >
       <View
@@ -68,34 +97,23 @@ const UpgradePlanModal = () => {
             ))}
           </View>
           <View style={styles.optionsContainer}>
-            {billingPlans.map(opt => (
-              <TouchableOpacity style={styles.pricingOptions} key={opt.option}>
+            {currentOffering?.availablePackages.map(pack => (
+              <TouchableOpacity
+                style={styles.pricingOptions}
+                key={pack.product.offeringIdentifier}
+                onPress={() => buyPackage(pack)}
+              >
                 <View style={styles.pricingOptionContent}>
                   <LinearGradient
                     colors={[colors.secondary, colors.primary]}
                     style={styles.optBackground}
                   />
-                  {opt.badge && (
-                    <View style={styles.optionBadge}>
-                      <Text style={styles.optionBadgeText}>{opt.badge}</Text>
-                    </View>
-                  )}
-                  <Text variant="headlineLarge" style={styles.optionText}>
-                    {opt.bigLabel}
+                  <Text variant="headlineSmall" style={styles.optionText}>
+                    {pack.product.title}
                   </Text>
-                  <Text style={styles.optionText}>
-                    {t(`subscription.periods.${opt.label}`)}
-                  </Text>
-                  <Text style={[styles.optionText, styles.originalPriceText]}>
-                    {formatBRL(opt.originalPrice)}
-                  </Text>
+
                   <Text style={[styles.optionText, styles.priceText]}>
-                    {formatBRL(opt.price)}
-                  </Text>
-                  <Text style={[styles.optionText, styles.monthlyPriceText]}>
-                    {formatBRL(opt.montlyPrice) +
-                      '/' +
-                      t('subscription.periods.month').toLowerCase()}
+                    {pack.product.priceString}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -125,4 +143,4 @@ const UpgradePlanModal = () => {
   );
 };
 
-export default UpgradePlanModal;
+export default PayWallModal;

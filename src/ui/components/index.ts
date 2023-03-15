@@ -19,7 +19,7 @@ import Spinner from './Spinner/Spinner';
 import NoCardsScreen from './NoCardsScreen/NoCardsScreen';
 import NoMatchesScreen from './NoMatchesScreen/NoMatchesScreen';
 import SwipeLimitScreen from './SwipeLimitScreen/SwipeLimitScreen';
-import UpgradePlanModal from './UpgradePlanModal/UpgradePlanModal';
+import PayWallModal from './PayWallModal/PayWallModal';
 import Fade from './Fade/Fade';
 
 export {
@@ -45,5 +45,5 @@ export {
   NoMatchesScreen,
   SwipeLimitScreen,
   Fade,
-  UpgradePlanModal,
+  PayWallModal,
 };
