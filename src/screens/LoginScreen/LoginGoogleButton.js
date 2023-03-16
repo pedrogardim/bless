@@ -11,7 +11,7 @@ import styles from './styles';
 
 WebBrowser.maybeCompleteAuthSession();
 
-const LoginGoogleButton = () => {
+const LoginGoogleButton = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -40,11 +40,13 @@ const LoginGoogleButton = () => {
           }),
         );
       } catch (error) {
+        setIsLoading(false);
         console.log(error);
       }
     };
 
     if (response?.type === 'success') {
+      setIsLoading(true);
       getUserData(response.authentication.accessToken);
     }
   }, [response, dispatch]);

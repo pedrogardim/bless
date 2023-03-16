@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Platform } from 'react-native';
 
 import { useSelector } from 'react-redux';
 import moment from 'moment';
@@ -21,9 +20,6 @@ import { getLocales } from 'expo-localization';
 
 export const Stack = createNativeStackNavigator();
 
-const { iosRevCatKey, androidRevCatKey } =
-  Constants.expoConfig.extra.revenuecatCredentials;
-
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();
   const {
@@ -33,12 +29,6 @@ const AppContent = () => {
 
   useEffect(() => {
     moment.locale(getLocales()[0].languageCode);
-    Purchases.setDebugLogsEnabled(true);
-    if (Platform.OS === 'android') {
-      Purchases.configure({ apiKey: androidRevCatKey });
-    } else {
-      Purchases.configure({ apiKey: iosRevCatKey });
-    }
   }, []);
 
   return (

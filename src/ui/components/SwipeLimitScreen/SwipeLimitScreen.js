@@ -26,7 +26,7 @@ const SwipeLimitScreen = () => {
     >
       <Image
         style={styles.animation}
-        source={require('../../../../assets/images/swipe-limit.png')}
+        source={require('@assets/images/swipe-limit.png')}
       />
       <Text variant="headlineMedium" style={styles.title}>
         {t('match.dailyLimit')}

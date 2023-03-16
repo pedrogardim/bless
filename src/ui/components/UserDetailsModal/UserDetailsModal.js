@@ -8,8 +8,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import { birthdayToYearAge } from '../../../utils';
-import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
+import { birthdayToYearAge } from '@utils';
+import { moreAboutMeIconsMap as iconsMap } from '@utils/profileUtils';
 
 import Tag from '../Tag/Tag';
 
