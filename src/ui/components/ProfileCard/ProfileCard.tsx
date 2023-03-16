@@ -4,7 +4,7 @@ import { Text } from 'react-native-paper';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import { birthdayToYearAge } from '../../../utils';
+import { birthdayToYearAge } from '@utils';
 import styles from './styles';
 
 interface ProfileCardProps {
