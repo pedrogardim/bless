@@ -3,7 +3,7 @@ import { View, ImageBackground } from 'react-native';
 import { useTheme, Text, IconButton } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { Audio } from 'expo-av';
-import incomingCallSound from '../../../../../assets/sounds/incoming-call.mp3';
+import incomingCallSound from '@assets/sounds/incoming-call.mp3';
 
 import styles from './styles';
 

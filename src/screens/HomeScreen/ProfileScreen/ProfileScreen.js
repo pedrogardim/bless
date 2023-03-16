@@ -8,8 +8,9 @@ import { useSelector } from 'react-redux';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import UpgradeSwiper from './UpgradeSwiper/UpgradeSwiper';
+import SubscriptionStatus from './SubscriptionStatus/SubscriptionStatus';
 
-import { birthdayToYearAge } from '../../../utils';
+import { birthdayToYearAge } from '@utils';
 
 import styles from './styles';
 
@@ -91,7 +92,10 @@ const ProfileScreen = ({ navigation }) => {
           </View>
         </View>
       </View>
-      <UpgradeSwiper />
+      {(appUser.plan === 'free' || !appUser.plan) && <UpgradeSwiper />}
+      {appUser.plan && appUser.plan !== 'free' && (
+        <SubscriptionStatus user={appUser} />
+      )}
     </View>
   );
 };
