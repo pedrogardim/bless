@@ -2,15 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { View, TouchableOpacity, Modal, Image } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
-import Constants from 'expo-constants';
-
-import Purchases from 'react-native-purchases';
 import { LinearGradient } from 'expo-linear-gradient';
 import { openURL } from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { updateUser } from '@store/appUserSlice';
+import useSubscription from '@hooks/useSubscription';
+import Constants from 'expo-constants';
 import { closePayWallModalModal } from '@store/appStatusSlice';
 import Spinner from '@ui/components/Spinner/Spinner';
 
@@ -24,76 +22,29 @@ import styles from './styles';
 const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
 const PayWallModal = () => {
-  const [currentOffering, setCurrentOffering] = useState(null);
-  const [isLoading, setIsloading] = useState(false);
+  const [currentOffering, setCurrentOffering] = useState();
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { appUser } = useSelector(state => state.appUser);
   const { payWallModalOpen } = useSelector(state => state.appStatus);
+  const { isLoading, fetchOfferings, buyPackage } = useSubscription();
+
   const dispatch = useDispatch();
 
   const insets = useSafeAreaInsets();
 
-  const onClose = () => dispatch(closePayWallModalModal());
+  const closeModal = () => dispatch(closePayWallModalModal());
 
-  const fetchOfferings = async () => {
-    setIsloading(true);
-
-    try {
-      const offerings = await Purchases.getOfferings();
-      setCurrentOffering(offerings.current);
-      setIsloading(false);
-    } catch (error) {
-      console.log(error);
-      setIsloading(false);
-    }
-  };
-
-  const buyPackage = async pack => {
-    setIsloading(true);
-
-    try {
-      const { customerInfo } = await Purchases.purchasePackage(pack);
-
-      // if (typeof customerInfo.entitlements.active.gold !== 'undefined') {
-      console.log(
-        '>>>> PayWall entitlements.active',
-        customerInfo.entitlements.active,
-      );
-
-      const targetPlan = !!customerInfo.entitlements.active.gold
-        ? 'gold'
-        : 'free';
-
-      if (appUser.plan !== targetPlan) {
-        appUser.plan = targetPlan;
-        appUser.planExpirationDate =
-          customerInfo.entitlements.active.gold?.expirationDate;
-
-        console.log(
-          '>>>> Login - Updating user plan',
-          appUser.name,
-          targetPlan,
-        );
-
-        await dispatch(updateUser(appUser._id, appUser));
-
-        setIsloading(false);
-      }
-
-      onClose();
-      // }
-    } catch (e) {
-      setIsloading(false);
-
-      if (!e.userCancelled) {
-        console.log(e);
-      }
-    }
+  const handleBuyPackage = async pack => {
+    await buyPackage(pack);
+    closeModal();
   };
 
   useEffect(() => {
-    fetchOfferings();
+    const getOffers = async () => {
+      const offerings = await fetchOfferings();
+      setCurrentOffering(offerings);
+    };
+    getOffers();
   }, []);
 
   return (
@@ -112,7 +63,7 @@ const PayWallModal = () => {
             marginBottom: insets.bottom,
           }}
         >
-          <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+          <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
             <Icon name="close" size={24} />
           </TouchableOpacity>
 
@@ -137,11 +88,11 @@ const PayWallModal = () => {
               ))}
             </View>
             <View style={styles.optionsContainer}>
-              {currentOffering?.availablePackages.map(pack => (
+              {currentOffering?.availablePackages?.map(pack => (
                 <TouchableOpacity
                   style={styles.pricingOptions}
                   key={pack.product.identifier}
-                  onPress={() => buyPackage(pack)}
+                  onPress={() => handleBuyPackage(pack)}
                 >
                   <View style={styles.pricingOptionContent}>
                     <LinearGradient
