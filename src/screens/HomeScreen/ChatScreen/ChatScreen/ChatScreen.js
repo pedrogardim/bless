@@ -19,7 +19,7 @@ import { loadMatches } from '@store/matchesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
-import { Spinner, UserDetailsModal } from '@ui/components';
+import { Spinner, UserDetailsModal } from '@components';
 
 const ChatScreen = ({ route, navigation }) => {
   const dispatch = useDispatch();

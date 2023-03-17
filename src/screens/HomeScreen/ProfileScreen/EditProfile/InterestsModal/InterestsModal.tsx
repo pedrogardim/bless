@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
-import { FormSection, TagSelector } from '@ui/components';
+import { FormSection, TagSelector } from '@components';
 
 import hobbiesList from './optionsLists';
 
