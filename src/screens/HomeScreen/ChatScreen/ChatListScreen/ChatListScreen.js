@@ -5,7 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
 import { deleteMatch, loadMatches } from '@store/matchesSlice';
-import { NoMatchesScreen } from '@ui/components';
+import { NoMatchesScreen } from '@components';
 
 import ChatListItem from '../ChatListItem/ChatListItem';
 
