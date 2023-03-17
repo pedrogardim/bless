@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Platform } from 'react-native';
-
+import { Platform, Alert } from 'react-native';
+import Purchases from 'react-native-purchases';
+import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from '@store/appUserSlice';
 
 import Constants from 'expo-constants';
-import Purchases from 'react-native-purchases';
 
 const { iosRevCatKey, androidRevCatKey } =
   Constants.expoConfig.extra.revenuecatCredentials;
@@ -14,6 +14,7 @@ const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const checkUpdateUserPlan = async customerInfo => {
     const targetPlan = !!customerInfo.entitlements.active.gold
@@ -32,6 +33,10 @@ const useSubscription = () => {
 
       await dispatch(updateUser(userData._id, userData));
     }
+  };
+
+  const showErrorMessage = () => {
+    Alert.alert(t('subscription.generalError'));
   };
 
   const purchaseLogin = async userId => {
@@ -55,6 +60,7 @@ const useSubscription = () => {
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
     } catch (error) {
+      showErrorMessage();
       setIsLoading(false);
       console.log(error);
     }
@@ -62,11 +68,13 @@ const useSubscription = () => {
 
   const fetchOfferings = async () => {
     setIsLoading(true);
+    showErrorMessage();
     try {
       const offerings = await Purchases.getOfferings();
       setIsLoading(false);
       return offerings.current;
     } catch (error) {
+      showErrorMessage();
       console.log(error);
       setIsLoading(false);
     }
@@ -81,6 +89,7 @@ const useSubscription = () => {
       setIsLoading(false);
       return;
     } catch (error) {
+      showErrorMessage();
       console.log(error);
       setIsLoading(false);
     }

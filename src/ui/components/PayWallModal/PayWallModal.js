@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, TouchableOpacity, Modal, Image } from 'react-native';
+import { View, TouchableOpacity, Modal, Image, Alert } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,11 +12,8 @@ import Constants from 'expo-constants';
 import { closePayWallModalModal } from '@store/appStatusSlice';
 import Spinner from '@ui/components/Spinner/Spinner';
 
-//@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-
 import { features } from './billingPlans';
-
 import styles from './styles';
 
 const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
