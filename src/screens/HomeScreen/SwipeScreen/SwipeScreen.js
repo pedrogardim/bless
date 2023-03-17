@@ -6,7 +6,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getCards } from '@store/cardsSlice';
-import { getButtonsFill } from '../../../utils/swipeUtils';
+import { getButtonsFill } from '@utils/swipeUtils';
 
 import {
   UserCard,

@@ -27,7 +27,7 @@ const NoMatchesScreen = () => {
     >
       <Image
         style={styles.animation}
-        source={require('../../../../assets/images/alone.png')}
+        source={require('@assets/images/alone.png')}
       />
       <Text variant="bodyMedium" style={styles.text}>
         {t('chat.peopleYouMatchWillAppearHere')}

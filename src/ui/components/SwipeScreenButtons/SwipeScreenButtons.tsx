@@ -8,7 +8,7 @@ import SwipeScreenButton from './SwipeScreenButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import styles from './styles';
-import { openUpgradePlanModal } from '@store/appStatusSlice';
+import { openPayWallModalModal } from '@store/appStatusSlice';
 
 interface SwipeScreenButtonsProps {
   swiperRef: React.MutableRefObject<any>;
@@ -62,7 +62,7 @@ const SwipeScreenButtons = ({
         (appUser.plan === 'free' || !appUser.plan) &&
         (action === 'undo' || action === 'swipeTop')
       ) {
-        dispatch(openUpgradePlanModal());
+        dispatch(openPayWallModalModal());
         return;
       }
       if (action === 'undo') {

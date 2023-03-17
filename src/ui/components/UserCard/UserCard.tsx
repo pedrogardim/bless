@@ -9,10 +9,10 @@ import styles from './styles';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 //@ts-ignore
-import NoPhoto from '../../../../assets/images/no-photo.jpg';
+import NoPhoto from '@assets/images/no-photo.jpg';
 import Tag from '../Tag/Tag';
-import { birthdayToYearAge } from '../../../utils';
-import { moreAboutMeIconsMap as iconsMap } from '../../../utils/profileUtils';
+import { birthdayToYearAge } from '@utils';
+import { moreAboutMeIconsMap as iconsMap } from '@utils/profileUtils';
 
 type UserCardProps = {
   data: {
