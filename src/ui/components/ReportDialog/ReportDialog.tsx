@@ -4,8 +4,8 @@ import { useSelector } from 'react-redux';
 import { Dialog, Button, Text, useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 //@ts-ignore
-import { reportUser } from '../../../utils/reportUtils';
-import checkValidation from '../../../utils/checkValidation';
+import { reportUser } from '@utils/reportUtils';
+import checkValidation from '@utils/checkValidation';
 
 import styles from './styles';
 

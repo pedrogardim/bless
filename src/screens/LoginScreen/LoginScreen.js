@@ -2,21 +2,25 @@ import React, { useEffect } from 'react';
 import { View, Image } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
+import useSubscription from '@hooks/useSubscription';
 import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
-import Constants from 'expo-constants';
 import { openURL } from 'expo-linking';
+import Constants from 'expo-constants';
+import { Spinner } from '@ui/components';
 
 import LoginGoogleButton from './LoginGoogleButton';
-import LoginFacebookButton from './LoginFacebookButton';
+// import LoginFacebookButton from './LoginFacebookButton';
 
-import blessLogo from '../../../assets/images/bless-logo-color.png';
+import blessLogo from '@assets/images/bless-logo-color.png';
 
 import styles from './styles';
 
 const LoginScreen = ({ navigation }) => {
   const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
+  const { isLoading, setIsLoading, purchaseLogin } = useSubscription();
+
   const { t } = useTranslation();
   const isFocused = useIsFocused();
 
@@ -34,10 +38,6 @@ const LoginScreen = ({ navigation }) => {
   );
 
   useEffect(() => {
-    // console.log('>>>>> appUser', appUser);
-    // console.log('>>>>> appStatus', appStatus);
-    // console.log('>>>>> appUser?._id', appUser?._id);
-
     if (!appStatus.welcomeCompleted) {
       navigation.navigate('Welcome');
       return;
@@ -47,10 +47,22 @@ const LoginScreen = ({ navigation }) => {
       return;
     }
     if (appUser?._id && !appStatus.tokenExpired && isFocused) {
+      purchaseLogin();
       navigation.navigate('Home');
       return;
     }
-  }, [appUser, appStatus, navigation, isUserComplete, isFocused]);
+  }, [
+    appUser,
+    appStatus,
+    navigation,
+    isUserComplete,
+    isFocused,
+    purchaseLogin,
+  ]);
+
+  if (isLoading) {
+    return <Spinner />;
+  }
 
   return (
     <View style={{ ...styles.container }}>
@@ -58,7 +70,7 @@ const LoginScreen = ({ navigation }) => {
       {/* <Text variant="bodyMedium" style={styles.title}>
         {t('LoginScreen.title')}
       </Text> */}
-      <LoginGoogleButton />
+      <LoginGoogleButton setIsLoading={setIsLoading} />
       {/* <LoginFacebookButton /> */}
       <View style={styles.noteView}>
         <Text style={styles.noteText}>

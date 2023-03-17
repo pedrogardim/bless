@@ -2,9 +2,9 @@ import React from 'react';
 import { ImageBackground, Modal, Image, View } from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import { useSelector, useDispatch } from 'react-redux';
-import { closeNewMatchModal } from '../../../store/appStatusSlice';
+import { closeNewMatchModal } from '@store/appStatusSlice';
 import { useTranslation } from 'react-i18next';
-import itsABless from '../../../../assets/images/itsABless.png';
+import itsABless from '@assets/images/itsABless.png';
 
 import styles from './styles';
 

@@ -150,7 +150,11 @@
         "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
       },
       "cheapest": "Mais econômico!",
-      "autoCharge": "Débito automático. Cancele a qualquer momento.\n"
+      "autoCharge": "Débito automático. Cancele a qualquer momento.\n",
+      "checkingOfferings": "Verificando planos",
+      "processingOffer": "Processando seu pedido.\nPor favor aguarde...",
+      "validthru": "Plano válido até",
+      "generalError": "Erro ao processar o serviço de assinatura"
     },
     "chat": {
       "inputPlaceholder": "Comece a escrever...",
