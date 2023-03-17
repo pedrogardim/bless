@@ -7,7 +7,7 @@ import { HeaderBackButton } from '@react-navigation/elements';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Switch, FormSection as Section, Slider } from '@ui/components';
+import { Switch, FormSection as Section, Slider } from '@components';
 
 import styles from './styles';
 
