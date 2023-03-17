@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useSubscription from '@hooks/useSubscription';
 import Constants from 'expo-constants';
 import { closePayWallModalModal } from '@store/appStatusSlice';
-import Spinner from '@ui/components/Spinner/Spinner';
+import Spinner from '@components/Spinner/Spinner';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { features } from './billingPlans';

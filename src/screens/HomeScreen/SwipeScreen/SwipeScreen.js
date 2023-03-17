@@ -16,7 +16,7 @@ import {
   NoCardsScreen,
   SwipeLimitScreen,
   Spinner,
-} from '@ui/components';
+} from '@components';
 
 import useSwipeCard from '@hooks/useSwipeCard';
 import swipeOverlays from './swipeOverlays';

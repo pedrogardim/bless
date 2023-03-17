@@ -7,7 +7,7 @@ import {
   Image,
 } from 'react-native';
 import { useTheme, Button, Text } from 'react-native-paper';
-import { PhotoSelector, DatePicker, Spinner } from '@ui/components';
+import { PhotoSelector, DatePicker, Spinner } from '@components';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 

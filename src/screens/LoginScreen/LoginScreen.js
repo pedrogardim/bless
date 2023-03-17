@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
 import { openURL } from 'expo-linking';
 import Constants from 'expo-constants';
-import { Spinner } from '@ui/components';
+import { Spinner } from '@components';
 
 import LoginGoogleButton from './LoginGoogleButton';
 // import LoginFacebookButton from './LoginFacebookButton';
