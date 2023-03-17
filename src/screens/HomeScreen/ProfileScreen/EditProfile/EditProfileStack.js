@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { updateUser } from '../../../../store/appUserSlice';
+import { updateUser } from '@store/appUserSlice';
 
-import checkValidation from '../../../../utils/checkValidation';
+import checkValidation from '@utils/checkValidation';
 
 import styles from './styles';
 

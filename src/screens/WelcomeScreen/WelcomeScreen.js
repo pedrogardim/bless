@@ -7,10 +7,10 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from 'react-native-paper';
 
 import { useDispatch } from 'react-redux';
-import { setAppStatusVar } from '../../store/appStatusSlice';
+import { setAppStatusVar } from '@store/appStatusSlice';
 
 import styles from './styles';
-import blessLogo from '../../../assets/images/bless-logo-white.png';
+import blessLogo from '@assets/images/bless-logo-white.png';
 
 const WelcomeScreen = ({ navigation }) => {
   const dispatch = useDispatch();

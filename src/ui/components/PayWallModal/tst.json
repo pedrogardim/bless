@@ -1,0 +1,35 @@
+{
+  "all": {
+    "gold_offering": {
+      "annual": "[Object]",
+      "availablePackages": "[Array]",
+      "identifier": "gold_offering",
+      "monthly": "[Object]",
+      "serverDescription": "Gold Offering",
+      "sixMonth": "[Object]"
+    }
+  },
+  "current": {
+    "annual": {
+      "identifier": "$rc_annual",
+      "offeringIdentifier": "gold_offering",
+      "packageType": "ANNUAL",
+      "product": "[Object]"
+    },
+    "availablePackages": ["[Object]", "[Object]", "[Object]"],
+    "identifier": "gold_offering",
+    "monthly": {
+      "identifier": "$rc_monthly",
+      "offeringIdentifier": "gold_offering",
+      "packageType": "MONTHLY",
+      "product": "[Object]"
+    },
+    "serverDescription": "Gold Offering",
+    "sixMonth": {
+      "identifier": "$rc_six_month",
+      "offeringIdentifier": "gold_offering",
+      "packageType": "SIX_MONTH",
+      "product": "[Object]"
+    }
+  }
+}

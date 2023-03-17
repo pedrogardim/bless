@@ -11,7 +11,7 @@ import { useActionSheet } from '@expo/react-native-action-sheet';
 import {
   pickOrTakePictureAsync,
   removeFileFromStorage,
-} from '../../../utils/mediaUtils';
+} from '@utils/mediaUtils';
 
 import styles from './styles';
 import Spinner from '../Spinner/Spinner';
