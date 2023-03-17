@@ -68,7 +68,6 @@ const useSubscription = () => {
 
   const fetchOfferings = async () => {
     setIsLoading(true);
-    showErrorMessage();
     try {
       const offerings = await Purchases.getOfferings();
       setIsLoading(false);
