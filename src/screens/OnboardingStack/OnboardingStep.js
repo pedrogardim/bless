@@ -13,10 +13,10 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { useTranslation } from 'react-i18next';
 
-import checkValidation from '../../utils/checkValidation';
+import checkValidation from '@utils/checkValidation';
 
-import { getExpoPushToken } from '../../utils/notificationsUtils';
-import { getLocation } from '../../utils/locationUtils';
+import { getExpoPushToken } from '@utils/notificationsUtils';
+import { getLocation } from '@utils/locationUtils';
 
 import styles from './styles';
 
@@ -110,7 +110,7 @@ const OnboardingStep = ({
     content = (
       <Image
         style={styles.illustration}
-        source={require('../../../assets/images/startUsing.png')}
+        source={require('@assets/images/startUsing.png')}
       />
     );
   }

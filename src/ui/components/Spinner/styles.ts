@@ -9,4 +9,8 @@ export default StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+  spinnerText: {
+    marginTop: 20,
+    textAlign: 'center',
+  },
 });
