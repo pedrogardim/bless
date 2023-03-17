@@ -1,5 +1,5 @@
 import { useRef, useContext, useState, useEffect, useCallback } from 'react';
-import { Alert, PermissionsAndroid, Platform } from 'react-native';
+import { PermissionsAndroid, Platform } from 'react-native';
 import { SocketContext } from '../context/socket';
 import { httpRequest } from '@utils/http';
 
