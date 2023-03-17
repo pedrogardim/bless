@@ -15,10 +15,29 @@ const useSubscription = () => {
   const { appUser } = useSelector(state => state.appUser);
   const dispatch = useDispatch();
 
+  const checkUpdateUserPlan = async customerInfo => {
+    const targetPlan = !!customerInfo.entitlements.active.gold
+      ? 'gold'
+      : 'free';
+
+    console.log('>>> Subscription | targetPlan ', targetPlan);
+    console.log('>>> Subscription | appUser.plan ', appUser.plan);
+
+    if (appUser.plan !== targetPlan) {
+      const userData = { ...appUser };
+      userData.plan = targetPlan;
+      userData.planExpirationDate =
+        customerInfo.entitlements.active.gold?.expirationDate;
+      console.log('>>> Subscription | Updating appUser.plan ', targetPlan);
+
+      await dispatch(updateUser(userData._id, userData));
+    }
+  };
+
   const purchaseLogin = async userId => {
     setIsLoading(true);
     try {
-      Purchases.setDebugLogsEnabled(true);
+      Purchases.setLogLevel('debug');
 
       if (Platform.OS === 'android') {
         await Purchases.configure({
@@ -33,26 +52,8 @@ const useSubscription = () => {
       }
 
       const customerInfo = await Purchases.getCustomerInfo();
-
-      const targetPlan = !!customerInfo.entitlements.active.gold
-        ? 'gold'
-        : 'free';
-
-      if (appUser.plan !== targetPlan) {
-        const userData = { ...appUser };
-        userData.plan = targetPlan;
-        userData.planExpirationDate =
-          customerInfo.entitlements.active.gold?.expirationDate;
-
-        console.log(
-          '>>>> Paywall - Updating user plan',
-          userData.name,
-          targetPlan,
-        );
-
-        await dispatch(updateUser(userData._id, userData));
-        setIsLoading(false);
-      }
+      await checkUpdateUserPlan(customerInfo);
+      setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
       console.log(error);
@@ -64,7 +65,6 @@ const useSubscription = () => {
     try {
       const offerings = await Purchases.getOfferings();
       setIsLoading(false);
-
       return offerings.current;
     } catch (error) {
       console.log(error);
@@ -77,26 +77,12 @@ const useSubscription = () => {
 
     try {
       const { customerInfo } = await Purchases.purchasePackage(pack);
-      const targetPlan = !!customerInfo.entitlements.active.gold
-        ? 'gold'
-        : 'free';
-
-      if (appUser.plan !== targetPlan) {
-        const userData = { ...appUser };
-        userData.plan = targetPlan;
-        userData.planExpirationDate =
-          customerInfo.entitlements.active.gold?.expirationDate;
-
-        await dispatch(updateUser(userData._id, userData));
-        setIsLoading(false);
-        return;
-      }
-    } catch (e) {
+      await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
-
-      if (!e.userCancelled) {
-        console.log(e);
-      }
+      return;
+    } catch (error) {
+      console.log(error);
+      setIsLoading(false);
     }
   };
 
