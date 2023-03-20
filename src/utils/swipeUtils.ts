@@ -12,3 +12,22 @@ export const getButtonsFill = (x: number) => {
 
   return trimmedResults;
 };
+
+export const tutorialMockUser = {
+  name: 'João',
+  distance_in_meters: 3000,
+  profile: {
+    gender: 'male',
+    birthday: new Date(1995, 11, 17),
+    images: ['https://storage.googleapis.com/bless-storage/tutorial/t3.jpg'],
+    place: 'São Paulo',
+    interests: ['travel', 'beach', 'piano'],
+    moreAboutMe: {
+      church: ['pentecostal'],
+      education: ['primary_school'],
+      civilStatus: ['single'],
+      children: ['no_children'],
+      drink: ['no'],
+    },
+  },
+};
