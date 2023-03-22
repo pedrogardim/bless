@@ -11,6 +11,7 @@ import Accordion from './Accordion/Accordion';
 import AccordionItem from './AccordionItem/AccordionItem';
 import UserCard from './UserCard/UserCard';
 import AdCard from './AdCard/AdCard';
+import TutorialCard from './TutorialCard/TutorialCard';
 import SwipeScreenButtons from './SwipeScreenButtons/SwipeScreenButtons';
 import UserDetailsModal from './UserDetailsModal/UserDetailsModal';
 import NewMatchModal from './NewMatchModal/NewMatchModal';
@@ -36,6 +37,7 @@ export {
   AccordionItem,
   UserCard,
   AdCard,
+  TutorialCard,
   Slider,
   SwipeScreenButtons,
   UserDetailsModal,
