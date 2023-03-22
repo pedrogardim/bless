@@ -4,6 +4,8 @@ interface appStatusState {
   appStatus: {
     [key: string]: any;
     swipesLeft: number | string;
+    welcomeCompleted: boolean;
+    tutorialCompleted: boolean;
   };
   newMatchModal: {
     open: boolean;
@@ -19,6 +21,8 @@ const appStatusSlice = createSlice({
   name: 'appStatus',
   initialState: {
     appStatus: {
+      welcomeCompleted: false,
+      tutorialCompleted: false,
       swipesLeft: 10,
     },
     newMatchModal: { open: false, matchId: null, userData: {} },
@@ -39,6 +43,8 @@ const appStatusSlice = createSlice({
     clearAppStatus(state) {
       state.appStatus = {
         swipesLeft: 10,
+        welcomeCompleted: false,
+        tutorialCompleted: false,
       };
     },
     openNewMatchModal(state, action) {
@@ -57,6 +63,9 @@ const appStatusSlice = createSlice({
     closePayWallModalModal(state) {
       state.payWallModalOpen = false;
     },
+    setTutorialCompleted(state) {
+      state.appStatus.tutorialCompleted = true;
+    },
   },
 });
 
@@ -69,5 +78,6 @@ export const {
   decrementSwipeCount,
   openPayWallModalModal,
   closePayWallModalModal,
+  setTutorialCompleted,
 } = appStatusSlice.actions;
 export default appStatusSlice.reducer;

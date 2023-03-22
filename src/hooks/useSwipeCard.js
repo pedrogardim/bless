@@ -4,7 +4,7 @@ import { useSelector, useDispatch, batch } from 'react-redux';
 import { getRelationBack, saveRelation } from '@store/cardsSlice';
 import { saveMatch } from '@store/matchesSlice';
 import { getCards, undoRelation } from '@store/cardsSlice';
-import { openNewMatchModal } from '@store/appStatusSlice';
+import { openNewMatchModal, setTutorialCompleted } from '@store/appStatusSlice';
 
 const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const dispatch = useDispatch();
@@ -15,6 +15,8 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
 
   const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
+
+  const isTutorialCard = !!cards.items[swiperCardIndex]?.tutorialCard;
 
   const openMatchModal = (matchId, cardNumber) =>
     dispatch(
@@ -60,6 +62,9 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
       undoSwipe();
       return;
     }
+    if (isTutorialCard && cardNumber === 3) {
+      dispatch(setTutorialCompleted());
+    }
     setSwiperCardIndex(cardNumber + 1);
     setButtonsBlocked(false);
   };
@@ -67,7 +72,7 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const onSwipedTop = async cardNumber => {
     const cardUser = cards.items[cardNumber];
 
-    if (isAdCard) {
+    if (isAdCard || isTutorialCard) {
       return;
     }
 
@@ -84,7 +89,7 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
 
   const onSwipedRight = async cardNumber => {
     const cardUser = cards.items[cardNumber];
-    if (isAdCard) {
+    if (isAdCard || isTutorialCard) {
       return;
     }
     await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
@@ -104,7 +109,7 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
 
   const onSwipedLeft = async cardNumber => {
     const cardUser = cards.items[cardNumber];
-    if (isAdCard) {
+    if (isAdCard || isTutorialCard) {
       return;
     }
     await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
@@ -119,6 +124,7 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     onUndo,
     swiperCardIndex,
     isAdCard,
+    isTutorialCard,
   };
 };
 
