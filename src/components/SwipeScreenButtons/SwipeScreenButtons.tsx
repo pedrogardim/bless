@@ -19,6 +19,7 @@ interface SwipeScreenButtonsProps {
   isSwiperBlocked: boolean;
   buttonsBlocked: boolean;
   setButtonsBlocked: React.Dispatch<React.SetStateAction<boolean>>;
+  tutorialIndex: number | null;
 }
 
 const SwipeScreenButtons = ({
@@ -30,6 +31,7 @@ const SwipeScreenButtons = ({
   isSwiperBlocked,
   buttonsBlocked,
   setButtonsBlocked,
+  tutorialIndex,
 }: SwipeScreenButtonsProps) => {
   const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
@@ -58,6 +60,10 @@ const SwipeScreenButtons = ({
     }
 
     if (!isAdCard) {
+      if (tutorialIndex !== null) {
+        swiperRef.current.swipeLeft();
+        return;
+      }
       if (
         (appUser.plan === 'free' || !appUser.plan) &&
         (action === 'undo' || action === 'swipeTop')
@@ -92,6 +98,7 @@ const SwipeScreenButtons = ({
             onPress={() => handleButtonPress('undo')}
             icon="arrow-u-left-top"
             color="#ea7efc"
+            intensity={tutorialIndex === 3 ? 0.5 : 0}
             blocked={buttonsBlocked}
             size={48}
           />
@@ -99,7 +106,7 @@ const SwipeScreenButtons = ({
             onPress={() => handleButtonPress('swipeLeft')}
             icon="close"
             color="#e8315b"
-            intensity={buttonsFill[0]}
+            intensity={buttonsFill[0] + (tutorialIndex === 0 ? 0.5 : 0)}
             blocked={buttonsBlocked}
           />
 
@@ -107,15 +114,16 @@ const SwipeScreenButtons = ({
             onPress={() => handleButtonPress('swipeRight')}
             icon="heart"
             color="#44d48c"
-            intensity={buttonsFill[1]}
+            intensity={buttonsFill[1] + (tutorialIndex === 1 ? 0.5 : 0)}
             blocked={buttonsBlocked}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeTop')}
             icon="star"
             color="#3c94dc"
-            size={48}
+            intensity={tutorialIndex === 3 ? 0.5 : 0}
             blocked={buttonsBlocked}
+            size={48}
           />
         </>
       )}

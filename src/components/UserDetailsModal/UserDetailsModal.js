@@ -22,6 +22,7 @@ const UserDetailsModal = ({
   onClose,
   onReported,
   matchId,
+  isTutorialCard,
 }) => {
   const { t } = useTranslation();
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
@@ -143,13 +144,15 @@ const UserDetailsModal = ({
               </TouchableOpacity>
             ))}
           </View>
-          <Button
-            mode="outlined"
-            style={styles.reportButton}
-            onPress={() => setReportDialogOpen(true)}
-          >
-            {t('report.reportThisUser')}
-          </Button>
+          {!isTutorialCard && (
+            <Button
+              mode="outlined"
+              style={styles.reportButton}
+              onPress={() => setReportDialogOpen(true)}
+            >
+              {t('report.reportThisUser')}
+            </Button>
+          )}
         </ScrollView>
       </View>
       <ReportDialog
