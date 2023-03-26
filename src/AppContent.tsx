@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { SafeAreaView, StatusBar } from 'react-native';
 
 import { useSelector } from 'react-redux';
 import moment from 'moment';
@@ -31,6 +32,8 @@ const AppContent = () => {
 
   return (
     <>
+      <SafeAreaView />
+      <StatusBar barStyle="dark-content" />
       <NavigationContainer theme={theme} ref={navigationRef}>
         <Stack.Navigator initialRouteName="Login" screenOptions={screenOptions}>
           {routes.map(route => (
@@ -43,6 +46,7 @@ const AppContent = () => {
           ))}
         </Stack.Navigator>
       </NavigationContainer>
+
       {newMatchModalOpen && <NewMatchModal navigation={navigationRef} />}
       {payWallModalOpen && <PayWallModal />}
     </>

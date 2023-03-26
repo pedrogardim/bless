@@ -1,6 +1,5 @@
 import React from 'react';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SwipeScreen from './SwipeScreen/SwipeScreen';
 import ProfileScreen from './ProfileScreen/ProfileScreen';
@@ -12,15 +11,13 @@ import useAppInit from '@hooks/useAppInit';
 const Tab = createMaterialTopTabNavigator();
 
 const HomeScreen = ({ navigation, route }) => {
-  const insets = useSafeAreaInsets();
   const tabsOptions = useTabsConfig();
   useAppInit({ navigation });
 
   return (
     <Tab.Navigator
       initialRouteName="Swipe"
-      screenOptions={tabsOptions.all}
-      style={{ marginTop: insets.top }}
+      screenOptions={{ ...tabsOptions.all }}
     >
       <Tab.Screen name="Profile" options={tabsOptions.profile}>
         {props => (

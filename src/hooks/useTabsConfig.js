@@ -3,14 +3,14 @@ import { useTheme } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export const useTabsConfig = () => {
-  const theme = useTheme();
+  const { colors } = useTheme();
 
   return {
     all: {
-      tabBarActiveTintColor: theme.colors.primary,
+      tabBarActiveTintColor: colors.primary,
       tabBarInactiveTintColor: 'gray',
       tabBarShowLabel: false,
-      tabBarIndicatorStyle: { backgroundColor: theme.colors.primary },
+      tabBarIndicatorStyle: { backgroundColor: colors.primary },
       swipeEnabled: false,
     },
     profile: {
