@@ -110,13 +110,25 @@ const OnboardingStep = ({
     content = (
       <Image
         style={styles.illustration}
-        source={require('@assets/images/startUsing.png')}
+        source={require('@assets/images/undraw_order_confirmed.png')}
       />
     );
   }
   if (screen === 'location' || screen === 'notifications') {
     content = (
       <>
+        {screen === 'location' && (
+          <Image
+            style={styles.illustration}
+            source={require('@assets/images/undraw_my_current_location.png')}
+          />
+        )}
+        {screen === 'notifications' && (
+          <Image
+            style={styles.illustration}
+            source={require('@assets/images/undraw_push_notifications.png')}
+          />
+        )}
         <Text style={styles.conditionsText}>
           {t(`onboarding.${screen}.text`)}
         </Text>
@@ -163,20 +175,6 @@ const OnboardingStep = ({
       keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.title, { color: colors.primary }]}>
-        {(screen === 'location' || screen === 'notifications') && (
-          <>
-            <Icon
-              name={
-                screen === 'location'
-                  ? 'map-marker'
-                  : screen === 'notifications'
-                  ? 'bell'
-                  : null
-              }
-              size={26}
-            />{' '}
-          </>
-        )}
         {t(`onboarding.${screen}.title`)}
       </Text>
       {content}
