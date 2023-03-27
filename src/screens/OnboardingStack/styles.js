@@ -3,7 +3,7 @@ export default {
     flex: 1,
     backgroundColor: '#fff',
     width: '100%',
-    padding: 32,
+    paddingHorizontal: 30,
   },
 
   scrollStyle: {
@@ -31,8 +31,8 @@ export default {
   title: {
     fontSize: 30,
     fontWeight: 'bold',
-    marginTop: 80,
-    marginBottom: 32,
+    marginTop: 45,
+    marginBottom: 22,
     alignSelf: 'stretch',
     textAlign: 'left',
   },
@@ -144,7 +144,7 @@ export default {
   },
   illustration: {
     resizeMode: 'contain',
-    height: '40%',
+    height: '35%',
     width: '100%',
   },
   spinnerContainer: {
