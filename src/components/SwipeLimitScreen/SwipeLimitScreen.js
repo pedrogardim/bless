@@ -5,8 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { getCards } from '@store/cardsSlice';
 import { openPayWallModalModal } from '@store/appStatusSlice';
-
-import styles from './styles';
+import useGetStyles from './useGetStyles';
 
 const SwipeLimitScreen = () => {
   const { t } = useTranslation();
@@ -26,8 +25,9 @@ const SwipeLimitScreen = () => {
     >
       <Image
         style={styles.animation}
-        source={require('@assets/images/swipe-limit.png')}
+        source={require('@assets/images/undraw_fast_loading.png')}
       />
+      {/* <LimitReached style={styles.animation} /> */}
       <Text variant="headlineMedium" style={styles.title}>
         {t('match.dailyLimit')}
       </Text>
