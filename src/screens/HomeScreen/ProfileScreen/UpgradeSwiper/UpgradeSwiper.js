@@ -5,10 +5,9 @@ import { Button, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'react-native-paper';
 import { openPayWallModalModal } from '@store/appStatusSlice';
 
-import styles from './styles';
+import useGetStyles from './useGetstyles';
 
 const subscriptionSlides = [
   {
@@ -27,9 +26,9 @@ const subscriptionSlides = [
 
 const UpgradeSwiper = () => {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const dispatch = useDispatch();
   const onUpgradeAccount = () => dispatch(openPayWallModalModal());
+  const { styles } = useGetStyles();
 
   return (
     <View style={styles.container}>
@@ -38,21 +37,12 @@ const UpgradeSwiper = () => {
         loop={true}
         autoplayTimeout={4}
         autoplay
-        activeDot={
-          <View
-            style={{ ...styles.activeDot, backgroundColor: colors.primary }}
-          />
-        }
+        activeDot={<View style={styles.activeDot} />}
       >
         {subscriptionSlides.map((slide, slideIndex) => (
           <View style={styles.slide} key={slide.icon}>
             <View style={styles.slideTitleContainer}>
-              <Icon
-                style={styles.slideIcon}
-                name={slide.icon}
-                size={20}
-                color={colors.primary}
-              />
+              <Icon style={styles.slideIcon} name={slide.icon} size={20} />
               <Text variant="titleLarge">
                 {t('subscription.slides.header' + (slideIndex + 1))}
               </Text>
@@ -67,7 +57,6 @@ const UpgradeSwiper = () => {
       <Button
         style={styles.upgradeButton}
         onPress={onUpgradeAccount}
-        containerColor={colors.primary}
         mode="contained"
       >
         {t('subscription.upgradeToBlessGold')}

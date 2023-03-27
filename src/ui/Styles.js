@@ -1,7 +1,7 @@
 import { StyleSheet, Dimensions } from 'react-native';
 import { useTheme } from 'react-native-paper';
 
-const getStyles = () => {
+const useGetStyles = () => {
   const { colors } = useTheme();
 
   return StyleSheet.create({
@@ -14,4 +14,4 @@ const getStyles = () => {
   });
 };
 
-export default getStyles;
+export default useGetStyles;
