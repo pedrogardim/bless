@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { getCards } from '@store/cardsSlice';
 
-import styles from './styles';
+import useGetStyles from './useGetStyles';
 
 const NoCardsScreen = () => {
   const navigation = useNavigation();
@@ -14,6 +14,7 @@ const NoCardsScreen = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const isLoading = useSelector(state => state.cards.cards.isLoading);
+  const { styles } = useGetStyles();
 
   const navigateToSettings = () => navigation.navigate('Settings');
 
@@ -31,7 +32,7 @@ const NoCardsScreen = () => {
     >
       <Image
         style={styles.animation}
-        source={require('@assets/images/looking.png')}
+        source={require('@assets/images/undraw_online_dating.png')}
       />
       <Text variant="headlineMedium" style={styles.title}>
         {t('match.noOneHere')}

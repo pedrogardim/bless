@@ -1,17 +1,19 @@
 import React from 'react';
 import { ScrollView, Image, RefreshControl } from 'react-native';
 import { Text } from 'react-native-paper';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { loadMatches } from '@store/matchesSlice';
 
-import styles from './styles';
+import useGetStyles from './useGetStyles';
 
 const NoMatchesScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const isLoading = useSelector(state => state.matches.isLoading);
+  const { styles } = useGetStyles();
 
   const handleRefresh = () => {
     dispatch(loadMatches(appUser._id));
@@ -27,7 +29,7 @@ const NoMatchesScreen = () => {
     >
       <Image
         style={styles.animation}
-        source={require('@assets/images/alone.png')}
+        source={require('@assets/images/undraw_personal_text.png')}
       />
       <Text variant="bodyMedium" style={styles.text}>
         {t('chat.peopleYouMatchWillAppearHere')}
