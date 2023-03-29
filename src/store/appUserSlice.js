@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createSlice } from '@reduxjs/toolkit';
-import { getExpoPushToken } from '../utils/notificationsUtils';
-import { httpRequest, authRequest } from '../utils/http';
+import { getExpoPushToken } from '@utils/notificationsUtils';
+import { httpRequest, authRequest } from '@utils/http';
 import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
 
 export const appUserSlice = createSlice({

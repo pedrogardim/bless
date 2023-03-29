@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { SafeAreaView } from 'react-native';
+
 import { useSelector } from 'react-redux';
 import moment from 'moment';
 
@@ -12,7 +14,7 @@ export const navigationRef = createNavigationContainerRef();
 import useRoutes from './routes/useRoutes';
 
 import { theme } from './ui/ThemeProvider';
-import { NewMatchModal, UpgradePlanModal } from '@ui/components';
+import { NewMatchModal, PayWallModal } from '@components';
 import { getLocales } from 'expo-localization';
 
 export const Stack = createNativeStackNavigator();
@@ -20,7 +22,7 @@ export const Stack = createNativeStackNavigator();
 const AppContent = () => {
   const { routes, screenOptions } = useRoutes();
   const {
-    upgradePlanModalOpen,
+    payWallModalOpen,
     newMatchModal: { open: newMatchModalOpen },
   } = useSelector((state: any) => state.appStatus);
 
@@ -30,6 +32,7 @@ const AppContent = () => {
 
   return (
     <>
+      <SafeAreaView />
       <NavigationContainer theme={theme} ref={navigationRef}>
         <Stack.Navigator initialRouteName="Login" screenOptions={screenOptions}>
           {routes.map(route => (
@@ -42,8 +45,9 @@ const AppContent = () => {
           ))}
         </Stack.Navigator>
       </NavigationContainer>
+
       {newMatchModalOpen && <NewMatchModal navigation={navigationRef} />}
-      {upgradePlanModalOpen && <UpgradePlanModal />}
+      {payWallModalOpen && <PayWallModal />}
     </>
   );
 };

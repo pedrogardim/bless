@@ -7,16 +7,16 @@ import {
   Image,
 } from 'react-native';
 import { useTheme, Button, Text } from 'react-native-paper';
-import { PhotoSelector, DatePicker, Spinner } from '@ui/components';
+import { PhotoSelector, DatePicker, Spinner } from '@components';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { useTranslation } from 'react-i18next';
 
-import checkValidation from '../../utils/checkValidation';
+import checkValidation from '@utils/checkValidation';
 
-import { getExpoPushToken } from '../../utils/notificationsUtils';
-import { getLocation } from '../../utils/locationUtils';
+import { getExpoPushToken } from '@utils/notificationsUtils';
+import { getLocation } from '@utils/locationUtils';
 
 import styles from './styles';
 
@@ -78,7 +78,7 @@ const OnboardingStep = ({
         placeholder={t(`onboarding.${screen}.placeholder`)}
         placeholderTextColor="#aaaaaa"
         onChangeText={text => onChange(text)}
-        value={value}
+        value={typeof value === 'string' ? value : ''}
         underlineColorAndroid="transparent"
         autoCorrect={false}
         spellCheck={false}
@@ -110,13 +110,25 @@ const OnboardingStep = ({
     content = (
       <Image
         style={styles.illustration}
-        source={require('../../../assets/images/startUsing.png')}
+        source={require('@assets/images/undraw_order_confirmed.png')}
       />
     );
   }
   if (screen === 'location' || screen === 'notifications') {
     content = (
       <>
+        {screen === 'location' && (
+          <Image
+            style={styles.illustration}
+            source={require('@assets/images/undraw_my_current_location.png')}
+          />
+        )}
+        {screen === 'notifications' && (
+          <Image
+            style={styles.illustration}
+            source={require('@assets/images/undraw_push_notifications.png')}
+          />
+        )}
         <Text style={styles.conditionsText}>
           {t(`onboarding.${screen}.text`)}
         </Text>
@@ -163,20 +175,6 @@ const OnboardingStep = ({
       keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.title, { color: colors.primary }]}>
-        {(screen === 'location' || screen === 'notifications') && (
-          <>
-            <Icon
-              name={
-                screen === 'location'
-                  ? 'map-marker'
-                  : screen === 'notifications'
-                  ? 'bell'
-                  : null
-              }
-              size={26}
-            />{' '}
-          </>
-        )}
         {t(`onboarding.${screen}.title`)}
       </Text>
       {content}

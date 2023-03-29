@@ -5,4 +5,4 @@ export const birthdayToYearAge = (date: Date): number => {
 };
 
 export const formatBRL = (v: number | undefined) =>
-  v ? ('R$' + v).replace('.', ',') : '';
+  v ? ('R$' + parseInt(v * 100) / 100).replace('.', ',') : '';
