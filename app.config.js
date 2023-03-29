@@ -6,6 +6,10 @@ let Config = {
   socketUrl: process.env.API_SERVER_URL,
   termsUrl: 'https://virtualcase.io/termsandconditions',
   privacyUrl: 'https://virtualcase.io/privacy',
+  revenuecatCredentials: {
+    iosRevCatKey: process.env.REVENUE_CAT_IOS_KEY,
+    androidRevCatKey: process.env.REVENUE_CAT_ANDROID_KEY,
+  },
   googleCredentials: {
     androidClientId: process.env.GOOGLE_ANDROID_CLIENT_ID,
     iosClientId: process.env.GOOGLE_IOS_CLIENT_ID,
@@ -58,7 +62,7 @@ module.exports = () => {
           backgroundColor: '#eb5a6d',
         },
         googleServicesFile: './src/config/google-services.json',
-        package: 'io.virtualcase.blessapp',
+        package: 'io.virtualcase.bless',
       },
       web: {
         favicon: './assets/images/favicon.png',

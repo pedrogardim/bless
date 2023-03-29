@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Image, TouchableHighlight } from 'react-native';
 import { IconButton, Text } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
@@ -8,18 +8,24 @@ import { useSelector } from 'react-redux';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import UpgradeSwiper from './UpgradeSwiper/UpgradeSwiper';
+import SubscriptionStatus from './SubscriptionStatus/SubscriptionStatus';
 
-import { birthdayToYearAge } from '../../../utils';
+import { birthdayToYearAge } from '@utils';
 
 import styles from './styles';
 
 const ProfileScreen = ({ navigation }) => {
+  const [showUpgrade, setShowUpgrade] = useState(true);
   const { t } = useTranslation();
   const navigateToDetails = () => navigation.navigate('EditProfile');
   const navigateToSettings = () => navigation.navigate('Settings');
   const { colors } = useTheme();
 
   const { appUser } = useSelector(state => state.appUser);
+
+  useEffect(() => {
+    setShowUpgrade(appUser.plan === 'free' || !appUser.plan);
+  }, [appUser.plan]);
 
   return (
     <View style={styles.MainContainer}>
@@ -91,7 +97,8 @@ const ProfileScreen = ({ navigation }) => {
           </View>
         </View>
       </View>
-      <UpgradeSwiper />
+      {showUpgrade && <UpgradeSwiper />}
+      {!showUpgrade && <SubscriptionStatus user={appUser} />}
     </View>
   );
 };

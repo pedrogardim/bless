@@ -8,7 +8,7 @@ import {
   AccordionItem,
   FormSection,
   TagSelector,
-} from '@ui/components';
+} from '@components';
 import styles from './styles';
 import userDataLists from './optionsLists';
 
