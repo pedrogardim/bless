@@ -13,8 +13,10 @@ module.exports = function (api) {
         {
           alias: {
             '@store': './src/store',
-            '@ui': './src/ui',
+            '@utils': './src/utils',
+            '@components': './src/components',
             '@hooks': './src/hooks',
+            '@assets': './assets',
           },
         },
       ],

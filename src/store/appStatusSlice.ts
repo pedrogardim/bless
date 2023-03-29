@@ -4,6 +4,8 @@ interface appStatusState {
   appStatus: {
     [key: string]: any;
     swipesLeft: number | string;
+    welcomeCompleted: boolean;
+    tutorialCompleted: boolean;
   };
   newMatchModal: {
     open: boolean;
@@ -12,17 +14,19 @@ interface appStatusState {
       [key: string]: any;
     };
   };
-  upgradePlanModalOpen: boolean;
+  payWallModalOpen: boolean;
 }
 
 const appStatusSlice = createSlice({
   name: 'appStatus',
   initialState: {
     appStatus: {
+      welcomeCompleted: false,
+      tutorialCompleted: false,
       swipesLeft: 10,
     },
     newMatchModal: { open: false, matchId: null, userData: {} },
-    upgradePlanModalOpen: false,
+    payWallModalOpen: false,
   } as appStatusState,
   reducers: {
     setAppStatusVar(state, action: PayloadAction<{ [key: string]: any }>) {
@@ -39,6 +43,8 @@ const appStatusSlice = createSlice({
     clearAppStatus(state) {
       state.appStatus = {
         swipesLeft: 10,
+        welcomeCompleted: false,
+        tutorialCompleted: false,
       };
     },
     openNewMatchModal(state, action) {
@@ -51,11 +57,14 @@ const appStatusSlice = createSlice({
       state.newMatchModal.userData = {};
       state.newMatchModal.matchId = null;
     },
-    openUpgradePlanModal(state) {
-      state.upgradePlanModalOpen = true;
+    openPayWallModalModal(state) {
+      state.payWallModalOpen = true;
     },
-    closeUpgradePlanModal(state) {
-      state.upgradePlanModalOpen = false;
+    closePayWallModalModal(state) {
+      state.payWallModalOpen = false;
+    },
+    setTutorialCompleted(state) {
+      state.appStatus.tutorialCompleted = true;
     },
   },
 });
@@ -67,7 +76,8 @@ export const {
   closeNewMatchModal,
   updateSwipesLeft,
   decrementSwipeCount,
-  openUpgradePlanModal,
-  closeUpgradePlanModal,
+  openPayWallModalModal,
+  closePayWallModalModal,
+  setTutorialCompleted,
 } = appStatusSlice.actions;
 export default appStatusSlice.reducer;

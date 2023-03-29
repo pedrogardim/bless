@@ -7,10 +7,10 @@ import { HeaderBackButton } from '@react-navigation/elements';
 import { useTranslation } from 'react-i18next';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { setUser, updateUser } from '../../store/appUserSlice';
+import { setUser, updateUser } from '@store/appUserSlice';
 
 import OnboardingStep from './OnboardingStep';
-import { birthdayToYearAge } from '../../utils';
+import { birthdayToYearAge } from '@utils';
 
 const Stack = createNativeStackNavigator();
 

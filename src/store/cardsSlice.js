@@ -1,5 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from '../utils/http';
+import { authRequest } from '@utils/http';
+import { tutorialMockUser } from '@utils/swipeUtils';
+
 import {
   setAppStatusVar,
   updateSwipesLeft,
@@ -15,6 +17,13 @@ export const cardsSlice = createSlice({
   reducers: {
     setCards: (state, action) => {
       state.cards = { ...state.cards, ...action.payload };
+    },
+    loadTutorialCards(state) {
+      state.cards.items = [...Array(4)].map((_, i) => ({
+        tutorialCard: true,
+        index: i,
+        ...(i === 2 && tutorialMockUser),
+      }));
     },
   },
 });
@@ -90,5 +99,5 @@ export const undoRelation = (userId, itemId, matchId) => async dispatch => {
   }
 };
 
-export const { setCards } = cardsSlice.actions;
+export const { setCards, loadTutorialCards } = cardsSlice.actions;
 export default cardsSlice.reducer;
