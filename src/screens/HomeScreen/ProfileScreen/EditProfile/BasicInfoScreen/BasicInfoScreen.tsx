@@ -14,7 +14,7 @@ import {
   PhotoSelector,
   DatePicker,
   FormSection,
-} from '@ui/components';
+} from '@components';
 
 import styles from './styles';
 

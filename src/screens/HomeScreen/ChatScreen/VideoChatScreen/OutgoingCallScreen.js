@@ -1,9 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { View, ImageBackground } from 'react-native';
 import { useTheme, Text, IconButton } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { Audio } from 'expo-av';
-import outgoingCallSound from '../../../../../assets/sounds/outgoing-call.mp3';
+import outgoingCallSound from '@assets/sounds/outgoing-call.mp3';
 
 import styles from './styles';
 
@@ -11,21 +11,23 @@ const OutgoingCallScreen = ({ userData, onEndCall }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
-  let soundPlay = useRef();
-
   const pictureURL = userData.profileImage;
 
-  async function playSound() {
-    const { sound } = await Audio.Sound.createAsync(outgoingCallSound);
-    soundPlay.current = sound;
-    await soundPlay.current.playAsync();
-  }
+  useLayoutEffect(() => {
+    let playbackObject;
 
-  playSound();
+    const playSound = async () => {
+      const { sound } = await Audio.Sound.createAsync(outgoingCallSound, {
+        isLooping: true,
+      });
+      playbackObject = sound;
+      await sound.playAsync();
+    };
 
-  React.useEffect(() => {
+    playSound();
+
     return () => {
-      soundPlay.current?.unloadAsync();
+      playbackObject?.unloadAsync();
     };
   }, []);
 

@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { View, Alert } from 'react-native';
 import { openURL } from 'expo-linking';
-import { View } from 'react-native';
 import DeckSwiper from 'react-native-deck-swiper';
+import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { getCards } from '@store/cardsSlice';
-import { getButtonsFill } from '../../../utils/swipeUtils';
+import { getCards, loadTutorialCards } from '@store/cardsSlice';
+import { getButtonsFill } from '@utils/swipeUtils';
 
 import {
   UserCard,
@@ -16,14 +17,16 @@ import {
   NoCardsScreen,
   SwipeLimitScreen,
   Spinner,
-} from '@ui/components';
+} from '@components';
 
 import useSwipeCard from '@hooks/useSwipeCard';
 import swipeOverlays from './swipeOverlays';
 import styles from './styles';
+import { TutorialCard } from '@components';
 
 const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
   const { appStatus } = useSelector(state => state.appStatus);
@@ -45,6 +48,7 @@ const SwipeScreen = ({ navigation }) => {
     onUndo,
     swiperCardIndex,
     isAdCard,
+    isTutorialCard,
   } = useSwipeCard({ setButtonsBlocked, swipePosition, swiperRef });
 
   const onCTATap = () => {
@@ -52,7 +56,7 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   const onTapCardHandler = cardNumber => {
-    if (!isAdCard) {
+    if (!isAdCard && cards.items[cardNumber].name) {
       setSelectedUser(cards.items[cardNumber]);
       setShowUserDetailModal(true);
     }
@@ -67,17 +71,25 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (appStatus.tokenExpired) {
+    if (appStatus.tokenExpired || !appUser._id) {
       navigation.navigate('Login');
       return;
     }
-    if (!appUser._id) {
-      navigation.navigate('Login');
-      return;
+    if (!appStatus.tutorialCompleted) {
+      Alert.alert(t('tutorial.welcome'), t('tutorial.seeIntroduction'), [
+        {
+          text: t('tutorial.skip'),
+          onPress: () => dispatch(getCards(appUser)),
+        },
+        {
+          text: t('tutorial.seeTutorial'),
+        },
+      ]);
+      dispatch(loadTutorialCards());
     } else if ('showMe' in appUser.preferences) {
       dispatch(getCards(appUser));
     }
-  }, [appStatus.tokenExpired, appUser, navigation, dispatch]);
+  }, [appStatus, t, appUser, navigation, dispatch]);
 
   if (cards.loading) {
     return <Spinner />;
@@ -112,7 +124,9 @@ const SwipeScreen = ({ navigation }) => {
         verticalSwipe={false}
         cards={cards.items}
         renderCard={(data, index) =>
-          data.adCard ? (
+          data.tutorialCard ? (
+            <TutorialCard index={index} />
+          ) : data.adCard ? (
             <AdCard
               data={data}
               setIsSwiperBlocked={setIsSwiperBlocked}
@@ -151,12 +165,14 @@ const SwipeScreen = ({ navigation }) => {
         isSwiperBlocked={isSwiperBlocked}
         buttonsBlocked={buttonsBlocked}
         setButtonsBlocked={setButtonsBlocked}
+        tutorialIndex={isTutorialCard ? swiperCardIndex : null}
       />
       <UserDetailsModal
         isVisible={showUserDetailModal}
         user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
         onReported={() => swiperRef.current.swipeLeft()}
+        isTutorialCard={isTutorialCard}
       />
     </View>
   );

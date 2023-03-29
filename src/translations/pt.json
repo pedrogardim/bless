@@ -19,8 +19,7 @@
       "googleButton": "Continuar com Google",
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email",
-      "agreeText": "Ao se registrar, você está de acordo com nossos",
-      "agreeText2": "termos de uso e privacidade"
+      "agreeText": "Ao se registrar, você está de acordo com nossos "
     },
     "auth": {
       "login": "Iniciar Sessão",
@@ -83,6 +82,20 @@
         "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
         "keepOrDiscart": "Deseja salvar ou descartá-las?"
       }
+    },
+    "tutorial": {
+      "welcome": "Bem-vindo!",
+      "seeIntroduction": "Você gostaría de ver uma pequena introdução de como funciona o Bless ou já começar a usá-lo?",
+      "skip": "Pular",
+      "seeTutorial": "Ver Tutorial",
+      "dislikeText1": "Se não gostar de uma pessoa, basta deslizar o cartão para a esquerda, ou apertar o botão",
+      "likeText1": "Se gostar de uma pessoa, deslize o seu cartão para a direita, ou aperte",
+      "likeText2": "Se ela gostar de você também, vocês se conectarão e poderão começar a conversar!",
+      "tapText": "Aperte o cartão para ver mais informação sobre a pessoa",
+      "moreActions1": "Também é possível:",
+      "moreActions2": "Desfazer suas ações",
+      "moreActions3": "Conectar com o usuáro instatâneamente",
+      "onlyGold": "Somente disponível aos usuários Gold"
     },
     "cards": {
       "distance_prefix": "A ",
@@ -151,7 +164,11 @@
         "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
       },
       "cheapest": "Mais econômico!",
-      "autoCharge": "Débito automático. Cancele a qualquer momento.\n"
+      "autoCharge": "Débito automático. Cancele a qualquer momento.\n",
+      "checkingOfferings": "Verificando planos",
+      "processingOffer": "Processando seu pedido.\nPor favor aguarde...",
+      "validthru": "Plano válido até",
+      "generalError": "Erro ao processar o serviço de assinatura"
     },
     "chat": {
       "inputPlaceholder": "Comece a escrever...",

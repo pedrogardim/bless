@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
-import { Input, ProfileCard } from '@ui/components';
+import { Input, ProfileCard } from '@components';
 import { logoutUser, deleteUser } from '@store/appUserSlice';
 
 import InterestsModal from '../InterestsModal/InterestsModal';
