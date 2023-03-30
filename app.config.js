@@ -55,6 +55,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
+        buildNumber: '2',
       },
       android: {
         adaptiveIcon: {
@@ -63,6 +64,7 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
+        versionCode: 2,
       },
       web: {
         favicon: './assets/images/favicon.png',
