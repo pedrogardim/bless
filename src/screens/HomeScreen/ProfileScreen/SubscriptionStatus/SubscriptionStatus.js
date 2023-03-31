@@ -15,7 +15,7 @@ const SubscriptionStatus = ({ user }) => {
         source={require('@assets/images/blessGold.png')}
         style={styles.logo}
       />
-      <Text variant="bodyLarge" style={styles.subscriptionInfo}>
+      <Text variant="bodySmall" style={styles.subscriptionInfo}>
         {t('subscription.validthru') +
           ' ' +
           moment(user.planExpirationDate).format('DD/MM/YYYY')}
