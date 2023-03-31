@@ -7,6 +7,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getCards, loadTutorialCards } from '@store/cardsSlice';
+import { setTutorialCompleted } from '@store/appStatusSlice';
 import { getButtonsFill } from '@utils/swipeUtils';
 
 import {
@@ -79,7 +80,10 @@ const SwipeScreen = ({ navigation }) => {
       Alert.alert(t('tutorial.welcome'), t('tutorial.seeIntroduction'), [
         {
           text: t('tutorial.skip'),
-          onPress: () => dispatch(getCards(appUser)),
+          onPress: () => {
+            dispatch(getCards(appUser));
+            dispatch(setTutorialCompleted());
+          },
         },
         {
           text: t('tutorial.seeTutorial'),
