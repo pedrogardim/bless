@@ -97,7 +97,7 @@ const PayWallModal = () => {
                       style={styles.optBackground}
                     />
                     <Text variant="headlineSmall" style={styles.optionText}>
-                      {pack.product.title}
+                      {pack.product.title?.replace('(Bless)', '')}
                     </Text>
 
                     <Text style={[styles.optionText, styles.priceText]}>

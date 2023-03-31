@@ -9,11 +9,11 @@ export default StyleSheet.create({
   },
   logo: {
     resizeMode: 'contain',
-    height: 72,
+    height: 60,
     alignSelf: 'center',
   },
   subscriptionInfo: {
-    marginTop: 15,
+    marginTop: 5,
     textAlign: 'center',
   },
 });
