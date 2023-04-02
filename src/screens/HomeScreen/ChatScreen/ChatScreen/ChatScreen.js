@@ -60,21 +60,21 @@ const ChatScreen = ({ route, navigation }) => {
     navigation.setOptions({
       headerTitle: renderChatHeader,
       headerBackTitle: null,
-      headerRight: () => (
-        <IconButton
-          style={styles.iconButton}
-          icon="video"
-          iconColor={colors.primary}
-          size={26}
-          onPress={() => {
-            navigation.navigate('VideoChat', {
-              initialCallState: 'OUTGOING_CALL',
-              matchId,
-              userData,
-            });
-          }}
-        />
-      ),
+      // headerRight: () => (
+      //   <IconButton
+      //     style={styles.iconButton}
+      //     icon="video"
+      //     iconColor={colors.primary}
+      //     size={26}
+      //     onPress={() => {
+      //       navigation.navigate('VideoChat', {
+      //         initialCallState: 'OUTGOING_CALL',
+      //         matchId,
+      //         userData,
+      //       });
+      //     }}
+      //   />
+      // ),
     });
   }, [navigation, userData, colors]);
 
