@@ -8,7 +8,7 @@ const useGetStyles = () => {
     container: {
       justifyContent: 'center',
       flex: 0.45,
-      marginBottom: 48,
+      marginBottom: 30,
       width: '100%',
     },
     slide: {
@@ -21,7 +21,7 @@ const useGetStyles = () => {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: 16,
+      marginBottom: 8,
     },
     slideIcon: {
       width: 20,

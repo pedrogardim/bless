@@ -20,10 +20,11 @@ const useGetStyles = () => {
       resizeMode: 'contain',
       height: '40%',
       width: '100%',
+      marginBottom: 20,
     },
     text: {
       textAlign: 'center',
-      marginBottom: 128,
+      marginBottom: 108,
     },
   });
 
