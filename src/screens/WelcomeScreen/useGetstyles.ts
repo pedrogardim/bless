@@ -11,12 +11,12 @@ const useGetStyles = () => {
       justifyContent: 'center',
       backgroundColor: colors.onPrimary,
     },
-    swiperContainer: {},
+    swiperContainer: { height: '80%' },
     slide: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      padding: 32,
+      padding: 16,
     },
     title: {
       textAlign: 'center',
@@ -25,6 +25,7 @@ const useGetStyles = () => {
     },
     text: {
       marginTop: 16,
+      marginBottom: 16,
       textAlign: 'center',
     },
     swiperDot: {
@@ -44,7 +45,7 @@ const useGetStyles = () => {
       backgroundColor: colors.primary,
     },
     buttonsContainer: {
-      height: '15%',
+      height: '12%',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-end',
@@ -59,7 +60,7 @@ const useGetStyles = () => {
       resizeMode: 'contain',
       alignSelf: 'center',
       marginBottom: 35,
-      height: 200,
+      height: 185,
       // marginBottom: 30,
       width: 300,
       marginTop: 30,
