@@ -69,10 +69,10 @@ const UserDetailsModal = ({
             </Swiper>
           </View>
           <View style={styles.titleView}>
-            <Text variant="titleLarge" style={styles.nameText}>
+            <Text variant="headlineMedium" style={styles.nameText}>
               {name}
             </Text>
-            <Text style={styles.ageText}>
+            <Text variant="titleLarge" style={styles.ageText}>
               {profile.birthday
                 ? `${birthdayToYearAge(profile.birthday)} ${t('cards.years')}`
                 : ''}

@@ -52,13 +52,10 @@ export default StyleSheet.create({
     alignItems: 'flex-end',
   },
   nameText: {
-    fontSize: 30,
-    fontWeight: 'bold',
     marginRight: 10,
   },
   ageText: {
     bottom: 1,
-    fontSize: 25,
   },
   captionView: {
     width: '100%',

@@ -58,13 +58,12 @@ const ProfileScreen = ({ navigation }) => {
           />
         </View>
         <View style={styles.nameView}>
-          <Text variant="headlineLarge">
-            {`${appUser.name}${
-              appUser.profile.birthday
-                ? `, ${birthdayToYearAge(appUser.profile.birthday)}`
-                : ''
-            }`}
-          </Text>
+          <Text variant="headlineMedium">{appUser.name}</Text>
+          {appUser.profile.birthday && (
+            <Text variant="titleLarge">
+              {birthdayToYearAge(appUser.profile.birthday)} {t('cards.years')}
+            </Text>
+          )}
         </View>
       </View>
       <View style={styles.buttonsContainer}>
