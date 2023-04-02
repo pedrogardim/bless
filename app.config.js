@@ -41,7 +41,7 @@ module.exports = () => {
       orientation: 'portrait',
       icon: './assets/images/icon.png',
       userInterfaceStyle: 'light',
-      scheme: 'bless-app',
+      scheme: 'blessapp',
       splash: {
         image: './assets/images/splash.png',
         resizeMode: 'contain',
@@ -55,7 +55,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '2',
+        buildNumber: '3',
       },
       android: {
         adaptiveIcon: {
@@ -64,7 +64,7 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
-        versionCode: 2,
+        versionCode: 3,
       },
       web: {
         favicon: './assets/images/favicon.png',
