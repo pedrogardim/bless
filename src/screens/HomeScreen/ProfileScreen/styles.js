@@ -43,8 +43,8 @@ export default {
     marginTop: 30,
   },
   nameView: {
-    width: '100%',
     marginTop: -10,
+    paddingHorizontal: 20,
     justifyContent: 'center',
     alignItems: 'center',
   },
