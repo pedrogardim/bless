@@ -69,7 +69,12 @@ const UserDetailsModal = ({
             </Swiper>
           </View>
           <View style={styles.titleView}>
-            <Text variant="headlineMedium" style={styles.nameText}>
+            <Text
+              variant="headlineMedium"
+              style={styles.nameText}
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
               {name}
             </Text>
             <Text variant="titleLarge" style={styles.ageText}>
