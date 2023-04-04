@@ -1,3 +1,6 @@
+import { Dimensions } from 'react-native';
+const { width, height } = Dimensions.get('window');
+
 export default {
   container: {
     flex: 1,
@@ -150,5 +153,10 @@ export default {
   spinnerContainer: {
     height: 64,
     width: 64,
+  },
+  tcContainer: {
+    marginTop: 15,
+    marginBottom: 25,
+    height: height - 330,
   },
 };
