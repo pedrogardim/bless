@@ -23,7 +23,7 @@ export const getCards = async (req, reply) => {
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
-    const plan = await checkUserPlan(userId);
+    const plan = user.plan;
 
     let swipesLeft = 'unlimited';
 
