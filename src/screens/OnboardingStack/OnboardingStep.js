@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   TextInput,
   View,
@@ -19,6 +19,7 @@ import { getExpoPushToken } from '@utils/notificationsUtils';
 import { getLocation } from '@utils/locationUtils';
 
 import styles from './styles';
+import TextFile from './terms';
 
 const OnboardingStep = ({
   screen,
@@ -30,17 +31,23 @@ const OnboardingStep = ({
 }) => {
   const [errorMessage, setErrorMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAccepted, setIsAccept] = useState(false);
 
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
 
-  const value = screen === 'name' ? user.name : user.profile[screen];
+  let value;
+  if (screen === 'name') {
+    value = user.name;
+  } else {
+    value = user.profile[screen];
+  }
 
   const validateField = () => checkValidation(screen, value);
 
   const handleDisabledButtonPress = () => {
     const { isValid, error } = validateField();
-    if (!isValid) {
+    if (!isValid && screen !== 'terms') {
       setErrorMessage(error);
     }
   };
@@ -68,6 +75,18 @@ const OnboardingStep = ({
   const onChange = newValue => {
     setErrorMessage(null);
     updateUserProfile(screen, newValue);
+  };
+
+  const isCloseToBottom = ({
+    layoutMeasurement,
+    contentOffset,
+    contentSize,
+  }) => {
+    const paddingToBottom = 20;
+    return (
+      layoutMeasurement.height + contentOffset.y >=
+      contentSize.height - paddingToBottom
+    );
   };
 
   let content = (
@@ -104,6 +123,23 @@ const OnboardingStep = ({
         <Text style={styles.text}>{t(`onboarding.rules.text${i + 1}`)}</Text>
       </View>
     ));
+  }
+
+  if (screen === 'terms') {
+    content = (
+      <View style={styles.tcContainer}>
+        <ScrollView
+          // style={styles.tcContainer}
+          onScroll={({ nativeEvent }) => {
+            if (isCloseToBottom(nativeEvent)) {
+              setIsAccept(true);
+            }
+          }}
+        >
+          <TextFile fileName="terms.txt" />
+        </ScrollView>
+      </View>
+    );
   }
 
   if (screen === 'startUsing') {
@@ -170,6 +206,7 @@ const OnboardingStep = ({
 
   return (
     <ScrollView
+      scrollEnabled={screen !== 'terms'}
       contentContainerStyle={styles.scrollStyle}
       style={styles.container}
       keyboardShouldPersistTaps="handled"
@@ -187,14 +224,14 @@ const OnboardingStep = ({
       )}
       <TouchableWithoutFeedback onPress={handleDisabledButtonPress}>
         <Button
-          disabled={!validateField().isValid}
+          disabled={!validateField().isValid && !isAccepted}
           onPress={handleButtonPress}
           mode="contained"
           style={styles.button}
         >
           {t(
             `onboarding.${
-              screen === 'rules'
+              screen === 'rules' || screen === 'terms'
                 ? 'accept'
                 : screen === 'startUsing'
                 ? 'startUsingBless'
