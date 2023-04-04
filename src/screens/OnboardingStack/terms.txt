@@ -1,0 +1,588 @@
+{ "text": "Os presentes Termos e Condições de utilização são celebrados oficialmente entre as PARTES:
+
+1. Virtualcase tecnologia Ltda, proprietária do aplicativo BLESS, sociedade empresária limitada inscrita no CNPJ n.º 49.746.501/0001-00, doravante denominada BLESS; e
+
+2. O(s) usuário(s) e/ou usuária(s) que acessar(em) e utilizar(em) os serviços do BLESS, doravante denominado(s) Usuário ou Usuários, através da Google Play Store e/ou Apple App Store.
+
+CONSIDERANDO QUE:
+
+
+(i) O presente ACORDO DE UTILIZAÇÃO DO BLESS, doravante denominado ACORDO DE UTILIZAÇÃO ou CONTRATO, é de fato um contrato, ainda que firmado por meio eletrônico, e possui eficácia e validade jurídicas, em conformidade com a legislação civil em vigor (artigos 422 e 425 do Código Civil, Lei nº 10.406/2002);
+
+(ii) São cláusulas principais do presente ACORDO DE UTILIZAÇÃO Do BLESS:
+
+a) Cláusula Primeira: Do Objeto;
+b) Cláusula Segunda: Do aplicativo;
+c) Cláusula Terceira: Das Responsabilidades, Ciências e Obrigações do Usuário;
+d) Cláusula Quarta: Das Denúncias no aplicativo e Da Segurança no aplicativo;
+e) Cláusula Quinta: Dos Acessos Disponíveis ao aplicativo;
+f) Cláusula Sexta: Do Acesso e/ou Uso do aplicativo;
+g) Cláusula Sétima: Da Política de Privacidade e de Segurança;
+h) Cláusula Oitava: Da Tecnologia do aplicativo;
+i) Cláusula Nona: Dos Direitos de Propriedade;
+j) Cláusula Décima: Das Disposições Finais;
+
+(iii) Entende-se por aplicativo BLESS, doravante denominado aplicativo, os serviços de propriedade do BLESS disponíveis através da Internet e sua Rede Mundial;
+
+(iv) O Usuário é o usuário ou usuária que:
+
+a) Pode estar acessando o aplicativo pela primeira vez;
+b) Tenha iniciado e/ou completado seu cadastro no aplicativo; ou
+c) Já tenha retirado seu perfil do aplicativo.
+
+(v) OUTRO Usuário e/ou OUTROS Usuários são os demais usuário(s) e/ou usuária(s) que acessam e utilizam o aplicativo;
+
+(vi) O simples acesso e/ou utilização do aplicativo determina que o Usuário aceitou e concordou plenamente e sem reservas com as cláusulas, termos e condições do CONTRATO e implica que o Usuário é uma das PARTES do CONTRATO, ainda que o Usuário não tenha completado seu cadastro no aplicativo. Caso o Usuário não concorde com determinada cláusula, termo e/ou condição do CONTRATO, não deverá utilizar o aplicativo.
+
+(vii) O cadastro de um Usuário no aplicativo, doravante denominado CADASTRO, é o processo de preenchimento dos dados pessoais do Usuário no aplicativo, seja esse o preenchimento inicial ou qualquer alteração futura dos dados pessoais do Usuário no aplicativo;
+
+(viii) O perfil do Usuário, doravante denominado PERFIL, é o espaço pessoal do Usuário que fica visível no aplicativo e onde OUTROS Usuários podem visualizar alguns de seus dados mais amplos (como fotos, apelido, interesses pessoais, religião, e profissão, entre outros), mas nunca incluindo qualquer informação e/ou dado particular do Usuário, que possibilite contato e/ou identificação do Usuário fora do aplicativo;
+
+(ix) A conta do Usuário, doravante denominada CONTA, é o espaço pessoal do Usuário no aplicativo onde o Usuário controla todo seu CADASTRO, seu PERFIL e seus dados pessoais no aplicativo;
+
+(x) O BLESS poderá, a qualquer momento e sem necessidade de comunicado oficial ao Usuário, atualizar e/ou alterar o presente CONTRATO, desde que sempre mantenha o CONTRATO atualizado disponível ao Usuário para leitura, impressão e/ou referência no aplicativo. Toda e qualquer alteração que o BLESS efetue no presente CONTRATO poderá ser devidamente registrada em Cartório Público.
+
+(xi) Após a leitura do CONTRATO, o Usuário que quiser obter sua senha de acesso ao aplicativo, deve indicar na caixa de aceitação obrigatória do primeiro passo do CADASTRO que concorda com o pleno teor das cláusulas, termos e condições aqui apresentadas, podendo assim passar para o segundo passo do CADASTRO e efetivamente abrir sua CONTA. Caso o Usuário não concorde com determinada cláusula, termo e/ou condição deste CONTRATO, não deverá se cadastrar no aplicativo, não passando assim do primeiro passo do CADASTRO.
+
+a) A aceitação é automaticamente renovada cada vez que o Usuário acessar e/ou utilizar o aplicativo, exatamente na versão publicada pelo BLESS naquele exato momento do novo acesso e/ou utilização do aplicativo por parte do Usuário. Consequentemente, o Usuário deve ler atentamente as cláusulas, termos e condições do CONTRATO em cada uma das ocasiões em que se propuser a acessar e/ou utilizar o aplicativo. Caso o Usuário não concorde com determinada cláusula, termo e/ou condição do CONTRATO atualizado, não deverá mais acessar e/ou utilizar o aplicativo.
+
+b) O Usuário que completa seu CADASTRO no aplicativo reconhece que, tendo passado pelo primeiro passo do CADASTRO, assinalou a devida caixa de aceitação obrigatória, firmando oficialmente assim por meio eletrônico o CONTRATO e confirmando o texto que consta ali: “Li e concordo com os termos do ACORDO DE UTILIZAÇÃO do BLESS”. Assim sendo, para ter acesso ao segundo passo do CADASTRO no aplicativo, o Usuário reconhece que assinou o CONTRATO e aderiu aos serviços do aplicativo, dando sua total concordância com o presente CONTRATO, já tendo lido e aceito, sem restrições ou objeções, tendo concordado plenamente e completamente, sem reservas, com todas as cláusulas, termos e condições do presente CONTRATO, estando ciente que está assim obrigado aos deveres e responsabilidades detalhados no CONTRATO;
+
+(xii) Em caso de violação de qualquer cláusula, termo, e/ou condição do presente CONTRATO por parte do Usuário, o BLESS poderá rescindir a qualquer momento este CONTRATO, por determinação própria e à seu próprio e exclusivo critério, seja ele qual for, sem a necessidade de aviso prévio, podendo ainda tomar as devidas medidas judiciais em caso de qualquer prejuízo em face do BLESS, de OUTRO Usuário e/ou de terceiros;
+
+Resolvem então as PARTES celebrar o presente CONTRATO, que será regido de acordo com as seguintes cláusulas, termos e/ou condições:
+
+CLÁUSULA PRIMEIRA: DO OBJETO
+
+
+1.1. O presente CONTRATO tem como objetivo apresentar ao Usuário as cláusulas, termos e condições de uso do aplicativo, visando orientar o Usuário para utilizar o aplicativo da melhor forma possível com segurança, transparência e privacidade, além de estabelecer os termos obrigacionais da relação jurídica entre o BLESS e o Usuário, que por livre e espontânea vontade acessou, acessa ou acessará todos e quaisquer serviços oferecidos pelo aplicativo através da Internet.
+
+CLÁUSULA SEGUNDA: DO aplicativo
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições relacionadas ao aplicativo:
+
+2.1. O BLESS é um serviço de relacionamento interpessoal, onde os Usuários se encontram por terem afinidades cristãs, e está ampliando o desenvolvimento do aplicativo constantemente, buscando aprimorar as tecnologias disponíveis no aplicativo e disponibilizar novas funcionalidades, sempre pensando em favorecer o Usuário e outros cristãos. Por isso, a qualquer tempo, o BLESS está livre para adicionar no aplicativo, a seu exclusivo critério e decisão, novas tecnologias, novos conteúdos, novas seções e o envio de novos e-mails automáticos para o Usuário.
+
+2.2. O objetivo geral do aplicativo é facilitar a comunicação entre pessoas cristãs que desejam conversar, interagir, fazer novas amizades, namorar, trocar experiências espirituais, estudar a Bíblia e se relacionar com outros cristãos, no Brasil e/ou em outros países.
+
+2.3. O BLESS possui a seguinte visão ampla do aplicativo, de acordo com as definições dos sócios da empresa:
+
+2.3.1. O aplicativo possui o intuito de ser muito mais do que um simples ambiente de novas amizades e novos namoros entre cristãos, buscando a cada dia ampliar suas fronteiras para ser um verdadeiro canal de ampla comunicação entre cristãos no Brasil ou em outros países, para que através de diversas culturas e meios o Usuário possa se comunicar com outros cristãos, trocar experiências espirituais, assim como estudar a Bíblia com OUTROS Usuários.
+
+2.3.2. O aplicativo é voltado para o público cristão em geral, no Brasil e em outros países, considerando que pessoas que professam da fé Cristã poderão interagir e se comunicar usando as tecnologias desenvolvidas pelo BLESS.
+
+2.3.3. O BLESS não discrimina nenhuma denominação evangélica ou qualquer denominação que seja centrada na Bíblia contendo o Velho e o Novo Testamento, pois acredita na comunhão entre irmãos que compartilham, cada um à seu jeito, de uma mesma fé em Jesus Cristo.
+
+2.3.4. O aplicativo é e sempre será construído sobre os princípios da moral e dos costumes cristãos. O BLESS possui apoio pastoral e espiritual.
+
+2.3.5. O BLESS acredita e ora para que Deus esteja sempre no controle da vida de todos os Usuários do aplicativo.
+
+2.4. Apesar da visão ampla do BLESS destacada no item 2.3 acima, o Usuário reconhece e compreende que com o crescimento diário do aplicativo, além da presença aberta do aplicativo na rede mundial conhecida como Internet, existirão muitos OUTROS Usuários no aplicativo que podem eventualmente não se encaixar exatamente no perfil do público cristão em termos gerais.
+
+2.4.1. O Usuário aceita que na visão Bíblica, assim como no aplicativo, não devemos julgar OUTROS Usuários e devemos permitir a ação de Deus na vida de cada pessoa. Assim sendo, todos são bem vindos ao aplicativo desde que utilizem os serviços de acordo com as regras do presente CONTRATO.
+
+2.4.2. O BLESS não se responsabiliza por opinião de Usuários sobre OUTROS Usuários, sobre o aplicativo, sobre religião ou sobre qualquer assunto que seja expressamente uma opinião pessoal, mesmo porque o parâmetro do aplicativo está baseado na Bíblia, onde o amor, o perdão e o arrependimento se sobressaem.
+
+2.4.3. O Usuário buscará ser sempre verdadeiro e comprometido com sua fé, mas respeitando todos os OUTROS Usuários.
+
+2.5. Se o Usuário não encontrar sua denominação específica listada no aplicativo, o Usuário deve especificar a opção “Outra”.
+
+2.6. Em observando o uso indevido de um OUTRO Usuário, considerando que contrarie a visão do BLESS e que fira qualquer cláusula, termo, e/ou condição do presente CONTRATO, o Usuário deverá seguir as instruções da CLÁUSULA QUARTA, ajudando assim a manter o nível de uso do aplicativo conforme os padrões cristãos definidos pelo BLESS.
+
+2.7. Por se tratar de um serviço diferenciado, que busca comunicação entre cristãos e não apenas namoros, o BLESS, dentro da legislação vigente, autoriza o CADASTRO de menores de 18 (dezoito) anos, sendo que:
+
+2.7.1. O Usuário que tenha entre 16 (dezesseis) e 18 (dezoito) anos, sendo ele(a) jovem relativamente capaz, poderá se tornar pagante no aplicativo;
+
+2.7.2. O Usuário acima de 18 (dezoito) anos poderá, ou não, se comunicar com OUTROS Usuários menores de 18 (dezoito) anos, à seu critério e sob sua inteira responsabilidade, sem nunca ir contra a legislação vigente com esses contatos e isentando o BLESS de qualquer responsabilidade nesses casos.
+
+CLÁUSULA TERCEIRA: DAS RESPONSABILIDADES, CIÊNCIAS E OBRIGAÇÕES DO Usuário
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições determinadas pelo BLESS em relação ao acesso e/ou uso do aplicativo:
+
+3.1. O Usuário não pode, sob nenhum pretexto, divulgar a terceiros sua senha de acesso ao aplicativo, comprometendo-se a notificar o BLESS sobre qualquer problema que possa ter tido com sua senha, que deve ser pessoal e intransferível, ou ainda se notar qualquer uso indevido de sua CONTA. O Usuário é totalmente responsável por todas as atividades que ocorrerem em sua CONTA no aplicativo.
+
+3.2. O Usuário não pode ter mais de uma CONTA ativa no aplicativo. O BLESS além de bloquear o CADASTRO em duplicidade de um mesmo e-mail, pode, a qualquer tempo e de acordo com sua exclusiva definição e/ou interpretação, excluir, inativar e/ou retirar do aplicativo qualquer CONTA que pertença à um mesmo Usuário já cadastrado no aplicativo com outro e-mail.
+
+3.3. O Usuário está ciente de que o BLESS pode, por motivos claros, a qualquer tempo e a seu exclusivo critério, bloquear o acesso do Usuário ao aplicativo caso o Usuário rompa a segurança e a seriedade do trabalho desenvolvido pelo aplicativo, bem como a tranquilidade de OUTRO Usuário, evitando abusos e ofensas entre seus similares.
+
+3.4. O Usuário está ciente de que o BLESS não é uma agência de namoro ou matrimonial e não está obrigado a agenciar com sucesso o contato e/ou relacionamento do Usuário com OUTRO Usuário.
+
+3.5. Em toda utilização do aplicativo, o Usuário se compromete a fornecer dados pessoais verdadeiros, precisos, atuais e completos, nunca omitindo qualquer informação obrigatória, durante o processo de CADASTRO no aplicativo, durante toda e qualquer alteração de sua CONTA e/ou PERFIL no aplicativo, durante toda e qualquer forma de contato com OUTRO Usuário a qualquer tempo no aplicativo e no eventual preenchimento de dados de cobrança. O Usuário deve usar o aplicativo de uma forma consistente com todas as leis, normas e códigos de conduta aplicáveis.
+
+3.5.1. O Usuário está ciente de que o fornecimento de falsa informação ou o uso de informações de terceiros constitui crime qualificado no Código Penal Brasileiro. O BLESS poderá tomar as devidas medidas judiciais contra o Usuário em caso de qualquer prejuízo em face do BLESS, de OUTRO Usuário e/ou de terceiros;
+
+3.5.2. O Usuário está ciente que mesmo com a condição desta CLÁUSULA QUINTA do compromisso de fornecer dados verdadeiros, OUTROS Usuários podem estar fornecendo informações falsas, rompendo com os termos deste CONTRATO. Portanto, o Usuário está ciente do cuidado que deve tomar ao se comunicar com OUTROS Usuários, observando cuidadosamente os termos da CLÁUSULA 3.7 e a CLÁUSULA QUARTA.
+
+3.5.3. O Usuário está ciente de que o aplicativo destina-se ao uso de pessoas físicas, não podendo ser usado para fins comerciais, por empresas, organizações, corporações e/ou pessoas jurídicas. Essas entidades não podem se cadastrar no aplicativo como Usuário. A utilização ilegal e/ou não-autorizada do aplicativo, incluindo a coleta de nomes de Usuários e/ou endereços de OUTROS Usuários por meios eletrônicos ou por qualquer outro meio, será investigada e ações legais cabíveis poderão ser tomadas pelo BLESS.
+
+3.5.4. Nas opções, campos e preenchimentos disponíveis no CADASTRO, no PERFIL e/ou na CONTA e no uso das diversas tecnologias de comunicação do aplicativo, o Usuário se compromete a:
+
+a) Não incluir e-mails, indicações de e-mails, endereços, telefones, celulares, números pessoais ou qualquer outro tipo ou forma de contato pessoal direto, que possam permitir comunicação fora do aplicativo, principalmente nos campos onde Usuário possa preencher textos livremente.
+
+b) Não oferecer qualquer menção, nomear, indicar, citar ou de alguma forma dar referências de comunicação pessoal que possam levar à comunicação fora do aplicativo, mesmo que não possuindo interesse voluntário,
+
+c) Não incluir textos grosseiros, palavras inadequadas, palavrões ou qualquer tipo ou forma de insinuação sexual, principalmente nos campos onde Usuário possa preencher textos livremente.
+
+d) Não incluir sequer 01 (uma) foto sensual, pornográfica, contendo nudez ou qualquer tipo de insinuação sexual, além de foto(s) de terceiros e sobre as quais não possui o devido direito de imagem.
+
+e) Preencher corretamente e de forma honesta, sendo o caso, os dados de cobrança, sem passar informações falsas e/ou de terceiros.
+
+f) Manter atualizadas e verdadeiras todas as suas informações pessoais.
+
+g) Não mentir, não passar informações falsas, não fazer publicidade, propaganda ou marketing de qualquer produto, comércio ou negócio, não enviar spam, correntes, pirâmides e/ou similares, não usar textos grosseiros, não usar palavras inadequadas, não usar palavrões ou mesmo qualquer tipo ou forma de insinuação sexual no caso de estabelecer qualquer contato ou comunicação com OUTRO Usuário.
+
+h) Agir em conformidade com a lei vigente no Brasil e de acordo com as normas socialmente aceitas pela ordem pública, utilizando o aplicativo de forma correta e diligente, sem utilizá-lo com objetivos ou efeitos ilícitos, proibidos, lesivos aos direitos e/ou interesses de terceiros, ou que, de qualquer forma, possam danificar, inutilizar, sobrecarregar ou deteriorar o aplicativo, os servidores e as CONTAS de OUTROS Usuários. O Usuário concorda plenamente com a CLÁUSULA 3.8.4.
+
+3.6. Nas opções, campos e preenchimentos disponíveis no CADASTRO, no PERFIL e/ou na CONTA, o Usuário está ciente que o BLESS bloqueia e sempre buscará bloquear de todas as formas tecnicamente possíveis a exposição de dados pessoais de contato do Usuário. Fica o Usuário ciente que o BLESS não se responsabilizará, e não poderá ser responsabilizado:
+
+3.6.1. Por qualquer problema ou comunicação que possa ocorrer fora do aplicativo.
+
+3.6.2. Pelo Usuário que fez, faz ou que venha a fazer qualquer tipo de contato e/ou comunicação com OUTRO Usuário e/ou com OUTROS Usuários fora do aplicativo.
+
+3.7. No uso das diversas tecnologias de comunicação do aplicativo, o Usuário está ciente que ficará a seu único e exclusivo critério a troca de informações pessoais com OUTROS Usuários. O BLESS cuida do aplicativo e protege o Usuário que utiliza corretamente as tecnologias do aplicativo, não se responsabilizando por qualquer comunicação que ocorra fora do aplicativo ou fora do ambiente do aplicativo. Ainda que o BLESS não possa monitorar o Usuário fora do aplicativo, também constitui violação do Usuário o uso de informações obtidas no aplicativo para assediar, prejudicar, e/ou abusar OUTRO Usuário a qualquer tempo.
+
+3.7.1. O BLESS solicita, pelo menos até que o Usuário sinta a devida segurança pessoal, que o Usuário:
+
+a) Não divulgue qualquer dado e/ou contato pessoal a OUTRO Usuário e/ou a OUTROS Usuários;
+
+b) Não agende encontros pessoais com OUTRO Usuário e/ou com OUTROS Usuários; No caso de um eventual primeiro encontro pessoal, sugerimos que seja em local(ais) público(s);
+
+c) Não se precipite em passar qualquer tipo de informação desnecessária durante as conversas e trocas de mensagens no aplicativo.
+
+3.7.2. O Usuário está ciente que o BLESS não tem responsabilidade pelos contatos e/ou encontros que se originarem através do aplicativo, e não poderá, a qualquer momento, ser responsabilizado:
+
+a) Uma vez que tenha ocorrido qualquer troca de informação de caráter pessoal através do aplicativo que possa levar o Usuário para outro ambiente que não o aplicativo, como troca de telefones, troca de e-mails, troca de endereços físicos, troca de Instagram, troca de Facebook, troca de TikTok e/ou outros aplicativos e redes sociais agendamento de encontros pessoais, entre outras.
+
+b) Por encontros pessoais, relacionamentos, contatos, conversas, problemas, ofensas, e todas as demais situações que possam surgir entre o Usuário e OUTRO Usuário, ainda que tenham se conhecido através do aplicativo.
+
+c) Pelo uso que OUTRO Usuário, OUTROS Usuários ou mesmo terceiros possam fazer das informações que o Usuário tenha fornecido a eles através da comunicação que ocorreu no aplicativo.
+
+3.8. O Usuário concede ao BLESS uma licença irrevogável, permanente, não-exclusiva, totalmente paga e global, para a qualquer tempo:
+
+3.8.1. Enviar e-mails automáticos e outras modalidades de comunicação, online e/ou offline, contendo informações e notícias do aplicativo sempre que julgar necessário, inclusive de eventuais parceiros e/ou anunciantes.
+
+3.8.2. Manter arquivos e analisar todas suas conversas e de toda sua utilização do aplicativo, para a segurança do próprio Usuário e de todos os OUTROS Usuários.
+
+3.8.3. Incluir no aplicativo publicidades, links e/ou campanhas de anunciantes, parceiros e/ou empresas que indiquem outros serviços. O BLESS não se responsabilizará por qualquer resultado consequente da entrada do Usuário nesses serviços e/ou recursos terceirizados.
+
+3.8.4. Excluir, inativar e/ou retirar do aplicativo qualquer Usuário que não cumpra qualquer cláusula, termo e/ou condição do CONTRATO, ou que seja considerado pelo BLESS como tendo agido de forma contrária aos princípios da moral e dos costumes cristãos que o BLESS busca para o ambiente do aplicativo.
+
+3.8.5. Editar ou alterar o teor e/ou o conteúdo de qualquer PERFIL, CADASTRO ou CONTA do Usuário se verificar e/ou considerar que o uso do Usuário contrarie qualquer cláusula, termo e/ou condição do CONTRATO.
+
+3.8.6. Copiar, divulgar, distribuir, incorporar e de outra forma utilizar todos as informações e/ou dados do Usuário, além de imagens, sons, texto e outras coisas neles incorporadas para qualquer e toda finalidade comercial e/ou não-comercial.
+
+3.8.7. Incluir no aplicativo, a qualquer tempo, promoções, ofertas e/ou benefícios que considere interessantes para o Usuário.
+
+3.8.8. Excluir e/ou inativar o Usuário que não acessa o aplicativo durante um período de tempo igual ou superior a 3 meses, a seu exclusivo critério.
+
+3.8.9. Limitar o número de troca de mensagens entre o Usuário e OUTROS Usuários a qualquer momento ao número que o BLESS desejar.
+
+3.8.10. Usar, copiar, executar, exibir e distribuir as informações, dados e conteúdo do Usuário, e preparar trabalhos derivados de, ou incorporar em outros trabalhos essas informações, dados e conteúdo, e conceder e autorizar sublicenças do precedente.
+
+3.9. Em relação ao conteúdo geral do aplicativo, o Usuário está ciente que os itens abaixo são ilegais e/ou proibidos no aplicativo. O Usuário reconhece que o BLESS se reserva o direito de, a qualquer momento e à seu exclusivo critério, analisar, investigar, tomar as medidas legais cabíveis, excluir e/ou inativar o Usuário do aplicativo, se verificar o conteúdo que:
+
+3.9.1. Seja ofensivo, de qualquer forma, aos OUTROS Usuários ou ao BLESS, como racismo, intolerância, assédio, ódio e/ou dano físico de qualquer tipo;
+
+3.9.2. Seja considerado spam, corrente, correspondência em massa, pirâmides ou mesmo lixo eletrônico;
+
+3.9.3. Seja considerado cópia ou uso não autorizado de qualquer imagem, texto, programa, mensagem, musica ou atividade com direitos autorais de terceiros;
+
+3.9.4. Forneça qualquer tipo de material impróprio, violento e/ou de exploração de menores de 18 (dezoito) anos de idade;
+
+3.9.5. Forneça qualquer informação de produtos ilegais, como armas de fogo e/ou drogas, que viole a privacidade de OUTRO Usuário, que busque utilizar informações para uso comercial e/ou publicitário não autorizado pelo BLESS, ou mesmo que busque qualquer informação pessoal e/ou senha de OUTRO Usuário.
+
+3.9.6. Forneça informações falsas ou de terceiros, obscenas, difamatórias e/ou caluniantes.
+
+3.10. O Usuário está ciente que não existe nenhuma relação ou vínculo empregatício entre o Usuário e o BLESS, e nem mesmo qualquer outra forma de relação de agenciamento ou joint venture através deste CONTRATO.
+
+3.11. O Usuário está ciente que o BLESS pode, a qualquer momento, usar recursos como “cookies”, entre outros, para identificar o Usuário no aplicativo e poder atendê-lo de forma personalizada, permitindo, entre outras funções, a estimação do tráfego do aplicativo, o direcionamento de mensagens específicas ao Usuário e o levantamento de pesquisas entre Usuários para o aperfeiçoamento do aplicativo. Os “cookies” são componentes tecnológicos que são colocados no smartphone e/ou computador do Usuário para que ele possa ser identificado ao acessar o aplicativo.
+
+3.11.1. Para usar melhor o aplicativo, o Usuário deve sempre manter os “cookies” ativados. Sem permitir isso, o aplicativo possuirá algumas limitações de uso para o Usuário.
+
+3.11.2. O Usuário permite o armazenamento do “cookie” em seu aparelho.
+
+3.11.3. O BLESS permite a outras empresas a colocarem e terem acesso a “cookies” em seu smartphone e/ou computador. A utilização de “cookies” por parte destas empresas é responsabilidade delas, e que estão estabelecidas em suas respectivas políticas de privacidade.
+
+3.12. O Usuário está ciente de que o BLESS poderá retirá-lo do aplicativo a qualquer momento, poderá editar ou alterar dados preenchidos, podendo inclusive rescindir a qualquer momento este CONTRATO, por determinação própria e à seu exclusivo critério, seja ele qual for, podendo ainda tomar as devidas medidas judiciais em caso de qualquer prejuízo em face do BLESS e/ou de terceiros, principalmente mediante a quebra de qualquer compromisso desta CLÁUSULA TERCEIRA, mediante denúncia (que seja devidamente confirmada após análise e determinação do BLESS) de OUTRO Usuário ou mesmo se houver qualquer indício que o BLESS definir como mau uso do aplicativo pelo Usuário, principalmente quando verificar a utilização de linguagem ofensiva ou que faça apologia de práticas ilegais, observando qualquer conteúdo que atente contra a lei, a moral e/ou aos bons costumes.
+
+CLÁUSULA QUARTA: DAS DENÚNCIAS NO aplicativo E DA SEGURANÇA NO aplicativo
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições determinadas pelo BLESS em relação às denúncias e a Usuários mal intencionados no aplicativo:
+
+DENÚNCIAS NO aplicativo
+
+
+4.1. O Usuário reconhece que, por conta das responsabilidades detalhadas na CLÁUSULA TERCEIRA sobre a proibição do fornecimento de falsa informação ou o uso de informações de terceiros nos dados de CADASTRO, CONTA, PERFIL e na utilização do aplicativo, o BLESS aceita todas as informações fornecidas pelos OUTROS Usuários como sendo verdadeiras, tendo sido preenchidas de boa-fé.
+
+4.2. O Usuário deverá sempre tratar um OUTRO Usuário com muito respeito, observando atentamente as instruções da CLÁUSULA SEGUNDA. Quando o Usuário observar qualquer uso que considere indevido no aplicativo por parte de um OUTRO Usuário, indo contra qualquer cláusula, termo, e/ou condição do presente CONTRATO, o Usuário deve usar a opção “Denúncia”, presente no PERFIL desse OUTRO Usuário, para formalizar junto ao BLESS sua queixa, ajudando assim a manter a qualidade do aplicativo nos padrões definidos na CLÁUSULA SEGUNDA.
+
+4.2.1. Ao receber a denúncia formal, o BLESS analisará os dados e poderá, a seu exclusivo critério, definir que atitude tomar em relação ao Usuário e ao OUTRO Usuário envolvidos na denúncia.
+
+4.2.2. O Usuário reconhece que, nas análises das denúncias, o BLESS tem plenos poderes para averiguar e investigar todo histórico possível do Usuário e do OUTRO Usuário, incluindo mas não se limitando a: análise de trocas de mensagens pelo aplicativo, análise de diálogos estabelecidos através de outras tecnologias disponíveis no aplicativo, o comportamento geral do Usuário e do OUTRO Usuário no aplicativo e análises sobre o comportamento geral do Usuário e do OUTRO Usuário em relação à outras pessoas, sejam elas Usuários ou não do aplicativo, e de seu comportamento na sua igreja.
+
+4.3. O BLESS se reserva o direito de a qualquer tempo excluir, inativar e/ou retirar do aplicativo qualquer Usuário que considere que tenha violado as regras estabelecidas no presente CONTRATO, sem a necessidade de aviso prévio, de acordo com sua exclusiva decisão e/ou conveniência.
+
+SEGURANÇA NO aplicativo
+
+
+4.4. Considerando a CLÁUSULA TERCEIRA no presente CONTRATO, o Usuário aceita os seguintes termos de segurança ao utilizar o BLESS:
+
+4.4.1. Não existe filtro tecnológico na internet que impeça o cadastro de golpistas, hackers ou scammers (termo comumente utilizado para golpistas na internet) em qualquer aplicativo ou serviços de email (como Hotmail, Gmail, Yahoo, UOL, etc..).
+
+a) Apesar dos termos da CLÁUSULA 3.5, é impossível o BLESS garantir que todos os cadastros no aplicativo sejam verdadeiros.
+
+b) Assim, o Usuário entende e aceita que scammers estão presentes em diversos aplicativos na internet, assim como no próprio BLESS.
+
+c) Além de excluir cadastros falsos, o BLESS alerta seus Usuários através de e-mails e mensagens no aplicativo, cria filtros de novos cadastros, monitora fotos, avalia denúncias e permite bloqueio de Usuários.
+
+4.4.2. Por conta especificamente de golpistas de internet, hackers, ou scammers, o BLESS solicita ao Usuário que:
+
+a) Respeite todos os termos da CLÁUSULA TERCEIRA, com especial atenção aos cuidados de segurança explicitados na CLÁUSULA 3.7, quando utiliza a tecnologia do BLESS para se comunicar com OUTRO Usuário, não devendo fornecer, solicitar ou receber contatos pessoais ou falar com OUTROS Usuários fora do BLESS.
+
+b) Entenda que o BLESS é simplesmente um meio tecnológico para pessoas se conhecerem, sem qualquer responsabilidade quando os Usuários resolvem sair do aplicativo para se comunicar com OUTROS Usuários de outras formas.
+
+4.4.3. Sobre os golpistas, hackers, ou scammers, o BLESS alerta ao Usuário para suspender e/ou cancelar todo e qualquer contato com um OUTRO Usuário que:
+
+a) Solicite dinheiro;
+
+b) Tenha sofrido acidente na África e/ou quaisquer outros continentes;
+
+c) Tenha sido furtado em país estrangeiro, fora do Brasil, e precise de ajuda;
+
+d) Solicite qualquer dado pessoal privado do Usuário, como senhas;
+
+e) Solicite a senha de acesso ao aplicativo, para qualquer finalidade que seja;
+
+4.4.4. O Usuário, na dúvida, deve sempre enviar uma mensagem ao BLESS através do aplicativo, na opção “Denúncias”.
+
+4.4.5. O Usuário está ciente que o BLESS não poderá ser responsabilizado caso não respeite as cláusulas deste CONTRATO, ceda, peça ou envie contatos particulares, ou envie dinheiro para qualquer OUTRO Usuário sem antes consultar os funcionários do BLESS.
+
+CLÁUSULA QUINTA: DOS ACESSOS DISPONÍVEIS AO aplicativo
+
+
+CONSIDERANDO QUE:
+
+
+(i) Por possuir tecnologia de última geração, diversos servidores dedicados, estagiários e funcionários, existem custos elevados para a manutenção e constante aprimoramento do aplicativo que são mantidos pelo BLESS.
+
+(ii) Pela definição dos princípios de moral e ética, buscando atender cristãos de forma diferenciada, o BLESS se preocupa em sempre reduzir todos os custos, objetivando sempre beneficiar o Usuário.
+
+(iii) O BLESS desenvolveu 02 (dois) acessos disponíveis para o Usuário que deseja utilizar o aplicativo: O Acesso BÁSICO e o Acesso GOLD.
+
+(iv) Ao terminar seu CADASTRO inicial no aplicativo, o Usuário deve definir se quer iniciar o uso do aplicativo com o Acesso BÁSICO ou com o Acesso GOLD.
+
+(v) O BLESS desenvolveu 01 (um) acesso disponível para o Usuário que não deseja mais utilizar o aplicativo e queira retirar seu PERFIL do aplicativo. O Usuário pode assim cancelar seu Acesso BÁSICO ou seu Acesso GOLD passando a ter Acesso INATIVO.
+
+(vi) A qualquer tempo, o Usuário poderá optar por 01 (um) dos 03 (três) acessos descritos acima através das opções e seções disponíveis no aplicativo, desde que respeite todas as cláusulas, termos e/ou condições deste CONTRATO.
+
+(vii) O Usuário que o BLESS considerar, à seu exclusivo critério e decisão, que tenha desrespeitado qualquer cláusula, termo e/ou condição deste CONTRATO poderá ter seu acesso totalmente bloqueado no aplicativo, sem a necessidade de aviso prévio, ficando esse Usuário impossibilitado de possuir qualquer um dos acessos descritos acima: BÁSICO, GOLD ou INATIVO.
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições determinadas pelo BLESS em relação aos acessos disponíveis para o uso do aplicativo:
+
+DO ACESSO BÁSICO:
+
+
+5.1. O Acesso BÁSICO no aplicativo é totalmente gratuito e é opcional.
+
+5.1.1. Existem limitações tecnológicas para o Acesso BÁSICO no aplicativo por conta dos elevados custos do BLESS em relação ao funcionamento e manutenção do aplicativo.
+
+5.1.2. O BLESS se reserva o direito de a qualquer tempo atualizar e/ou alterar os serviços disponíveis para o Acesso BÁSICO no aplicativo, mantendo as informações sempre disponíveis para análise do Usuário no aplicativo. Exclusivamente à seu critério, decisão e/ou conveniência, o BLESS determinará quais são os serviços disponíveis no aplicativo para o Usuário que possua o Acesso BÁSICO.
+
+5.1.3. O Usuário pode optar pelo Acesso BÁSICO no aplicativo pelo período que desejar, sem nunca precisar pagar nada ao BLESS.
+
+5.1.4. A qualquer momento, o Usuário pode alterar seu Acesso BÁSICO para:
+
+a) Acesso GOLD, usando a seção do aplicativo utilizada para tal finalidade; ou
+
+b) Acesso INATIVO, usando a seção do aplicativo “Alterar Minha Conta”, opção “Finalizar Minha Conta”.
+
+DO ACESSO GOLD:
+
+
+5.2. O Acesso GOLD no aplicativo é pago e é opcional.
+
+5.2.1. Não existem limitações tecnológicas para o Acesso GOLD no aplicativo, pois o Usuário que decide ter o Acesso GOLD paga pelos serviços disponíveis no aplicativo. O Usuário pode assim ampliar seus benefícios tecnológicos e usar mais recursos para se comunicar com OUTROS Usuários no aplicativo, tendo assim acesso a mais serviços que o Usuário com Acesso BÁSICO.
+
+5.2.2. O BLESS se reserva o direito de a qualquer tempo atualizar e/ou alterar os serviços disponíveis para o Acesso GOLD no aplicativo, mantendo as informações sempre disponíveis para análise do Usuário no aplicativo. Exclusivamente a seu critério, decisão e/ou conveniência, o BLESS determinará quais são os serviços disponíveis no aplicativo para o Usuário que possua O Acesso GOLD.
+
+5.2.3. O BLESS, a seu exclusivo critério e decisão, a qualquer tempo e sem necessidade de aviso prévio, se reserva o direito de:
+
+a) Alterar os valores cobrados do Usuário com Acesso GOLD.
+
+b) Alterar os períodos disponíveis no aplicativo para o Usuário manter o Acesso GOLD.
+
+c) Alterar as formas de pagamento disponíveis no aplicativo para o Usuário com Acesso GOLD.
+
+(i) As formas de pagamento que estiverem disponíveis para o Usuário serão somente as que estiverem visíveis no aplicativo para o Usuário no momento de sua opção pelo Acesso GOLD.
+
+(ii) A única possível exceção à CLÁUSULA 5.2.3.A.I. acima será por determinação específica do BLESS para Usuários que considerar, à seu exclusivo critério e decisão, diferenciados, como brasileiros que residem fora do país, entre outros.
+
+5.2.4. A qualquer momento, o Usuário pode alterar seu Acesso GOLD para Acesso INATIVO, usando a seção do aplicativo “Alterar Minha Conta”, opção “Finalizar Minha Conta”.
+
+5.2.5. O BLESS renovará automaticamente a cobrança do Usuário:
+
+a) A renovação automática ocorrerá sempre após decorrido o período escolhido pelo Usuário no momento de sua opção por essa forma de pagamento, seja o período de recorrência mensal, bimestral, trimestral, semestral ou anual.
+
+b) A duração do Acesso GOLD nesse caso é indeterminada, até que o cancelamento seja efetuado pelo Usuário. A renovação do Acesso GOLD será realizada automaticamente e cabe ao Usuário o cancelamento de seu Acesso GOLD acessando a seção “Minha Cobrança” no aplicativo.
+
+c) O BLESS liberará o Acesso GOLD ao Usuário após receber a devida confirmação oficial do pagamento.
+
+(i) O prazo para liberação oficial pode levar de 01 (um) segundo até 05 (cinco) dias úteis, dependendo da forma de pagamento.
+
+(ii) O BLESS se reserva o direito de liberar, ou não, o Acesso GOLD ao Usuário antes mesmo da confirmação oficial do pagamento sendo aquela a primeira tentativa do Usuário de obter o Acesso GOLD.
+
+(iii) No caso do BLESS liberar o Acesso GOLD ao Usuário antes da confirmação oficial do pagamento e os dados preenchidos pelo Usuário não forem oficialmente aceitos e confirmados, o Usuário retornará imediatamente a ter Acesso BÁSICO no aplicativo, mas com um bloqueio de funções definidas pelo BLESS até que se resolva a situação do Usuário, que deverá entrar em contato com o BLESS. O BLESS se reserva o direito de retirar, ou não, o Usuário do aplicativo caso isso ocorra.
+
+d) O Usuário se responsabiliza isoladamente pelo preenchimento correto e verdadeiro dos dados de cobrança no aplicativo, não sendo esses dados inválidos ou com informações de terceiros.
+
+e) O Usuário com Acesso GOLD que utilizou como forma de pagamento seu cartão de crédito pode cancelar a renovação automática de (03) três formas:
+
+(i) Acessando o aplicativo na seção “Minha Cobrança”, opção “Desativar Renovação”;
+
+(ii) Acessando o aplicativo na seção “Alterar Minha Conta”, opção “Finalizar Minha Conta” e escolhendo a forma de cancelamento
+
+(iii) Solicitando ao BLESS através da seção “Fale Conosco”, formalizando por escrito uma mensagem direcionada ao setor Financeiro. Nesse caso, a confirmação apenas será considerada válida após a resposta formal por e-mail do BLESS.
+
+f) O BLESS se reserva o direito de retirar, ou não, o Usuário do aplicativo a qualquer tempo se considerar, à seu exclusivo critério, que houve a quebra de qualquer cláusula, termo e/ou condição deste CONTRATO por parte do Usuário, ainda que o Usuário tenha pago corretamente.
+
+DO ACESSO INATIVO:
+
+
+5.3. O Usuário que não desejar mais utilizar o aplicativo, seja seu Acesso BÁSICO ou GOLD, poderá retirar seu PERFIL do aplicativo optando pelo Acesso INATIVO. As funções do aplicativo ficarão bloqueadas para o Usuário com Acesso INATIVO.
+
+5.4. O Acesso INATIVO no aplicativo é totalmente gratuito.
+
+5.4.1 O BLESS, a seu exclusivo critério e decisão, a qualquer tempo e sem necessidade de aviso prévio, se reserva o direito de:
+
+a) Manter em sua base de dados o CADASTRO, PERFIL e CONTA do Usuário que passar a ter o Acesso INATIVO.
+
+b) Se comunicar com o Usuário com Acesso INATIVO, podendo inclusive enviar e-mails, novidades, notícias, publicidades, avisos de parceiros e/ou anunciantes, estudos bíblicos e/ou quaisquer outras determinações que o BLESS considerar válidas.
+
+c) Passar e/ou manter o Usuário para o ACESSO INATIVO, sem a possibilidade do Usuário alterar seu acesso para o ACESSO BÁSICO ou ACESSO GOLD.
+
+5.4.2 O Usuário pode obter o Acesso INATIVO de (02) duas formas:
+
+a) Acessando o aplicativo na seção “Alterar Minha Conta”, opção “Finalizar Minha Conta” escolhendo a forma de cancelamento;
+
+b) Solicitando ao BLESS através da seção “Fale Conosco”, formalizando por escrito uma mensagem. Nesse caso, a confirmação apenas será considerada válida após a resposta formal por e-mail do BLESS.
+
+5.5. Desde que o Usuário não seja considerado pelo BLESS como um Usuário que tenha infringido este CONTRATO e tenha sido inativado pelo BLESS conforme a CLÁUSULA 5.4.1.C, o Usuário pode alterar seu Acesso INATIVO para Acesso BÁSICO de (02) duas formas:
+
+a) Acessando o aplicativo com seu login e senha e seguindo as instruções;
+
+b) Solicitando ao BLESS através da seção “Fale Conosco”, formalizando por escrito uma mensagem. Nesse caso, a confirmação apenas será considerada válida após a resposta formal por e-mail do BLESS.
+
+
+CLÁUSULA SEXTA: DO ACESSO E/OU USO DO aplicativo
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições relacionadas ao acesso e/ou uso do aplicativo:
+
+Exclusivamente a seu critério, decisão e/ou conveniência, o BLESS determinará a qualquer momento quais os serviços no aplicativo estarão disponíveis para o Usuário que possua O Acesso BÁSICO, GOLD e/ou INATIVO, além de poder alterar, excluir, criar ou adicionar qualquer seção e/ou serviço no aplicativo.
+
+O BLESS se reserva o direito de adicionar a qualquer tempo, ou não, novas tecnologias, informações e funções nas seções do aplicativo, de acordo com sua exclusiva decisão e/ou conveniência.
+
+DA INDICAÇÃO DE AMIGOS OU AMIGAS
+
+
+6.1. O aplicativo oferece o serviço para o Usuário enviar convites para amigos cristãos e/ou amigas cristãs para se tornarem OUTROS Usuários. A seção “Indicar Um(a) Amigo(a)” permite o envio de uma mensagem através do aplicativo para o amigo(a) indicado(a).
+
+
+DA VISUALIZAÇÃO DO PERFIL
+
+
+6.2. Na seção “Visualizar Meu Perfil”, o Usuário poderá visualizar seu próprio PERFIL da mesma forma que o PERFIL aparece para OUTROS Usuários no aplicativo.
+
+6.3. O BLESS se reserva o direito de sempre definir, de acordo com sua exclusiva decisão e/ou conveniência, quais os dados do Usuário que deverão ficar visíveis no aplicativo, sempre buscando maximizar a segurança do Usuário e de OUTROS Usuários.
+
+DA ALTERAÇÃO DA CONTA
+
+
+6.4. O aplicativo oferece o serviço para o Usuário a qualquer momento alterar sua CONTA, PERFIL ou CADASTRO nas formas disponibilizadas à exclusivo critério do BLESS.
+
+DOS DADOS DE COBRANÇA
+
+
+6.5. O aplicativo oferece o serviço para o Usuário a qualquer momento alterar seus dados de cobrança na seção “Minha Cobrança”:
+
+DAS FOTOS
+
+
+6.6. O aplicativo oferece o serviço para o Usuário alterar, adicionar ou excluir uma ou mais fotos de sua CONTA, PERFIL ou CADASTRO nas formas disponibilizadas à exclusivo critério do BLESS, sendo individualmente aprovadas, no prazo que se fizer necessário, pelo BLESS.
+
+6.7. O BLESS que na Internet não existe recurso que impeça a reprodução e/ou cópia de fotos e conteúdos de uma página. O Usuário aceita que ao inserir uma ou mais fotos no aplicativo, OUTROS Usuários e/ou terceiros poderão copiar, reproduzir e até imprimir as imagens e textos disponíveis no PERFIL. O Usuário entende que qualquer problema que possa surgir dessa natureza, seja através de OUTROS Usuários e/ou de terceiros, não é de responsabilidade do BLESS.
+
+DOS BLOQUEIOS
+
+
+6.8. O aplicativo oferece o serviço para o Usuário a qualquer momento bloquear algumas funções disponíveis. A seção “Meus Bloqueios” permite essas alterações.
+
+DO ATENDIMENTO DA EQUIPE BLESS
+
+
+6.9. O aplicativo oferece o serviço para o Usuário enviar suas dúvidas, solicitações ou mensagens para o BLESS. A seção “Fale Conosco” permite o envio dessas mensagens, divididas por tópicos definidos pelo BLESS.
+
+6.9.1. O BLESS sempre dará preferência no atendimento ao Usuário com Acesso GOLD.
+
+6.9.2. O BLESS resguarda o direito de:
+
+a) Responder apenas as mensagens que, de acordo com sua exclusiva decisão e/ou conveniência, considerar relevantes e pertinentes ao uso do aplicativo, sem nunca ter a obrigação de enviar respostas;
+
+b) Responder as mensagens que decida responder à seu exclusivo tempo, sem prazo mínimo para enviar respostas;
+
+c) Não responder mensagens nos finais de semana, ou mesmo em qualquer outro dia, a não ser em casos que considere necessário.
+
+DOS TESTEMUNHOS
+
+
+6.10. O aplicativo poderá vir a oferecer para o Usuário o serviço de inclusão de testemunhos e/ou histórias de situações ocorridas em sua vida pessoal relacionadas ao uso do aplicativo e que o Usuário deseje compartilhar com OUTROS Usuários, através da seção “Testemunhos”.
+
+DAS PARCERIAS
+
+
+6.11. O aplicativo poderá vir a oferecere o serviço de parcerias para qualquer pessoa, Usuário ou não do aplicativo, que desejar divulgar os serviços do aplicativo para outras pessoas, especificamente cristãos e cristãs, em qualquer parte do Brasil e/ou fora do Brasil, através de solicitação ao BLESS na seção “Parcerias”.
+
+DAS PERGUNTAS FREQUENTES
+
+
+6.12. O aplicativo oferece o serviço de respostas rápidas à perguntas comuns (FAQ – Frequently Asked Questions) que o Usuário possa ter, através da seção “Ajuda / FAQ”. O Usuário que tenha dúvidas mais específicas e precise de um atendimento personalizado, deve utilizar a seção “Fale Conosco”, já definida nessa CLÁUSULA SEXTA.
+
+DO ENVIO DE E-MAILS AUTOMÁTICOS
+
+
+6.13. O aplicativo poderá enviar e-mails automáticos e/ou notificações push up para o Usuário. O Usuário com Acesso BÁSICO, GOLD ou INATIVO aceita tais envios automáticos do aplicativo, a qualquer momento definido pelo BLESS, objetivando:
+
+a) Ampliar a comunicação do Usuário com OUTROS Usuários;
+
+b) Informar o Usuário sobre o aplicativo e possíveis novidades;
+
+c) Passar informações genéricas do meio cristão, da Bíblia e de qualquer assunto que o BLESS considere relevante e interessante para o Usuário, sejam essas informações do aplicativo, do BLESS e/ou de parceiros e/ou anunciantes do aplicativo.
+
+6.14. O BLESS se reserva o direito de, a qualquer tempo, no que diz respeito ao envio de e-mails automáticos e/ou notificações push up por parte do aplicativo:
+
+a) Permitir ou não, de acordo com sua exclusiva decisão e/ou conveniência, que o Usuário cancele o envio.
+
+b) Alterar e-mails, cancelar e-mails, definir a quem deseja enviar e-mails entre os Usuários do aplicativo, adicionar novos e-mails, adicionar novos serviços a serem enviados através de e-mails e tomar qualquer atitude ou determinação sobre o envio de e-mails por parte do aplicativo que julgar ou considerar interessante e válida, sem a necessidade de aviso prévio. Ou seja, exclusivamente à seu critério, decisão e/ou conveniência, o BLESS determinará quais são os serviços de e-mails e/ou notificações push up automáticos a serem enviados para o Usuário que possua O Acesso BÁSICO, GOLD e/ou INATIVO.
+
+c) Adicionar, ou não, novas tecnologias, informações e funções no envio de e-mails e/ou notificações push up para o Usuário do aplicativo, independente de seu tipo de acesso, de acordo com sua exclusiva decisão e/ou conveniência.
+
+CLÁUSULA SÉTIMA: DA POLÍTICA DE PRIVACIDADE E DE SEGURANÇA
+
+
+O BLESS se compromete a sempre buscar proteger o Usuário no aplicativo, dentro de suas limitações, garantindo a seguinte POLÍTICA DE PRIVACIDADE E SEGURANÇA:
+
+7.1. O BLESS, sob o intuito de preservar informações particulares vem, através deste termo de sua inteira responsabilidade e conforme a legislação em vigor no país, expor que toda e qualquer informação privada assim será mantida, visto que a lisura e privacidade do aplicativo se mantêm como princípio básico do serviço. O BLESS confia na boa-fé dos Usuários para a prestação de seus serviços no aplicativo.
+
+7.2. O CADASTRO, a CONTA e o PERFIL do Usuário é pessoal, exclusivo e intransferível, não podendo o Usuário autorizar a terceiros, por qualquer motivo, a utilização de sua senha. A senha de acesso ao aplicativo do Usuário é pessoal, confidencial, exclusiva, intransferível e  eventualmente criptografada pelo BLESS, o que garante seu total sigilo. Somente o Usuário e o BLESS devem ter acesso a essa senha.
+
+7.2.1 Somente mediante a senha pessoal, o Usuário estará apto a alterar seus dados pessoais.
+
+7.2.2 O BLESS solicita que o Usuário utilize uma sequência de algarismos e/ou de letras que não sejam de fácil identificação, recomendando também que o Usuário altere sua senha a cada 03 (três) meses.
+
+7.2.3 O Usuário compromete-se a notificar o BLESS sobre qualquer problema que possa ter tido com sua senha ou se notar qualquer uso indevido de sua CONTA.
+
+7.2.4 O Usuário é totalmente responsável por todas as atividades que ocorrerem em sua CONTA no aplicativo.
+
+7.3. Entende-se por informação e/ou dado privado aquela que o BLESS não permite constar no PERFIL do Usuário e que não se encontra disponível ao acesso de OUTROS Usuários, como nome, e-mail, telefone, endereço, entre outras informações particulares.
+
+7.3.1. O BLESS se compromete, no que estiver ao seu alcance, a sempre oferecer a mais alta e adequada tecnologia disponível, assim como os melhores sistemas de criptografia, para garantir a segurança e proteção das informações e/ou dados privados do Usuário contra o acesso de pessoas não autorizadas ou de qualquer uso inapropriado.
+
+7.3.2. Quanto às informações e/ou dados privados do Usuário:
+
+a) Serão mantidas pelo BLESS em total e absoluto sigilo, e em caráter confidencial, exceto em casos de força maior, por determinações judiciais ou pelas devidas autoridades que o BLESS reconhecer como válidas.
+
+(i) Se o Usuário esquecer sua senha, a mesma só será enviada ao Usuário caso o endereço de e-mail cadastrado no aplicativo seja o mesmo endereço de e-mail utilizado pelo Usuário ao solicitar a senha esquecida. Caso o Usuário não saiba seu apelido no aplicativo, além de seu login (e-mail cadastrado), o mesmo terá que fornecer seus dados pessoais (a serem pedidos pela administração do BLESS) a fim de que sejam certificadas as informações com as cadastradas no aplicativo para o eventual envio do apelido, login e senha do Usuário.
+
+b) A utilização das informações e/ou dados privados passa somente pelo controle do banco de dados interno do BLESS para o melhor funcionamento do aplicativo.
+
+c) Os dados fornecidos que são estritamente confidenciais, como o número do cartão de crédito do Usuário, não são armazenados em servidor conectado diretamente à Internet. Qualquer transação comercial com o propósito de pagamento e cobrança é criptografada antes que a transmissão dos dados seja realizada entre o BLESS e o banco, operadora financeira, operadora de cartão de crédito e/ou a empresa que aprovará os dados fornecidos.
+
+7.4. Quanto às informações e/ou dados que o BLESS considerar como não privados, à seu exclusivo critério, poderão ser exibidas no aplicativo e no PERFIL do Usuário, para visualização por parte dos OUTROS Usuários.
+
+7.5. O BLESS se reserva o direito de, a qualquer tempo:
+
+7.5.1. Compartilhar as informações e/ou dados que considerar válidos e/ou relevantes com terceiros, incluindo possíveis parceiros e/ou anunciantes, sempre respeitando a CLÁUSULA 7.3 desta POLÍTICA DE PRIVACIDADE E SEGURANÇA.
+
+7.5.2. Excluir, inativar e/ou retirar do aplicativo qualquer Usuário que não cumpra qualquer cláusula, termo e/ou condição do ACORDO DE UTILIZAÇÃO, ou que seja considerado pelo BLESS como tendo agido de forma contrária aos princípios da moral e dos costumes cristãos que o BLESS busca para o ambiente do aplicativo.
+
+7.5.3. Editar ou alterar o teor e/ou o conteúdo de qualquer PERFIL, CADASTRO ou CONTA do Usuário se verificar erro cadastral e/ou considerar que o uso do Usuário contrarie qualquer cláusula, termo e/ou condição do ACORDO DE UTILIZAÇÃO.
+
+7.5.4. Copiar, divulgar, distribuir, incorporar e de outra forma utilizar todas as informações e/ou dados do Usuário, além de imagens, sons, texto e outras coisas neles incorporadas para qualquer e toda finalidade comercial e/ou não-comercial, sempre respeitando a CLÁUSULA 7.3 desta POLÍTICA DE PRIVACIDADE E SEGURANÇA.
+
+7.6. O Usuário reconhece que, para garantir sua própria privacidade e segurança:
+
+7.6.1. O BLESS não pode assumir qualquer responsabilidade pelo conteúdo de mensagens trocadas entre o Usuário e OUTROS Usuários, assim como o preenchimento de qualquer informação no aplicativo por parte do Usuário. Caso ocorra algum problema e/ou conflito entre o Usuário e OUTRO Usuário fora do aplicativo, o Usuário e o OUTRO Usuário desde já isentam plenamente o BLESS de qualquer responsabilidade.
+
+7.6.2. O Usuário honrará todas as cláusulas, termos e condições da CLÁUSULA TERCEIRA do ACORDO DE UTILIZAÇÃO, que trata de suas próprias responsabilidades e obrigações no uso do aplicativo.
+
+7.6.3. Após completar seu CADASTRO no aplicativo, os dados preenchidos e todos os dados futuros adicionados pelo Usuário no aplicativo, são cedidos graciosamente apenas para uso dos serviços propostos pelo BLESS, sendo mantidos em seu banco de dados.
+
+7.7. O BLESS conta com o respeito, credibilidade e boa vontade do Usuário, desejando que o aplicativo possa auxiliar o Usuário a alcançar seus objetivos.
+
+CLÁUSULA OITAVA: DA TECNOLOGIA DO aplicativo
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições relacionadas à tecnologia do aplicativo:
+
+8.1. O BLESS busca oferecer a melhor tecnologia que existe no mercado de internet, usando servidores dedicados e programadores que trabalham diariamente para aprimorar o aplicativo.
+
+8.2. O BLESS, dentro de suas limitações, busca oferecer ao Usuário acesso ao aplicativo durante todos os dias, 24 horas por dia. Mas o aplicativo pode sair do ar e defeitos podem ocorrer pela natureza dos serviços de tecnologia. O BLESS não responde e nem responderá por eventuais problemas que possam ocorrer com a disponibilização e o acesso ao aplicativo, garantindo ao Usuário que, em casos de problemas tecnológicos, estará trabalhando para restabelecer seu acesso ao aplicativo da forma mais breve possível:
+
+8.2.1. O aplicativo pode sair do ar a qualquer momento, por tempo indeterminado, em casos de atualizações tecnológicas, implementações de programações, erros nos servidores de qualquer natureza, problemas com as empresas que são proprietárias dos Data Centers onde ficam os servidores que hospedam o aplicativo, ou por qualquer outro motivo.
+
+8.2.2. O BLESS não é obrigado a comunicar ao Usuário sobre qualquer falha, seja ela programada ou não.
+
+8.2.3. O Usuário entende e aceita que o BLESS não se responsabiliza e não se responsabilizará por qualquer problema tecnológico.
+
+8.3. De forma ainda mais específica, o BLESS:
+
+8.3.1. Não tem responsabilidades e/ou obrigações com relação a:
+
+a) Exclusões, danos e/ou falhas referentes ao armazenamento de qualquer tipo de conteúdo mantido ou transmitido pelo aplicativo.
+
+b) Exclusões, danos e/ou falhas referentes ao armazenamento de qualquer tipo de mensagem ou qualquer outro conteúdo mantidos ou transmitidos pelo aplicativo.
+
+8.3.2. Não garante que os serviços do aplicativo não serão interrompidos ou que sejam a prova de erros. Podem ocorrer atrasos, omissões e interrupções na disponibilidade do aplicativo. Como permitido pela Lei, o Usuário reconhece que o BLESS não lhe dá nenhuma garantia de qualquer tipo, expressa ou implícita, sobre a operacionalidade do aplicativo.
+
+8.3.3. Pode, a qualquer tempo, estabelecer limites com relação ao uso de qualquer serviço oferecido pelo aplicativo, incluindo, sem limitações, o número máximo de dias que as mensagens do Usuário serão retidas pelo aplicativo, o número máximo de mensagens que poderão ser enviadas e/ou recebidas pelo Usuário no aplicativo, o tamanho máximo de uma mensagem que poderá ser enviada e/ou recebida por pelo Usuário no aplicativo, o espaço máximo que será alocado nos servidores do BLESS em seu nome e o número máximo de vezes, bem como a duração, que o Usuário poderá acessar o aplicativo em um determinado período de tempo.
+
+CLÁUSULA NONA: DOS DIREITOS DE PROPRIEDADE
+
+
+O BLESS é o proprietário exclusivo de todos os direitos relativos à marca, logomarca, título, conteúdo, dados e serviços do aplicativo, além dos direitos de propriedade do aplicativo:
+
+9.1. O aplicativo contém o material com direitos autorais, marcas registradas e outras propriedades intelectuais e informações proprietárias do BLESS e seus licenciadores.
+
+9.2. Exceto no que tange as informações que estão em domínio público ou para as quais foram concedidas autorizações por escrito, o BLESS não autoriza o Usuário ou qualquer outra pessoa, a qualquer tempo, a:
+
+9.2.1. Copiar, reproduzir, modificar, publicar, transmitir, explorar comercialmente, explorar pessoalmente, vender, revender, distribuir, executar e/ou licenciar qualquer propriedade intelectual, informação proprietária e/ou desenvolvimento, tecnologia, design, conteúdo ou seção do aplicativo.
+
+9.2.2. Desenvolver sistema e/ou webaplicativo baseado em cópia, reprodução, exploração, modificação, exploração de qualquer propriedade intelectual, informação proprietária e/ou desenvolvimento, tecnologia, design, conteúdo ou seção do aplicativo.
+
+9.3. Qualquer empresa, comércio ou pessoa que de alguma forma infrinja os termos de propriedade da Virtuslcase Tecnologia Ltda., usando de forma indevida qualquer propriedade da empresa, sofrerá penalidades legais.
+
+CLÁUSULA DÉCIMA: DAS DISPOSIÇÕES FINAIS
+
+
+O Usuário reconhece e aceita as seguintes cláusulas, termos e condições determinadas pelo BLESS:
+
+10.1. O BLESS pode rever as cláusulas, termos e/ou condições deste CONTRATO, bem como adicionar novas regras ou dispositivos a qualquer tempo, sem necessidade de comunicação oficial ao Usuário, desde que mantenha o CONTRATO atualizado sempre disponível no aplicativo.
+
+10.2. O presente CONTRATO poderá ser rescindido pelo BLESS com o Usuário sem aviso prévio em caso de violação de qualquer cláusula, termo ou condição deste CONTRATO, em conformidade com o artigo 474 do Código Civil, ficando o BLESS livre e sem qualquer responsabilidade perante o Usuário.
+
+10.3. O BLESS, ao ser acionado judicialmente por fato cometido por seus Usuários, tem o direito de reaver o que houver despendido judicialmente contra quem deu causa, exercitando seu direito de regresso.
+
+10.2.1. Este CONTRATO será regido pelas leis do Brasil e atende ao sistema legal brasileiro, aos princípios gerais de direito e as normas internacionais de comércio eletrônico.
+
+Assim, por estarem justos e contratados, as PARTES firmam o presente CONTRATO eletronicamente e para um só fim de direito, na data da decisão do Usuário de preencher seu CADASTRO no aplicativo, o que fazem de absoluta boa-fé, livres de qualquer induzimento ou coação e no pleno exercício dos seus direitos de disposição e manifestação de vontade, ficando eleito o Foro Central da Comarca da Capital do Estado de São Paulo, com exclusão de qualquer outro, por mais privilegiado que seja, para dirimir toda e qualquer dúvida que tenha origem neste CONTRATO.
+
+BLESS
+Proprietário do aplicativo
+
+Usuário
+Eu li e compreendi todas as cláusulas, termos e/ou condições deste CONTRATO e estou ciente de seu inteiro teor, aceitando todas as suas cláusulas, termos e/ou condições.
+
+BLESS - CNPJ n.º 49.746.501/0001-00 - Rua João Paulo II, 55 - São João da Boa Vistao, SP - 13871-202
