@@ -11,8 +11,44 @@ import { removeFolder } from './storageController.js';
 // Get all users
 export const getUsers = async (req, reply) => {
   try {
-    const users = await User.find().limit(5);
-    return users;
+    let {
+      page = 0,
+      limit = 15,
+      value = '',
+      sortField = 'name',
+      sortOrder = 1,
+      filter = '',
+    } = req.query;
+
+    page = parseInt(page);
+    limit = parseInt(limit);
+    sortOrder = parseInt(sortOrder);
+
+    const valueIsId = /^[a-f\d]{24}$/i.test(value);
+
+    let query = valueIsId
+      ? {
+          _id: mongoose.Types.ObjectId(value),
+        }
+      : {
+          $or: [
+            { name: { $regex: new RegExp(value, 'i') } },
+            { email: { $regex: new RegExp(value, 'i') } },
+          ],
+        };
+
+    if (filter === 'plan') {
+      query = { $and: [query, { plan: 'gold' }] };
+    }
+
+    const results = await User.find(query)
+      .sort({ [sortField]: sortOrder })
+      .skip(page * limit)
+      .limit(limit);
+
+    const total = await User.countDocuments(query);
+
+    return { results, page, limit, count: results.length, total };
   } catch (err) {
     throw boom.boomify(err);
   }

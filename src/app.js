@@ -5,6 +5,8 @@ import jwt from '@fastify/jwt';
 import socketio from 'fastify-socket.io';
 
 import cookie from '@fastify/cookie';
+import cors from '@fastify/cors';
+
 import mongoose from 'mongoose';
 
 import { auth } from './routes/authRoute.js';
@@ -19,6 +21,8 @@ import { storage } from './routes/storageRoute.js';
 import { report } from './routes/reportRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
+import config from './config/index.js';
+
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB connected...'))
@@ -28,6 +32,9 @@ export const build = async (opts = {}) => {
   const app = fastify(opts);
 
   app.register(cookie);
+  app.register(cors, {
+    origin: config.allowedOriginUrls,
+  });
   app.register(jwt, { secret: process.env.JWT_SECRET });
   app.register(socketio);
   app.register(multipart, { attachFieldsToBody: true });
