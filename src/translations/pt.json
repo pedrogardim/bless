@@ -36,7 +36,7 @@
       "keepSwiping": "Continue buscando",
       "youAnd": "Você e",
       "areNowConnected": "agora estão conectados!",
-      "noOneHere": "Ninguém por aqui 🙁",
+      "noOneHere": "Ninguém por aqui...",
       "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Bless!",
       "changePreferences": "Alterar Preferências",
       "removeConnectionWith": "Quer deletar a conexão com",
@@ -190,6 +190,10 @@
         "text2": "Como cristãos, devemos sempre buscar refletir o amor que Ele nos mostrou, seja em pessoa, ou online.",
         "header3": "Seja você mesmo",
         "text3": "É importante que os seus dados, como foto e idade, correspondam fielmente a quem você é."
+      },
+      "terms": {
+        "title": "Termos e Condições",
+        "buttonText": "Aceito os termos"
       },
       "name": {
         "title": "Meu nome é",
