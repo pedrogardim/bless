@@ -42,17 +42,17 @@ export default StyleSheet.create({
     tintColor: 'white',
   },
   titleView: {
-    width: '100%',
+    maxWidth: '100%',
     paddingHorizontal: 12,
     marginTop: 12,
     marginBottom: 4,
-    // marginTop: 5,
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'flex-end',
   },
   nameText: {
     marginRight: 10,
+    flex: 1,
   },
   ageText: {
     bottom: 1,
