@@ -30,7 +30,9 @@ const SwipeScreen = ({ navigation }) => {
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
   const { cards } = useSelector(state => state.cards);
-  const { appStatus } = useSelector(state => state.appStatus);
+  const { tokenExpired, tutorialCompleted, swipesLeft } = useSelector(
+    state => state.appStatus.appStatus,
+  );
   const { bottom } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
@@ -72,11 +74,11 @@ const SwipeScreen = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (appStatus.tokenExpired || !appUser._id) {
+    if (tokenExpired || !appUser._id) {
       navigation.navigate('Login');
       return;
     }
-    if (!appStatus.tutorialCompleted) {
+    if (!tutorialCompleted) {
       Alert.alert(t('tutorial.welcome'), t('tutorial.seeIntroduction'), [
         {
           text: t('tutorial.skip'),
@@ -93,13 +95,13 @@ const SwipeScreen = ({ navigation }) => {
     } else if ('showMe' in appUser.preferences) {
       dispatch(getCards(appUser));
     }
-  }, [appStatus, t, appUser, navigation, dispatch]);
+  }, [tokenExpired, tutorialCompleted, t, appUser, navigation, dispatch]);
 
   if (cards.loading) {
     return <Spinner />;
   }
 
-  if (appStatus.swipesLeft <= 0) {
+  if (swipesLeft <= 0) {
     return <SwipeLimitScreen />;
   }
 
