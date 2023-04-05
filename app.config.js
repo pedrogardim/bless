@@ -56,6 +56,22 @@ module.exports = () => {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
         buildNumber: '3',
+        infoPlist: {
+          NSCameraUsageDescription:
+            'Bless requires access to your camera to let you add pictures to your profile',
+          NSPhotoLibraryUsageDescription:
+            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+          NSPhotoLibraryAddUsageDescription:
+            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+          NSLocationWhenInUseUsageDescription:
+            'Bless requires your location so that we can show you people next you',
+          NSLocationAlwaysUsageDescription:
+            'Bless requires your location so that we can show you people next you',
+          NSLocationAlwaysAndWhenInUseUsageDescription:
+            'Bless requires your location so that we can show you people next you',
+          NSLocationUsageDescription:
+            'Bless requires your location so that we can show you people next you',
+        },
       },
       android: {
         adaptiveIcon: {
