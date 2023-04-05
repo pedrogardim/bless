@@ -39,7 +39,7 @@ const useSubscription = () => {
     Alert.alert(t('subscription.generalError'));
   };
 
-  const purchaseLogin = async userId => {
+  const purchaseLogin = async () => {
     setIsLoading(true);
     try {
       Purchases.setLogLevel('debug');

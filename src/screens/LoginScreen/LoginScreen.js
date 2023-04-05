@@ -43,6 +43,7 @@ const LoginScreen = ({ navigation }) => {
       return;
     }
     if (appUser?._id && !isUserComplete && isFocused) {
+      purchaseLogin();
       navigation.navigate('Onboarding');
       return;
     }
