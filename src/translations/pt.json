@@ -17,6 +17,7 @@
     "LoginScreen": {
       "title": "Entrar no Bless é muito fácil\nEscolha uma das opções abaixo:",
       "googleButton": "Continuar com Google",
+      "appleButton": "Continuar com Apple",
       "facebookButton": "Continuar com Facebook",
       "emailButton": "Continuar com Email",
       "agreeText": "Ao se registrar, você está de acordo com nossos "

@@ -55,7 +55,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '3',
+        buildNumber: '4',
         infoPlist: {
           NSCameraUsageDescription:
             'Bless requires access to your camera to let you add pictures to your profile',
@@ -80,7 +80,7 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
-        versionCode: 3,
+        versionCode: 4,
       },
       web: {
         favicon: './assets/images/favicon.png',
@@ -89,7 +89,7 @@ module.exports = () => {
       runtimeVersion: {
         policy: 'sdkVersion',
       },
-      plugins: ['expo-localization', 'expo-av'],
+      plugins: ['expo-localization', 'expo-av', 'expo-apple-authentication'],
       extra: {
         eas: {
           projectId: '1abf519a-a2e5-4aab-993c-9d105a29c2b7',
