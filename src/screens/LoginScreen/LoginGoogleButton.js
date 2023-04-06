@@ -49,7 +49,7 @@ const LoginGoogleButton = ({ setIsLoading }) => {
       setIsLoading(true);
       getUserData(response.authentication.accessToken);
     }
-  }, [response, dispatch]);
+  }, [response, dispatch, setIsLoading]);
 
   return (
     <Button
