@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, Platform } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import useSubscription from '@hooks/useSubscription';
@@ -10,6 +10,7 @@ import Constants from 'expo-constants';
 import { Spinner } from '@components';
 
 import LoginGoogleButton from './LoginGoogleButton';
+import LoginAppleButton from './LoginAppleButton';
 // import LoginFacebookButton from './LoginFacebookButton';
 
 import blessLogo from '@assets/images/bless-logo-color.png';
@@ -68,10 +69,15 @@ const LoginScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <Image source={blessLogo} style={styles.logo} resizeMode="contain" />
-      {/* <Text variant="bodyMedium" style={styles.title}>
-        {t('LoginScreen.title')}
-      </Text> */}
+      {Platform.OS === 'ios' && (
+        <Text variant="bodyMedium" style={styles.title}>
+          {t('LoginScreen.title')}
+        </Text>
+      )}
       <LoginGoogleButton setIsLoading={setIsLoading} />
+      {Platform.OS === 'ios' && (
+        <LoginAppleButton setIsLoading={setIsLoading} />
+      )}
       {/* <LoginFacebookButton /> */}
       <View style={styles.noteView}>
         <Text style={styles.noteText}>
