@@ -22,8 +22,6 @@ const LoginAppleButton = ({ setIsLoading }) => {
         ],
       });
 
-      console.log('credential', credential);
-
       const parts = credential?.identityToken
         .split('.')
         .map(part =>
@@ -34,8 +32,6 @@ const LoginAppleButton = ({ setIsLoading }) => {
         );
 
       const payload = JSON.parse(parts[1]);
-
-      console.log('payload.email', payload.email);
 
       dispatch(
         loginSignup({
