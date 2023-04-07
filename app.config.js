@@ -23,11 +23,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://bless-backend.uc.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://bless-backend.uc.r.appspot.com/';
+  Config.apiUrl = 'https://bless.virtualcase.io/api/v1';
+  Config.socketUrl = 'https://bless.virtualcase.io/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://bless-backend.uc.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://bless-backend.uc.r.appspot.com/';
+  Config.apiUrl = 'https://bless.virtualcase.io/api/v1';
+  Config.socketUrl = 'https://bless.virtualcase.io/';
 }
 
 module.exports = () => {
@@ -55,7 +55,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '5',
+        buildNumber: '4',
         infoPlist: {
           NSCameraUsageDescription:
             'Bless requires access to your camera to let you add pictures to your profile',
