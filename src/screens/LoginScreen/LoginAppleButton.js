@@ -38,7 +38,7 @@ const LoginAppleButton = ({ setIsLoading }) => {
           key: 'email',
           userData: {
             email: credential?.email || payload.email,
-            name: credential?.fullName.givenName || '',
+            name: `${credential?.fullName.givenName} ${credential?.fullName.familyName}`,
           },
         }),
       );
