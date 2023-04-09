@@ -1,15 +1,25 @@
 import React, { useState } from 'react';
-import { View, ScrollView, TouchableOpacity, Image, Modal } from 'react-native';
+import {
+  View,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  Modal,
+  Alert,
+} from 'react-native';
 import { Button, Text } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { birthdayToYearAge } from '@utils';
 import { moreAboutMeIconsMap as iconsMap } from '@utils/profileUtils';
+import { deleteMatch } from '@store/matchesSlice';
+import { saveRelation } from '@store/cardsSlice';
+import { getCards } from '@store/cardsSlice';
 
 import Tag from '../Tag/Tag';
 
@@ -23,13 +33,16 @@ const UserDetailsModal = ({
   onReported,
   matchId,
   isTutorialCard,
+  navigation,
 }) => {
-  const { t } = useTranslation();
-  const [reportDialogOpen, setReportDialogOpen] = useState(false);
-
-  const { name, profile, distance_in_meters } = user || {};
-
   const insets = useSafeAreaInsets();
+  const [reportDialogOpen, setReportDialogOpen] = useState(false);
+  const { matches } = useSelector(state => state.matches);
+  const { appUser } = useSelector(state => state.appUser);
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
+
+  const { name, profile, distance_in_meters, _id } = user || {};
 
   const onGalleryItemPress = () => {};
 
@@ -39,6 +52,27 @@ const UserDetailsModal = ({
         Math.floor(distance_in_meters / 1000) +
         t('cards.distance_suffix')
       : '';
+
+  const openBlockAlert = () => {
+    Alert.alert(`${t('match.block')} ${name}?`, t('report.reportDisclaimer'), [
+      { text: t('ui.cancel'), style: 'cancel' },
+      {
+        text: t('match.block'),
+        onPress: () => {
+          dispatch(saveRelation(appUser._id, _id, 'dislike'));
+          matches.map(match => {
+            if (match._id === matchId) {
+              dispatch(deleteMatch(match));
+            }
+          });
+          dispatch(getCards(appUser));
+          onClose();
+          onReported();
+        },
+        style: 'destructive',
+      },
+    ]);
+  };
 
   if (!user) {
     return <></>;
@@ -150,13 +184,23 @@ const UserDetailsModal = ({
             ))}
           </View>
           {!isTutorialCard && (
-            <Button
-              mode="outlined"
-              style={styles.reportButton}
-              onPress={() => setReportDialogOpen(true)}
-            >
-              {t('report.reportThisUser')}
-            </Button>
+            <>
+              <Button
+                mode="outlined"
+                style={styles.reportButton}
+                onPress={() => setReportDialogOpen(true)}
+              >
+                {t('report.reportThisUser')}
+              </Button>
+
+              <Button
+                mode="outlined"
+                style={styles.blockButton}
+                onPress={() => openBlockAlert()}
+              >
+                {t('report.blockThisUser')}
+              </Button>
+            </>
           )}
         </ScrollView>
       </View>

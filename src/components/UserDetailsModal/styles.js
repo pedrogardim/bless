@@ -147,4 +147,9 @@ export default StyleSheet.create({
   reportButton: {
     margin: 16,
   },
+  blockButton: {
+    marginTop: 0,
+    marginBottom: 16,
+    marginHorizontal: 16,
+  },
 });

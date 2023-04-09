@@ -55,7 +55,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '4',
+        buildNumber: '6',
         infoPlist: {
           NSCameraUsageDescription:
             'Bless requires access to your camera to let you add pictures to your profile',
