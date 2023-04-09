@@ -40,7 +40,9 @@
       "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Bless!",
       "changePreferences": "Alterar Preferências",
       "removeConnectionWith": "Quer deletar a conexão com",
+      "block": "Bloquear",
       "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!",
+      "cantConnect": "Você não poderá se conectar com essa pessoa!",
       "dailyLimit": "Limite Alcançado!",
       "freePlanLimit": "Com o plano grátis só é possível\n ver 10 pessoas por dia.",
       "toSeeMorePeople": "para ver mais pessoas",
@@ -252,6 +254,7 @@
     "report": {
       "report": "Denunciar",
       "reportThisUser": "Denunciar este usuário",
+      "blockThisUser": "Bloquear este usuário",
       "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
       "inputPlaceholder": "Explique um pouco o ocorrido"
     },
