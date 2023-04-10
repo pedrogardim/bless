@@ -13,7 +13,7 @@ import { closePayWallModalModal } from '@store/appStatusSlice';
 import Spinner from '@components/Spinner/Spinner';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { features } from './billingPlans';
+import { billingPlans, features } from './billingPlans';
 import styles from './styles';
 
 const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
@@ -39,7 +39,10 @@ const PayWallModal = () => {
   useEffect(() => {
     const getOffers = async () => {
       const offerings = await fetchOfferings();
-      setCurrentOffering(offerings);
+      const composedOfferings = offerings?.availablePackages?.map(pack => {
+        return { ...pack, info: billingPlans[pack.identifier] };
+      });
+      setCurrentOffering(composedOfferings);
     };
     getOffers();
   }, []);
@@ -85,7 +88,7 @@ const PayWallModal = () => {
               ))}
             </View>
             <View style={styles.optionsContainer}>
-              {currentOffering?.availablePackages?.map(pack => (
+              {currentOffering?.map(pack => (
                 <TouchableOpacity
                   style={styles.pricingOptions}
                   key={pack.product.identifier}
@@ -96,10 +99,20 @@ const PayWallModal = () => {
                       colors={[colors.secondary, colors.primary]}
                       style={styles.optBackground}
                     />
-                    <Text variant="headlineSmall" style={styles.optionText}>
-                      {pack.product.title?.replace('(Bless)', '')}
-                    </Text>
 
+                    {pack.info.badge && (
+                      <View style={styles.optionBadge}>
+                        <Text style={styles.optionBadgeText}>
+                          {pack.info.badge}
+                        </Text>
+                      </View>
+                    )}
+                    <Text variant="headlineLarge" style={styles.optionText}>
+                      {pack.info.bigLabel}
+                    </Text>
+                    <Text style={styles.optionText}>
+                      {t(`subscription.periods.${pack.info.label}`)}
+                    </Text>
                     <Text style={[styles.optionText, styles.priceText]}>
                       {pack.product.priceString}
                     </Text>
