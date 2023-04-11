@@ -19,7 +19,7 @@ import { getExpoPushToken } from '@utils/notificationsUtils';
 import { getLocation } from '@utils/locationUtils';
 
 import styles from './styles';
-import TextFile from './terms';
+import terms from './terms.json';
 
 const OnboardingStep = ({
   screen,
@@ -127,18 +127,17 @@ const OnboardingStep = ({
 
   if (screen === 'terms') {
     content = (
-      <View style={styles.tcContainer}>
-        <ScrollView
-          // style={styles.tcContainer}
-          onScroll={({ nativeEvent }) => {
-            if (isCloseToBottom(nativeEvent)) {
-              setIsAccept(true);
-            }
-          }}
-        >
-          <TextFile fileName="terms.txt" />
-        </ScrollView>
-      </View>
+      <ScrollView
+        // style={styles.tcContainer}
+        scrollEventThrottle={16}
+        onScroll={({ nativeEvent }) => {
+          if (isCloseToBottom(nativeEvent)) {
+            setIsAccept(true);
+          }
+        }}
+      >
+        <Text style={styles.conditionsText}>{terms.text}</Text>
+      </ScrollView>
     );
   }
 
@@ -211,7 +210,7 @@ const OnboardingStep = ({
       style={styles.container}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={[styles.title, { color: colors.primary }]}>
+      <Text style={[styles.title, { color: colors.primary }]} numberOfLines={1}>
         {t(`onboarding.${screen}.title`)}
       </Text>
       {content}
@@ -227,7 +226,10 @@ const OnboardingStep = ({
           disabled={!validateField().isValid && !isAccepted}
           onPress={handleButtonPress}
           mode="contained"
-          style={styles.button}
+          style={{
+            ...styles.button,
+            ...(screen === 'terms' && styles.permissionsButton),
+          }}
         >
           {t(
             `onboarding.${
