@@ -49,7 +49,7 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
       <ImageBackground source={{ uri: imageUrl }} style={styles.adCardContent}>
         <LinearGradient
           colors={['transparent', 'black']}
-          locations={[0.7, 0.87]}
+          locations={[0.7, 1]}
           style={styles.gradientOverlay}
         />
         {progress < 100 && (
