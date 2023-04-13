@@ -11,7 +11,9 @@ export default StyleSheet.create({
     overflow: 'hidden',
     height: '100%',
     paddingBottom: 64 + 24,
-    backgroundColor: 'black',
+    backgroundColor: 'white',
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.2)',
   },
   gradientOverlay: {
     position: 'absolute',
