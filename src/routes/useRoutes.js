@@ -54,6 +54,11 @@ const useRoutes = () => {
       options: { title: t('settings.preferences') },
     },
     { name: 'Chat', component: ChatScreen },
+    {
+      name: 'affiliate',
+      component: LoginScreen,
+      options: { headerShown: false, gestureEnabled: false },
+    },
     // {
     //   name: 'VideoChat',
     //   component: VideoChatScreen,
