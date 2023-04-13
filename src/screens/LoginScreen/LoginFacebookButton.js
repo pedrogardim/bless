@@ -46,8 +46,7 @@ const LoginFacebookButton = () => {
       dispatch(
         loginSignup({
           key: 'email',
-          userData: { email: data.email, name: data.name },
-          affiliateId,
+          userData: { email: data.email, name: data.name, affiliateId },
         }),
       );
     };
