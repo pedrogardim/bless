@@ -16,6 +16,7 @@ const Stack = createNativeStackNavigator();
 
 const onboardingSteps = [
   'rules',
+  'terms',
   'name',
   'birthday',
   'gender',
