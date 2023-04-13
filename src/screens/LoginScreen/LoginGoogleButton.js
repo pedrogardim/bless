@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +14,7 @@ WebBrowser.maybeCompleteAuthSession();
 const LoginGoogleButton = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
 
   const { androidClientId, iosClientId } =
     Constants.expoConfig.extra.googleCredentials;
@@ -37,6 +38,7 @@ const LoginGoogleButton = ({ setIsLoading }) => {
           loginSignup({
             key: 'email',
             userData: { email: data.email, name: data.name },
+            affiliateId,
           }),
         );
       } catch (error) {
@@ -49,7 +51,7 @@ const LoginGoogleButton = ({ setIsLoading }) => {
       setIsLoading(true);
       getUserData(response.authentication.accessToken);
     }
-  }, [response, dispatch, setIsLoading]);
+  }, [response, dispatch, setIsLoading, affiliateId]);
 
   return (
     <Button
