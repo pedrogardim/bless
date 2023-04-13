@@ -47,4 +47,10 @@ export default {
     textDecorationLine: 'underline',
     textDecorationStyle: 'solid',
   },
+  affText: {
+    fontSize: 10,
+    color: '#dedede',
+    textAlign: 'center',
+    marginTop: 15,
+  },
 };

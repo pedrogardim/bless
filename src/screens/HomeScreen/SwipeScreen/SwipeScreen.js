@@ -177,7 +177,7 @@ const SwipeScreen = ({ navigation }) => {
         isVisible={showUserDetailModal}
         user={selectedUser}
         onClose={() => setShowUserDetailModal(false)}
-        onReported={() => swiperRef.current.swipeLeft()}
+        onReported={() => swiperRef?.current?.swipeLeft()}
         isTutorialCard={isTutorialCard}
       />
     </View>

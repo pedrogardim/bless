@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { View, Image, Platform } from 'react-native';
+import { View, Image, Platform, Alert } from 'react-native';
+
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import useSubscription from '@hooks/useSubscription';
@@ -37,8 +38,9 @@ const LoginScreen = ({ navigation }) => {
     appUser.profile.images[0] &&
     !isNaN(appUser.preferences.distance)
   );
-
   useEffect(() => {
+    console.log('>>> Login | appStatus', appStatus);
+
     if (!appStatus.welcomeCompleted) {
       navigation.navigate('Welcome');
       return;
@@ -96,6 +98,9 @@ const LoginScreen = ({ navigation }) => {
             {t('legal.privacy')}
           </Text>
         </Text>
+        {appStatus.affiliateId && (
+          <Text style={[styles.affText]}>Ref {appStatus.affiliateId}</Text>
+        )}
       </View>
     </View>
   );
