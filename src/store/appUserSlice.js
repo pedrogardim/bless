@@ -25,12 +25,12 @@ export const loadUser = _id => async dispatch => {
 };
 
 export const loginSignup =
-  ({ key, userData, affiliateId }) =>
+  ({ key, userData }) =>
   async dispatch => {
     try {
       const response = await httpRequest(
         'auth/loginSignup',
-        { key, userData, affiliateId, platform: Platform.OS },
+        { key, userData: { ...userData, platform: Platform.OS } },
         'POST',
       );
       if (response.data?.user) {

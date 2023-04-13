@@ -40,8 +40,8 @@ const LoginAppleButton = ({ setIsLoading }) => {
           userData: {
             email: credential?.email || payload.email,
             name: `${credential?.fullName.givenName} ${credential?.fullName.familyName}`,
+            affiliateId,
           },
-          affiliateId,
         }),
       );
       setIsLoading(false);
