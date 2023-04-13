@@ -1,3 +1,6 @@
+import { Dimensions } from 'react-native';
+const { width, height } = Dimensions.get('window');
+
 export default {
   container: {
     flex: 1,
@@ -29,7 +32,7 @@ export default {
     height: 0,
   },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: 'bold',
     marginTop: 45,
     marginBottom: 22,
@@ -57,6 +60,7 @@ export default {
   conditionsText: {
     alignSelf: 'flex-start',
     marginBottom: 16,
+    fontSize: 12,
   },
   sendContainer: {
     width: '70%',
@@ -121,10 +125,9 @@ export default {
   },
   permissionsButton: {
     marginTop: 16,
-    minWidth: '80%',
   },
   button: {
-    marginTop: 32,
+    margin: 32,
     minWidth: '80%',
   },
   invalidButton: {
@@ -150,5 +153,10 @@ export default {
   spinnerContainer: {
     height: 64,
     width: 64,
+  },
+  tcContainer: {
+    marginTop: 15,
+    marginBottom: 25,
+    height: height - 330,
   },
 };
