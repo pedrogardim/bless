@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { createSlice } from '@reduxjs/toolkit';
 import { getExpoPushToken } from '@utils/notificationsUtils';
 import { httpRequest, authRequest } from '@utils/http';
@@ -24,12 +25,12 @@ export const loadUser = _id => async dispatch => {
 };
 
 export const loginSignup =
-  ({ key, userData }) =>
+  ({ key, userData, affiliateId }) =>
   async dispatch => {
     try {
       const response = await httpRequest(
         'auth/loginSignup',
-        { key, userData },
+        { key, userData, affiliateId, platform: Platform.OS },
         'POST',
       );
       if (response.data?.user) {

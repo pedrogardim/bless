@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
 import * as Facebook from 'expo-auth-session/providers/facebook';
 import { ResponseType } from 'expo-auth-session';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +12,7 @@ import styles from './styles';
 const LoginFacebookButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
 
   const { appId, clientSecret, redirectURI } =
     Constants.expoConfig.extra.facebookCredentials;
@@ -46,6 +47,7 @@ const LoginFacebookButton = () => {
         loginSignup({
           key: 'email',
           userData: { email: data.email, name: data.name },
+          affiliateId,
         }),
       );
     };
@@ -60,6 +62,7 @@ const LoginFacebookButton = () => {
     appId,
     redirectURI,
     clientSecret,
+    affiliateId,
   ]);
 
   return (
