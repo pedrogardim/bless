@@ -6,6 +6,7 @@ let Config = {
   socketUrl: process.env.API_SERVER_URL,
   termsUrl: 'https://virtualcase.io/termsandconditions',
   privacyUrl: 'https://virtualcase.io/privacy',
+  deepLinkingDomain: 'https://bless.virtualcase.io',
   revenuecatCredentials: {
     iosRevCatKey: process.env.REVENUE_CAT_IOS_KEY,
     androidRevCatKey: process.env.REVENUE_CAT_ANDROID_KEY,
@@ -23,11 +24,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://bless.virtualcase.io/api/v1';
-  Config.socketUrl = 'https://bless.virtualcase.io/';
+  Config.apiUrl = 'https://blessapi.virtualcase.io/api/v1';
+  Config.socketUrl = 'https://blessapi.virtualcase.io/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://bless.virtualcase.io/api/v1';
-  Config.socketUrl = 'https://bless.virtualcase.io/';
+  Config.apiUrl = 'https://blessapi.virtualcase.io/api/v1';
+  Config.socketUrl = 'https://blessapi.virtualcase.io/';
 }
 
 module.exports = () => {
@@ -55,7 +56,8 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '6',
+        buildNumber: '10',
+        associatedDomains: ['applinks:blessapp.io'],
         infoPlist: {
           NSCameraUsageDescription:
             'Bless requires access to your camera to let you add pictures to your profile',
@@ -80,7 +82,21 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
-        versionCode: 4,
+        versionCode: 10,
+        intentFilters: [
+          {
+            action: 'VIEW',
+            autoVerify: true,
+            data: [
+              {
+                scheme: 'https',
+                host: 'blessapp.io',
+                pathPrefix: '/',
+              },
+            ],
+            category: ['BROWSABLE', 'DEFAULT'],
+          },
+        ],
       },
       web: {
         favicon: './assets/images/favicon.png',
