@@ -7,7 +7,10 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getCards, loadTutorialCards } from '@store/cardsSlice';
-import { setTutorialCompleted } from '@store/appStatusSlice';
+import {
+  setTutorialCompleted,
+  openPayWallModalModal,
+} from '@store/appStatusSlice';
 import { getButtonsFill } from '@utils/swipeUtils';
 
 import {
@@ -55,7 +58,11 @@ const SwipeScreen = ({ navigation }) => {
   } = useSwipeCard({ setButtonsBlocked, swipePosition, swiperRef });
 
   const onCTATap = () => {
-    openURL(cards.items[swiperCardIndex].linkUrl);
+    if (cards.items[swiperCardIndex].type === 'paywall') {
+      dispatch(openPayWallModalModal());
+    } else {
+      openURL(cards.items[swiperCardIndex].linkUrl);
+    }
   };
 
   const onTapCardHandler = cardNumber => {
