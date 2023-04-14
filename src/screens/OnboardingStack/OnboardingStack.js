@@ -67,7 +67,10 @@ const OnboardingStack = ({ navigation }) => {
     };
 
     await dispatch(updateUser(appUser._id, userData));
-    navigation.navigate('Home');
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'Home' }],
+    });
   };
 
   const toNextScreen = ({ index, stepsNavigation }) => {
