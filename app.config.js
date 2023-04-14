@@ -56,7 +56,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '10',
+        buildNumber: '11',
         associatedDomains: ['applinks:blessapp.io'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -82,7 +82,7 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
-        versionCode: 10,
+        versionCode: 11,
         intentFilters: [
           {
             action: 'VIEW',
