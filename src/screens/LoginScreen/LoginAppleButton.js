@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from 'react-native-paper';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { Buffer } from 'buffer';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,7 @@ import styles from './styles';
 const LoginAppleButton = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
 
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
@@ -39,6 +40,7 @@ const LoginAppleButton = ({ setIsLoading }) => {
           userData: {
             email: credential?.email || payload.email,
             name: `${credential?.fullName.givenName} ${credential?.fullName.familyName}`,
+            affiliateId,
           },
         }),
       );
