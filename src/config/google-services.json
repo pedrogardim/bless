@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "643180477291-pipjn5nphpsftj015jindf0ljlhcq2if.apps.googleusercontent.com",
+          "client_id": "643180477291-3s35uv3s6jvsmkv7p389i8lt6cvhqljk.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "io.virtualcase.bless",
-            "certificate_hash": "791d38d4f3efc27c21af4f955fb125418df8f915"
+            "certificate_hash": "40d84341f196471573083e0e2275457bd01870af"
           }
         },
         {
