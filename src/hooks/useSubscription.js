@@ -13,6 +13,7 @@ const { iosRevCatKey, androidRevCatKey } =
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
+  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -84,6 +85,11 @@ const useSubscription = () => {
 
     try {
       const { customerInfo } = await Purchases.purchasePackage(pack);
+      await Purchases.setAttributes({
+        $displayName: appUser.name,
+        $email: appUser.email,
+        $campaign: affiliateId || null,
+      });
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
       return;
