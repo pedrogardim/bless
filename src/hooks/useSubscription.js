@@ -88,7 +88,7 @@ const useSubscription = () => {
       await Purchases.setAttributes({
         $displayName: appUser.name,
         $email: appUser.email,
-        $campaign: affiliateId || null,
+        $campaign: appUser.affiliateId || null,
       });
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
