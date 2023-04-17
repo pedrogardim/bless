@@ -18,7 +18,7 @@ export default StyleSheet.create({
   photoView: {
     width: '100%',
     height: DEVICE_HEIGHT * 0.5,
-    backgroundColor: 'skyblue',
+    backgroundColor: 'white',
   },
   profilePhoto: {
     width: '100%',

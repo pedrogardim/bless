@@ -3,16 +3,17 @@ import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
 import * as Facebook from 'expo-auth-session/providers/facebook';
 import { ResponseType } from 'expo-auth-session';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
+import useBranchDeepLink from '@hooks/useBranchDeepLink';
 
 import styles from './styles';
 
 const LoginFacebookButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
+  const { getAffiliateId } = useBranchDeepLink();
 
   const { appId, clientSecret, redirectURI } =
     Constants.expoConfig.extra.facebookCredentials;
@@ -42,6 +43,7 @@ const LoginFacebookButton = () => {
       );
 
       const data = await userInfoResponse.json();
+      const affiliateId = await getAffiliateId();
 
       dispatch(
         loginSignup({
@@ -61,7 +63,7 @@ const LoginFacebookButton = () => {
     appId,
     redirectURI,
     clientSecret,
-    affiliateId,
+    getAffiliateId,
   ]);
 
   return (

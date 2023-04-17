@@ -5,6 +5,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { closeNewMatchModal } from '@store/appStatusSlice';
 import { useTranslation } from 'react-i18next';
 import itsABless from '@assets/images/itsABless.png';
+import NoPhotoMale from '@assets/images/undraw_male_avatar.png';
+import NoPhotoFemale from '@assets/images/undraw_female_avatar.png';
 
 import styles from './styles';
 
@@ -20,7 +22,14 @@ const NewMatchModal = ({ navigation }) => {
     dispatch(closeNewMatchModal());
   };
 
-  const pictureURL = userData?.profile?.images[0];
+  const noPhoto =
+    userData?.profile?.gender === 'male'
+      ? Image.resolveAssetSource(NoPhotoMale).uri
+      : Image.resolveAssetSource(NoPhotoFemale).uri;
+
+  const pictureURL = userData?.profile?.images[0] || noPhoto;
+
+  console.log('pictureURL', pictureURL);
 
   return (
     <Modal animationType="slide" visible={open}>
