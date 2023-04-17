@@ -39,7 +39,7 @@ const LoginScreen = ({ navigation }) => {
     !isNaN(appUser.preferences.distance)
   );
   useEffect(() => {
-    console.log('>>> Login | appStatus', appStatus);
+    // console.log('>>> Login | appStatus', appStatus);
 
     if (!appStatus.welcomeCompleted) {
       navigation.navigate('Welcome');
@@ -98,9 +98,6 @@ const LoginScreen = ({ navigation }) => {
             {t('legal.privacy')}
           </Text>
         </Text>
-        {appStatus.affiliateId && (
-          <Text style={[styles.affText]}>Ref {appStatus.affiliateId}</Text>
-        )}
       </View>
     </View>
   );

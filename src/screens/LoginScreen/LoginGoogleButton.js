@@ -3,9 +3,10 @@ import Constants from 'expo-constants';
 import { Button } from 'react-native-paper';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
+import useBranchDeepLink from '@hooks/useBranchDeepLink';
 
 import styles from './styles';
 
@@ -14,7 +15,7 @@ WebBrowser.maybeCompleteAuthSession();
 const LoginGoogleButton = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
+  const { getAffiliateId } = useBranchDeepLink();
 
   const { androidClientId, iosClientId } =
     Constants.expoConfig.extra.googleCredentials;
@@ -27,12 +28,11 @@ const LoginGoogleButton = ({ setIsLoading }) => {
   useEffect(() => {
     const getUserData = async accessToken => {
       try {
-        const response = await fetch(
-          'https://www.googleapis.com/userinfo/v2/me',
-          { headers: { Authorization: `Bearer ${accessToken}` } },
-        );
-
-        const data = await response.json();
+        const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        const data = await resp.json();
+        const affiliateId = await getAffiliateId();
 
         dispatch(
           loginSignup({
@@ -50,7 +50,7 @@ const LoginGoogleButton = ({ setIsLoading }) => {
       setIsLoading(true);
       getUserData(response.authentication.accessToken);
     }
-  }, [response, dispatch, setIsLoading, affiliateId]);
+  }, [response, dispatch, setIsLoading, getAffiliateId]);
 
   return (
     <Button

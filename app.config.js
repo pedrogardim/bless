@@ -56,7 +56,7 @@ module.exports = () => {
       ios: {
         supportsTablet: false,
         bundleIdentifier: 'io.virtualcase.bless',
-        buildNumber: '11',
+        buildNumber: '15',
         associatedDomains: ['applinks:blessapp.io'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -82,7 +82,7 @@ module.exports = () => {
         },
         googleServicesFile: './src/config/google-services.json',
         package: 'io.virtualcase.bless',
-        versionCode: 11,
+        versionCode: 15,
         intentFilters: [
           {
             action: 'VIEW',
@@ -105,7 +105,18 @@ module.exports = () => {
       runtimeVersion: {
         policy: 'sdkVersion',
       },
-      plugins: ['expo-localization', 'expo-av', 'expo-apple-authentication'],
+      plugins: [
+        'expo-localization',
+        'expo-av',
+        'expo-apple-authentication',
+        [
+          '@config-plugins/react-native-branch',
+          {
+            apiKey: 'key_live_ardhxhebaRAM8OEeF9qUobemsAmwl05x',
+            iosAppDomain: 'blessvc.test-app.link',
+          },
+        ],
+      ],
       extra: {
         eas: {
           projectId: '1abf519a-a2e5-4aab-993c-9d105a29c2b7',

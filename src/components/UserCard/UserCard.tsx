@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ImageBackground } from 'react-native';
+import { View, ImageBackground, Image } from 'react-native';
 import { Text } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -9,10 +9,11 @@ import styles from './styles';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 //@ts-ignore
-import NoPhoto from '@assets/images/no-photo.jpg';
 import Tag from '../Tag/Tag';
 import { birthdayToYearAge } from '@utils';
 import { moreAboutMeIconsMap as iconsMap } from '@utils/profileUtils';
+import NoPhotoMale from '@assets/images/undraw_male_avatar.png';
+import NoPhotoFemale from '@assets/images/undraw_female_avatar.png';
 
 type UserCardProps = {
   data: {
@@ -23,6 +24,7 @@ type UserCardProps = {
       faithDescription: string;
       place: string;
       interests: string[];
+      gender: string;
       moreAboutMe: {
         [key: string]: string[];
       };
@@ -41,17 +43,19 @@ const UserCard = ({ data }: UserCardProps) => {
         t('cards.distance_suffix')
       : '';
 
-  let cardImageSource;
+  const noPhoto =
+    profile?.gender === 'male'
+      ? Image.resolveAssetSource(NoPhotoMale).uri
+      : Image.resolveAssetSource(NoPhotoFemale).uri;
 
-  if (profile?.images?.length > 0) {
-    cardImageSource = { uri: profile.images[0] };
-  } else {
-    cardImageSource = { uri: NoPhoto };
-  }
+  const cardImageSource = profile?.images[0] || noPhoto;
 
   return (
     <View style={styles.card}>
-      <ImageBackground source={cardImageSource} style={styles.cardContent}>
+      <ImageBackground
+        source={{ uri: cardImageSource }}
+        style={styles.cardContent}
+      >
         <LinearGradient
           colors={['transparent', 'black']}
           locations={[0.6, 0.8]}
