@@ -2,16 +2,17 @@ import React from 'react';
 import { Button } from 'react-native-paper';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { Buffer } from 'buffer';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import { useTranslation } from 'react-i18next';
+import useBranchDeepLink from '@hooks/useBranchDeepLink';
 
 import styles from './styles';
 
 const LoginAppleButton = ({ setIsLoading }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
+  const { getAffiliateId } = useBranchDeepLink();
 
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
@@ -33,6 +34,7 @@ const LoginAppleButton = ({ setIsLoading }) => {
         );
 
       const payload = JSON.parse(parts[1]);
+      const affiliateId = await getAffiliateId();
 
       dispatch(
         loginSignup({
