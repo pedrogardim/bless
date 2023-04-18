@@ -47,11 +47,7 @@ const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
   return (
     <View style={styles.card}>
       <ImageBackground source={{ uri: imageUrl }} style={styles.adCardContent}>
-        <LinearGradient
-          colors={['transparent', 'black']}
-          locations={[0.7, 1]}
-          style={styles.gradientOverlay}
-        />
+        <View style={styles.btnOverlay} />
         {progress < 100 && (
           <ProgressCircle
             size={36}
