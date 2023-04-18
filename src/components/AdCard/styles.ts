@@ -10,15 +10,16 @@ export default StyleSheet.create({
     borderRadius: 15,
     overflow: 'hidden',
     height: '100%',
-    paddingBottom: 64 + 24,
     backgroundColor: 'white',
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,0.2)',
   },
-  gradientOverlay: {
+  btnOverlay: {
     position: 'absolute',
-    height: '100%',
+    height: 88,
     width: '100%',
+    bottom: 0,
+    backgroundColor: 'rgba(255,255,255,0.3)',
   },
   progress: { position: 'absolute', top: 8, right: 8 },
 });
