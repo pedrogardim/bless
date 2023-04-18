@@ -108,7 +108,7 @@ const SwipeScreen = ({ navigation }) => {
     return <Spinner />;
   }
 
-  if (swipesLeft <= 0) {
+  if (swipesLeft <= 0 && !isAdCard) {
     return <SwipeLimitScreen />;
   }
 
