@@ -68,6 +68,7 @@ export const getRelationBack = (userId, targetUserId) => async dispatch => {
 
 export const saveRelation = (userId, itemId, type) => async dispatch => {
   try {
+    dispatch(decrementSwipeCount());
     const res = await authRequest(
       'relations',
       {
@@ -77,7 +78,6 @@ export const saveRelation = (userId, itemId, type) => async dispatch => {
       },
       'POST',
     );
-    dispatch(decrementSwipeCount());
   } catch (err) {
     throw new Error(err);
   }
