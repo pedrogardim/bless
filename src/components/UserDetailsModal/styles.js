@@ -47,19 +47,22 @@ export default StyleSheet.create({
     marginTop: 12,
     marginBottom: 4,
     flexDirection: 'row',
-    justifyContent: 'flex-start',
     alignItems: 'flex-end',
   },
   nameText: {
-    marginRight: 10,
-    flex: 1,
+    marginRight: 6,
+    flexShrink: 1,
   },
   ageText: {
     bottom: 1,
+    marginLeft: 6,
   },
   captionView: {
     width: '100%',
     paddingHorizontal: 12,
+  },
+  goldIcon: {
+    alignSelf: 'center',
   },
   itemView: {
     width: '100%',
