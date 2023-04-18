@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSelector, useDispatch, batch } from 'react-redux';
 
 import { getRelationBack, saveRelation } from '@store/cardsSlice';
@@ -13,6 +13,15 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const { matches } = useSelector(state => state.matches);
   const [undoTriggered, setUndoTriggered] = useState(false);
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
+  const [isSavingRelation, setIsSavingRelation] = useState(false);
+  const [isLastSwipe, setIsLastSwipe] = useState(false);
+
+  useEffect(() => {
+    if (!isSavingRelation && isLastSwipe) {
+      dispatch(getCards(appUser));
+      setIsLastSwipe(false);
+    }
+  }, [isSavingRelation, isLastSwipe, appUser, dispatch]);
 
   const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
 
@@ -56,7 +65,8 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const onSwiped = cardNumber => {
     swipePosition.current = [0, 0];
     if (cardNumber === cards.items.length - 1) {
-      dispatch(getCards(appUser));
+      setIsLastSwipe(true);
+      // dispatch(getCards(appUser));
     }
     if (undoTriggered) {
       undoSwipe();
@@ -76,12 +86,16 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
       return;
     }
 
+    setIsSavingRelation(true);
+
     batch(async () => {
       await dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
       await dispatch(saveRelation(cardUser._id, appUser._id, 'superlike'));
     });
 
     const matchId = await dispatch(saveMatch(appUser, cardUser));
+
+    setIsSavingRelation(false);
 
     openMatchModal(matchId, cardNumber);
     return matchId;
@@ -92,12 +106,18 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     if (isAdCard || isTutorialCard) {
       return;
     }
+
+    setIsSavingRelation(true);
+
     await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
 
     // verifica se cardUser._id deu like back
     const relationBack = await dispatch(
       getRelationBack(cardUser._id, appUser._id),
     );
+
+    setIsSavingRelation(false);
+
     if (relationBack === 'like') {
       const matchId = await dispatch(saveMatch(appUser, cardUser));
       openMatchModal(matchId, cardNumber);
@@ -112,7 +132,9 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     if (isAdCard || isTutorialCard) {
       return;
     }
+    setIsSavingRelation(true);
     await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
+    setIsSavingRelation(false);
     return false;
   };
 
