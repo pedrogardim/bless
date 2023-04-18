@@ -32,8 +32,7 @@ export default StyleSheet.create({
     fontSize: 24,
     fontWeight: '700',
     color: 'white',
-    marginBottom: 5,
-    backgroundColor: 'transparent',
+    lineHeight: 26,
   },
   txtBox: {
     marginVertical: 4,
