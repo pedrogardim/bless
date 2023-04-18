@@ -30,10 +30,11 @@ type UserCardProps = {
       };
     };
     distance_in_meters: number;
+    plan: string;
   };
 };
 const UserCard = ({ data }: UserCardProps) => {
-  const { name, profile, distance_in_meters } = data;
+  const { name, profile, distance_in_meters, plan } = data;
   const { t } = useTranslation();
 
   const distance_label =
@@ -66,7 +67,10 @@ const UserCard = ({ data }: UserCardProps) => {
             {name || ''}
             {profile?.birthday
               ? `, ${birthdayToYearAge(profile.birthday)}`
-              : ''}
+              : ''}{' '}
+            {plan === 'gold' && (
+              <Icon name="check-decagram" size={24} color="#fcc703" />
+            )}
           </Text>
           {profile?.faithDescription && (
             <View style={styles.txtBox}>

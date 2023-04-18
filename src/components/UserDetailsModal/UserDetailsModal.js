@@ -42,7 +42,7 @@ const UserDetailsModal = ({
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const { name, profile, distance_in_meters, _id } = user || {};
+  const { name, profile, distance_in_meters, _id, plan } = user || {};
 
   const onGalleryItemPress = () => {};
 
@@ -111,6 +111,14 @@ const UserDetailsModal = ({
             >
               {name}
             </Text>
+            {plan === 'gold' && (
+              <Icon
+                name="check-decagram"
+                size={24}
+                color="#fcc703"
+                style={styles.goldIcon}
+              />
+            )}
             <Text variant="titleLarge" style={styles.ageText}>
               {profile.birthday
                 ? `${birthdayToYearAge(profile.birthday)} ${t('cards.years')}`
