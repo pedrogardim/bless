@@ -29,15 +29,15 @@ const useChatConnection = ({ matchId, userData }) => {
     };
   }, [initConnectionChat, closeConnection, appUser]);
 
-  useFocusEffect(
-    useCallback(() => {
+  useEffect(() => {
+    if (userData?._id) {
       const getCompleteUser = async () => {
         const response = await authRequest(`users/${userData._id}`);
         setCompleteUserData(response.data);
       };
       getCompleteUser();
-    }, [userData._id]),
-  );
+    }
+  }, [userData?._id]);
 
   const initConnectionChat = useCallback(() => {
     dispatch(clearChat());
