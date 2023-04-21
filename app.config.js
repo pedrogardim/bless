@@ -3,10 +3,10 @@ var packagejson = require('./package.json');
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
-  socketUrl: process.env.API_SERVER_URL,
+  socketUrl: process.env.SOCKET_SERVER_URL,
   termsUrl: 'https://virtualcase.io/termsandconditions',
   privacyUrl: 'https://virtualcase.io/privacy',
-  deepLinkingDomain: 'https://bless.virtualcase.io',
+  deepLinkingDomain: 'https://blessapp.io',
   revenuecatCredentials: {
     iosRevCatKey: process.env.REVENUE_CAT_IOS_KEY,
     androidRevCatKey: process.env.REVENUE_CAT_ANDROID_KEY,
@@ -24,11 +24,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://blessapi.virtualcase.io/api/v1';
-  Config.socketUrl = 'https://blessapi.virtualcase.io/';
+  Config.apiUrl = 'https://api-production.blessapp.io/api/v1';
+  Config.socketUrl = 'https://socket-production.blessapp.io/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://blessapi.virtualcase.io/api/v1';
-  Config.socketUrl = 'https://blessapi.virtualcase.io/';
+  Config.apiUrl = 'https://api-production.blessapp.io/api/v1';
+  Config.socketUrl = 'https://socket-production.blessapp.io/';
 }
 
 module.exports = () => {

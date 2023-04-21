@@ -4,7 +4,11 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 import { SocketContext } from '../context/socket';
 
-import { loadMessages, addMessage } from '@store/messagesSlice';
+import {
+  loadMessages,
+  addLocalMessage,
+  saveMessage,
+} from '@store/messagesSlice';
 import { updateLastMessage } from '@store/matchesSlice';
 import { clearChat } from '@store/messagesSlice';
 
@@ -56,7 +60,7 @@ const useChatConnection = ({ matchId, userData }) => {
         image: message.image,
         location: message.location,
       };
-      dispatch(addMessage(newMessage));
+      dispatch(addLocalMessage(newMessage));
       dispatch(
         updateLastMessage({
           matchId,
@@ -86,7 +90,7 @@ const useChatConnection = ({ matchId, userData }) => {
   }, [matchId, socket]);
 
   const sendMessage = message => {
-    socket.emit('message', {
+    const messageToSave = {
       ...message[0],
       roomId: matchId,
       conversationId: matchId,
@@ -95,14 +99,18 @@ const useChatConnection = ({ matchId, userData }) => {
       createdAt: new Date(),
       msgId: message[0]._id,
       messageType: message[0].image ? 'image' : null,
-    });
-    const newMessage = {
+    };
+    socket.emit('message', messageToSave);
+    dispatch(saveMessage(messageToSave));
+
+    const messageToChat = {
       ...message[0],
       createdAt: message[0].createdAt.toISOString(),
       messageType: message[0].image ? 'image' : null,
       sent: true,
     };
-    dispatch(addMessage(newMessage));
+    dispatch(addLocalMessage(messageToChat));
+
     dispatch(
       updateLastMessage({
         matchId,
