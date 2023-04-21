@@ -13,7 +13,7 @@ export const messagesSlice = createSlice({
       state.messages = [...state.messages, ...action.payload.messages];
       state.messageCount = action.payload.messageCount;
     },
-    addMessage(state, action) {
+    addLocalMessage(state, action) {
       state.messages = [action.payload, ...state.messages];
     },
     clearChat(state) {
@@ -25,6 +25,14 @@ export const messagesSlice = createSlice({
     },
   },
 });
+
+export const saveMessage = message => async dispatch => {
+  try {
+    await authRequest('messages/', { message }, 'POST');
+  } catch (err) {
+    throw new Error(err);
+  }
+};
 
 export const loadMessages =
   (conversationId, skip = 0, limit = 50) =>
@@ -57,7 +65,7 @@ export const loadMoreMessages =
 
 export const {
   storeMessages,
-  addMessage,
+  addLocalMessage,
   pushMessages,
   clearChat,
   setIsLoading,
