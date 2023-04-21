@@ -1,9 +1,8 @@
 import React from 'react';
 import Constants from 'expo-constants';
+import { io } from 'socket.io-client';
 
-import socketio from 'socket.io-client';
-
-export const socket = socketio.connect(Constants.expoConfig.extra.socketUrl);
+export const socket = io(Constants.expoConfig.extra.socketUrl);
 export const SocketContext = React.createContext();
 
 export const SocketProvider = props => {
