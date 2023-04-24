@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
-import { useTheme, Text, Avatar, IconButton } from 'react-native-paper';
+import { useTheme, Text, Avatar } from 'react-native-paper';
 import {
   GiftedChat,
   LoadEarlier,
   Bubble,
   Send,
   Actions,
+  Composer,
 } from 'react-native-gifted-chat';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,9 @@ import { loadMatches } from '@store/matchesSlice';
 
 import styles from './styles';
 import 'dayjs/locale/pt';
+import AudioRecorder from './AudioRecorder/AudioRecorder';
 import { Spinner, UserDetailsModal } from '@components';
+import AudioPlayer from './AudioPlayer/AudioPlayer';
 
 const ChatScreen = ({ route, navigation }) => {
   const dispatch = useDispatch();
@@ -39,13 +42,20 @@ const ChatScreen = ({ route, navigation }) => {
       [matchId, matches],
     ) || {};
 
-  const { sendMessage, typingText, sendImage, isUploading, completeUserData } =
-    useChatConnection({
-      matchId,
-      userData,
-    });
+  const {
+    sendMessage,
+    typingText,
+    sendImage,
+    sendAudio,
+    isUploading,
+    completeUserData,
+  } = useChatConnection({
+    matchId,
+    userData,
+  });
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
 
   useEffect(() => {
     const renderChatHeader = () => (
@@ -98,17 +108,30 @@ const ChatScreen = ({ route, navigation }) => {
     <Icon name="camera" size={24} color={colors.primary} />
   );
 
-  const renderActions = props => (
-    <Actions
-      {...props}
-      options={{
-        [t('profile.photoSelector.launchCamera')]: () => sendImage(true),
-        [t('profile.photoSelector.fromGallery')]: () => sendImage(false),
-        [t('ui.cancel')]: () => {},
-      }}
-      icon={renderCameraIcon}
-      onSend={args => console.log(args)}
-    />
+  const renderActions = props =>
+    isRecording ? null : (
+      <Actions
+        {...props}
+        options={{
+          [t('profile.photoSelector.launchCamera')]: () => sendImage(true),
+          [t('profile.photoSelector.fromGallery')]: () => sendImage(false),
+          [t('ui.cancel')]: () => {},
+        }}
+        icon={renderCameraIcon}
+      />
+    );
+
+  const renderComposer = props => (
+    <View style={styles.composer}>
+      <Composer {...props} />
+      {props.text.trim().length === 0 && (
+        <AudioRecorder
+          isRecording={isRecording}
+          setIsRecording={setIsRecording}
+          onRecorded={sendAudio}
+        />
+      )}
+    </View>
   );
 
   const renderSend = props => (
@@ -134,6 +157,8 @@ const ChatScreen = ({ route, navigation }) => {
     dispatch(loadMatches(appUser._id));
   };
 
+  const renderMessageAudio = props => <AudioPlayer {...props} />;
+
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       {(isUploading || isLoading) && <Spinner />}
@@ -143,6 +168,7 @@ const ChatScreen = ({ route, navigation }) => {
         renderBubble={renderBubble}
         renderSend={renderSend}
         renderActions={renderActions}
+        renderComposer={renderComposer}
         locale="pt"
         user={{ _id: appUser._id }}
         isTyping={typingText}
@@ -154,6 +180,7 @@ const ChatScreen = ({ route, navigation }) => {
         onLoadEarlier={() => onLoadEarlier()}
         isLoadingEarlier={isLoadingEarlier}
         renderLoadEarlier={myLoadEarlier}
+        renderMessageAudio={renderMessageAudio}
       />
       {completeUserData && (
         <UserDetailsModal
