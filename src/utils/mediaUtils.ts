@@ -73,6 +73,37 @@ export async function pickOrTakePictureAsync(
   }
 }
 
+export async function uploadAudio(
+  uri: string,
+  onAudioUploaded: (url: string) => void,
+  setIsUploading: (isUploading: boolean) => void,
+  route?: string,
+) {
+  setIsUploading(true);
+  const audio = {
+    uri,
+    name: `${messageIdGenerator()}.m4a`,
+    type: 'audio/mp4',
+  };
+  const audioForm = new FormData();
+  audioForm.append('route', route);
+  audioForm.append('image', audio);
+
+  try {
+    const urlResponse = await authRequest('storage/upload', audioForm, 'POST', {
+      Accept: 'application/json',
+      'Content-Type': 'multipart/form-data',
+    });
+
+    setIsUploading(false);
+    onAudioUploaded(urlResponse.data);
+  } catch (err) {
+    setIsUploading(false);
+    Alert.alert('Erro ao carregar o audio');
+    console.log(err.message);
+  }
+}
+
 export const removeFileFromStorage = async (fileUrl: string) => {
   const response = await authRequest('storage/remove', { fileUrl }, 'POST');
   return response.status === 200;

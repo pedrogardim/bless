@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, ViewStyle } from 'react-native';
 import { useTheme, Text } from 'react-native-paper';
 import { Circle } from 'react-native-progress';
 
@@ -7,18 +7,28 @@ import styles from './styles';
 
 interface SpinnerProps {
   label?: string;
+  style?: ViewStyle;
+  size?: number;
+  color?: string;
+  thickness?: number;
 }
 
-const Spinner = ({ label }: SpinnerProps) => {
+const Spinner = ({
+  label,
+  style,
+  size = 64,
+  color,
+  thickness = 4,
+}: SpinnerProps) => {
   const { colors } = useTheme();
   return (
     <>
-      <View style={styles.progressContainer}>
+      <View style={{ ...styles.progressContainer, ...style }}>
         <Circle
           indeterminate
-          size={64}
-          color={colors.primary}
-          borderWidth={4}
+          size={size}
+          color={color || colors.primary}
+          borderWidth={thickness}
         />
         {label && (
           <Text variant="bodyLarge" style={styles.spinnerText}>
