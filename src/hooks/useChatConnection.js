@@ -1,6 +1,6 @@
 import { useState, useContext, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 
 import { SocketContext } from '../context/socket';
 
@@ -13,7 +13,7 @@ import { updateLastMessage } from '@store/matchesSlice';
 import { clearChat } from '@store/messagesSlice';
 
 import { sendPushNotification } from '@utils/notificationsUtils';
-import { pickOrTakePictureAsync } from '@utils/mediaUtils';
+import { pickOrTakePictureAsync, uploadAudio } from '@utils/mediaUtils';
 import { authRequest } from '@utils/http';
 
 const useChatConnection = ({ matchId, userData }) => {
@@ -59,6 +59,7 @@ const useChatConnection = ({ matchId, userData }) => {
         _id: message.msgId,
         image: message.image,
         location: message.location,
+        audio: message.audio,
       };
       dispatch(addLocalMessage(newMessage));
       dispatch(
@@ -115,7 +116,11 @@ const useChatConnection = ({ matchId, userData }) => {
       updateLastMessage({
         matchId,
         message: {
-          text: message[0].text,
+          text: message[0].image
+            ? 'Foto 📸'
+            : message[0].audio
+            ? 'Audio 🔊'
+            : message[0].text,
           userId: appUser._id,
           createdAt: new Date(),
         },
@@ -124,7 +129,11 @@ const useChatConnection = ({ matchId, userData }) => {
     sendPushNotification({
       receiverId: userData._id,
       title: appUser.name,
-      text: message[0].text,
+      text: message[0].image
+        ? 'Foto 📸'
+        : message[0].audio
+        ? 'Audio 🔊'
+        : message[0].text,
       data: {
         type: 'message',
         conversationId: matchId,
@@ -155,11 +164,29 @@ const useChatConnection = ({ matchId, userData }) => {
     );
   };
 
+  const sendAudio = uri => {
+    const sendMessageWithAudio = url => {
+      sendMessage([
+        {
+          //this id is temp, only for the sender, on reload, message will take MongoDB id
+          _id: Math.random(),
+          user: {
+            _id: appUser._id,
+          },
+          audio: url,
+          createdAt: new Date(),
+        },
+      ]);
+    };
+    uploadAudio(uri, sendMessageWithAudio, setIsUploading, `chat/${matchId}/`);
+  };
+
   return {
     socket,
     sendMessage,
     typingText,
     sendImage,
+    sendAudio,
     isUploading,
     completeUserData,
   };

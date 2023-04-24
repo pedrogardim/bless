@@ -1,4 +1,6 @@
-export default {
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
@@ -24,4 +26,9 @@ export default {
     marginLeft: 10,
   },
   iconButton: { marginTop: 0, marginRight: 0 },
-};
+  composer: {
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+  },
+});
