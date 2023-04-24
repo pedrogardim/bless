@@ -3,7 +3,12 @@ import { authRequest } from '@utils/http';
 
 export const messagesSlice = createSlice({
   name: 'messages',
-  initialState: { messages: [], messageCount: 0, isLoading: true },
+  initialState: {
+    messages: [],
+    messageCount: 0,
+    isLoading: true,
+    currentlyPlaying: null,
+  },
   reducers: {
     storeMessages(state, action) {
       state.messages = action.payload.messages;
@@ -22,6 +27,9 @@ export const messagesSlice = createSlice({
     },
     setIsLoading(state, action) {
       state.isLoading = action.payload;
+    },
+    setCurrentlyPlaying(state, action) {
+      state.currentlyPlaying = action.payload;
     },
   },
 });
@@ -69,5 +77,6 @@ export const {
   pushMessages,
   clearChat,
   setIsLoading,
+  setCurrentlyPlaying,
 } = messagesSlice.actions;
 export default messagesSlice.reducer;
