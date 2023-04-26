@@ -2,6 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 
 import User from '../models/userModel.js';
+import DeletedUser from '../models/deletedUserModel.js';
 import Relation from '../models/relationModel.js';
 import Match from '../models/matchModel.js';
 
@@ -112,7 +113,9 @@ export const deleteUser = async (req, reply) => {
   try {
     const userId = mongoose.Types.ObjectId(req.params._id);
 
-    console.log(userId);
+    let isDashboard = req.body?.isDashboard;
+
+    console.log('>>>deleting', userId);
     const pipeline = [
       { $match: { match: userId } },
       { $unwind: '$match' },
@@ -130,9 +133,21 @@ export const deleteUser = async (req, reply) => {
       matches.map(m => onRemoveMatch(m._id)),
     );
 
-    const removedRelation = await Relation.deleteOne({ _id: userId });
-    const removedUser = await User.deleteOne({ _id: userId });
+    const removedRelation = await Relation.findOneAndDelete({ _id: userId });
+    const removedUser = await User.findOneAndDelete({ _id: userId });
     const removedImages = await removeFolder(`users/${userId}/`);
+
+    await DeletedUser.create({
+      _id: userId,
+      user: removedUser,
+      matches: removedMatches.map(match => ({
+        data: match.deletedMatch,
+        messages: match.deletedMessages,
+      })),
+      relations: removedRelation?.swipes,
+      deletedBy: isDashboard ? 'admin' : 'user',
+      deletedAt: new Date(),
+    });
 
     return {
       removedMatches,

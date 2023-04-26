@@ -32,7 +32,8 @@
   "scripts": {
     "start": "node -r dotenv/config ./src/server.js",
     "dev": "nodemon -r dotenv/config ./src/server.js",
-    "deploy": "gcloud app deploy -q"
+    "deploy-production": "gcloud app deploy --project=bless-servers",
+    "deploy-staging": "gcloud app deploy --project=bless-api-staging"
   },
   "devDependencies": {
     "eslint": "^8.33.0",

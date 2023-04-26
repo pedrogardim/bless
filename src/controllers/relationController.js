@@ -5,6 +5,66 @@ import { updateUserActivity } from './userController.js';
 import { getDailySwipesLimit } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
 
+export const getRelations = async (req, res) => {
+  try {
+    let { userId } = req.params;
+    const { limit, skip } = req.query;
+
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relations = await Relation.aggregate([
+      { $match: { _id: userId } },
+      { $unwind: '$swipes' },
+
+      {
+        $lookup: {
+          from: 'users',
+          localField: 'swipes.uid',
+          foreignField: '_id',
+          as: 'userDetails',
+        },
+      },
+      {
+        $addFields: {
+          type: '$swipes.type',
+          createdAt: '$swipes.createdAt',
+          userData: { $arrayElemAt: ['$userDetails', 0] },
+        },
+      },
+
+      {
+        $project: {
+          _id: 0,
+          type: 1,
+          createdAt: 1,
+          'userData._id': 1,
+          'userData.name': 1,
+          'userData.profileImage': { $first: '$userData.profile.images' },
+        },
+      },
+      { $sort: { createdAt: -1 } },
+      { $skip: skip ? parseInt(skip) : 0 },
+      { $limit: limit ? parseInt(limit) : 10 },
+    ]);
+    return relations || [];
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const removeRelations = async (req, res) => {
+  try {
+    let { userId } = req.params;
+
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relation = await Relation.findOneAndDelete({ _id: userId });
+    return relation?.swipes || [];
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
 export const getRelationBack = async (req, res) => {
   try {
     let { userId, targetUserId } = req.params;

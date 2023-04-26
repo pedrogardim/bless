@@ -19,7 +19,7 @@ export const getAdsForUser = async arrLength => {
   try {
     const ads = await Ad.aggregate([
       { $match: { active: true, validThru: { $gt: new Date() } } },
-      { $project: { imageUrl: 1, linkUrl: 1 } },
+      { $project: { imageUrl: 1, linkUrl: 1, type: 1 } },
     ]).limit(Math.ceil(arrLength / adInterval));
     return ads;
   } catch (err) {

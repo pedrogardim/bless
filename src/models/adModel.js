@@ -17,6 +17,7 @@ var adSchema = mongoose.Schema({
   validThru: Date,
   imageUrl: String,
   linkUrl: String,
+  type: String,
   stats: [adStatsSchema],
 });
 

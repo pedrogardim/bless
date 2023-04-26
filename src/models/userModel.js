@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 // Setup schema
-var userSchema = mongoose.Schema({
+export const userSchema = mongoose.Schema({
   name: String,
   email: String,
   location: mongoose.Schema.Types.Mixed,
@@ -34,6 +34,8 @@ var userSchema = mongoose.Schema({
   expoPushTokens: Array,
   fbId: String,
   socialAuthType: String,
+  affiliateId: String,
+  platform: String,
   createdAt: Date,
   lastLoginAt: Date,
   lastActivityAt: Date,
