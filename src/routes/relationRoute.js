@@ -4,6 +4,7 @@ import {
   undoRelation,
   getRelations,
   removeRelations,
+  getReceivedLikes,
 } from '../controllers/relationController.js';
 
 export const relation = (fastify, _, done) => {
@@ -11,6 +12,7 @@ export const relation = (fastify, _, done) => {
 
   fastify.get('/:userId', getRelations);
   fastify.delete('/:userId', removeRelations);
+  fastify.get('/getReceivedLikes/:userId', getReceivedLikes);
   fastify.get('/getRelationBack/:userId/:targetUserId', getRelationBack);
   fastify.post('/', addRelation);
   fastify.put('/undoRelation', undoRelation);
