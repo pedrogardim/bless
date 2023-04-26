@@ -37,12 +37,41 @@ export const removeMatch = async (req, reply) => {
   }
 };
 
+export const resetUserMatches = async (req, reply) => {
+  try {
+    const userId = mongoose.Types.ObjectId(req.params.userId);
+    const pipeline = [
+      { $match: { match: userId } },
+      { $unwind: '$match' },
+      { $match: { match: { $ne: userId } } },
+      {
+        $project: {
+          _id: 1,
+        },
+      },
+    ];
+
+    const userMatches = await Match.aggregate(pipeline);
+
+    await Promise.all(userMatches.map(match => onRemoveMatch(match._id)));
+
+    // const deletedMatches = await onRemoveMatch(_id);
+
+    return userMatches;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
 export const onRemoveMatch = async matchId => {
   try {
-    const deletedMessages = await Message.deleteMany({
+    const deletedMessages = await Message.find({
       conversationId: matchId,
     });
-    const deletedMatch = await Match.deleteOne({ _id: matchId });
+    await Message.deleteMany({
+      conversationId: matchId,
+    });
+    const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
     const removeFiles = await removeFolder(`chat/${matchId}/`);
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {

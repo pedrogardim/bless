@@ -11,6 +11,7 @@ var messageSchema = mongoose.Schema({
   received: Boolean,
   location: Object,
   image: String,
+  audio: String,
 });
 
 export default mongoose.model('Message', messageSchema);

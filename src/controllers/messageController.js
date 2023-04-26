@@ -18,7 +18,7 @@ export const onAddMessage = async message => {
   try {
     // console.log("saving message...", message);
 
-    let { text, conversationId, senderId, createdAt, image, location } =
+    let { text, conversationId, senderId, createdAt, image, location, audio } =
       message;
     conversationId = mongoose.Types.ObjectId(conversationId);
     senderId = mongoose.Types.ObjectId(senderId);
@@ -43,6 +43,7 @@ export const onAddMessage = async message => {
       conversationId,
       text,
       image,
+      audio,
       location,
       userId: senderId,
       createdAt: new Date(createdAt),
@@ -70,6 +71,7 @@ export const getMessages = async (req, reply) => {
         location: 1,
         image: 1,
         createdAt: 1,
+        audio: 1,
         'user._id': '$userId',
       },
     )
@@ -85,6 +87,7 @@ export const getMessages = async (req, reply) => {
         location: 1,
         image: 1,
         createdAt: 1,
+        audio: 1,
         'user._id': '$userId',
       },
     ).count();

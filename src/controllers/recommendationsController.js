@@ -56,6 +56,7 @@ export const getCards = async (req, reply) => {
 
     const query2 = {
       _id: { $nin: swipes },
+      'profile.images': { $exists: true, $type: 'array', $ne: [] }, //descarta usuarios sem fotos
     };
 
     if (user.profile.birthday) {
@@ -115,6 +116,7 @@ export const getCards = async (req, reply) => {
         name: 1,
         likeBack: 1,
         distance_in_meters: 1,
+        plan: 1,
         'profile.birthday': 1,
         'profile.bio': 1,
         'profile.images': 1,
