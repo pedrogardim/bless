@@ -31,7 +31,11 @@ export const getRelations = async (req, res) => {
           userData: { $arrayElemAt: ['$userDetails', 0] },
         },
       },
-
+      {
+        $match: {
+          userData: { $exists: true },
+        },
+      },
       {
         $project: {
           _id: 0,
@@ -146,6 +150,67 @@ export const undoRelation = async (req, res) => {
     }
 
     return relation;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getReceivedLikes = async (req, res) => {
+  try {
+    let { userId } = req.params;
+
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relatedUsers = await Relation.findOne({ _id: userId });
+
+    let swipes = [];
+    if (relatedUsers !== null) {
+      const relatedUsers2 = relatedUsers.toObject();
+      swipes = relatedUsers2.swipes.map(swipe => swipe.uid);
+    }
+
+    const likes = await Relation.aggregate([
+      { $unwind: '$swipes' },
+      {
+        $match: {
+          $and: [
+            { 'swipes.uid': userId },
+            { 'swipes.type': 'like' },
+            { _id: { $nin: swipes } },
+          ],
+        },
+      },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'userDetails',
+        },
+      },
+      {
+        $addFields: {
+          userData: { $arrayElemAt: ['$userDetails', 0] },
+        },
+      },
+      {
+        $match: {
+          userData: { $exists: true },
+        },
+      },
+      {
+        $project: {
+          _id: 1,
+          createdAt: '$swipes.createdAt',
+          'userData.name': 1,
+          'userData.profileImage': {
+            $arrayElemAt: ['$userData.profile.images', 0],
+          },
+        },
+      },
+    ]);
+
+    return likes;
   } catch (err) {
     throw boom.boomify(err);
   }
