@@ -9,11 +9,11 @@ import { DefaultTheme as NavigationDefaultTheme } from '@react-navigation/native
 const blessTheme = {
   myOwnProperty: true,
   colors: {
-    primary: '#eb5a6d',
+    primary: '#B53865',
     primaryContainer: '#f9aab6',
     secondary: '#FEA57B',
     background: '#f5f5f5',
-    secondaryContainer: '#eb5a6d',
+    secondaryContainer: '#B53865',
     outline: '#e0e0e0',
     tertiary: '#B0B0B0',
     success: '#00CC00',
