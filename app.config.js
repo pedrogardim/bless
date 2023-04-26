@@ -46,7 +46,7 @@ module.exports = () => {
       splash: {
         image: './assets/images/splash.png',
         resizeMode: 'contain',
-        backgroundColor: '#eb5a6d',
+        backgroundColor: '#B53865',
       },
       updates: {
         fallbackToCacheTimeout: 0,
