@@ -1,6 +1,6 @@
 {
   "name": "bless",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "scripts": {
     "start": "expo start --dev-client",
     "android": "expo run:android",
