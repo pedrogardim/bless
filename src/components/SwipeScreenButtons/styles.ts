@@ -4,7 +4,7 @@ export default StyleSheet.create({
   bottomTabBarContainer: {
     flexDirection: 'row',
     marginTop: 25,
-    marginBottom: 10,
+    marginBottom: 20,
     alignSelf: 'stretch',
     justifyContent: 'space-around',
     alignItems: 'center',

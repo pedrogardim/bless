@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { SafeAreaView } from 'react-native';
 import * as Linking from 'expo-linking';
 import Constants from 'expo-constants';
 import { useSelector } from 'react-redux';
@@ -40,7 +39,6 @@ const AppContent = () => {
 
   return (
     <>
-      <SafeAreaView />
       <NavigationContainer theme={theme} ref={navigationRef} linking={linking}>
         <Stack.Navigator initialRouteName="Login" screenOptions={screenOptions}>
           {routes.map(route => (

@@ -1,58 +1,43 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { View, ImageBackground } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTheme } from 'react-native-paper';
 //@ts-ignore
 import ProgressCircle from 'react-native-progress/Circle';
 
 import styles from './styles';
+import { useDispatch } from 'react-redux';
+import { triggerAdCardBlock } from '@store/cardsSlice';
+import { useSelector } from 'react-redux';
 
 type AdCardProps = {
   data: {
     imageUrl: string;
   };
   isFocused: boolean;
-  setIsSwiperBlocked: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const AdCard = ({ data, setIsSwiperBlocked, isFocused }: AdCardProps) => {
+const AdCard = ({ data, isFocused }: AdCardProps) => {
+  const dispatch = useDispatch();
+  const { adTimerProgress } = useSelector(state => state.cards);
   const { colors } = useTheme();
   const { imageUrl } = data;
 
-  const [progress, setProgress] = useState(0);
-  const [timer, setTimer] = useState<
-    undefined | ReturnType<typeof setInterval>
-  >();
-
-  const blockingDuration = 8;
-
   useEffect(() => {
     if (isFocused) {
-      setIsSwiperBlocked(true);
-      const interval = setInterval(() => {
-        setProgress(prev => prev + 100 / 60 / blockingDuration);
-      }, 100 / 60);
-      setTimer(interval);
+      dispatch(triggerAdCardBlock());
     }
-  }, [isFocused, setIsSwiperBlocked]);
-
-  useEffect(() => {
-    if (progress >= 100 || !isFocused) {
-      setIsSwiperBlocked(false);
-      clearInterval(timer);
-    }
-  }, [progress, setIsSwiperBlocked, timer, isFocused]);
+  }, [isFocused, dispatch]);
 
   return (
     <View style={styles.card}>
       <ImageBackground source={{ uri: imageUrl }} style={styles.adCardContent}>
         <View style={styles.btnOverlay} />
-        {progress < 100 && (
+        {adTimerProgress < 100 && (
           <ProgressCircle
             size={36}
             color={colors.primary}
-            progress={progress / 100}
+            progress={adTimerProgress / 100}
             style={styles.progress}
             thickness={6}
             borderWidth={0}

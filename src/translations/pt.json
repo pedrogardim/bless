@@ -33,6 +33,7 @@
     "match": {
       "talkToHim": "Converse com ele",
       "talkToHer": "Converse com ela",
+      "talkToHimHer": "Converse agora",
       "keepSwiping": "Continue buscando",
       "youAnd": "Você e",
       "areNowConnected": "agora estão conectados!",
@@ -181,6 +182,17 @@
       "startingVideoChat": "Iniciando video chat com...",
       "wantsToStartVideoChat": "quer iniciar un video chat"
     },
+    "receivedLikes": {
+      "peopleWhoLikeYouWillAppearHere": "As pessoas que gostarem de você aparecerão aqui!",
+      "peopleLikeYou": "pessoas gostam de você!",
+      "personLikeYou": "Uma pessoa gosta de você!",
+      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Bless Gold e descubra quem é!"
+    },
+    "swipeHistory": {
+      "peopleWhoYouSawWillAppearHere": "As pessoas que já viu aparecerão aqui!",
+      "changedYoutMind": "Mudou de ideia?",
+      "freeBannerText": "Se arrependeu de dar dislike em alguém? Um usuário Bless Gold pode mudar de ideia!"
+    },
     "onboarding": {
       "rules": {
         "title": "Bem-vindo ao Bless!",
@@ -266,7 +278,8 @@
       "newBless": {
         "title": "Um novo Bless!",
         "areNowConnected": "e você agora estão conectados!"
-      }
+      },
+      "liked": "te deu um like!"
     },
     "myInterests": {
       "airsoft": "Airsoft",
@@ -403,6 +416,12 @@
       "yes": "Bebo",
       "no": "Não Bebo",
       "sometimes": "Bebo às vezes"
+    },
+    "tabs": {
+      "receivedLikes": "Quem me curtiu",
+      "viewedPeople": "Quem já vi",
+      "myConexions": "Minhas conexões",
+      "profile": "Meu perfil"
     }
   }
 }

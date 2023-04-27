@@ -18,6 +18,7 @@ import messagesReducer from './messagesSlice';
 import matchesReducer from './matchesSlice';
 import cardsReducer from './cardsSlice';
 import adsReducer from './adsSlice';
+import relationsReducer from './relationsSlice';
 
 const persistConfig = {
   key: 'root',
@@ -32,6 +33,7 @@ const rootReducer = combineReducers({
   matches: matchesReducer,
   cards: cardsReducer,
   ads: adsReducer,
+  relations: relationsReducer,
 });
 
 export const store = configureStore({
