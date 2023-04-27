@@ -215,3 +215,21 @@ export const getReceivedLikes = async (req, res) => {
     throw boom.boomify(err);
   }
 };
+
+export const switchRelationType = async (req, res) => {
+  try {
+    let { relationId, userId, newType } = req.body;
+    relationId = mongoose.Types.ObjectId(relationId);
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relation = await Relation.updateOne(
+      { _id: relationId, 'swipes.uid': userId },
+      { $set: { 'swipes.$.type': newType } },
+      { upsert: true },
+    );
+    updateUserActivity(userId);
+    return relation;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
