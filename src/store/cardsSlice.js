@@ -13,6 +13,8 @@ export const cardsSlice = createSlice({
   name: 'cards',
   initialState: {
     cards: { items: [], loading: false },
+    isBlockedByAd: false,
+    adTimerProgress: 0,
   },
   reducers: {
     setCards: (state, action) => {
@@ -24,6 +26,12 @@ export const cardsSlice = createSlice({
         index: i,
         ...(i === 2 && tutorialMockUser),
       }));
+    },
+    setIsBlocked(state, action) {
+      state.isBlockedByAd = action.payload;
+    },
+    setProgress(state, action) {
+      state.adTimerProgress = action.payload;
     },
   },
 });
@@ -99,5 +107,22 @@ export const undoRelation = (userId, itemId, matchId) => async dispatch => {
   }
 };
 
-export const { setCards, loadTutorialCards } = cardsSlice.actions;
+export const triggerAdCardBlock = () => async dispatch => {
+  const blockingDuration = 8;
+  const timerFps = 1;
+
+  dispatch(setIsBlocked(true));
+  let progress = 0;
+  const timer = setInterval(() => {
+    progress += 100 / (blockingDuration / timerFps);
+    dispatch(setProgress(progress));
+    if (progress >= 100) {
+      dispatch(setIsBlocked(false));
+      clearInterval(timer);
+    }
+  }, 1000 / timerFps);
+};
+
+export const { setCards, loadTutorialCards, setIsBlocked, setProgress } =
+  cardsSlice.actions;
 export default cardsSlice.reducer;

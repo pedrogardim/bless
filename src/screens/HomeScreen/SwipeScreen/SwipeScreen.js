@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Alert } from 'react-native';
+
+import { View, Alert, SafeAreaView } from 'react-native';
 import { openURL } from 'expo-linking';
 import DeckSwiper from 'react-native-deck-swiper';
 import { useTranslation } from 'react-i18next';
@@ -32,15 +33,14 @@ const SwipeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
-  const { cards } = useSelector(state => state.cards);
+  const { cards, isBlockedByAd } = useSelector(state => state.cards);
   const { tokenExpired, tutorialCompleted, swipesLeft } = useSelector(
     state => state.appStatus.appStatus,
   );
-  const { bottom } = useSafeAreaInsets();
+  const { top } = useSafeAreaInsets();
 
   const swiperRef = useRef(null);
   const swipePosition = useRef([0, 0]);
-  const [isSwiperBlocked, setIsSwiperBlocked] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetailModal, setShowUserDetailModal] = useState(false);
   const [cardHeight, setCardHeight] = useState(0);
@@ -121,7 +121,7 @@ const SwipeScreen = ({ navigation }) => {
     return (
       <View
         style={styles.container}
-        onLayout={e => setCardHeight(e.nativeEvent.layout.height - 16 - bottom)}
+        onLayout={e => setCardHeight(e.nativeEvent.layout.height - 16 - top)}
       >
         <Spinner />
       </View>
@@ -129,65 +129,63 @@ const SwipeScreen = ({ navigation }) => {
   }
 
   return (
-    <View style={styles.container}>
-      <DeckSwiper
-        ref={swiperRef}
-        animateCardOpacity={true}
-        horizontalSwipe={!isSwiperBlocked}
-        verticalSwipe={false}
-        cards={cards.items}
-        renderCard={(data, index) =>
-          data.tutorialCard ? (
-            <TutorialCard index={index} />
-          ) : data.adCard ? (
-            <AdCard
-              data={data}
-              setIsSwiperBlocked={setIsSwiperBlocked}
-              isFocused={swiperCardIndex === index}
-            />
-          ) : (
-            <UserCard data={data} />
-          )
-        }
-        backgroundColor="white"
-        stackSize={3}
-        infinite={false}
-        showSecondCard={true}
-        animateOverlayLabelsOpacity={true}
-        containerStyle={styles.swiperContainer}
-        cardVerticalMargin={8}
-        cardHorizontalMargin={8}
-        cardStyle={{ ...styles.card, height: cardHeight }}
-        onTapCard={onTapCardHandler}
-        onSwipedRight={onSwipedRight}
-        onSwipedTop={onSwipedTop}
-        onSwipedLeft={onSwipedLeft}
-        onSwiping={onSwiping}
-        onSwiped={onSwiped}
-        onSwipedAborted={onSwipedAborted}
-        swipeBackCard={true}
-        overlayLabels={swipeOverlays}
-      />
+    <>
+      <SafeAreaView />
+      <View style={styles.container}>
+        <DeckSwiper
+          ref={swiperRef}
+          animateCardOpacity={true}
+          horizontalSwipe={!isBlockedByAd}
+          verticalSwipe={false}
+          cards={cards.items}
+          renderCard={(data, index) =>
+            data.tutorialCard ? (
+              <TutorialCard index={index} />
+            ) : data.adCard ? (
+              <AdCard data={data} isFocused={swiperCardIndex === index} />
+            ) : (
+              <UserCard data={data} />
+            )
+          }
+          backgroundColor="white"
+          stackSize={3}
+          infinite={false}
+          showSecondCard={true}
+          animateOverlayLabelsOpacity={true}
+          containerStyle={styles.swiperContainer}
+          cardVerticalMargin={8}
+          cardHorizontalMargin={8}
+          cardStyle={{ ...styles.card, height: cardHeight }}
+          onTapCard={onTapCardHandler}
+          onSwipedRight={onSwipedRight}
+          onSwipedTop={onSwipedTop}
+          onSwipedLeft={onSwipedLeft}
+          onSwiping={onSwiping}
+          onSwiped={onSwiped}
+          onSwipedAborted={onSwipedAborted}
+          swipeBackCard={true}
+          overlayLabels={swipeOverlays}
+        />
 
-      <SwipeScreenButtons
-        swiperRef={swiperRef}
-        isAdCard={isAdCard}
-        swipePosition={swipePosition}
-        onCTATap={onCTATap}
-        triggerUndo={onUndo}
-        isSwiperBlocked={isSwiperBlocked}
-        buttonsBlocked={buttonsBlocked}
-        setButtonsBlocked={setButtonsBlocked}
-        tutorialIndex={isTutorialCard ? swiperCardIndex : null}
-      />
-      <UserDetailsModal
-        isVisible={showUserDetailModal}
-        user={selectedUser}
-        onClose={() => setShowUserDetailModal(false)}
-        onReported={() => swiperRef?.current?.swipeLeft()}
-        isTutorialCard={isTutorialCard}
-      />
-    </View>
+        <SwipeScreenButtons
+          swiperRef={swiperRef}
+          isAdCard={isAdCard}
+          swipePosition={swipePosition}
+          onCTATap={onCTATap}
+          triggerUndo={onUndo}
+          buttonsBlocked={buttonsBlocked}
+          setButtonsBlocked={setButtonsBlocked}
+          tutorialIndex={isTutorialCard ? swiperCardIndex : null}
+        />
+        <UserDetailsModal
+          isVisible={showUserDetailModal}
+          user={selectedUser}
+          onClose={() => setShowUserDetailModal(false)}
+          onReported={() => swiperRef?.current?.swipeLeft()}
+          isTutorialCard={isTutorialCard}
+        />
+      </View>
+    </>
   );
 };
 export default SwipeScreen;

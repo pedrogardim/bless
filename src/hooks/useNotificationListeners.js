@@ -33,18 +33,27 @@ const useNotificationsListeners = ({ navigation }) => {
         const { conversationId, userData, type } =
           response.notification.request.content.data;
 
-        if (type === 'message') {
-          navigation.navigate('Chat', {
-            userData: userData,
-            matchId: conversationId,
-          });
-        } else if (type === 'match') {
-          dispatch(
-            openNewMatchModal({
+        switch (type) {
+          case 'message':
+            navigation.navigate('Chat', {
               userData: userData,
               matchId: conversationId,
-            }),
-          );
+            });
+            break;
+          case 'match':
+            dispatch(
+              openNewMatchModal({
+                userData: userData,
+                matchId: conversationId,
+              }),
+            );
+            break;
+          case 'likeReceived':
+            navigation.navigate('ReceivedLikes', {
+              userData: userData,
+              matchId: null,
+            });
+            break;
         }
       });
 
