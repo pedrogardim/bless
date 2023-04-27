@@ -22,15 +22,15 @@ const useSubscription = () => {
       ? 'gold'
       : 'free';
 
-    console.log('>>> Subscription | targetPlan ', targetPlan);
-    console.log('>>> Subscription | appUser.plan ', appUser.plan);
+    // console.log('>>> Subscription | targetPlan ', targetPlan);
+    // console.log('>>> Subscription | appUser.plan ', appUser.plan);
 
     if (appUser.plan !== targetPlan) {
       const userData = { ...appUser };
       userData.plan = targetPlan;
       userData.planExpirationDate =
         customerInfo.entitlements.active.gold?.expirationDate;
-      console.log('>>> Subscription | Updating appUser.plan ', targetPlan);
+      // console.log('>>> Subscription | Updating appUser.plan ', targetPlan);
 
       await dispatch(updateUser(userData._id, userData));
     }

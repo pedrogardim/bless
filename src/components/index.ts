@@ -19,6 +19,8 @@ import Slider from './Slider/Slider';
 import Spinner from './Spinner/Spinner';
 import NoCardsScreen from './NoCardsScreen/NoCardsScreen';
 import NoMatchesScreen from './NoMatchesScreen/NoMatchesScreen';
+import NoSwipeHistoryScreen from './NoSwipeHistoryScreen/NoSwipeHistoryScreen';
+import NoReceivedLikesScreen from './NoReceivedLikesScreen/NoReceivedLikesScreen';
 import SwipeLimitScreen from './SwipeLimitScreen/SwipeLimitScreen';
 import PayWallModal from './PayWallModal/PayWallModal';
 import Fade from './Fade/Fade';
@@ -45,6 +47,8 @@ export {
   Spinner,
   NoCardsScreen,
   NoMatchesScreen,
+  NoReceivedLikesScreen,
+  NoSwipeHistoryScreen,
   SwipeLimitScreen,
   Fade,
   PayWallModal,

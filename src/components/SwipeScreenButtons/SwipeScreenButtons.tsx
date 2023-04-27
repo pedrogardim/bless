@@ -5,8 +5,6 @@ import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import SwipeScreenButton from './SwipeScreenButton';
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 import styles from './styles';
 import { openPayWallModalModal } from '@store/appStatusSlice';
 
@@ -16,7 +14,6 @@ interface SwipeScreenButtonsProps {
   isAdCard: boolean;
   onCTATap: () => void;
   triggerUndo: () => void;
-  isSwiperBlocked: boolean;
   buttonsBlocked: boolean;
   setButtonsBlocked: React.Dispatch<React.SetStateAction<boolean>>;
   tutorialIndex: number | null;
@@ -28,16 +25,15 @@ const SwipeScreenButtons = ({
   swipePosition,
   onCTATap,
   triggerUndo,
-  isSwiperBlocked,
   buttonsBlocked,
   setButtonsBlocked,
   tutorialIndex,
 }: SwipeScreenButtonsProps) => {
   const dispatch = useDispatch();
-  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { appUser } = useSelector((state: any) => state.appUser);
+  const { isBlockedByAd } = useSelector((state: any) => state.cards);
   const [buttonsFill, setButtonsFill] = useState([0, 0]);
 
   useEffect(() => {
@@ -55,7 +51,7 @@ const SwipeScreenButtons = ({
     if (action === 'openAd') {
       onCTATap();
     }
-    if (buttonsBlocked || isSwiperBlocked) {
+    if (buttonsBlocked || isBlockedByAd) {
       return;
     }
 
@@ -89,7 +85,6 @@ const SwipeScreenButtons = ({
       style={[
         styles.bottomTabBarContainer,
         isAdCard && styles.adButtonContainer,
-        { bottom: insets.bottom + 10 },
       ]}
     >
       {!isAdCard && (
@@ -135,12 +130,12 @@ const SwipeScreenButtons = ({
             color={colors.primary}
             intensity={0}
           />
-          {!isSwiperBlocked && (
+          {!isBlockedByAd && (
             <SwipeScreenButton
               onPress={() => handleButtonPress('skipAd')}
               icon="arrow-right"
               color={colors.primary}
-              disabled={isSwiperBlocked}
+              disabled={isBlockedByAd}
               intensity={0}
             />
           )}
