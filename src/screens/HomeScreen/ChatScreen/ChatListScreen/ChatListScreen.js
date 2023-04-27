@@ -68,11 +68,11 @@ const ChatListScreen = ({ mainNavigation }) => {
         keyExtractor={item => item._id}
         onRefresh={() => dispatch(loadMatches(appUser._id))}
         refreshing={false}
-        ListHeaderComponent={
-          <Text variant="headlineSmall" style={styles.headerTitle}>
-            {t('chat.myConections')}
-          </Text>
-        }
+        // ListHeaderComponent={
+        //   <Text variant="headlineSmall" style={styles.headerTitle}>
+        //     {t('chat.myConections')}
+        //   </Text>
+        // }
         // TODO: load more functionality
         // ticket BL-70 - https://virtualcase.atlassian.net/browse/BL-70
         // onEndReached={onListEndReached}

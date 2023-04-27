@@ -48,7 +48,11 @@ const NewMatchModal = ({ navigation }) => {
         >
           {t(
             `match.${
-              userData?.profile?.gender === 'male' ? 'talkToHim' : 'talkToHer'
+              !userData?.profile?.gender
+                ? 'talkToHimHer'
+                : userData?.profile?.gender === 'male'
+                ? 'talkToHim'
+                : 'talkToHer'
             }`,
           )}
         </Button>

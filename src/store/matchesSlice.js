@@ -5,7 +5,7 @@ import { authRequest } from '@utils/http';
 
 export const matchesSlice = createSlice({
   name: 'matches',
-  initialState: { matches: [], isLoading: false },
+  initialState: { matches: [], isLoading: true },
   reducers: {
     storeMatches(state, action) {
       state.matches = action.payload;

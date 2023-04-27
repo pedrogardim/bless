@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch, batch } from 'react-redux';
-
+import { sendPushNotification } from '@utils/notificationsUtils';
+import { useTranslation } from 'react-i18next';
 import { getRelationBack, saveRelation } from '@store/cardsSlice';
 import { saveMatch } from '@store/matchesSlice';
 import { getCards, undoRelation } from '@store/cardsSlice';
@@ -15,6 +16,8 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const [swiperCardIndex, setSwiperCardIndex] = useState(0);
   const [isSavingRelation, setIsSavingRelation] = useState(false);
   const [isLastSwipe, setIsLastSwipe] = useState(false);
+  const [isAdCard, setIsAdCard] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!isSavingRelation && isLastSwipe) {
@@ -23,7 +26,13 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     }
   }, [isSavingRelation, isLastSwipe, appUser, dispatch]);
 
-  const isAdCard = !!cards.items[swiperCardIndex]?.adCard;
+  useEffect(() => {
+    setSwiperCardIndex(0);
+  }, [cards]);
+
+  useEffect(() => {
+    setIsAdCard(!!cards.items[swiperCardIndex]?.adCard);
+  }, [cards, swiperCardIndex]);
 
   const isTutorialCard = !!cards.items[swiperCardIndex]?.tutorialCard;
 
@@ -110,6 +119,17 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     setIsSavingRelation(true);
 
     await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+
+    sendPushNotification({
+      receiverId: cardUser._id,
+      title: appUser.name,
+      text: t('notification.liked'),
+      data: {
+        type: 'likeReceived',
+        conversationId: null,
+        userData: appUser,
+      },
+    });
 
     // verifica se cardUser._id deu like back
     const relationBack = await dispatch(
