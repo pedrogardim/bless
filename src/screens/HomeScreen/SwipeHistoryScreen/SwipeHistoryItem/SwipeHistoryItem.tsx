@@ -110,7 +110,7 @@ const SwipeHistoryItem = ({
           }}
         >
           <LinearGradient
-            colors={['transparent', 'black']}
+            colors={['transparent', '#000000CC']}
             locations={[0.6, 1]}
             style={styles.gradientOverlay}
           />

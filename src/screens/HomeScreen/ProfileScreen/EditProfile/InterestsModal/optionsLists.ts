@@ -64,7 +64,7 @@ export default [
   'football',
   'chess',
   'antiques',
-  'netfix',
+  'netflix',
   'calligraphy',
   'pets',
   'running',

@@ -87,7 +87,7 @@ const ReceivedLikeItem = ({
           blurRadius={appUser.plan === 'gold' ? 0 : 12}
         >
           <LinearGradient
-            colors={['transparent', 'black']}
+            colors={['transparent', '#000000CC']}
             locations={[0.6, 1]}
             style={styles.gradientOverlay}
           />

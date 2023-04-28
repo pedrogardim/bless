@@ -6,6 +6,8 @@ import {
   TouchableWithoutFeedback,
   Image,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { useTheme, Button, Text } from 'react-native-paper';
 import { PhotoSelector, DatePicker, Spinner } from '@components';
 
@@ -35,6 +37,7 @@ const OnboardingStep = ({
 
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   let value;
   if (screen === 'name') {
@@ -207,7 +210,11 @@ const OnboardingStep = ({
     <ScrollView
       scrollEnabled={screen !== 'terms'}
       contentContainerStyle={styles.scrollStyle}
-      style={styles.container}
+      style={{
+        ...styles.container,
+        marginTop: insets.top,
+        marginBottom: insets.bottom,
+      }}
       keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.title, { color: colors.primary }]} numberOfLines={1}>
