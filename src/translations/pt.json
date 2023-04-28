@@ -142,14 +142,14 @@
       "ok": "OK"
     },
     "subscription": {
-      "upgradeToBlessGold": "Melhore a Bless Gold",
+      "upgradeToBlessGold": "Mude para o Bless Gold",
       "blessGold": "Bless Gold",
       "features": {
         "unlimitedPeople": "Veja pessoas ilimitadas",
         "removeAds": "Remova anúncios",
         "undoActions": "Desfaça suas ações",
         "instantBless": "Bless instantâneo",
-        "seeLikes": "Veja quem gosta de você",
+        "seeLikes": "Saiba quem te deu like",
         "changeYourLocation": "Mude sua localização"
       },
       "periods": {
@@ -186,12 +186,15 @@
       "peopleWhoLikeYouWillAppearHere": "As pessoas que gostarem de você aparecerão aqui!",
       "peopleLikeYou": "pessoas gostam de você!",
       "personLikeYou": "Uma pessoa gosta de você!",
-      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Bless Gold e descubra quem é!"
+      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Bless Gold e descubra quem é!",
+      "goldBannerText": "Veja quem é, e quem sabe... pode ser um Bless!"
     },
     "swipeHistory": {
       "peopleWhoYouSawWillAppearHere": "As pessoas que já viu aparecerão aqui!",
-      "changedYoutMind": "Mudou de ideia?",
-      "freeBannerText": "Se arrependeu de dar dislike em alguém? Um usuário Bless Gold pode mudar de ideia!"
+      "freeBannerTitle": "Mudou de idéia?",
+      "goldBannerTitle": "Reveja as pessoas",
+      "freeBannerText": "Se arrependeu de dar dislike em alguém? Com o Bless Gold você pode mudar de ideia!",
+      "goldBannerText": "...e mude de opinião se quiser!"
     },
     "onboarding": {
       "rules": {
@@ -327,7 +330,7 @@
       "museums": "Museus",
       "nature": "Natureza",
       "nerd_culture": "Cultura Nerd",
-      "netfix": "Netfix",
+      "netflix": "Netflix",
       "painting": "Pintar",
       "pets": "Pets",
       "photography": "Fotografia",

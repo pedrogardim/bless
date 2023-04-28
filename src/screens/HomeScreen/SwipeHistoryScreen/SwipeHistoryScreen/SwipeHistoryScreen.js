@@ -58,12 +58,12 @@ const SwipeHistoryScreen = () => {
     return <NoSwipeHistoryScreen />;
   }
 
-  const freeUserHeader = appUser.plan !== 'gold' && (
+  const freeUserHeader = (
     <View style={styles.freeBanner}>
-      <Text variant="headlineMedium" style={styles.freeBannerText}>
-        {t('swipeHistory.changedYoutMind')}
+      <Text variant="headlineSmall" style={styles.bannerTitle}>
+        {t('swipeHistory.freeBannerTitle')}
       </Text>
-      <Text variant="titleMedium" style={styles.freeBannerText}>
+      <Text variant="bodyMedium" style={styles.freeBannerText}>
         {t('swipeHistory.freeBannerText')}
       </Text>
       <Button
@@ -75,14 +75,27 @@ const SwipeHistoryScreen = () => {
     </View>
   );
 
+  const goldUserHeader = (
+    <View style={styles.freeBanner}>
+      <Text variant="headlineSmall" style={styles.bannerTitle}>
+        {t('swipeHistory.goldBannerTitle')}
+      </Text>
+      <Text variant="bodyMedium" style={styles.goldBannerText}>
+        {t('swipeHistory.goldBannerText')}
+      </Text>
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        ListHeaderComponent={freeUserHeader}
+        ListHeaderComponent={
+          appUser.plan !== 'gold' ? freeUserHeader : goldUserHeader
+        }
         style={styles.container}
         data={swipeHistory}
         renderItem={renderItem}
-        keyExtractor={item => item._id}
+        keyExtractor={item => item.userData._id}
         onRefresh={() => dispatch(loadSwipeHistory(appUser._id, matches))}
         refreshing={isLoading}
         numColumns={3}
