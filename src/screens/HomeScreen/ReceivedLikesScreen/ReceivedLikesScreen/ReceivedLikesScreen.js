@@ -48,14 +48,14 @@ const ReceivedLikesScreen = () => {
     return <NoReceivedLikesScreen />;
   }
 
-  const freeUserHeader = appUser.plan !== 'gold' && (
+  const freeUserHeader = (
     <View style={styles.freeBanner}>
-      <Text variant="headlineMedium" style={styles.freeBannerText}>
+      <Text variant="headlineSmall" style={styles.bannerTitle}>
         {receivedLikes.length > 1
           ? `${receivedLikes.length} ${t('receivedLikes.peopleLikeYou')}`
           : t('receivedLikes.personLikeYou')}
       </Text>
-      <Text variant="titleMedium" style={styles.freeBannerText}>
+      <Text variant="bodyMedium" style={styles.freeBannerText}>
         {t('receivedLikes.freeBannerText')}
       </Text>
       <Button
@@ -67,10 +67,25 @@ const ReceivedLikesScreen = () => {
     </View>
   );
 
+  const goldUserHeader = (
+    <View style={styles.freeBanner}>
+      <Text variant="headlineSmall" style={styles.bannerTitle}>
+        {receivedLikes.length > 1
+          ? `${receivedLikes.length} ${t('receivedLikes.peopleLikeYou')}`
+          : t('receivedLikes.personLikeYou')}
+      </Text>
+      <Text variant="bodyMedium" style={styles.goldBannerText}>
+        {t('receivedLikes.goldBannerText')}
+      </Text>
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
-        ListHeaderComponent={freeUserHeader}
+        ListHeaderComponent={
+          appUser.plan !== 'gold' ? freeUserHeader : goldUserHeader
+        }
         style={styles.container}
         data={receivedLikes}
         renderItem={renderItem}

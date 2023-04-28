@@ -21,6 +21,6 @@ export const features = [
   { text: 'removeAds', icon: 'advertisements' },
   { text: 'undoActions', icon: 'arrow-u-left-top' },
   { text: 'instantBless', icon: 'star' },
-  // { text: 'seeLikes', icon: 'heart-multiple' },
+  { text: 'seeLikes', icon: 'heart-multiple' },
   // { text: 'changeYourLocation', icon: 'map-marker' },
 ];

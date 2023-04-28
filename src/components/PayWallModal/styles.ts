@@ -21,7 +21,7 @@ export default StyleSheet.create({
   featureItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 6,
+    marginVertical: 3,
   },
   featureIcon: {
     marginRight: 16,
