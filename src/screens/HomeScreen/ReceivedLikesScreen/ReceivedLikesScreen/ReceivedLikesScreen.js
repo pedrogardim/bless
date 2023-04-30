@@ -12,6 +12,8 @@ import {
   loadUserDetais,
 } from '@store/relationsSlice';
 
+import { loadMatches } from '@store/matchesSlice';
+
 import ReceivedLikeItem from '../ReceivedLikeItem/ReceivedLikeItem';
 
 import { Spinner, UserDetailsModal, NoReceivedLikesScreen } from '@components';
@@ -25,6 +27,9 @@ const ReceivedLikesScreen = () => {
   const { receivedLikes, isLoading, userDetails } = useSelector(
     state => state.relations,
   );
+  const { matches, isLoading: isMatchesLoading } = useSelector(
+    state => state.matches,
+  );
 
   const handleSelectUser = async id => {
     dispatch(loadUserDetais(id));
@@ -36,9 +41,15 @@ const ReceivedLikesScreen = () => {
 
   useEffect(() => {
     if (appUser._id) {
-      dispatch(loadReceivedLikes(appUser._id));
+      dispatch(loadMatches(appUser._id));
     }
   }, [appUser, dispatch]);
+
+  useEffect(() => {
+    if (appUser._id && !isMatchesLoading) {
+      dispatch(loadReceivedLikes(appUser._id, matches));
+    }
+  }, [appUser, dispatch, matches, isMatchesLoading]);
 
   if (isLoading) {
     return <Spinner />;
@@ -90,7 +101,7 @@ const ReceivedLikesScreen = () => {
         data={receivedLikes}
         renderItem={renderItem}
         keyExtractor={item => item._id}
-        onRefresh={() => dispatch(loadReceivedLikes(appUser._id))}
+        onRefresh={() => dispatch(loadReceivedLikes(appUser._id, matches))}
         refreshing={isLoading}
         numColumns={3}
       />
