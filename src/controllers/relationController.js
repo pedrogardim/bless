@@ -173,11 +173,7 @@ export const getReceivedLikes = async (req, res) => {
       { $unwind: '$swipes' },
       {
         $match: {
-          $and: [
-            { 'swipes.uid': userId },
-            { 'swipes.type': 'like' },
-            { _id: { $nin: swipes } },
-          ],
+          $and: [{ 'swipes.uid': userId }, { 'swipes.type': 'like' }],
         },
       },
       {
