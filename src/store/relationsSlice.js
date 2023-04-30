@@ -52,11 +52,15 @@ export const matchesSlice = createSlice({
   },
 });
 
-export const loadReceivedLikes = _id => async dispatch => {
+export const loadReceivedLikes = (_id, matches) => async dispatch => {
   try {
     dispatch(startLoading());
     const response = await authRequest(`relations/getReceivedLikes/${_id}`);
-    dispatch(setReceivedLikes(response.data));
+    const matchedUsers = [...new Set(matches.map(match => match.userData._id))];
+    const filteredArray = response.data.filter(
+      swipe => !matchedUsers.includes(swipe._id),
+    );
+    dispatch(setReceivedLikes(filteredArray));
     dispatch(stopLoading());
   } catch (err) {
     dispatch(stopLoading());

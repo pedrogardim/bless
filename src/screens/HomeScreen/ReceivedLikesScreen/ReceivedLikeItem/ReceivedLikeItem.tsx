@@ -60,7 +60,7 @@ const ReceivedLikeItem = ({
       openNewMatchModal({
         userData: {
           name: userData.name,
-          profile: { images: [userData.image] },
+          profile: { images: [userData.profileImage] },
         },
         matchId: matchId,
       }),
