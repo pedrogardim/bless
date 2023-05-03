@@ -21,11 +21,16 @@ import { storage } from './routes/storageRoute.js';
 import { report } from './routes/reportRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
+import { getSettings } from './controllers/settingsController.js';
+
 import config from './config/index.js';
 
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected...'))
+  .then(() => {
+    console.log('MongoDB connected...');
+    getSettings();
+  })
   .catch(err => console.log(err));
 
 export const build = async (opts = {}) => {
