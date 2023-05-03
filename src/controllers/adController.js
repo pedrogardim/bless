@@ -2,9 +2,7 @@ import mongoose from 'mongoose';
 import boom from 'boom';
 
 import Ad from '../models/adModel.js';
-import { getInsertCardsInterval } from './settingsController.js';
-
-const adInterval = getInsertCardsInterval();
+import { swipesBetweenAds } from './settingsController.js';
 
 export const getAds = async (req, res) => {
   try {
@@ -20,7 +18,7 @@ export const getAdsForUser = async arrLength => {
     const ads = await Ad.aggregate([
       { $match: { active: true, validThru: { $gt: new Date() } } },
       { $project: { imageUrl: 1, linkUrl: 1, type: 1 } },
-    ]).limit(Math.ceil(arrLength / adInterval));
+    ]).limit(Math.ceil(arrLength / swipesBetweenAds));
     return ads;
   } catch (err) {
     throw boom.boomify(err);
@@ -34,7 +32,7 @@ export const insertAdCards = async cardArray => {
   let adIndex = 0;
 
   for (let index = 0; index < cardArray.length; index++) {
-    const hasToInsertAd = index % adInterval === adInterval - 1;
+    const hasToInsertAd = index % swipesBetweenAds === swipesBetweenAds - 1;
     newArray.push(cardArray[index]);
     if (hasToInsertAd) {
       newArray.push({ adCard: true, ...ads[adIndex] });

@@ -2,7 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
-import { getDailySwipesLimit } from './settingsController.js';
+import { allowedDailySwipes } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
 
 export const getRelations = async (req, res) => {
@@ -127,7 +127,7 @@ export const getFreeUserSwipesLeft = async userId => {
       },
     ]);
 
-    const swipesLeft = getDailySwipesLimit() - relation.length;
+    const swipesLeft = allowedDailySwipes - relation.length;
     return swipesLeft;
   } catch (err) {
     throw boom.boomify(err);
