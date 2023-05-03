@@ -165,6 +165,7 @@ const SwipeScreen = ({ navigation }) => {
           onSwipedAborted={onSwipedAborted}
           swipeBackCard={true}
           overlayLabels={swipeOverlays}
+          cardIndex={swiperCardIndex}
         />
 
         <SwipeScreenButtons
