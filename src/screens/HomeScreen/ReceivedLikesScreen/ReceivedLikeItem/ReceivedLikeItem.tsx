@@ -1,5 +1,11 @@
 import React from 'react';
-import { View, ImageBackground, Image, TouchableHighlight } from 'react-native';
+import {
+  View,
+  ImageBackground,
+  Image,
+  TouchableHighlight,
+  Platform,
+} from 'react-native';
 import { useDispatch } from 'react-redux';
 import { IconButton } from 'react-native-paper';
 import { useSelector } from 'react-redux';
@@ -31,7 +37,7 @@ const ReceivedLikeItem = ({
   data,
   handleSelectUser,
 }: ReceivedLikeItemProps) => {
-  const { _id, userData, createdAt } = data;
+  const { _id, userData } = data;
   const { appUser } = useSelector(state => state.appUser);
   const dispatch = useDispatch();
 
@@ -77,6 +83,9 @@ const ReceivedLikeItem = ({
     dispatch(removeReceivedLikesItem(_id));
   };
 
+  const blurRadius =
+    appUser.plan === 'gold' ? 0 : Platform.OS === 'ios' ? 12 : 45;
+
   return (
     <View style={styles.card}>
       <TouchableHighlight style={styles.cardButton} onPress={handleItemPress}>
@@ -84,7 +93,7 @@ const ReceivedLikeItem = ({
           source={{ uri: cardImageSource }}
           style={styles.cardContent}
           imageStyle={styles.bgImage}
-          blurRadius={appUser.plan === 'gold' ? 0 : 12}
+          blurRadius={blurRadius}
         >
           <LinearGradient
             colors={['transparent', '#000000CC']}

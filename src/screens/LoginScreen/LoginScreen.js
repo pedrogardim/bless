@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Image, Platform, Alert } from 'react-native';
+import { View, Image, Platform } from 'react-native';
 
 import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
