@@ -23,7 +23,7 @@ const appStatusSlice = createSlice({
     appStatus: {
       welcomeCompleted: false,
       tutorialCompleted: false,
-      swipesLeft: 10,
+      swipesLeft: 0,
     },
     newMatchModal: { open: false, matchId: null, userData: {} },
     payWallModalOpen: false,
@@ -42,7 +42,7 @@ const appStatusSlice = createSlice({
     },
     clearAppStatus(state) {
       state.appStatus = {
-        swipesLeft: 10,
+        swipesLeft: 0,
         welcomeCompleted: false,
         tutorialCompleted: false,
       };
