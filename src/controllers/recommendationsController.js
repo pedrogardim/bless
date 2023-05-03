@@ -6,15 +6,9 @@ import User from '../models/userModel.js';
 import Relation from '../models/relationModel.js';
 
 import { getFreeUserSwipesLeft } from './relationController.js';
-import {
-  getDailySwipesLimit,
-  getInsertCardsInterval,
-} from './settingsController.js';
+import { allowedDailySwipes, swipesBetweenAds } from './settingsController.js';
 import { updateUserActivity, checkUserPlan } from './userController.js';
 import { insertAdCards } from './adController.js';
-
-const dailySwipesLimit = getDailySwipesLimit();
-const adInterval = getInsertCardsInterval();
 
 export const getCards = async (req, reply) => {
   try {
@@ -133,7 +127,7 @@ export const getCards = async (req, reply) => {
 
     // console.time('getCards');
 
-    let cards = await User.aggregate(pipeline).limit(dailySwipesLimit);
+    let cards = await User.aggregate(pipeline).limit(allowedDailySwipes);
 
     //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
     //buscar os sem localização que cumprem o query2 (gênero)
@@ -145,16 +139,16 @@ export const getCards = async (req, reply) => {
       cards = await User.find({
         ...query2,
         location: { $exists: false },
-      }).limit(dailySwipesLimit);
+      }).limit(allowedDailySwipes);
 
-      if ((cards.length > adInterval && plan === 'free') || !plan) {
+      if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
         cards = await insertAdCards(cards);
       }
 
       return { data: cards, swipesLeft };
     }
 
-    if ((cards.length > adInterval && plan === 'free') || !plan) {
+    if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
       cards = await insertAdCards(cards);
     }
 
