@@ -104,6 +104,7 @@ const SwipeHistoryItem = ({
           style={{
             ...styles.cardContent,
           }}
+          // eslint-disable-next-line react-native/no-inline-styles
           imageStyle={{
             ...styles.bgImage,
             opacity: type === 'like' ? 1 : 0.5,
