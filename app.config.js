@@ -34,15 +34,15 @@ if (process.env.APP_ENV === 'production') {
 module.exports = () => {
   return {
     expo: {
-      name: 'Bless',
-      slug: 'bless-app',
+      name: 'Agape',
+      slug: 'agape',
       version: packagejson.version,
-      currentFullName: '@virtualcase-tech/bless-app',
-      originalFullName: '@virtualcase-tech/bless-app',
+      currentFullName: '@agape-tech/agape',
+      originalFullName: '@agape-tech/agape',
       orientation: 'portrait',
       icon: './assets/images/icon.png',
       userInterfaceStyle: 'light',
-      scheme: 'blessapp',
+      scheme: 'agape',
       splash: {
         image: './assets/images/splash.png',
         resizeMode: 'contain',
@@ -55,24 +55,24 @@ module.exports = () => {
       assetBundlePatterns: ['**/*'],
       ios: {
         supportsTablet: false,
-        bundleIdentifier: 'io.virtualcase.bless',
+        bundleIdentifier: 'com.agape.app',
         buildNumber: '16',
         associatedDomains: ['applinks:blessapp.io'],
         infoPlist: {
           NSCameraUsageDescription:
-            'Bless requires access to your camera to let you add pictures to your profile',
+            'Agape requires access to your camera to let you add pictures to your profile',
           NSPhotoLibraryUsageDescription:
-            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+            'Agape needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
           NSPhotoLibraryAddUsageDescription:
-            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+            'Agape needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
           NSLocationWhenInUseUsageDescription:
-            'Bless requires your location so that we can show you people next you',
+            'Agape requires your location so that we can show you people next you',
           NSLocationAlwaysUsageDescription:
-            'Bless requires your location so that we can show you people next you',
+            'Agape requires your location so that we can show you people next you',
           NSLocationAlwaysAndWhenInUseUsageDescription:
-            'Bless requires your location so that we can show you people next you',
+            'Agape requires your location so that we can show you people next you',
           NSLocationUsageDescription:
-            'Bless requires your location so that we can show you people next you',
+            'Agape requires your location so that we can show you people next you',
         },
       },
       android: {
@@ -81,7 +81,7 @@ module.exports = () => {
           backgroundColor: '#eb5a6d',
         },
         googleServicesFile: './src/config/google-services.json',
-        package: 'io.virtualcase.bless',
+        package: 'com.agape.app',
         versionCode: 16,
         intentFilters: [
           {
@@ -101,7 +101,7 @@ module.exports = () => {
       web: {
         favicon: './assets/images/favicon.png',
       },
-      owner: 'virtualcase-tech',
+      owner: 'agape-tech',
       runtimeVersion: {
         policy: 'sdkVersion',
       },
@@ -119,7 +119,7 @@ module.exports = () => {
       ],
       extra: {
         eas: {
-          projectId: '1abf519a-a2e5-4aab-993c-9d105a29c2b7',
+          projectId: 'bdba4b60-67fe-4268-bc91-3a7d517907f7',
         },
         ...Config,
       },
