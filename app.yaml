@@ -1,6 +1,6 @@
 # [START appengine_websockets_yaml]
-# service: api-production
-service: api-staging
+service: api-production
+# service: api-staging
 runtime: nodejs
 env: flex
 # instance_class: F1
