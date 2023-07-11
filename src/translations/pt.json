@@ -314,9 +314,55 @@
       }
     },
 
+    "chat": {
+      "search": "Buscar",
+      "telNumBannerTitle": "Cuidado! Pelo menos por X dias",
+      "telNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
+      "inputPlaceholder": "Comece a escrever..."
+    },
+
     "userDetails": {
       "connectedAt": "Conectados em",
       "commonInterrests": "Em destaque, os interesses que vocês têm em comum."
+    },
+
+    "profile": {
+      "myProfile": "Meu perfil",
+      "basicInfo": "Informação Básica",
+      "fields": {
+        "name": "Nome",
+        "email": "E-mail",
+        "place": "Vivo em",
+        "gender": "Sexo",
+        "height": "Altura",
+        "birthday": "Data de nascimento",
+        "faithDescription": "Descrição de fé",
+        "bio": "Bio",
+        "job": "Trabalho",
+        "myInterests": "Meus interesses",
+        "moreAboutMe": "Mais sobre mim"
+      },
+      "placeholder": {
+        "name": "Meu nome é",
+        "place": "Cidade, estado, bairro...",
+        "gender": "Eu sou...",
+        "height": "Minha altura",
+        "faithDescription": "Evangélico, Deus é Amor 🙌",
+        "bio": "Diga algo sobre você",
+        "job": "Empresa, cargo"
+      },
+      "photoSelector": {
+        "modifyPhoto": "Modificar foto",
+        "removePhoto": "Remover foto",
+        "launchCamera": "Abrir câmera",
+        "fromGallery": "Escolher da galeria",
+        "makeMain": "Escolher como principal",
+        "photoUpload": "Adicionar fotos"
+      },
+      "alert": {
+        "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
+        "keepOrDiscart": "Deseja salvar ou descartá-las?"
+      }
     },
 
     "old": "------------------------------------------------------------------------",
@@ -343,7 +389,7 @@
       "toSeeMorePeople": "para ver mais pessoas",
       "comeBackTomorrow": "Volte amanhã ou"
     },
-    "profile": {
+    ":_profile": {
       "myProfile": "Meu perfil",
       "basicInfo": "Informação Básica",
       "fields": {
@@ -459,7 +505,7 @@
       "validthru": "Plano válido até",
       "generalError": "Erro ao processar o serviço de assinatura"
     },
-    "chat": {
+    "chat_": {
       "inputPlaceholder": "Comece a escrever...",
       "peopleYouMatchWillAppearHere": "As pessoas com quem você conectar aparecerão aqui!",
       "loadMoreMessages": "Carregar mais mensagens",

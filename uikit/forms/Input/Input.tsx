@@ -7,11 +7,13 @@ import {
 } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
+import Icon from '../../foundation/Icon/Icon';
+
 import { theme } from '../../../tailwind.config';
 
 export interface InputProps {
   type?: 'text' | 'textarea';
-  label: string;
+  label?: string;
   value: string;
   onChange?: (text: string) => void;
   placeholder?: string | null;
@@ -21,6 +23,7 @@ export interface InputProps {
   disabled?: boolean;
   helperText?: string | null;
   error?: boolean | null;
+  icon?: string;
   className?: string;
   style?: object[];
 }
@@ -37,6 +40,7 @@ const Input: React.FC<InputProps> = ({
   disabled,
   helperText,
   error,
+  icon,
   style,
 }) => {
   return (
@@ -46,31 +50,42 @@ const Input: React.FC<InputProps> = ({
           {label}
         </Text>
       )}
-      <TextInput
+      <View
         className={classNames(
-          'font-sans',
-          'bg-gray-1 text-gray-5',
-          disabled && 'bg-gray text-gray-2',
-          'py-3 px-4',
+          'bg-gray-1',
+          disabled && 'bg-gray ',
           'rounded-full',
           'border border-gray-1',
           'focus:border-gray-4',
           error && 'border-danger',
           type === 'textarea' && 'rounded-3xl h-20',
+          'flex-row items-center',
         )}
-        onChangeText={onChange}
-        value={value}
-        multiline={type === 'textarea'}
-        maxLength={maxLength}
-        placeholder={placeholder as string}
-        placeholderTextColor={theme?.colors?.gray[3]}
-        underlineColorAndroid="transparent"
-        autoCorrect={false}
-        spellCheck={false}
-        inputMode={inputMode}
-        keyboardType={keyboardType}
-        editable={!disabled}
-      />
+      >
+        {icon && <Icon name={icon} className="absolute left-3" />}
+        <TextInput
+          className={classNames(
+            'font-sans',
+            'text-gray-5',
+            disabled && 'text-gray-2',
+            'py-3 px-4',
+            icon && 'pl-10',
+            'w-full',
+          )}
+          onChangeText={onChange}
+          value={value}
+          multiline={type === 'textarea'}
+          maxLength={maxLength}
+          placeholder={placeholder as string}
+          placeholderTextColor={theme?.colors?.gray[3]}
+          underlineColorAndroid="transparent"
+          autoCorrect={false}
+          spellCheck={false}
+          inputMode={inputMode}
+          keyboardType={keyboardType}
+          editable={!disabled}
+        />
+      </View>
 
       {helperText && (
         <Text

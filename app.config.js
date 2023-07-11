@@ -41,7 +41,7 @@ module.exports = () => {
     },
     name: "Agape",
     slug: "agape-app",
-
+    jsEngine: "jsc",
     version: packagejson.version,
     currentFullName: '@agape-tech/agape',
     originalFullName: '@agape-tech/agape',
