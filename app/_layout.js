@@ -2,11 +2,11 @@ import React from 'react';
 import { Platform } from 'react-native';
 import { SplashScreen, Stack, useRouter } from 'expo-router';
 import Constants from 'expo-constants';
-// import { StoreProvider } from '../src/store/store';
+import { StoreProvider } from '../src/store/store';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { ButtonIcon } from 'uikit';
 
-// import '../src/translations';
+import '../src/translations';
 
 import {
   useFonts,
@@ -59,7 +59,7 @@ export default function Layout() {
 
   return (
     <ActionSheetProvider>
-      {/* <StoreProvider> */}
+      <StoreProvider>
         <Stack screenOptions={stackOptions}>
           <Stack.Screen name="settings/edit" options={screenOptions} />
           <Stack.Screen name="settings/interests" options={screenOptions} />
@@ -75,7 +75,7 @@ export default function Layout() {
             options={{ presentation: 'modal' }}
           />
         </Stack>
-      {/* </StoreProvider> */}
+      </StoreProvider>
     </ActionSheetProvider>
   );
   // return <Stack />;

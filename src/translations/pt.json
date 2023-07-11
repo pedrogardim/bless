@@ -1,0 +1,501 @@
+{
+  "translation": {
+    "new": "------------------------------------------------------------------------",
+
+    "Onboarding": {
+      "header1": "Algorítmo Agape",
+      "text1": "Nós te conectamos com pessoas que vibram na mesma sintonia que você!",
+      "header2": "Recompensas",
+      "text2": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão",
+      "header3": "Mais que um encontro",
+      "text3": "Para quem busca conexões relevantes e inesquecíveis, para a vida toda!",
+      "signup": "Criar uma conta",
+      "login": "Já tem uma conta?"
+    },
+    "MyInterestsCategories": {
+      "hobbies": "Hobbies",
+      "sports": "Esportes",
+      "language": "Idioma",
+      "occupation": "Ocupação",
+      "religion": "Religião",
+      "music": "Música",
+      "travelAndAdventure": "Viagem e Aventura",
+      "foodAndCulinary": "Alimentos e Culinária",
+      "fitnessAndWellness": "Fitness e Bem-estar"
+    },
+    "MyInterests": {
+      "photography": "Fotografia",
+      "painting": "Pintura",
+      "cooking": "Culinária",
+      "playingMusicalInstruments": "Tocar instrumentos musicais",
+      "gardening": "Jardinagem",
+      "writing": "Escrita",
+      "dancing": "Dança",
+      "knittingOrCrocheting": "Tricô ou crochê",
+      "crafts": "Artesanato",
+      "collectingStampsOrCoins": "Colecionar selos ou moedas",
+      "soccer": "Futebol",
+      "basketball": "Basquete",
+      "tennis": "Tênis",
+      "swimming": "Natação",
+      "cycling": "Ciclismo",
+      "golf": "Golfe",
+      "volleyball": "Vôlei",
+      "martialArts": "Artes marciais",
+      "yoga": "Yoga",
+      "skiingOrSnowboarding": "Esqui ou snowboard",
+      "english": "Inglês",
+      "spanish": "Espanhol",
+      "french": "Francês",
+      "mandarin": "Mandarim",
+      "german": "Alemão",
+      "japanese": "Japonês",
+      "arabic": "Árabe",
+      "russian": "Russo",
+      "portuguese": "Português",
+      "italian": "Italiano",
+      "teacher": "Professor(a)",
+      "engineer": "Engenheiro(a)",
+      "doctor": "Médico(a)",
+      "writer": "Escritor(a)",
+      "lawyer": "Advogado(a)",
+      "entrepreneur": "Empreendedor(a)",
+      "artist": "Artista",
+      "scientist": "Cientista",
+      "chef": "Chef",
+      "architect": "Arquiteto(a)",
+      "christianity": "Cristianismo",
+      "islam": "Islã",
+      "hinduism": "Hinduísmo",
+      "buddhism": "Budismo",
+      "judaism": "Judaísmo",
+      "sikhism": "Sikhismo",
+      "atheism": "Ateísmo",
+      "agnosticism": "Agnosticismo",
+      "paganism": "Paganismo",
+      "bahaIFaith": "Fé Bahá'í",
+      "rock": "Rock",
+      "pop": "Pop",
+      "hipHop": "Hip-hop",
+      "jazz": "Jazz",
+      "classical": "Clássica",
+      "rAndB": "R&B",
+      "country": "Country",
+      "electronic": "Eletrônica",
+      "reggae": "Reggae",
+      "metal": "Metal",
+      "backpacking": "Mochilão",
+      "roadTrips": "Viagens de carro",
+      "hiking": "Caminhada",
+      "camping": "Acampamento",
+      "diving": "Mergulho",
+      "surfing": "Surfe",
+      "skydiving": "Paraquedismo",
+      "mountainClimbing": "Escalada em montanha",
+      "wildlifeSafaris": "Safáris de vida selvagem",
+      "culturalExploration": "Exploração cultural",
+      "italianCuisine": "Cozinha italiana",
+      "japaneseCuisine": "Cozinha japonesa",
+      "mexicanCuisine": "Cozinha mexicana",
+      "indianCuisine": "Cozinha indiana",
+      "veganOrVegetarian": "Vegano ou vegetariano",
+      "baking": "Panificação",
+      "barbecue": "Churrasco",
+      "gourmetDining": "Alta gastronomia",
+      "brazilianCuisine": "Culinária Brasileira",
+      "sweetsAndDesserts": "Doces e Sobremesas",
+      "running": "Corrida",
+      "crossFit": "CrossFit",
+      "pilates": "Pilates",
+      "meditation": "Meditação",
+      "weightLifting": "Levantamento de pesos",
+      "zumbaOrDanceFitness": "Zumba ou dança fitness",
+      "kickboxing": "Kickboxing",
+      "taiChiOrQiGong": "Tai Chi ou Qi Gong"
+    },
+
+    "LoginScreen": {
+      "googleButton": "Continuar com Google",
+      "appleButton": "Continuar com Apple",
+      "facebookButton": "Continuar com Facebook",
+      "emailButton": "Continuar com Email",
+      "agreeText": "Ao se registrar, você está de acordo com nossos "
+    },
+    "profiling": {
+      "terms": {
+        "title": "Termos e Condições",
+        "buttonText": "Aceito os termos"
+      },
+      "name": {
+        "title": "Meu nome",
+        "labelName": "Nome",
+        "placeholderName": "Informe seu nome",
+        "labelLastName": "Sobrenome",
+        "placeholderLastName": "Informe seu sobrenome"
+      },
+      "birthday": {
+        "title": "Nasci em",
+        "label": "Data de nascimento",
+        "placeholder": ""
+      },
+      "gender": {
+        "title": "Eu sou",
+        "male": "Homem",
+        "female": "Mulher"
+      },
+      "relationship": {
+        "title": "Eu busco",
+        "friendship": "Amizade",
+        "dating": "Namoro",
+        "wedding": "Casamento",
+        "any": "Indiferente"
+      },
+      "interests": {
+        "title": "Meus interesses",
+        "description": "Selecione 1 interesse em cada categoria, assim todos conhecem um pouco sobre você. ",
+        "bannerTitle": "Feitos um para o outro!",
+        "bannerText": "Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Ágape para sugerir suas conexões.",
+        "bannerTitleError": "Escolha pelo menos 5 interesses",
+        "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você."
+      },
+      "images": {
+        "title": "Adicionar fotos",
+        "description": "Envie suas melhores fotos",
+        "bannerTitle": "4x mais conexões!",
+        "bannerText": "Os perfis com mais de 3 fotos recebem 4x mais interações, capriche na escolha!"
+      },
+      "location": {
+        "title": "Onde estou",
+        "description": "Se você decidir não ativar a localização agora, poderá usar o Agape, porém não conseguiremos mostrar as pessoas mais próximas de você.",
+        "bannerTitle": "Você decide, mas...",
+        "bannerText": "93,7% dos nossos usuários que se conectaram nas primeiras 24h de uso do Ágape, ativaram a localização nesta tela."
+      },
+      "notifications": {
+        "title": "Notificações",
+        "description": "Alguém com quem você quer se conectar respondeu a sua mensagem e você não viu. Não faz sentido, certo?\n\nAtive as notificações e vamos te avisar imediatamente, quando uma nova conexão acontecer.",
+        "bannerTitle": "12 minutos!",
+        "bannerText": "É o tempo de resposta médio nas conexões entre os membros do Ágape."
+      },
+      "accept": "Eu aceito os termos de uso",
+      "next": "Continuar",
+      "skip": "Pular",
+      "activateLocation": "Ativar localização",
+      "activateNotifications": "Ativar notificações",
+      "backDialog": {
+        "title": "Desconectar da conta atual?",
+        "text": "Ao voltar, você desconectará da sua conta atual."
+      }
+    },
+    "validation": {
+      "nameTooShort": "Seu nome deve ter no mínimo 3 caracteres",
+      "nameTooLong": "Seu nome deve ter no máximo 25 caracteres",
+      "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
+      "dateEmpty": "Selecione uma data",
+      "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",
+      "selectOneOption": "Por favor selecione uma opção",
+      "cantBeEmpty": "Este campo não pode estar vazio"
+    },
+
+    "noResults": {
+      "discover": {
+        "title": "Oops!",
+        "text": "Ajuste os filtros para ampliar a busca.",
+        "CTA": "Ajustar filtros"
+      },
+      "matches": {
+        "title": "Suas conexões",
+        "text": "Aqui você verá a lista de pessoas com as quais você já se conectou e poderá interagir com elas."
+      },
+      "likesReceived": {
+        "title": "Aguardando sua resposta",
+        "text": "É aqui que você vai encontrar as pessoas que te deram um like, "
+      },
+      "likes": {
+        "title": "Seus likes",
+        "text": "É aqui que você vai encontrar as pessoas que você deu um like."
+      },
+      "dislikes": {
+        "title": "Se arrependeu?",
+        "text": "É aqui que você vai encontrar as pessoas que você passou."
+      },
+      "chats": {
+        "title": "Bate-papo",
+        "text": "Aqui estarão as mensagens entre você e as pessoas conectadas contigo."
+      }
+    },
+
+    "referAFriend": {
+      "bannerRefer": {
+        "title": "Envie um presente para seus amigos!",
+        "text": "1 dia GRATUITO no Plano GOLD para cada um.",
+        "CTA": "Ver link de CONVITE"
+      }
+    },
+
+    "auth": {
+      "login": "Iniciar Sessão",
+      "logout": "Desconectar"
+    },
+    "legal": {
+      "termsAndConditions": "Termos de Uso",
+      "privacy": "Política de Privacidade"
+    },
+
+    "topTabs": {
+      "matches": "Ativas",
+      "likesReceived": "Me Curtiram",
+      "likes": "Eu Curti",
+      "dislikes": "Eu Passei"
+    },
+
+    "topTabsDiscovery": {
+      "affinity": "Afinidade",
+      "distance": "Distância"
+    },
+
+    "bottomTabs": {
+      "discover": "Explorar",
+      "connections": "Conexões",
+      "chat": "Chat",
+      "profile": "Perfil"
+    },
+
+    "filters": {
+      "show": "Me mostre",
+      "women": "Mulheres",
+      "men": "Homens",
+      "both": "Ambos",
+      "age": "Idade",
+      "years": "anos",
+      "distance": "Distância",
+      "miles": "milhas",
+      "km": "km",
+      "unlimited": "Ilimitada",
+      "ilookfor": "Eu busco",
+      "friendship": "Amizade",
+      "dating": "Namoro",
+      "wedding": "Casamento",
+      "any": "Indiferente",
+      "iprefer": "Eu Prefiro",
+      "not_smoking": "Não fumante",
+      "smoking": "Fumante",
+      "no_children": "Sem filhos",
+      "children": "Com filhos"
+    },
+
+    "ui": {
+      "preferences": "Preferências",
+      "profile": "Perfil",
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "discart": "Descartar",
+      "open": "Abrir",
+      "delete": "Deletar",
+      "ok": "OK"
+    },
+
+    "match": {
+      "connected": "Conectados!",
+      "someonewaiting": "Agora é com você.\nTem algúem esperando uma mensagem sua!",
+      "sendamessage": "Enviar uma mensagem",
+      "moreconnections": "Buscar mais conexões"
+    },
+
+    "connections": {
+      "match": "Pessoas com as quais você já se conectou",
+      "likesReceived": "Pessoas que querem se conectar com você",
+      "likes": "Você curtiu, mas ainda se não conectaram contigo",
+      "dislikes": "Pessoas que você já viu mas não quiz se conectar",
+      "likesReceivedFreeModal": {
+        "title": "Ver detalhes do perfil",
+        "text": "Esta ação consome energia.\nDeseja continuar?",
+        "cancel": "Cancelar",
+        "ok": "Ok"
+      }
+    },
+
+    "userDetails": {
+      "connectedAt": "Conectados em",
+      "commonInterrests": "Em destaque, os interesses que vocês têm em comum."
+    },
+
+    "old": "------------------------------------------------------------------------",
+
+    "navigation": {
+      "back": "Atrás"
+    },
+    "match_": {
+      "talkToHim": "Converse com ele",
+      "talkToHer": "Converse com ela",
+      "talkToHimHer": "Converse agora",
+      "keepSwiping": "Continue buscando",
+      "youAnd": "Você e",
+      "areNowConnected": "agora estão conectados!",
+      "noOneHere": "Ninguém por aqui...",
+      "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Agape!",
+      "changePreferences": "Alterar Preferências",
+      "removeConnectionWith": "Quer deletar a conexão com",
+      "block": "Bloquear",
+      "cantConnectAgain": "Você não poderá se conectar com essa pessoa novamente!",
+      "cantConnect": "Você não poderá se conectar com essa pessoa!",
+      "dailyLimit": "Limite Alcançado!",
+      "freePlanLimit": "Com o plano grátis só é possível\n ver 20 pessoas por dia.",
+      "toSeeMorePeople": "para ver mais pessoas",
+      "comeBackTomorrow": "Volte amanhã ou"
+    },
+    "profile": {
+      "myProfile": "Meu perfil",
+      "basicInfo": "Informação Básica",
+      "fields": {
+        "name": "Nome",
+        "email": "E-mail",
+        "place": "Vivo em",
+        "gender": "Sexo",
+        "height": "Altura",
+        "birthday": "Data de nascimento",
+        "faithDescription": "Descrição de fé",
+        "bio": "Bio",
+        "job": "Trabalho",
+        "myInterests": "Meus interesses",
+        "moreAboutMe": "Mais sobre mim"
+      },
+      "placeholder": {
+        "name": "Meu nome é",
+        "place": "Cidade, estado, bairro...",
+        "gender": "Eu sou...",
+        "height": "Minha altura",
+        "faithDescription": "Evangélico, Deus é Amor 🙌",
+        "bio": "Diga algo sobre você",
+        "job": "Empresa, cargo"
+      },
+      "photoSelector": {
+        "modifyPhoto": "Modificar foto",
+        "removePhoto": "Remover foto",
+        "launchCamera": "Abrir câmera",
+        "fromGallery": "Escolher da galeria",
+        "makeMain": "Escolher como principal",
+        "photoUpload": "Adicionar fotos"
+      },
+      "alert": {
+        "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
+        "keepOrDiscart": "Deseja salvar ou descartá-las?"
+      }
+    },
+    "tutorial": {
+      "welcome": "Bem-vindo!",
+      "seeIntroduction": "Você gostaría de ver uma pequena introdução de como funciona o Agape ou já começar a usá-lo?",
+      "skip": "Pular",
+      "seeTutorial": "Ver Tutorial",
+      "dislikeText1": "Se não gostar de uma pessoa, basta deslizar o cartão para a esquerda, ou apertar o botão",
+      "likeText1": "Se gostar de uma pessoa, deslize o seu cartão para a direita, ou aperte",
+      "likeText2": "Se ela gostar de você também, vocês se conectarão e poderão começar a conversar!",
+      "tapText": "Aperte o cartão para ver mais informação sobre a pessoa",
+      "moreActions1": "Também é possível:",
+      "moreActions2": "Desfazer suas ações",
+      "moreActions3": "Conectar com o usuáro instatâneamente",
+      "onlyGold": "Somente disponível aos usuários Gold"
+    },
+    "cards": {
+      "distance_prefix": "A ",
+      "distance_suffix": " km",
+      "years": "anos"
+    },
+    "settings": {
+      "preferences": "Preferências",
+      "showMe": "Mostre-me no Agape",
+      "showMen": "Mostrar Homens",
+      "showWomen": "Mostrar Mulheres",
+      "discovery": "Descubra",
+      "visibility": "Visibilidade",
+      "distanceRadius": "Distância",
+      "distance": { "unlimited": "Ilimitada" },
+      "age": "Idade",
+      "pushNotifications": "Notificações",
+      "notifications": {
+        "newMatches": "Novos Agape",
+        "messages": "Mensagens"
+      },
+      "genderOpt": {
+        "male": "Homem",
+        "female": "Mulher"
+      },
+      "save": "Salvar",
+      "deleteAccount": "Deletar conta",
+      "deleteUser": "Deletar usuário?",
+      "deleteConfirm": "Todas as suas informações, conexões e mensagens serão deletadas! Quer continuar?",
+      "deleteAreYouSure": "Tem certeza?"
+    },
+
+    "subscription": {
+      "upgradeToAgapeGold": "Mude para o Agape Gold",
+      "agapeGold": "Agape Gold",
+      "features": {
+        "unlimitedPeople": "Veja pessoas ilimitadas",
+        "removeAds": "Remova anúncios",
+        "undoActions": "Desfaça suas ações",
+        "instantAgape": "Agape instantâneo",
+        "seeLikes": "Saiba quem te deu like",
+        "changeYourLocation": "Mude sua localização"
+      },
+      "periods": {
+        "month": "Mês",
+        "months": "Meses",
+        "year": "Ano"
+      },
+      "slides": {
+        "header1": "Seja Gold",
+        "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnia VIP e mais.",
+        "header2": "Desfaça ações",
+        "text2": "Você poderá desfazer ações que se arrepender com o Agape Gold.",
+        "header3": "Insígnia VIP",
+        "text3": "Destaque-se de outros usuários com a insígnia VIP.",
+        "header4": "Acesso Ilimitado",
+        "text4": "Tenha acesso ilimitado ao aplicativo e a mais funcionalidades a caminho."
+      },
+      "cheapest": "Mais econômico!",
+      "autoCharge": "Débito automático. Cancele a qualquer momento.\n",
+      "checkingOfferings": "Verificando planos",
+      "processingOffer": "Processando seu pedido.\nPor favor aguarde...",
+      "validthru": "Plano válido até",
+      "generalError": "Erro ao processar o serviço de assinatura"
+    },
+    "chat": {
+      "inputPlaceholder": "Comece a escrever...",
+      "peopleYouMatchWillAppearHere": "As pessoas com quem você conectar aparecerão aqui!",
+      "loadMoreMessages": "Carregar mais mensagens",
+      "myConections": "Minhas conexões",
+      "startingVideoChat": "Iniciando video chat com...",
+      "wantsToStartVideoChat": "quer iniciar un video chat"
+    },
+    "receivedLikes": {
+      "peopleWhoLikeYouWillAppearHere": "As pessoas que gostarem de você aparecerão aqui!",
+      "peopleLikeYou": "pessoas gostam de você!",
+      "personLikeYou": "Uma pessoa gosta de você!",
+      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Agape Gold e descubra quem é!",
+      "goldBannerText": "Veja quem é, e quem sabe... pode ser um Agape!"
+    },
+    "swipeHistory": {
+      "peopleWhoYouSawWillAppearHere": "As pessoas que já viu aparecerão aqui!",
+      "freeBannerTitle": "Mudou de idéia?",
+      "goldBannerTitle": "Reveja as pessoas",
+      "freeBannerText": "Se arrependeu de dar dislike em alguém? Com o Agape Gold você pode mudar de ideia!",
+      "goldBannerText": "...e mude de opinião se quiser!"
+    },
+
+    "report": {
+      "report": "Denunciar",
+      "reportThisUser": "Denunciar este usuário",
+      "blockThisUser": "Bloquear este usuário",
+      "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
+      "inputPlaceholder": "Explique um pouco o ocorrido"
+    },
+
+    "notification": {
+      "newAgape": {
+        "title": "Um novo Agape!",
+        "areNowConnected": "e você agora estão conectados!"
+      },
+      "liked": "te deu um like!"
+    }
+  }
+}
