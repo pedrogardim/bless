@@ -1,0 +1,69 @@
+import React from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import classNames from 'classnames';
+import Text from '../../foundation/Text/Text';
+
+type Option = {
+  value: string;
+  label: string;
+};
+
+export interface ButtonBarProps {
+  value?: string;
+  label?: string;
+  options: Option[];
+  onChange: (option: string, index: number) => void;
+  style?: object;
+  className?: string;
+}
+
+const ButtonBar: React.FC<ButtonBarProps> = ({
+  value,
+  label,
+  options,
+  onChange = () => {},
+  style,
+}) => (
+  <View className="my-1" style={style}>
+    {label && (
+      <Text size="h6" className="text-gray-4 mb-1">
+        {label}
+      </Text>
+    )}
+    <View
+      className={classNames(
+        'flex flex-row',
+        'border border-gray-2',
+        'rounded-full',
+        'bg-gray-1',
+        'h-10',
+      )}
+    >
+      {options.map((opt, index) => {
+        const selected = value === opt.value;
+        const optLabel = opt.label || opt.value;
+        return (
+          <TouchableOpacity
+            activeOpacity={0.5}
+            key={opt.value}
+            onPress={() => onChange(opt.value, index)}
+            className={classNames(
+              'flex',
+              'flex-1',
+              'justify-center',
+              'items-center',
+              'rounded-full',
+              selected && 'bg-primary outline',
+            )}
+          >
+            <Text size="h6" bold={selected}>
+              {optLabel}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  </View>
+);
+
+export default ButtonBar;
