@@ -7,6 +7,21 @@ module.exports = function (api) {
       "react-native-reanimated/plugin",
       "nativewind/babel",
       require.resolve("expo-router/babel"),
+      [
+        'module-resolver',
+        {
+          alias: {
+            uikit: './uikit',
+            components: './components',
+            '@store': './src/store',
+            '@utils': './src/utils',
+            '@components': './src/components',
+            '@hooks': './src/hooks',
+            '@assets': './assets',
+            '@context': './src/context',
+          },
+        },
+      ],
     ],
   };
 };

@@ -36,7 +36,8 @@ module.exports = () => {
     extra: {
       eas: {
         projectId: '2205fb32-f10e-4fc5-a77e-2e2d225a74b7',
-      }
+      },
+      storybookEnabled: process.env.STORYBOOK_ENABLED,
     }
   }
 }
