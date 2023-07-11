@@ -30,7 +30,7 @@ const BottomBar = () => {
       value: '/main/connections/matches',
       icon: 'heart',
     },
-    { label: t('bottomTabs.chat'), value: '/main/chat', icon: 'message' },
+    { label: t('bottomTabs.chat'), value: '/main/chatList', icon: 'message' },
     { label: t('bottomTabs.profile'), value: '/main/profile', icon: 'account' },
   ];
 

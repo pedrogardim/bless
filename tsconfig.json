@@ -17,7 +17,6 @@
       "@store/*": ["./src/store/*"],
       "@utils/*": ["./src/utils/*"],
       "@context/*": ["./src/context/*"],
-      "@components/*": ["./src/components/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@assets/*": ["./assets/*"],
     }

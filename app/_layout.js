@@ -61,7 +61,6 @@ export default function Layout() {
     <ActionSheetProvider>
       <StoreProvider>
         <Stack screenOptions={stackOptions}>
-          <Stack.Screen name="settings/edit" options={screenOptions} />
           <Stack.Screen name="settings/interests" options={screenOptions} />
           <Stack.Screen name="modal/filters" options={modalOptions} />
           <Stack.Screen name="modal/refer" options={modalOptions} />
