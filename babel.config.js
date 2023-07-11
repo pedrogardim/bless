@@ -15,7 +15,6 @@ module.exports = function (api) {
             components: './components',
             '@store': './src/store',
             '@utils': './src/utils',
-            '@components': './src/components',
             '@hooks': './src/hooks',
             '@assets': './assets',
             '@context': './src/context',

@@ -42,7 +42,7 @@ export default function Match() {
           label={t('match.sendamessage')}
           block
           className="mb-6"
-          onPress={() => router.push('/main/chat')}
+          onPress={() => router.push('/main/chatList')}
         />
         <Button
           label={t('match.moreconnections')}

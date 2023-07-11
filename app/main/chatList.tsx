@@ -1,0 +1,34 @@
+import React, { useState } from 'react';
+import { ScrollContainer, Container, Input, Banner } from 'uikit';
+import { NoResults } from 'components';
+
+import { chats as MOCK_CHAT } from '../../src/utils/mockData/chats';
+import { ChatListItem } from 'components';
+import { useTranslation } from 'react-i18next';
+
+export default function Chat() {
+  const { t } = useTranslation();
+  const [searchValue, setSearchValue] = useState<string>('');
+  return (
+    <Container className="p-0" safeArea="none">
+      <Input
+        placeholder={t('chat.search')}
+        value={searchValue}
+        onChange={setSearchValue}
+        icon="magnify"
+      />
+      <ScrollContainer className="mt-2">
+        {MOCK_CHAT.length === 0 && <NoResults variant="chats" />}
+        {MOCK_CHAT.map(chat => (
+          <ChatListItem item={chat} key={chat._id} onPress={() => {}} />
+        ))}
+        <Banner
+          variant="warning"
+          title={t('chat.telNumBannerTitle')}
+          text={t('chat.telNumBannerText')}
+          className="my-4"
+        />
+      </ScrollContainer>
+    </Container>
+  );
+}

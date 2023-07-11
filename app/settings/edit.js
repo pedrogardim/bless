@@ -1,29 +1,15 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useDispatch } from 'react-redux';
-import { logoutUser } from '@store/appUserSlice';
-import { Button, Container, Text } from 'uikit';
-import { useSelector } from 'react-redux';
-import { useRouter } from 'expo-router';
+import { Container, Text } from 'uikit';
 
-export default function EditProfile() {
-  const router = useRouter();
-  const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
-
-  const onLogout = async () => {
-    await dispatch(logoutUser(appUser));
-    router.replace('/login');
-  };
-
+export default function Login() {
   return (
-    <Container className="justify-between">
+    <Container>
       <View className="flex-row justify-center">
         <Text size="h3" bold>
           Editar perfil
         </Text>
       </View>
-      <Button label="Logout" block variant="secondary" onPress={onLogout} />
     </Container>
   );
 }
