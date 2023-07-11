@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import { useRouter, usePathname } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { NavBar } from 'uikit';
+
+const TopBar = () => {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const pathName = usePathname();
+  const [currentRoute, setCurrentRoute] = useState(pathName);
+
+  const routes = [
+    {
+      label: t('topTabs.matches'),
+      value: '/main/connections/matches',
+      icon: 'set-center',
+    },
+    {
+      label: t('topTabs.likesReceived'),
+      value: '/main/connections/likesReceived',
+      icon: 'bullseye-arrow',
+    },
+    {
+      label: t('topTabs.likes'),
+      value: '/main/connections/likes',
+      icon: 'heart',
+    },
+    {
+      label: t('topTabs.dislikes'),
+      value: '/main/connections/dislikes',
+      icon: 'close',
+    },
+  ];
+
+  const handleOptionChange = (value: string) => {
+    setCurrentRoute(value);
+    router.replace(value);
+  };
+  return (
+    <NavBar
+      variant="top"
+      value={currentRoute}
+      options={routes}
+      onChange={(value: string) => handleOptionChange(value)}
+      className="mb-4"
+    />
+  );
+};
+export default TopBar;

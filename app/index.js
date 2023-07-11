@@ -1,18 +1,19 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useRouter, Link } from 'expo-router'
+import { Container, Text } from 'uikit'
 
 export default function Page() {
 
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
+    <Container>
       <View style={styles.main}>
-        <Text className="font-bold text-3xl text-success">Hello World</Text>
-        <Text className="text-lg">This is the first page of your app.</Text>
+        <Text size="h1" bold className=" text-success">Hello World</Text>
+        <Text size="h3">This is the first page of your app.</Text>
         <Link href={'/paywall'}>Paywall</Link>
       </View>
-    </View>
+    </Container>
   );
 }
 
