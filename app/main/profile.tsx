@@ -41,7 +41,7 @@ export default function Profile() {
           {/*=Buttons=*/}
           <View className="flex-row justify-evenly w-full my-2">
             <View className="items-center">
-              <Link href="/settings/interests" asChild>
+              <Link href="/settings/edit" asChild>
                 <ButtonIcon
                   icon="account"
                   size="medium"

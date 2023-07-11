@@ -18,7 +18,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({}) => {
       <ButtonIcon
         icon="chevron-left"
         onPress={() => router.back()}
-        size="medium"
+        size="small"
       />
       <Image
         source={{ uri: MOCK_USER.profileImage }}
