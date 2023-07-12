@@ -292,7 +292,8 @@
       "discart": "Descartar",
       "open": "Abrir",
       "delete": "Deletar",
-      "ok": "OK"
+      "ok": "OK",
+      "confirm": "Confirmar"
     },
 
     "match": {
@@ -344,6 +345,10 @@
       },
       "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!",
       "deleteAccount": "Deletar minha conta",
+      "deleteAccountModal": {
+        "title": "Atenção!",
+        "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
+      },
       "logout": "Desconectar"
     },
 
