@@ -62,14 +62,15 @@ export default function EditProfile() {
 
   return (
     <ScrollContainer>
-      <Container edges={['bottom', 'left', 'right']}>
+      <Container>
         <View className="gap-y-4 items-center">
           <UserPhoto
             className="h-40 w-40 rounded-full"
             source={{ uri: MOCK_USER.profile.images[0] }}
             buttonIcon="edit"
+            onPress={() => router.push('/settings/myphotos')}
+            onButtonPress={() => router.push('/settings/myphotos')}
           />
-
           <Input
             label={t('profiling.name.labelName')}
             placeholder={t('profiling.name.placeholderName')}

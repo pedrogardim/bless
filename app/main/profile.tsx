@@ -68,9 +68,7 @@ export default function Profile() {
         <BannerReferAFriend className="mt-2 mb-auto" />
         {/*==*/}
         <Text className="text-gray-3 text-center mt-3">
-          {
-            'Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!'
-          }
+          {t('profile.congratsText')}
         </Text>
       </View>
     </View>

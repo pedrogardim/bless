@@ -328,6 +328,7 @@
     },
 
     "profile": {
+      "title": "Editar perfil",
       "fields": {
         "email": "E-mail",
         "bio": "Bio",
@@ -337,6 +338,11 @@
       "placeholder": {
         "bio": "Diga algo sobre você"
       },
+      "images": {
+        "title": "Minhas fotos",
+        "tip": "Você pode arrastar e soltar para ordenar as fotos.\nA primeira imagem será a foto principal no seu perfil."
+      },
+      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!",
       "deleteAccount": "Deletar minha conta",
       "deleteAccountModal": {
         "title": "Atenção!",
