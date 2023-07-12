@@ -18,8 +18,9 @@ export default function ChatList() {
         value={searchValue}
         onChange={setSearchValue}
         icon="magnify"
+        className="mb-3"
       />
-      <ScrollContainer className="mt-2">
+      <ScrollContainer>
         {MOCK_CHAT.length === 0 && <NoResults variant="chats" />}
         {MOCK_CHAT.map(chat => (
           <ChatListItem

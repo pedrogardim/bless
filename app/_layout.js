@@ -46,8 +46,15 @@ export default function Layout() {
   };
 
   const screenOptions = {
-    headerLeft: null,
+    headerLeft: renderBackButton,
     headerShown: true,
+    headerStyle: {
+      backgroundColor: '#343434',
+      elevation: 0,
+    },
+    headerTransparent: false,
+    headerShadowVisible: false,
+    headerTitleStyle: { fontFamily: 'Nunito_700Bold', fontSize: 24 },
   };
 
   const modalOptions = {
@@ -61,9 +68,9 @@ export default function Layout() {
     <ActionSheetProvider>
       <StoreProvider>
         <Stack screenOptions={stackOptions}>
-          {/* <Stack.Screen name="settings/edit" options={screenOptions} />
+          <Stack.Screen name="settings/edit" options={screenOptions} />
           <Stack.Screen name="settings/interests" options={screenOptions} />
-          <Stack.Screen name="settings/myphotos" options={modalOptions} /> */}
+          <Stack.Screen name="settings/myphotos" options={screenOptions} />
           <Stack.Screen name="modal/filters" options={modalOptions} />
           <Stack.Screen name="modal/refer" options={modalOptions} />
           <Stack.Screen name="modal/paywall" options={modalOptions} />
@@ -79,5 +86,4 @@ export default function Layout() {
       </StoreProvider>
     </ActionSheetProvider>
   );
-  // return <Stack />;
 }
