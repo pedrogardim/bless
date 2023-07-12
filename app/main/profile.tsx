@@ -52,7 +52,7 @@ export default function Profile() {
               <Text>Perfil</Text>
             </View>
             <View className="items-center">
-              <Link href="/modal/paywall" asChild>
+              <Link href="/settings/interests" asChild>
                 <ButtonIcon
                   icon="tag-outline"
                   size="medium"
