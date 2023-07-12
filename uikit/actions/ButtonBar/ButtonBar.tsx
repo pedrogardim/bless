@@ -24,7 +24,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
   onChange = () => {},
   style,
 }) => (
-  <View className="my-1" style={style}>
+  <View className="my-1 self-stretch" style={style}>
     {label && (
       <Text size="h6" className="text-gray-4 mb-1">
         {label}

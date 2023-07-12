@@ -291,7 +291,8 @@
       "discart": "Descartar",
       "open": "Abrir",
       "delete": "Deletar",
-      "ok": "OK"
+      "ok": "OK",
+      "confirm": "Confirmar"
     },
 
     "match": {
@@ -327,42 +328,21 @@
     },
 
     "profile": {
-      "myProfile": "Meu perfil",
-      "basicInfo": "Informação Básica",
       "fields": {
-        "name": "Nome",
         "email": "E-mail",
-        "place": "Vivo em",
-        "gender": "Sexo",
-        "height": "Altura",
-        "birthday": "Data de nascimento",
-        "faithDescription": "Descrição de fé",
         "bio": "Bio",
-        "job": "Trabalho",
-        "myInterests": "Meus interesses",
-        "moreAboutMe": "Mais sobre mim"
+        "smoke": "Fumo",
+        "haveChildren": "Tenho filhos"
       },
       "placeholder": {
-        "name": "Meu nome é",
-        "place": "Cidade, estado, bairro...",
-        "gender": "Eu sou...",
-        "height": "Minha altura",
-        "faithDescription": "Evangélico, Deus é Amor 🙌",
-        "bio": "Diga algo sobre você",
-        "job": "Empresa, cargo"
+        "bio": "Diga algo sobre você"
       },
-      "photoSelector": {
-        "modifyPhoto": "Modificar foto",
-        "removePhoto": "Remover foto",
-        "launchCamera": "Abrir câmera",
-        "fromGallery": "Escolher da galeria",
-        "makeMain": "Escolher como principal",
-        "photoUpload": "Adicionar fotos"
+      "deleteAccount": "Deletar minha conta",
+      "deleteAccountModal": {
+        "title": "Atenção!",
+        "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
-      "alert": {
-        "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
-        "keepOrDiscart": "Deseja salvar ou descartá-las?"
-      }
+      "logout": "Desconectar"
     },
 
     "old": "------------------------------------------------------------------------",

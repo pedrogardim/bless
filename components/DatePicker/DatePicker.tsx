@@ -1,24 +1,24 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
-import { Text, useTheme, Dialog, Portal } from 'react-native-paper';
-import { Button } from 'uikit';
-//@ts-ignore
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { Button, Text, Modal } from 'uikit';
 import DateTimePicker, {
   DateTimePickerAndroid,
 } from '@react-native-community/datetimepicker';
 
-import styles from './styles';
-import FormSection from '../FormSection/FormSection';
+import classNames from 'classnames';
 
 import { useTranslation } from 'react-i18next';
 
+import moment from 'moment';
+
 interface DatePickerProps {
   initialDate: Date;
-  onChange: (newDate: string) => void;
+  onChange: (newDate: Date) => void;
   label?: string;
   inline?: boolean;
-  error?: string;
+  helperText?: string | null;
+  error?: boolean | null;
+  style?: object[];
 }
 
 const DatePicker = ({
@@ -27,22 +27,17 @@ const DatePicker = ({
   label,
   inline,
   error,
+  helperText,
+  style,
 }: DatePickerProps) => {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const [date, setDate] = useState(initialDate || new Date());
   //only for IOS
   const [modalOpen, setModalOpen] = useState(false);
 
   const isIOS = Platform.OS === 'ios';
 
-  const dateString = date
-    ? new Date(date).getDate() +
-      '/' +
-      (new Date(date).getMonth() + 1) +
-      '/' +
-      new Date(date).getFullYear()
-    : '';
+  const dateString = moment(date).format('DD/MM/YYYY');
 
   const openAndroidPicker = () =>
     DateTimePickerAndroid.open({
@@ -56,7 +51,7 @@ const DatePicker = ({
 
   const onDateChange = (_: any, selectedDate: Date | undefined) => {
     const currentDate = selectedDate;
-    onChange((selectedDate as Date).toUTCString());
+    onChange(selectedDate as Date /* .toUTCString() */);
     setDate(currentDate as Date);
   };
 
@@ -87,48 +82,64 @@ const DatePicker = ({
     );
   } else {
     content = (
-      <>
-    <View>
-      <View style={[styles.sectionContainer]}>
-         <TouchableOpacity
-            style={styles.button}
-            onPress={isIOS ? openIOSPicker : openAndroidPicker}
-          >
-            <Text style={styles.text}>{dateString}</Text>
-            <Icon size={20} name="chevron-right" styles={styles.icon} />
-      </TouchableOpacity>
-    </View>
-    </View> 
-        {isIOS && (
-          <Portal>
-            <Dialog
-              visible={modalOpen}
-              onDismiss={() => setModalOpen(false)}
-              style={styles.modal}
-            >
-              <Dialog.Content>
-                <DateTimePicker
-                  locale="pt-BR"
-                  value={new Date(date)}
-                  mode="date"
-                  display="spinner"
-                  onChange={onDateChange}
-                />
-              </Dialog.Content>
-              <Dialog.Actions>
-                <Button onPress={() => setModalOpen(false)}>
-                  {t('ui.ok')}
-                </Button>
-              </Dialog.Actions>
-            </Dialog>
-          </Portal>
-        )}
-        {error && (
-          <Text style={{ ...styles.errorMessage, color: colors.primary }}>
-            {error}
+      <View style={style}>
+        {label && (
+          <Text size="h6" className="text-gray-4 mb-1">
+            {label}
           </Text>
         )}
-      </>
+        <TouchableOpacity
+          className={classNames(
+            'bg-gray-1',
+            'rounded-full',
+            'border border-gray-1',
+            'focus:border-gray-4',
+            error && 'border-danger',
+            'flex-row items-center',
+          )}
+          onPress={isIOS ? openIOSPicker : openAndroidPicker}
+        >
+          <Text
+            className={classNames(
+              'font-sans',
+              'text-gray-5',
+              'py-3 px-4',
+              'w-full',
+            )}
+          >
+            {dateString}
+          </Text>
+        </TouchableOpacity>
+        {isIOS && (
+          <Modal
+            show={modalOpen}
+            onClose={() => setModalOpen(false)}
+            ctaPrimary={{ label: 'Ok', onPress: () => setModalOpen(false) }}
+            title={t('profiling.birthday.title')}
+          >
+            <DateTimePicker
+              locale="pt-BR"
+              value={new Date(date)}
+              mode="date"
+              display="spinner"
+              onChange={onDateChange}
+              themeVariant="dark"
+            />
+          </Modal>
+        )}
+        {helperText && (
+          <Text
+            size="h7"
+            className={classNames(
+              'mt-1',
+              'text-gray-2',
+              error && 'text-danger',
+            )}
+          >
+            {helperText}
+          </Text>
+        )}
+      </View>
     );
   }
 
