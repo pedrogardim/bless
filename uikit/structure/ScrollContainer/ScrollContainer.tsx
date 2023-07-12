@@ -13,7 +13,11 @@ const ScrollContainer: React.FC<ScrollContainerProps> = ({
   ...props
 }) => {
   return (
-    <ScrollView style={style} className="flex-1 bg-background" {...props}>
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerStyle={style}
+      {...props}
+    >
       {children}
     </ScrollView>
   );
