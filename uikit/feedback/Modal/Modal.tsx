@@ -19,6 +19,7 @@ export interface ModalProps {
   closeable?: Boolean;
   ctaPrimary: Cta;
   ctaSecondary?: Cta;
+  variant?: 'primary' | 'alert' | 'danger';
   style?: object[];
   className?: string;
 }
@@ -31,6 +32,7 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   ctaPrimary,
   ctaSecondary,
+  variant = 'primary',
   closeable = false,
   children,
 }) => {
@@ -76,7 +78,7 @@ const Modal: React.FC<ModalProps> = ({
                 <Button
                   label={ctaPrimary.label}
                   onPress={ctaPrimary.onPress}
-                  variant="primary"
+                  variant={variant}
                   size="small"
                 />
               )}

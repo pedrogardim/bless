@@ -291,7 +291,8 @@
       "discart": "Descartar",
       "open": "Abrir",
       "delete": "Deletar",
-      "ok": "OK"
+      "ok": "OK",
+      "confirm": "Confirmar"
     },
 
     "match": {
@@ -337,6 +338,10 @@
         "bio": "Diga algo sobre você"
       },
       "deleteAccount": "Deletar minha conta",
+      "deleteAccountModal": {
+        "title": "Atenção!",
+        "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
+      },
       "logout": "Desconectar"
     },
 
