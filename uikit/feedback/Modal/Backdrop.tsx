@@ -1,10 +1,14 @@
 import React from 'react';
-import { View } from 'react-native';
-import classNames from 'classnames';
+import { Pressable, View } from 'react-native';
 
-const Backdrop = () => {
+const Backdrop = ({ onPress }) => {
   return (
-    <View className="bg-white opacity-30 h-screen w-screen absolute bottom-0 left-0 z-10" />
+    <Pressable
+      onPress={onPress}
+      className="bg-white opacity-30 h-screen w-screen absolute bottom-0 left-0 z-10"
+    >
+      <View className="bg-white opacity-30 h-screen w-screen absolute bottom-0 left-0 z-10" />
+    </Pressable>
   );
 };
 
