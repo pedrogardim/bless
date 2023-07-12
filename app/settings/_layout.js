@@ -14,6 +14,7 @@ const SettingsLayout = () => {
   const screenName = {
     '/settings/edit': t('profile.title'),
     '/settings/myphotos': t('profile.images.title'),
+    '/settings/interests': t('profiling.interests.title'),
   }[path];
 
   const goBack = () => {
@@ -23,7 +24,7 @@ const SettingsLayout = () => {
   };
 
   const renderHeader = props => (
-    <View className="flex-row items-center">
+    <View className="flex-row items-center bg-background">
       <Text size="h3" bold className="absolute w-full text-center">
         {screenName}
       </Text>
