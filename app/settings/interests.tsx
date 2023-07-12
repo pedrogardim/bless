@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { Stack } from 'expo-router';
 
 import useFormValidate from '@hooks/useFormValidate';
 import {
   Button,
-  Container,
   Input,
   Banner,
   Accordion,
@@ -46,8 +46,9 @@ export default function Interests() {
   };
 
   return (
-    <ScrollContainer>
-      <Container className="flex gap-y-4 justify-between px-0">
+    <ScrollContainer className="p-4">
+      <Stack.Screen options={{ title: t('profiling.interests.title') }} />
+      <View className="flex gap-y-4 justify-between px-0">
         {/* {errorMessage && (
             <Banner
               variant="danger"
@@ -62,7 +63,6 @@ export default function Interests() {
           value={searchValue}
           onChange={setSearchValue}
           icon="magnify"
-          class
         />
         <View className="mb-12">
           {Object.keys(interestCloud).map((key, index1) => (
@@ -92,7 +92,7 @@ export default function Interests() {
         />
 
         <Button onPress={() => {}} label={t('ui.save')} block />
-      </Container>
+      </View>
     </ScrollContainer>
   );
 }
