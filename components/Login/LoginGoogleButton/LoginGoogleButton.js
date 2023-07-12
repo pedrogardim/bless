@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Constants from 'expo-constants';
+import { useRouter } from 'expo-router';
 import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
 import * as WebBrowser from 'expo-web-browser';
@@ -10,7 +11,8 @@ import { Button } from 'uikit';
 
 WebBrowser.maybeCompleteAuthSession();
 
-const LoginGoogleButton = ({ setIsLoading }) => {
+const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
+  const router = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getAffiliateId } = useBranchDeepLink();
@@ -32,12 +34,19 @@ const LoginGoogleButton = ({ setIsLoading }) => {
         const data = await resp.json();
         const affiliateId = await getAffiliateId();
 
-        dispatch(
+        console.log(' ------ starting dispatch');
+
+        await dispatch(
           loginSignup({
             key: 'email',
             userData: { email: data.email, name: data.name, affiliateId },
           }),
         );
+
+        console.log(' ------ now i can login');
+
+        onLogin();
+        return;
       } catch (error) {
         setIsLoading(false);
         console.log(error);

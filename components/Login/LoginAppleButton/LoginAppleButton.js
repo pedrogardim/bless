@@ -1,13 +1,15 @@
 import React from 'react';
-import { Button } from 'uikit';
-import * as AppleAuthentication from 'expo-apple-authentication';
+import { useRouter } from 'expo-router';
 import { Buffer } from 'buffer';
 import { useDispatch } from 'react-redux';
 import { loginSignup } from '@store/appUserSlice';
-import { useTranslation } from 'react-i18next';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import useBranchDeepLink from '@hooks/useBranchDeepLink';
+import { useTranslation } from 'react-i18next';
+import { Button } from 'uikit';
 
-const LoginAppleButton = ({ setIsLoading }) => {
+const LoginAppleButton = ({ setIsLoading, onLogin }) => {
+  const router = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getAffiliateId } = useBranchDeepLink();
@@ -47,9 +49,10 @@ const LoginAppleButton = ({ setIsLoading }) => {
         }),
       );
       setIsLoading(false);
-    } catch (e) {
+      onLogin();
+    } catch (error) {
       setIsLoading(false);
-      if (e.code === 'ERR_REQUEST_CANCELED') {
+      if (error.code === 'ERR_REQUEST_CANCELED') {
         console.log('login canceled');
       } else {
         console.log(e);

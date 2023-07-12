@@ -1,66 +1,24 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, Platform } from 'react-native';
-import Constants from 'expo-constants';
-
-import { useTranslation } from 'react-i18next';
-import { openURL } from 'expo-linking';
-import { Container, Logo, TextLink, Spinner } from 'uikit';
-import { LoginGoogleButton, LoginAppleButton } from 'components';
-
 import { useRouter } from 'expo-router';
-import { useSelector } from 'react-redux';
-import useSubscription from '@hooks/useSubscription';
-import { useIsFocused } from '@react-navigation/native';
+import Constants from 'expo-constants';
+import { openURL } from 'expo-linking';
+import { useTranslation } from 'react-i18next';
+import { LoginGoogleButton, LoginAppleButton } from 'components';
+import { Container, Logo, TextLink, Spinner } from 'uikit';
 
 const LoginScreen = () => {
+  const router = useRouter();
   const { t } = useTranslation();
+  const [isLoading, setIsLoading] = useState(false);
   const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
-  const router = useRouter();
-  const { appUser } = useSelector(state => state.appUser);
-  const { appStatus } = useSelector(state => state.appStatus);
-  const { isLoading, setIsLoading, purchaseLogin } = useSubscription();
-
-  const isFocused = useIsFocused();
-
-  const isUserComplete = !!(
-    appUser.name &&
-    appUser.profile.birthday &&
-    appUser.profile.gender &&
-    appUser.profile.images &&
-    appUser.profile.images[0] &&
-    !isNaN(appUser.preferences.distance)
-  );
-
-  useEffect(() => {
-    console.log('>>> Index | appStatus', appStatus);
-    console.log('>>> Index | appUser', appUser);
-
-    setTimeout(() => {
-      // router.replace('/login');
-      // return;
-
-      if (!appStatus.onboardingCompleted) {
-        router.replace('/onboarding');
-        return;
-      }
-      if (appUser?._id && !isUserComplete && isFocused) {
-        purchaseLogin();
-        router.replace('/profiling');
-        return;
-      }
-      if (appUser?._id && !appStatus.tokenExpired && isFocused) {
-        purchaseLogin();
-        router.replace('/main/discover');
-        return;
-      }
-    }, 200);
-  }, [appUser, appStatus, isUserComplete, isFocused, purchaseLogin, router]);
+  const onLoginHandler = () => router.replace('/');
 
   if (isLoading) {
     return (
       <Container>
-        <Spinner showBackground={false} />
+        <Spinner showBackground={false} className="m-4" />
       </Container>
     );
   }
@@ -76,11 +34,16 @@ const LoginScreen = () => {
           height={115}
           className="mb-16"
         />
-        <LoginGoogleButton setIsLoading={setIsLoading} />
+        <LoginGoogleButton
+          setIsLoading={setIsLoading}
+          onLogin={onLoginHandler}
+        />
         {Platform.OS === 'ios' && (
-          <LoginAppleButton setIsLoading={setIsLoading} />
+          <LoginAppleButton
+            setIsLoading={setIsLoading}
+            onLogin={onLoginHandler}
+          />
         )}
-        {/* <LoginFacebookButton /> */}
       </View>
       <View className="flex flex-row justify-between mb-6 w-full">
         <TextLink
