@@ -1,6 +1,5 @@
 import React from 'react';
-import { useRouter, Stack, usePathname } from 'expo-router';
-// import { theme } from '../../tailwind.config';
+import { useRouter, Stack, usePathname, Slot } from 'expo-router';
 
 import { View } from 'react-native';
 
@@ -11,35 +10,35 @@ const SettingsLayout = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const path = usePathname();
-  // const { colors } = theme;
 
-  //TODO translation
   const screenName = {
-    '/settings/edit': t('Editar perfil'),
+    '/settings/edit': t('profile.title'),
+    '/settings/myphotos': t('profile.images.title'),
   }[path];
+
+  const goBack = () => {
+    path === '/settings/myphotos'
+      ? router.push('/settings/edit')
+      : router.back();
+  };
 
   const renderHeader = props => (
     <View className="flex-row items-center">
       <Text size="h3" bold className="absolute w-full text-center">
         {screenName}
       </Text>
-      <ButtonIcon
-        icon="chevron-left"
-        onPress={() => router.back()}
-        size="medium"
-        className=""
-      />
+      <ButtonIcon icon="chevron-left" onPress={goBack} size="medium" />
     </View>
   );
 
+  const screenOptions = {
+    header: renderHeader,
+    headerTransparent: true,
+  };
+
   return (
     <Container>
-      <Stack
-        screenOptions={{
-          // headerShown: false,
-          header: renderHeader,
-        }}
-      />
+      <Stack screenOptions={screenOptions} />
     </Container>
   );
 };
