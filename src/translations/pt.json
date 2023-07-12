@@ -156,7 +156,8 @@
         "bannerTitle": "Feitos um para o outro!",
         "bannerText": "Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Ágape para sugerir suas conexões.",
         "bannerTitleError": "Escolha pelo menos 5 interesses",
-        "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você."
+        "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você.",
+        "suggest": "Sugerir outro interesse"
       },
       "images": {
         "title": "Adicionar fotos",

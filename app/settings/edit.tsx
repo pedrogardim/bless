@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { logoutUser } from '@store/appUserSlice';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 
 import {
   Button,
@@ -61,8 +61,9 @@ export default function EditProfile() {
   ];
 
   return (
-    <ScrollContainer>
-      <Container>
+    <>
+      <Stack.Screen options={{ title: t('profile.title') }} />
+      <ScrollContainer className="p-4">
         <View className="gap-y-4 items-center">
           <UserPhoto
             className="h-40 w-40 rounded-full"
@@ -134,7 +135,7 @@ export default function EditProfile() {
             onPress={() => setIsDeletingAccount(true)}
           />
         </View>
-      </Container>
+      </ScrollContainer>
       <Modal
         show={isDeletingAccount}
         title={t('profile.deleteAccountModal.title')}
@@ -150,6 +151,6 @@ export default function EditProfile() {
         }}
         variant="danger"
       />
-    </ScrollContainer>
+    </>
   );
 }
