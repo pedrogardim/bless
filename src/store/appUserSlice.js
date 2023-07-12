@@ -34,18 +34,17 @@ export const loginSignup =
         'POST',
       );
 
-      console.log(response);
-
+      await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
       if (response.data?.user) {
-        await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
-        await dispatch(setUser(response.data.user));
-        dispatch(
+        await dispatch(
           setAppStatusVar({
             key: 'tokenExpired',
             value: false,
           }),
         );
+        await dispatch(setUser(response.data.user));
       }
+      console.log(' ------ dispatch done');
     } catch (err) {
       throw new Error(err);
     }
@@ -71,7 +70,7 @@ export const logoutUser = userData => async dispatch => {
   await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
   await AsyncStorage.removeItem('jwtToken');
 
-  dispatch(
+  await dispatch(
     setAppStatusVar({
       key: 'tokenExpired',
       value: true,
