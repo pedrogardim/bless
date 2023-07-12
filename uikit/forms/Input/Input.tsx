@@ -53,13 +53,13 @@ const Input: React.FC<InputProps> = ({
       <View
         className={classNames(
           'bg-gray-1',
-          disabled && 'bg-gray ',
+          disabled && 'bg-background',
           'rounded-full',
           'border border-gray-1',
           'focus:border-gray-4',
           error && 'border-danger',
-          type === 'textarea' && 'rounded-3xl h-20',
           'flex-row items-center',
+          type === 'textarea' && 'rounded-3xl h-20 items-start',
         )}
       >
         {icon && <Icon name={icon} className="absolute left-3" />}
@@ -71,6 +71,7 @@ const Input: React.FC<InputProps> = ({
             'py-3 px-4',
             icon && 'pl-10',
             'w-full',
+            type === 'textarea' && 'h-full p-4',
           )}
           onChangeText={onChange}
           value={value}

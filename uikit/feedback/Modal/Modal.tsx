@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Modal as RNModal } from 'react-native';
 import Text from '../../foundation/Text/Text';
 import Icon from '../../foundation/Icon/Icon';
 import Button from '../../actions/Button/Button';
@@ -13,11 +13,12 @@ type Cta = {
 export interface ModalProps {
   show: boolean;
   title: string;
-  text: string;
+  text?: string;
+  children?: JSX.Element;
   onClose?: VoidFunction;
   closeable?: Boolean;
   ctaPrimary: Cta;
-  ctaSecondary: Cta;
+  ctaSecondary?: Cta;
   style?: object[];
   className?: string;
 }
@@ -31,15 +32,16 @@ const Modal: React.FC<ModalProps> = ({
   ctaPrimary,
   ctaSecondary,
   closeable = false,
+  children,
 }) => {
   if (!show) {
     return null;
   }
 
   return (
-    <>
-      <Backdrop />
-      <View className="flex justify-center h-screen w-screen absolute top-0 left-0 p-8 z-20">
+    <RNModal visible={show} animationType="fade" transparent>
+      <Backdrop onPress={onClose} />
+      <View className="flex justify-center m-auto z-20">
         <View style={style} className="flex p-6 rounded-3xl bg-background">
           {closeable && (
             <TouchableOpacity
@@ -54,9 +56,12 @@ const Modal: React.FC<ModalProps> = ({
             <Text size="h4" className="font-sans-bold text-center">
               {title}
             </Text>
-            <Text size="h6" className="flex text-center">
-              {text}
-            </Text>
+            {children && children}
+            {text && (
+              <Text size="h6" className="flex text-center">
+                {text}
+              </Text>
+            )}
 
             <View className="flex flex-row justify-center gap-x-4 pt-2">
               {ctaSecondary && (
@@ -79,7 +84,7 @@ const Modal: React.FC<ModalProps> = ({
           </View>
         </View>
       </View>
-    </>
+    </RNModal>
   );
 };
 

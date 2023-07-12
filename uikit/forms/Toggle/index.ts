@@ -1,1 +1,1 @@
-export { default as TagToggle } from "./Toggle";
+export { default as Toggle } from './Toggle';
