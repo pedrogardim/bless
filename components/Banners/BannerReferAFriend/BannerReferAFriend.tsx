@@ -28,7 +28,7 @@ const BannerReferAFriend: React.FC<BannerReferAFriendProps> = ({ style }) => {
         size="small"
         label={t('referAFriend.bannerRefer.CTA')}
         icon="wallet-giftcard"
-        onPress={() => router.push('/modal/refer')}
+        onPress={() => router.push('/modal/paywall')}
       />
     </View>
   );
