@@ -1,0 +1,50 @@
+import React from 'react';
+import moment from 'moment';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { Text, Image, BadgeCounter, Icon } from 'uikit';
+
+export default function FriendsTable({ items }) {
+  const { t } = useTranslation();
+  return (
+    <View className="p-2">
+      <View className="flex-row px-4 py-1">
+        <Text size="h4" bold className="text-gray-3 mr-auto">
+          {t('referAFriend.friends.title')}
+        </Text>
+        <View className="w-12 justify-center">
+          <BadgeCounter
+            variant="success"
+            label={t('referAFriend.friends.day')}
+          />
+        </View>
+        <View className="w-12  justify-center">
+          <BadgeCounter
+            variant="warning"
+            label={t('referAFriend.friends.week')}
+          />
+        </View>
+      </View>
+      {items.map(item => (
+        <View key={item._id} className="flex-row p-2 items-center pl-4">
+          <Image
+            source={{ uri: item.profilePic }}
+            className="w-12 h-12 rounded-full"
+          />
+          <View className="mr-auto ml-2">
+            <Text bold>{item.name}</Text>
+            <Text size="h7" className="text-gray-3">
+              {moment(item.date).format('DD/MM/YY')}
+            </Text>
+          </View>
+          <View className="w-12  justify-center">
+            {item.day && <Icon name="check" />}
+          </View>
+          <View className="w-12  justify-center">
+            {item.week && <Icon name="check" />}
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
