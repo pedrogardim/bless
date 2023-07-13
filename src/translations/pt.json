@@ -354,6 +354,19 @@
       "confirm": "Confirmar"
     },
 
+    "energy": {
+      "recharge": "Recarregar",
+      "unlimitedRecharges": "Regargas Ilimitadas",
+      "avaliable": {
+        "title": "Sua reserva de energia",
+        "text": "Queremos conectar o maior número de pessoas possível ainda em 2023!\n\nPor isso, algumas das ações no Ágape são recompensadas com ENERGIA, nosso jeito de premiar os mais engajados com o App.\n\nFique de olho nas suas notificações para conseguir recarregar gratuitamente sua reserva de energia."
+      },
+      "unavaliable": {
+        "title": "Recarga gratuita não disponível",
+        "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga em até 15 minutos após termos enviado o aviso via notificações, clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
+      }
+    },
+
     "old": "------------------------------------------------------------------------",
 
     "navigation": {

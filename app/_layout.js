@@ -74,6 +74,7 @@ export default function Layout() {
           <Stack.Screen name="modal/filters" options={modalOptions} />
           <Stack.Screen name="modal/refer" options={modalOptions} />
           <Stack.Screen name="modal/paywall" options={modalOptions} />
+          <Stack.Screen name="modal/myenergy" options={modalOptions} />
           <Stack.Screen
             name="modal/userprofile"
             options={{ presentation: 'modal' }}
