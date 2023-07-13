@@ -45,7 +45,7 @@ export default function Index() {
         }
       };
       checkUserStatus();
-    }, 500);
+    }, 200);
   }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router]);
 
   return <Container />;
