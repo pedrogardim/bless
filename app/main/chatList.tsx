@@ -31,8 +31,8 @@ export default function ChatList() {
         ))}
         <Banner
           variant="warning"
-          title={t('chat.telNumBannerTitle')}
-          text={t('chat.telNumBannerText')}
+          title={t('chat.chatlistBannerTitle')}
+          text={t('chat.chatlistNumBannerText')}
           className="my-4"
         />
       </ScrollContainer>

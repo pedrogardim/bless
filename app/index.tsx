@@ -20,34 +20,27 @@ export default function Index() {
     !isNaN(appUser.preferences.distance)
   );
 
-  console.log('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Index Loaded');
-
   useEffect(() => {
     setTimeout(() => {
-      // router.replace('/login');
-      // return;
-
       const checkUserStatus = async () => {
         const jwtToken = await AsyncStorage.getItem('jwtToken');
-        console.log('>>> Index | jwtToken', jwtToken);
-
-        console.log('>>> Index | appStatus', appStatus);
-        console.log('>>> Index | appUser', appUser);
-        console.log('>>> Index | isUserComplete', isUserComplete);
+        // console.log('>>> Index | jwtToken', jwtToken);
+        // console.log('>>> Index | appStatus', appStatus);
+        // console.log('>>> Index | appUser', appUser);
+        // console.log('>>> Index | isUserComplete', isUserComplete);
 
         if (!appStatus.onboardingCompleted) {
           router.replace('/onboarding');
         } else if (appUser?._id && !isUserComplete) {
+          // TODO: fix purchaseLogin loading
           // purchaseLogin();
           router.replace('/profiling');
         } else if (appUser?._id && !!jwtToken) {
           console.log('>>> redirect discover');
+          // TODO: fix purchaseLogin loading
           // purchaseLogin();
           router.replace('/main/discover');
         } else {
-          console.log(
-            '>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>  Index redirect Login',
-          );
           router.replace('/login');
         }
       };
@@ -56,12 +49,4 @@ export default function Index() {
   }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router]);
 
   return <Container />;
-
-  // if (isLoading || !appUser) {
-  // return (
-  //   <Container>
-  //     <Spinner showBackground={false} className="m-4" />
-  //   </Container>
-  // );
-  //   }
 }

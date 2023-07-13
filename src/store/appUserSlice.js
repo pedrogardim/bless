@@ -44,7 +44,6 @@ export const loginSignup =
         );
         await dispatch(setUser(response.data.user));
       }
-      console.log(' ------ dispatch done');
     } catch (err) {
       throw new Error(err);
     }

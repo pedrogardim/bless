@@ -34,16 +34,12 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
         const data = await resp.json();
         const affiliateId = await getAffiliateId();
 
-        console.log(' ------ starting dispatch');
-
         await dispatch(
           loginSignup({
             key: 'email',
             userData: { email: data.email, name: data.name, affiliateId },
           }),
         );
-
-        console.log(' ------ now i can login');
 
         onLogin();
         return;
