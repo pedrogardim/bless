@@ -284,6 +284,33 @@
       "children": "Com filhos"
     },
 
+    "preferences": {
+      "notifications": "Notificações",
+      "goldOnly": "*Funcionalidades disponíveis apenas para usuários Gold",
+
+      "invisibleMode": {
+        "label": "Ativar Modo Invisível*",
+        "helperText": "Não mostrar meu perfil para outros usuários do App"
+      },
+      "blockSuggestion": {
+        "label": "Bloquear Sugestão de Conteúdo*",
+        "helperText": "Não mostrar janela com conteúdo sobre relacionamento"
+      },
+      "blockInstant": {
+        "label": "Bloquear Conexão Instantânea*",
+        "helperText": ""
+      },
+      "pushOnMessage": {
+        "label": "Quando recebo uma mensagem"
+      },
+      "pushOnLike": {
+        "label": "Quando alguém me curte"
+      },
+      "pushOnConnect": {
+        "label": "Quando acontece uma conexão"
+      }
+    },
+
     "match": {
       "connected": "Conectados!",
       "someonewaiting": "Agora é com você.\nTem algúem esperando uma mensagem sua!",
