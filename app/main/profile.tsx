@@ -19,8 +19,10 @@ export default function Profile() {
   const { t } = useTranslation();
   return (
     <View className="flex-1">
-      <View className="flex-row items-center justify-end absolute w-full">
-        <ButtonIcon icon="cog" />
+      <View className="flex-row items-center justify-end absolute w-full z-10">
+        <Link href="/settings/preferences" asChild>
+          <ButtonIcon icon="cog" />
+        </Link>
       </View>
       {/*=Content=*/}
       <View className="flex-1 justify-between">
