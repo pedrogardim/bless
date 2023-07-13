@@ -71,6 +71,7 @@ export default function Layout() {
           <Stack.Screen name="settings/edit" options={screenOptions} />
           <Stack.Screen name="settings/interests" options={screenOptions} />
           <Stack.Screen name="settings/myphotos" options={screenOptions} />
+          <Stack.Screen name="settings/preferences" options={screenOptions} />
           <Stack.Screen name="modal/filters" options={modalOptions} />
           <Stack.Screen name="modal/refer" options={modalOptions} />
           <Stack.Screen name="modal/paywall" options={modalOptions} />
