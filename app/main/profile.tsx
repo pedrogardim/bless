@@ -52,7 +52,7 @@ export default function Profile() {
               <Text>Perfil</Text>
             </View>
             <View className="items-center">
-              <Link href="/modal/paywall" asChild>
+              <Link href="/settings/interests" asChild>
                 <ButtonIcon
                   icon="tag-outline"
                   size="medium"
@@ -68,9 +68,7 @@ export default function Profile() {
         <BannerReferAFriend className="mt-2 mb-auto" />
         {/*==*/}
         <Text className="text-gray-3 text-center mt-3">
-          {
-            'Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!'
-          }
+          {t('profile.congratsText')}
         </Text>
       </View>
     </View>

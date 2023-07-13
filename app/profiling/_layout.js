@@ -80,7 +80,7 @@ const OnboardingStack = ({ navigation }) => {
         headerBackTitleVisible: false,
         headerTintColor: '#FFFFFF',
         headerTransparent: true,
-        headerLeft: props => renderBackButton(props),
+        headerLeft: renderBackButton,
       }}
     />
   );
