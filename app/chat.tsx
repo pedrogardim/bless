@@ -1,7 +1,9 @@
 import React from 'react';
+import { Stack, useRouter } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
-import { Container } from 'uikit';
-
+import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ButtonIcon, Container } from 'uikit';
 import {
   CustomComposer,
   CustomInputToolbox,
@@ -11,12 +13,10 @@ import {
   CustomDay,
   ChatHeader,
 } from 'components/Chat';
-
 import { messages } from '@utils/mockData/messages';
-import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Chat() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
