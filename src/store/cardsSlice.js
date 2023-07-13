@@ -51,7 +51,7 @@ export const getCards = userData => async dispatch => {
     );
   } catch (err) {
     if (err.toString().indexOf('401') >= 0) {
-      dispatch(
+      await dispatch(
         setAppStatusVar({
           key: 'tokenExpired',
           value: true,

@@ -284,18 +284,6 @@
       "children": "Com filhos"
     },
 
-    "ui": {
-      "preferences": "Preferências",
-      "profile": "Perfil",
-      "cancel": "Cancelar",
-      "save": "Salvar",
-      "discart": "Descartar",
-      "open": "Abrir",
-      "delete": "Deletar",
-      "ok": "OK",
-      "confirm": "Confirmar"
-    },
-
     "match": {
       "connected": "Conectados!",
       "someonewaiting": "Agora é com você.\nTem algúem esperando uma mensagem sua!",
@@ -318,8 +306,8 @@
 
     "chat": {
       "search": "Buscar",
-      "telNumBannerTitle": "Cuidado! Pelo menos por X dias",
-      "telNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
+      "chatlistBannerTitle": "Cuidado! Pelo menos por 9 dias",
+      "chatlistNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
       "inputPlaceholder": "Comece a escrever..."
     },
 
@@ -350,6 +338,20 @@
         "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
       "logout": "Desconectar"
+    },
+
+    "ui": {
+      "preferences": "Preferências",
+      "profile": "Perfil",
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "discart": "Descartar",
+      "open": "Abrir",
+      "delete": "Deletar",
+      "ok": "OK",
+      "ops": "Opsss...",
+      "tryagain": "Tentar novamente",
+      "confirm": "Confirmar"
     },
 
     "old": "------------------------------------------------------------------------",

@@ -14,7 +14,7 @@ const MOCK_USER = {
 const ChatHeader: React.FC<ChatHeaderProps> = ({}) => {
   const router = useRouter();
   return (
-    <View className="flex-row items-center border-b border-gray-2 pb-1">
+    <View className="flex-row items-center border-b border-gray-2 pb-1 -mt-3">
       <ButtonIcon
         icon="chevron-left"
         onPress={() => router.back()}

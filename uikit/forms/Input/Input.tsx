@@ -59,7 +59,7 @@ const Input: React.FC<InputProps> = ({
           'focus:border-gray-4',
           error && 'border-danger',
           'flex-row items-center',
-          type === 'textarea' && 'rounded-3xl h-20 items-start',
+          type === 'textarea' && 'rounded-3xl h-22 items-start',
         )}
       >
         {icon && <Icon name={icon} className="absolute left-3" />}
