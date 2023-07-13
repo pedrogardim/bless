@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import classNames from 'classnames';
 import Image from '../Image/Image';
 import Text from '../../foundation/Text/Text';
+import Icon from '../../foundation/Icon/Icon';
 import { theme } from '../../../tailwind.config';
 
 //@ts-ignore
@@ -42,13 +43,13 @@ const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
       />
       <View
         className={classNames(
-          'py-1 px-4 bottom-4 absolute',
+          'py-1 px-2 bottom-4 absolute',
           'bg-[#00000060] rounded-2xl overflow-hidden',
+          'flex-row',
         )}
       >
-        <Text className={classNames('text-white text-h4')}>
-          {Math.floor(distance_in_meters / 1000)}km
-        </Text>
+        <Icon name="set-center" />
+        <Text className="text-white text-h4 ml-1">{affinity * 100}</Text>
       </View>
       <ProgressCircle
         size={200}
