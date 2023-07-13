@@ -41,7 +41,11 @@ const BottomBar = () => {
 
   return (
     <View>
-      <EnergyBar value={80} className="mt-3 mb-2" />
+      <EnergyBar
+        value={80}
+        className="mt-3 mb-2"
+        onPress={() => router.push('/modal/myenergy')}
+      />
       <NavBar
         variant="bottom"
         value={currentRoute}
