@@ -22,6 +22,9 @@ export default function Index() {
 
   useEffect(() => {
     setTimeout(() => {
+      router.replace('/main/discover');
+      return;
+
       const checkUserStatus = async () => {
         const jwtToken = await AsyncStorage.getItem('jwtToken');
         // console.log('>>> Index | jwtToken', jwtToken);

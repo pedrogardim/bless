@@ -1,12 +1,87 @@
+import { BannerReferAFriend } from 'components/Banners';
 import React from 'react';
-import { Container, Text } from 'uikit';
+import { useTranslation } from 'react-i18next';
+import { ImageBackground, View } from 'react-native';
+import { Icon, Text } from 'uikit';
+
+const Feature: React.FC<{ label: string }> = ({ label }) => {
+  return (
+    <View className="flex flex-row mb-1">
+      <Icon name="check-circle-outline" className="text-h3 mr-2" />
+      <Text size="h4">{label}</Text>
+    </View>
+  );
+};
 
 export default function Refer() {
+  const { t } = useTranslation();
   return (
-    <Container safeArea="android" className=" bg-gray-1">
-      <Text size="h3" bold className="self-center">
-        Paywall
-      </Text>
-    </Container>
+    <ImageBackground
+      source={require('@assets/images/paywall-background.jpg')}
+      resizeMode="cover"
+    >
+      <View className="absolute w-full h-full bg-background opacity-70 justify-end top-0 left-0 p-4" />
+      <View className="flex h-full justify-end p-4">
+        <Text size="h1" bold className="text-warning mb-4">
+          {t('paywall.title')}
+        </Text>
+        <Feature label={t('paywall.feature1')} />
+        <Feature label={t('paywall.feature2')} />
+        <Feature label={t('paywall.feature3')} />
+        <Feature label={t('paywall.feature4')} />
+        <Feature label={t('paywall.feature5')} />
+
+        <View className="flex flex-row gap-2 items-center mt-3 mb-4">
+          <View className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]">
+            <Text size="h2" bold>
+              24
+            </Text>
+            <Text size="h5" bold>
+              {t('paywall.hours')}
+            </Text>
+            <Text size="h3" bold className="text-gray-4 mt-2">
+              R$ 9
+            </Text>
+          </View>
+          <View className="flex-1 rounded-3xl bg-gray-3 border-4 border-warning items-center h-[167]">
+            <View className="-mt-4 bg-warning py-1 px-2 rounded-full">
+              <Text size="h7" bold className="text-background">
+                {t('paywall.popular')}
+              </Text>
+            </View>
+            <View className="items-center justify-center h-full -mt-3">
+              <Text size="h2" bold>
+                1
+              </Text>
+              <Text size="h5" bold>
+                {t('paywall.month')}
+              </Text>
+              <Text size="h3" bold className="text-background mt-2">
+                R$ 29*
+              </Text>
+            </View>
+            <Icon
+              name="gesture-tap-hold"
+              className="absolute bottom-3 right-2 text-background"
+            />
+          </View>
+          <View className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]">
+            <Text size="h2" bold>
+              6
+            </Text>
+            <Text size="h5" bold>
+              {t('paywall.months')}
+            </Text>
+            <Text size="h3" bold className="text-gray-4 mt-2">
+              R$ 149*
+            </Text>
+          </View>
+        </View>
+        <Text size="h6" className="mb-4 text-center ">
+          {t('paywall.disclaimer')}
+        </Text>
+        <BannerReferAFriend className="mb-2 bg-gray-2-60" />
+      </View>
+    </ImageBackground>
   );
 }
