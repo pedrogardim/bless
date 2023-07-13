@@ -156,7 +156,8 @@
         "bannerTitle": "Feitos um para o outro!",
         "bannerText": "Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Ágape para sugerir suas conexões.",
         "bannerTitleError": "Escolha pelo menos 5 interesses",
-        "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você."
+        "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você.",
+        "suggest": "Sugerir outro interesse"
       },
       "images": {
         "title": "Adicionar fotos",
@@ -316,42 +317,27 @@
     },
 
     "profile": {
-      "myProfile": "Meu perfil",
-      "basicInfo": "Informação Básica",
+      "title": "Editar perfil",
       "fields": {
-        "name": "Nome",
         "email": "E-mail",
-        "place": "Vivo em",
-        "gender": "Sexo",
-        "height": "Altura",
-        "birthday": "Data de nascimento",
-        "faithDescription": "Descrição de fé",
         "bio": "Bio",
-        "job": "Trabalho",
-        "myInterests": "Meus interesses",
-        "moreAboutMe": "Mais sobre mim"
+        "smoke": "Fumo",
+        "haveChildren": "Tenho filhos"
       },
       "placeholder": {
-        "name": "Meu nome é",
-        "place": "Cidade, estado, bairro...",
-        "gender": "Eu sou...",
-        "height": "Minha altura",
-        "faithDescription": "Evangélico, Deus é Amor 🙌",
-        "bio": "Diga algo sobre você",
-        "job": "Empresa, cargo"
+        "bio": "Diga algo sobre você"
       },
-      "photoSelector": {
-        "modifyPhoto": "Modificar foto",
-        "removePhoto": "Remover foto",
-        "launchCamera": "Abrir câmera",
-        "fromGallery": "Escolher da galeria",
-        "makeMain": "Escolher como principal",
-        "photoUpload": "Adicionar fotos"
+      "images": {
+        "title": "Minhas fotos",
+        "tip": "Você pode arrastar e soltar para ordenar as fotos.\nA primeira imagem será a foto principal no seu perfil."
       },
-      "alert": {
-        "youHaveUnsavedChanges": "Você tem mudanças sem salvar!",
-        "keepOrDiscart": "Deseja salvar ou descartá-las?"
-      }
+      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!",
+      "deleteAccount": "Deletar minha conta",
+      "deleteAccountModal": {
+        "title": "Atenção!",
+        "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
+      },
+      "logout": "Desconectar"
     },
 
     "ui": {
@@ -364,7 +350,8 @@
       "delete": "Deletar",
       "ok": "OK",
       "ops": "Opsss...",
-      "tryagain": "Tentar novamente"
+      "tryagain": "Tentar novamente",
+      "confirm": "Confirmar"
     },
 
     "old": "------------------------------------------------------------------------",

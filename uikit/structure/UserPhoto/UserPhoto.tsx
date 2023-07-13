@@ -39,9 +39,11 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   const buttonProps = {
     edit: {
       icon: 'pencil',
+      variant: 'primary',
     },
     delete: {
       icon: 'delete',
+      variant: 'primary',
     },
     undo: {
       icon: 'undo-variant',
