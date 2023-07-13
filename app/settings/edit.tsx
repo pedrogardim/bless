@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useDispatch } from 'react-redux';
-import { logoutUser } from '@store/appUserSlice';
+import { logoutUser, deleteUser } from '@store/appUserSlice';
 import { useSelector } from 'react-redux';
 import { useRouter, Stack } from 'expo-router';
 
@@ -44,7 +44,7 @@ export default function EditProfile() {
   const [smoke, setSmoke] = useState<boolean>(MOCK_USER.profile.smoke);
   const [children, setChildren] = useState<boolean>(MOCK_USER.profile.children);
 
-  const [isDeletingAccount, setIsDeletingAccount] = useState<boolean>(false);
+  const [openModal, setOpenModal] = useState<boolean>(false);
 
   const router = useRouter();
   const dispatch = useDispatch();
@@ -52,6 +52,11 @@ export default function EditProfile() {
 
   const onLogout = async () => {
     await dispatch(logoutUser(appUser));
+    router.replace('/login');
+  };
+
+  const onDeleteAccount = async () => {
+    await dispatch(deleteUser(appUser));
     router.replace('/login');
   };
 
@@ -132,22 +137,22 @@ export default function EditProfile() {
             label={t('profile.deleteAccount')}
             align="center"
             className="text-danger text-h5"
-            onPress={() => setIsDeletingAccount(true)}
+            onPress={() => setOpenModal(true)}
           />
         </View>
       </ScrollContainer>
       <Modal
-        show={isDeletingAccount}
+        show={openModal}
         title={t('profile.deleteAccountModal.title')}
         text={t('profile.deleteAccountModal.text')}
-        onClose={() => setIsDeletingAccount(false)}
+        onClose={() => setOpenModal(false)}
         ctaPrimary={{
           label: t('ui.confirm'),
-          onPress: () => {},
+          onPress: onDeleteAccount,
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
-          onPress: () => setIsDeletingAccount(false),
+          onPress: () => setOpenModal(false),
         }}
         variant="danger"
       />

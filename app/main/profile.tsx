@@ -66,7 +66,6 @@ export default function Profile() {
         </View>
         {/*==*/}
         <BannerReferAFriend className="mt-2 mb-auto" />
-        {/*==*/}
         <Text className="text-gray-3 text-center mt-3">
           {t('profile.congratsText')}
         </Text>
