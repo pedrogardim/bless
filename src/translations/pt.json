@@ -230,6 +230,29 @@
         "title": "Envie um presente para seus amigos!",
         "text": "1 dia GRATUITO no Plano GOLD para cada um.",
         "CTA": "Ver link de CONVITE"
+      },
+      "title": "Use o Ágape\ngratuitamente!",
+      "linkText": "Envie seu link EXCLUSIVO de convite aos amigos e use as funcionalidades GOLD gratuitamente*.",
+      "buttonsText": "Use os botões abaixo, se preferir:",
+      "faq": {
+        "title": "Perguntas frequentes",
+        "howItWorks": {
+          "title": "Como funciona?",
+          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+        },
+        "rewards": {
+          "title": "Quais as recompensas*?",
+          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+        },
+        "rewardTime": {
+          "title": "Em quanto tempo liberam as recompensas?",
+          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+        }
+      },
+      "friends": {
+        "title": "Amigos",
+        "day": "1 dia",
+        "week": "7 dias"
       }
     },
 
