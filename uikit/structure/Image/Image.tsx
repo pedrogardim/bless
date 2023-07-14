@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { Image as RNImage, View, ImageSourcePropType } from 'react-native';
+import {
+  Image as RNImage,
+  View,
+  ImageSourcePropType,
+  ViewStyle,
+} from 'react-native';
 import classNames from 'classnames';
 import { Skeleton } from '../Skeleton';
 
@@ -7,7 +12,7 @@ export interface ImageProps {
   source: ImageSourcePropType;
   blurRadius?: undefined | number;
   className?: string;
-  style?: object[];
+  style?: ViewStyle | ViewStyle[];
 }
 
 const Image: React.FC<ImageProps> = ({
