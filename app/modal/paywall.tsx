@@ -20,7 +20,7 @@ export default function Refer() {
       source={require('@assets/images/paywall-background.jpg')}
       resizeMode="cover"
     >
-      <View className="absolute w-full h-full bg-background opacity-70 justify-end top-0 left-0 p-4" />
+      <View className="absolute w-full h-full bg-background opacity-80 justify-end top-0 left-0 p-4" />
       <View className="flex h-full justify-end p-4">
         <Text size="h1" bold className="text-warning mb-4">
           {t('paywall.title')}
