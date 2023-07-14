@@ -31,7 +31,7 @@ export default function Preferences() {
       <Stack.Screen options={{ title: t('ui.preferences') }} />
       <View className="px-4 pt-2 pb-4 border border-gray-3 rounded-2xl gap-y-2">
         {['invisibleMode', 'blockSuggestion', 'blockInstant'].map(item => (
-          <View key={item} className="bg">
+          <View key={item}>
             <Toggle
               onPress={() => onToggle(item, true)}
               checked={settings[item]}
