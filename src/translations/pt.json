@@ -381,6 +381,20 @@
       "confirm": "Confirmar"
     },
 
+    "paywall": {
+      "title": "Seja Gold",
+      "feature1": "Modo Invisível",
+      "feature2": "Envío de Audio",
+      "feature3": "Segunda chance",
+      "feature4": "Energia Ilimitada",
+      "feature5": "Conexão Instantânea",
+      "popular": "POPULAR",
+      "hours": "horas",
+      "month": "mês",
+      "months": "meses",
+      "disclaimer": "* Cobrança recorrente, sem fidelidade.\nVocê pode cancelar a qualquer momento."
+    },
+
     "energy": {
       "recharge": "Recarregar",
       "unlimitedRecharges": "Regargas Ilimitadas",

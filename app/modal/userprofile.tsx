@@ -87,7 +87,13 @@ export default function UserProfile() {
           >
             <ConnectButton type="dislike" onPress={() => {}} />
             <ConnectButton type="like" size="large" onPress={() => {}} />
-            <ConnectButton type="instant" onPress={() => {}} />
+            <ConnectButton
+              type="instant"
+              onPress={() => {
+                //TODO: implementar link e logica correta na integração
+                router.push('/modal/paywall');
+              }}
+            />
           </View>
           <View
             className={classNames(
