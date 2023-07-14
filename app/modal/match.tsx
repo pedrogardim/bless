@@ -48,7 +48,7 @@ export default function Match() {
           label={t('match.moreconnections')}
           variant="secondary"
           block
-          onPress={() => router.back()}
+          onPress={() => router.push('/main/discover')}
         />
       </View>
     </Container>
