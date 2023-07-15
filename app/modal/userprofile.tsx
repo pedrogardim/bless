@@ -85,8 +85,21 @@ export default function UserProfile() {
               'flex-row items-center justify-center gap-x-6 -top-20 z-[2]',
             )}
           >
-            <ConnectButton type="dislike" onPress={() => {}} />
-            <ConnectButton type="like" size="large" onPress={() => {}} />
+            <ConnectButton
+              type="dislike"
+              onPress={() => {
+                //TODO: implementar link e logica correta na integração
+                router.back();
+              }}
+            />
+            <ConnectButton
+              type="like"
+              size="large"
+              onPress={() => {
+                //TODO: implementar link e logica correta na integração
+                router.push('/modal/match');
+              }}
+            />
             <ConnectButton
               type="instant"
               onPress={() => {

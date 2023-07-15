@@ -19,7 +19,7 @@ export default function Refer() {
       <Container className="p-0 pb-8">
         <HeaderImage />
         <View className="w-full gap-y-4 mt-1">
-          <Text className="text-center">{t('referAFriend.linkText')}</Text>
+          <Text className="text-center px-6">{t('referAFriend.linkText')}</Text>
           <View className="px-4 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
             <Text className="text-center mr-2 underline">
               {'https://agape-app.app.link/12345678'}
