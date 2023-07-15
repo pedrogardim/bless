@@ -11,7 +11,7 @@ export default function FAQAccordeon() {
   return (
     <View className="bg-gray-1 mt-4">
       <View className="px-4 py-3">
-        <Text size="h4" bold className="text-gray-3">
+        <Text size="h4" bold className="text-gray-4">
           {t('referAFriend.faq.title')}
         </Text>
       </View>
@@ -26,7 +26,7 @@ export default function FAQAccordeon() {
             title={t(`referAFriend.faq.${item}.title`)}
           >
             <View className="px-4 py-3">
-              <Text className="text-gray-3">
+              <Text className="text-gray-4">
                 {t(`referAFriend.faq.${item}.text`)}
               </Text>
             </View>

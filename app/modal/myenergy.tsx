@@ -8,7 +8,7 @@ export default function MyEnergy() {
   const [isAvailable, setIsAvailable] = useState(false);
   return (
     <Container className="p-0">
-      <ScrollContainer className="justify-center gap-y-8 p-4">
+      <ScrollContainer className="android:h-screen justify-center gap-y-8 p-4">
         <EnergyCircle value={80} className="w-1/2" />
         <Button
           disabled={!isAvailable}
