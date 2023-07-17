@@ -1,4 +1,6 @@
 # [START appengine_websockets_yaml]
+service: api-production
+# service: api-staging
 runtime: nodejs
 # env: flex
 instance_class: F1
@@ -8,8 +10,6 @@ env_variables:
   GCP_PROJECT_ID: 'agape-app-4502d'
   GCP_BUCKET_NAME: 'agape-app-storage'
   JWT_SECRET: 'REDACTED'
-  DAILY_SWIPES: 10
-  INSERT_CARD_INTERVAL: 3
   TWILIO_ACCOUNT_SID: 'REDACTED'
   TWILIO_AUTH_TOKEN: 'REDACTED'
   TWILIO_API_KEY_SID: 'REDACTED'
@@ -29,7 +29,6 @@ manual_scaling:
 #   cpu_utilization:
 #     target_utilization: 0.6
 #   target_concurrent_requests: 100
-
 
 # inbound_services:
 #   - warmup

@@ -19,13 +19,19 @@ import { settings } from './routes/settingsRoute.js';
 import { ad } from './routes/adRoute.js';
 import { storage } from './routes/storageRoute.js';
 import { report } from './routes/reportRoute.js';
+import { stats } from './routes/statsRoute.js';
 import { socketHandler } from './controllers/socketController.js';
+
+import { getSettings } from './controllers/settingsController.js';
 
 import config from './config/index.js';
 
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected...'))
+  .then(() => {
+    console.log('MongoDB connected...');
+    getSettings();
+  })
   .catch(err => console.log(err));
 
 export const build = async (opts = {}) => {
@@ -48,6 +54,7 @@ export const build = async (opts = {}) => {
   app.register(ad, { prefix: '/api/v1/ads' });
   app.register(storage, { prefix: '/api/v1/storage' });
   app.register(report, { prefix: '/api/v1/report' });
+  app.register(stats, { prefix: '/api/v1/stats' });
 
   await app.ready();
   app.io.on('connect', socketHandler);
