@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
 import { useRouter, usePathname } from 'expo-router';
-
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { NavBar, EnergyBar } from 'uikit';
+import { useSelector } from 'react-redux';
 
 const BottomBar = () => {
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
   const router = useRouter();
   const pathName = usePathname();
   const [currentRoute, setCurrentRoute] = useState(pathName);
@@ -42,7 +43,7 @@ const BottomBar = () => {
   return (
     <View>
       <EnergyBar
-        value={80}
+        value={appUser.energyLevel}
         className="mt-3 mb-2"
         onPress={() => router.push('/modal/myenergy')}
       />

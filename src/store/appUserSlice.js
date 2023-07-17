@@ -12,6 +12,9 @@ export const appUserSlice = createSlice({
     setUser(state, action) {
       state.appUser = action.payload;
     },
+    setUserEnergy(state, action) {
+      state.appUser.energyLevel = action.payload;
+    },
   },
 });
 
@@ -58,6 +61,16 @@ export const updateUser = (_id, userData) => async dispatch => {
   }
 };
 
+export const updateUserEnergy = (_id, energyLevel) => async dispatch => {
+  try {
+    await authRequest(`users/energy/${_id}`, { energyLevel }, 'PUT');
+    console.log('energyLevel', energyLevel);
+    dispatch(setUserEnergy(energyLevel));
+  } catch (err) {
+    throw new Error(err);
+  }
+};
+
 export const logoutUser = userData => async dispatch => {
   dispatch(setUser({ ...userData, _id: null }));
   const token = await getExpoPushToken();
@@ -90,5 +103,5 @@ export const deleteUser = userId => async dispatch => {
   }
 };
 
-export const { setUser } = appUserSlice.actions;
+export const { setUser, setUserEnergy } = appUserSlice.actions;
 export default appUserSlice.reducer;
