@@ -1,6 +1,10 @@
 import React from 'react';
 import { Dimensions, View } from 'react-native';
-
+import { useRouter } from 'expo-router';
+import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
+import useEnergy from '@hooks/useEnergy';
+import { birthdayToYearAge } from '@utils';
 import {
   Container,
   Text,
@@ -14,10 +18,6 @@ import {
   TextLink,
   ButtonIcon,
 } from 'uikit';
-import { useRouter } from 'expo-router';
-import classNames from 'classnames';
-import { useTranslation } from 'react-i18next';
-import { birthdayToYearAge } from '@utils';
 
 const MOCK_USER = {
   _id: '6444d1471a7adf2066113a53',
@@ -64,6 +64,7 @@ export default function UserProfile() {
 
   const screenHeight = Dimensions.get('screen').height;
   const { t } = useTranslation();
+  const { updateEnergy } = useEnergy();
 
   return (
     <>
@@ -89,6 +90,7 @@ export default function UserProfile() {
               type="dislike"
               onPress={() => {
                 //TODO: implementar link e logica correta na integração
+                updateEnergy('dislike');
                 router.back();
               }}
             />
@@ -97,6 +99,7 @@ export default function UserProfile() {
               size="large"
               onPress={() => {
                 //TODO: implementar link e logica correta na integração
+                updateEnergy('like');
                 router.push('/modal/match');
               }}
             />

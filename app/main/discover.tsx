@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSelector, useDispatch } from 'react-redux';
 import { getCards } from '@store/cardsSlice';
+import useEnergy from '@hooks/useEnergy';
 import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
 import { NoResults } from 'components';
 
@@ -18,6 +19,7 @@ export default function Discover() {
   const { appUser } = useSelector(state => state.appUser);
   const { cards, isLoading } = useSelector(state => state.cards);
   const [mode, setMode] = useState<'affinity' | 'distance'>('affinity');
+  const { updateEnergy } = useEnergy();
 
   const topNavbarOptions = [
     {
@@ -70,6 +72,10 @@ export default function Discover() {
         className={classNames('absolute bottom-4 right-4')}
         variant="primary"
         size="medium"
+        onPress={() => {
+          //TODO: logica correta na integração
+          updateEnergy('reload');
+        }}
       />
 
       {/* {cards.items?.length === 0 && <NoResults variant="discover" />} */}
