@@ -11,12 +11,17 @@ import '../src/translations';
 import {
   useFonts,
   Nunito_400Regular,
+  Nunito_400Regular_Italic,
   Nunito_700Bold,
 } from '@expo-google-fonts/nunito';
 
 export default function Layout() {
   const router = useRouter();
-  const [fontsLoaded] = useFonts({ Nunito_700Bold, Nunito_400Regular });
+  const [fontsLoaded] = useFonts({
+    Nunito_700Bold,
+    Nunito_400Regular,
+    Nunito_400Regular_Italic,
+  });
 
   if (!fontsLoaded) {
     return <SplashScreen />;
