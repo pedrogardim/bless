@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { View, Animated, TouchableOpacity } from 'react-native';
 
 import Text from '../../foundation/Text/Text';
@@ -16,12 +16,20 @@ type Colors = { [key in Status]: string };
 
 const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
   const animatedValue = useRef(new Animated.Value(0)).current;
+  const [energyValue, setEnergyValue] = useState(value);
 
   const widthInterpolation = animatedValue.interpolate({
     inputRange: [0, 100],
     outputRange: ['0%', '100%'],
     extrapolate: 'clamp',
   });
+
+  useEffect(() => {
+    animatedValue.addListener(({ value }) => setEnergyValue(Math.floor(value)));
+    return () => {
+      animatedValue.removeAllListeners();
+    };
+  }, []);
 
   useEffect(() => {
     Animated.timing(animatedValue, {
@@ -64,15 +72,17 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
           )}
         >
           {value > 11 && (
-            <Text
-              size="h7"
-              className={classNames(
-                'self-center font-sans-bold',
-                textColors[status],
-              )}
-            >
-              {value}%
-            </Text>
+            <>
+              <Text
+                size="h7"
+                className={classNames(
+                  'self-center font-sans-bold',
+                  textColors[status],
+                )}
+              >
+                {energyValue}%
+              </Text>
+            </>
           )}
           {value <= 11 && (
             <Text
@@ -94,7 +104,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
               textColors[status],
             )}
           >
-            {value}%
+            {energyValue}%
           </Text>
         )}
       </View>
