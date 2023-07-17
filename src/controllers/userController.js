@@ -109,6 +109,23 @@ export const updateUser = async (req, reply) => {
   }
 };
 
+export const updateUserEnergy = async (req, reply) => {
+  try {
+    const _id = req.params._id;
+    const energyLevel = req.body.energyLevel;
+    const lastActivityAt = new Date();
+    const upsert = req.body.upsert || false;
+    const user = await User.updateOne(
+      { _id: _id.toString() },
+      { $set: { energyLevel, lastActivityAt } },
+      { upsert },
+    );
+    return user;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
 export const deleteUser = async (req, reply) => {
   try {
     const userId = mongoose.Types.ObjectId(req.params._id);

@@ -2,8 +2,8 @@
 service: api-production
 # service: api-staging
 runtime: nodejs
-env: flex
-# instance_class: F1
+# env: flex
+instance_class: F1
 
 env_variables:
   MONGODB_URI: REDACTED
@@ -19,16 +19,16 @@ env_variables:
 # consistently with multiple users. To work across multiple instances, an
 # extra-instance messaging system or data store would be needed.
 
-# manual_scaling:
-#   instances: 1
+manual_scaling:
+  instances: 1
 
-automatic_scaling:
-  min_num_instances: 1
-  max_num_instances: 5
-  cool_down_period_sec: 180
-  cpu_utilization:
-    target_utilization: 0.6
-  target_concurrent_requests: 100
+# automatic_scaling:
+#   min_num_instances: 1
+#   max_num_instances: 5
+#   cool_down_period_sec: 180
+#   cpu_utilization:
+#     target_utilization: 0.6
+#   target_concurrent_requests: 100
 
 # inbound_services:
 #   - warmup
