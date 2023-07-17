@@ -10,6 +10,8 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useRouter } from 'expo-router';
+import useEnergy from '@hooks/useEnergy';
+
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { birthdayToYearAge } from '@utils';
@@ -32,12 +34,14 @@ import { mockUser as MOCK_USER } from '@utils/mockData/mockUser';
 
 const ConnectButtonBar = () => {
   const router = useRouter();
+  const { updateEnergy } = useEnergy();
   return (
     <View className="flex-row items-center justify-center gap-x-6">
       <ConnectButton
         type="dislike"
         onPress={() => {
           //TODO: implementar link e logica correta na integração
+          updateEnergy('dislike');
           router.back();
         }}
       />
@@ -46,6 +50,7 @@ const ConnectButtonBar = () => {
         size="large"
         onPress={() => {
           //TODO: implementar link e logica correta na integração
+          updateEnergy('like');
           router.push('/modal/match');
         }}
       />
@@ -62,7 +67,6 @@ const ConnectButtonBar = () => {
 
 export default function UserProfile() {
   const router = useRouter();
-
   const screenHeight = Dimensions.get('screen').height;
   const { t } = useTranslation();
 
