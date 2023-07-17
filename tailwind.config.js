@@ -40,6 +40,7 @@ module.exports = {
     fontFamily: {
       sans: ['Nunito_400Regular', 'sans-serif'],
       'sans-bold': ['Nunito_700Bold', 'sans-serif'],
+      'sans-italic': ['Nunito_400Regular_Italic', 'sans-serif'],
     },
     fontSize: {
       '3xl': '32px',
