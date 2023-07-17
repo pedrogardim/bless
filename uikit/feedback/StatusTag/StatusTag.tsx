@@ -2,33 +2,54 @@ import React from 'react';
 import { View } from 'react-native';
 import Text from '../../foundation/Text/Text';
 import Icon from '../../foundation/Icon/Icon';
-import classNames from 'classnames';
+import classnames from 'classnames';
 
 export interface StatusTagProps {
-  variant: 'affinity' | 'distance';
+  variant: 'affinity' | 'distance' | 'posts' | 'connections';
   label: string | number;
   style?: object[];
   className?: string;
 }
 const StatusTag: React.FC<StatusTagProps> = ({ variant, label, style }) => {
-  const iconList = {
+  const icon = {
     affinity: 'set-center',
     distance: 'map-marker',
-  };
+    posts: 'image-plus',
+    connections: 'link',
+  }[variant];
+
+  const containerStyle = {
+    affinity: 'bg-primary-dark-2 py-1 px-2',
+    distance: 'bg-primary-dark-2 py-1 px-2',
+    posts: 'bg-gray-1 px-2 h-6',
+    connections: 'bg-gray-1 px-2 h-6',
+  }[variant];
+
+  const textStyle = {
+    affinity: 'text-primary font-sans-bold text-h4',
+    distance: 'text-primary font-sans-bold text-h4',
+    posts: 'text-gray-3 text-h6',
+    connections: 'text-gray-3 text-h6',
+  }[variant];
+
+  const iconStyle = {
+    affinity: 'text-primary text-h3 mr-1',
+    distance: 'text-primary text-h3 mr-1',
+    posts: 'text-gray-3 text-h4 mr-1',
+    connections: 'text-gray-3 text-h4 mr-1',
+  }[variant];
 
   return (
     <View
       style={style}
-      className={classNames(
-        'flex-row justify-between self-start',
-        'bg-primary-dark-2  rounded-lg',
-        'py-1 px-2',
+      className={classnames(
+        'flex-row justify-between self-start items-center',
+        'rounded-lg',
+        containerStyle,
       )}
     >
-      <Icon name={iconList[variant]} className="text-primary mr-1" />
-      <Text size="h4" className="text-primary font-sans-bold">
-        {label}
-      </Text>
+      <Icon name={icon} className={classnames(iconStyle, 'mr-1')} />
+      <Text className={textStyle}>{label}</Text>
     </View>
   );
 };
