@@ -2,7 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
-import { getDailySwipesLimit } from './settingsController.js';
+import { allowedDailySwipes } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
 
 export const getRelations = async (req, res) => {
@@ -31,7 +31,11 @@ export const getRelations = async (req, res) => {
           userData: { $arrayElemAt: ['$userDetails', 0] },
         },
       },
-
+      {
+        $match: {
+          userData: { $exists: true },
+        },
+      },
       {
         $project: {
           _id: 0,
@@ -123,7 +127,7 @@ export const getFreeUserSwipesLeft = async userId => {
       },
     ]);
 
-    const swipesLeft = getDailySwipesLimit() - relation.length;
+    const swipesLeft = allowedDailySwipes - relation.length;
     return swipesLeft;
   } catch (err) {
     throw boom.boomify(err);
@@ -145,6 +149,81 @@ export const undoRelation = async (req, res) => {
       await onRemoveMatch(matchId);
     }
 
+    return relation;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getReceivedLikes = async (req, res) => {
+  try {
+    let { userId } = req.params;
+
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relatedUsers = await Relation.findOne({ _id: userId });
+
+    let swipes = [];
+    if (relatedUsers !== null) {
+      const relatedUsers2 = relatedUsers.toObject();
+      swipes = relatedUsers2.swipes.map(swipe => swipe.uid);
+    }
+
+    const likes = await Relation.aggregate([
+      { $unwind: '$swipes' },
+      {
+        $match: {
+          $and: [{ 'swipes.uid': userId }, { 'swipes.type': 'like' }],
+        },
+      },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'userDetails',
+        },
+      },
+      {
+        $addFields: {
+          userData: { $arrayElemAt: ['$userDetails', 0] },
+        },
+      },
+      {
+        $match: {
+          userData: { $exists: true },
+        },
+      },
+      {
+        $project: {
+          _id: 1,
+          createdAt: '$swipes.createdAt',
+          'userData.name': 1,
+          'userData.profileImage': {
+            $arrayElemAt: ['$userData.profile.images', 0],
+          },
+        },
+      },
+    ]);
+
+    return likes;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const switchRelationType = async (req, res) => {
+  try {
+    let { relationId, userId, newType } = req.body;
+    relationId = mongoose.Types.ObjectId(relationId);
+    userId = mongoose.Types.ObjectId(userId);
+
+    const relation = await Relation.updateOne(
+      { _id: relationId, 'swipes.uid': userId },
+      { $set: { 'swipes.$.type': newType } },
+      { upsert: true },
+    );
+    updateUserActivity(userId);
     return relation;
   } catch (err) {
     throw boom.boomify(err);

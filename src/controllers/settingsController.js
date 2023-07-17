@@ -1,9 +1,14 @@
-import mongoose from 'mongoose';
+import boom from 'boom';
 import Settings from '../models/settingsModel.js';
+
+export let allowedDailySwipes;
+export let swipesBetweenAds;
 
 export const getSettings = async (req, res) => {
   try {
     const settings = await Settings.findOne();
+    allowedDailySwipes = settings.plans.free.allowedDailySwipes;
+    swipesBetweenAds = settings.plans.free.swipesBetweenAds;
     return settings;
   } catch (err) {
     throw boom.boomify(err);
@@ -19,7 +24,3 @@ export const updateSettings = async (req, res) => {
     throw boom.boomify(err);
   }
 };
-
-export const getDailySwipesLimit = () => +process.env.DAILY_SWIPES;
-
-export const getInsertCardsInterval = () => +process.env.INSERT_CARD_INTERVAL;
