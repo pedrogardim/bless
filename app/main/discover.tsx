@@ -74,7 +74,7 @@ export default function Discover() {
         size="medium"
         onPress={() => {
           //TODO: logica correta na integração
-          updateEnergy('reload');
+          updateEnergy('recharge');
         }}
       />
 

@@ -5,7 +5,7 @@ import { updateUserEnergy } from '@store/appUserSlice';
 const energyActions = {
   like: { operation: 'add', value: -5 },
   dislike: { operation: 'add', value: -5 },
-  reload: { operation: 'set', value: 50 },
+  recharge: { operation: 'set', value: 50 },
 };
 
 const useEnergy = () => {
