@@ -1,12 +1,12 @@
 # [START appengine_websockets_yaml]
 runtime: nodejs
-env: flex
+# env: flex
 instance_class: F1
 
 env_variables:
   MONGODB_URI: REDACTED
-  GCP_PROJECT_ID: 'bless-app-servers'
-  GCP_BUCKET_NAME: 'bless-app-storage'
+  GCP_PROJECT_ID: 'agape-app-4502d'
+  GCP_BUCKET_NAME: 'agape-app-storage'
   JWT_SECRET: 'REDACTED'
   DAILY_SWIPES: 10
   INSERT_CARD_INTERVAL: 3
@@ -19,16 +19,17 @@ env_variables:
 # consistently with multiple users. To work across multiple instances, an
 # extra-instance messaging system or data store would be needed.
 
-# manual_scaling:
-#   instances: 1
+manual_scaling:
+  instances: 1
 
-automatic_scaling:
-  min_num_instances: 1
-  max_num_instances: 5
-  cool_down_period_sec: 180
-  cpu_utilization:
-    target_utilization: 0.6
-  target_concurrent_requests: 100
+# automatic_scaling:
+#   min_num_instances: 1
+#   max_num_instances: 5
+#   cool_down_period_sec: 180
+#   cpu_utilization:
+#     target_utilization: 0.6
+#   target_concurrent_requests: 100
+
 
 # inbound_services:
 #   - warmup

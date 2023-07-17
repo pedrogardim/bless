@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 // Setup schema
 export const userSchema = mongoose.Schema({
   name: String,
+  lastname: String,
   email: String,
   location: mongoose.Schema.Types.Mixed,
   profile: {
@@ -28,6 +29,7 @@ export const userSchema = mongoose.Schema({
     showWomen: Boolean,
     distance: Number,
     ageRange: Array,
+    relationship: String,
   },
   plan: String,
   planExpirationDate: Date,
@@ -39,6 +41,7 @@ export const userSchema = mongoose.Schema({
   createdAt: Date,
   lastLoginAt: Date,
   lastActivityAt: Date,
+  energyLevel: Number,
 });
 
 // Export Contact model
