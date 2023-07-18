@@ -2,28 +2,27 @@ import mongoose from 'mongoose';
 
 // Setup schema
 export const userSchema = mongoose.Schema({
-  name: String,
-  lastname: String,
   email: String,
-  location: mongoose.Schema.Types.Mixed,
   profile: {
-    place: String,
-    faithDescription: String,
+    firstName: String,
+    lastName: String,
     bio: String,
     images: Array,
-    job: String,
     gender: String,
     birthday: Date,
-    interests: Array,
-    moreAboutMe: {
-      church: Array,
-      education: Array,
-      civilStatus: Array,
-      children: Array,
-      drink: Array,
-    },
+    smoke: Boolean,
+    children: Boolean,
   },
+  interests: Array,
   preferences: {
+    invisibleMode: Boolean,
+    blockSuggestion: Boolean,
+    blockInstant: Boolean,
+    pushOnMessage: Boolean,
+    pushOnLike: Boolean,
+    pushOnConnect: Boolean,
+  },
+  filter: {
     showMen: Boolean,
     showMe: Boolean,
     showWomen: Boolean,
@@ -31,6 +30,7 @@ export const userSchema = mongoose.Schema({
     ageRange: Array,
     relationship: String,
   },
+  location: mongoose.Schema.Types.Mixed,
   plan: String,
   planExpirationDate: Date,
   expoPushTokens: Array,
@@ -42,6 +42,7 @@ export const userSchema = mongoose.Schema({
   lastLoginAt: Date,
   lastActivityAt: Date,
   energyLevel: Number,
+  affiliates: Array,
 });
 
 // Export Contact model
