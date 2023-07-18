@@ -12,8 +12,8 @@ export const userSchema = mongoose.Schema({
     birthday: Date,
     smoke: Boolean,
     children: Boolean,
+    interests: Array,
   },
-  interests: Array,
   preferences: {
     invisibleMode: Boolean,
     blockSuggestion: Boolean,
