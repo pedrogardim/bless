@@ -29,7 +29,7 @@ export default function Profile() {
           {/*=Name=*/}
           <View className="flex-row items-center">
             <Text size="h2" bold>
-              {`${appUser.profile.firstName || ''} , ${birthdayToYearAge(
+              {`${appUser.profile.firstName || ''}, ${birthdayToYearAge(
                 appUser.profile.birthday,
               )}`}
             </Text>
