@@ -1,22 +1,15 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { Link } from 'expo-router';
 import { Text, ButtonIcon, Image, UserBadge } from 'uikit';
 import { BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from '@utils';
-import { useTranslation } from 'react-i18next';
-
-const MOCK_USER = {
-  name: 'Jessica Parker',
-  plan: 'gold',
-  profile: {
-    images: ['https://source.unsplash.com/featured/?young-woman'],
-    birthday: new Date('1998-05-07'),
-  },
-};
 
 export default function Profile() {
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
   return (
     <View className="flex-1">
       <View className="flex-row items-center justify-end absolute w-full z-10">
@@ -30,15 +23,17 @@ export default function Profile() {
         <View className="items-center justify-between gap-y-2 my-auto">
           {/*=Image=*/}
           <Image
-            source={{ uri: MOCK_USER.profile.images[0] }}
+            source={{ uri: appUser.profile.images[0] }}
             className="h-40 w-40 rounded-full"
           />
           {/*=Name=*/}
           <View className="flex-row items-center">
             <Text size="h2" bold>
-              {MOCK_USER.name}, {birthdayToYearAge(MOCK_USER.profile.birthday)}
+              {`${appUser.profile.firstName || ''} , ${birthdayToYearAge(
+                appUser.profile.birthday,
+              )}`}
             </Text>
-            {MOCK_USER.plan === 'gold' && <UserBadge className="m-2" />}
+            {appUser.plan === 'gold' && <UserBadge className="m-2" />}
           </View>
           {/*=Buttons=*/}
           <View className="flex-row justify-evenly w-full my-2">
