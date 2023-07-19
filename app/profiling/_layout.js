@@ -54,7 +54,7 @@ const OnboardingStack = ({ navigation }) => {
           text: t('auth.logout'),
           onPress: () => {
             dispatch(setUser({}));
-            navigation.navigate('Login');
+            router.replace('/login');
           },
         },
       ],

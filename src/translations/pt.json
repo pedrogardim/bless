@@ -401,7 +401,8 @@
       "ok": "OK",
       "ops": "Opsss...",
       "tryagain": "Tentar novamente",
-      "confirm": "Confirmar"
+      "confirm": "Confirmar",
+      "err_network": "Erro ao conectar com servidor"
     },
 
     "paywall": {

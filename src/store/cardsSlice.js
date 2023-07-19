@@ -12,7 +12,7 @@ import { loadMatches } from './matchesSlice';
 export const cardsSlice = createSlice({
   name: 'cards',
   initialState: {
-    cards: { items: [], loading: false },
+    cards: { items: [] },
     isBlockedByAd: false,
     adTimerProgress: 0,
     isLoading: false,
@@ -20,6 +20,9 @@ export const cardsSlice = createSlice({
   reducers: {
     setCards: (state, action) => {
       state.cards = { ...state.cards, ...action.payload };
+    },
+    setIsLoading: (state, action) => {
+      state.isLoading = action.payload;
     },
     loadTutorialCards(state) {
       state.cards.items = [...Array(4)].map((_, i) => ({
@@ -38,17 +41,18 @@ export const cardsSlice = createSlice({
 });
 
 export const getCards = userData => async dispatch => {
-  dispatch(setCards({ loading: true }));
+  dispatch(setIsLoading(true));
   try {
     const response = await authRequest('users/getCards', { userData }, 'POST');
     const { data } = response;
-    dispatch(updateSwipesLeft(data.swipesLeft));
+
+    // dispatch(updateSwipesLeft(data.swipesLeft));
     dispatch(
       setCards({
         items: data.data || [],
-        loading: false,
       }),
     );
+    dispatch(setIsLoading(false));
   } catch (err) {
     if (err.toString().indexOf('401') >= 0) {
       await dispatch(
@@ -59,7 +63,7 @@ export const getCards = userData => async dispatch => {
       );
     }
 
-    dispatch(setCards({ loading: false }));
+    dispatch(setIsLoading(false));
     //    throw new Error(err);
   }
 };
@@ -124,6 +128,11 @@ export const triggerAdCardBlock = () => async dispatch => {
   }, 1000 / timerFps);
 };
 
-export const { setCards, loadTutorialCards, setIsBlocked, setProgress } =
-  cardsSlice.actions;
+export const {
+  setCards,
+  loadTutorialCards,
+  setIsBlocked,
+  setIsLoading,
+  setProgress,
+} = cardsSlice.actions;
 export default cardsSlice.reducer;
