@@ -49,7 +49,9 @@ const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
         )}
       >
         <Icon name="set-center" />
-        <Text className="text-white text-h4 ml-1">{affinity * 100}</Text>
+        <Text className="text-white text-h4 ml-1">
+          {Math.round(affinity * 100)}
+        </Text>
       </View>
       <ProgressCircle
         size={200}

@@ -6,6 +6,7 @@ import { EnergyActionKey, EnergyActions } from 'types/energy';
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
   dislike: { operation: 'add', value: -5 },
+  changeSortMode: { operation: 'add', value: -10 },
   recharge: { operation: 'set', value: 50 },
 };
 
