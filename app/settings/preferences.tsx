@@ -1,34 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container, Toggle, Text, Button, TextLink, Modal } from 'uikit';
 import { View } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useNavigation, useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutUser, deleteUser } from '@store/appUserSlice';
+import { logoutUser, deleteUser, updateUser } from '@store/appUserSlice';
 
-const DEFAULT_SETTINGS = {
+const DEFAULT_PREFERENCES = {
   invisibleMode: false,
   blockSuggestion: false,
   blockInstant: false,
-  pushOnMessage: false,
-  pushOnLike: false,
-  pushOnConnect: false,
+  pushOnMessage: true,
+  pushOnLike: true,
+  pushOnConnect: true,
 };
 
 export default function Preferences() {
   const { t } = useTranslation();
   const router = useRouter();
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [openModal, setOpenModal] = useState(false);
+  const navigation = useNavigation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
+  const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
+  const [isModified, setIsModified] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   const onToggle = (key: string, isGold?: boolean) => {
-    if (isGold) {
+    setIsModified(true);
+    if (isGold && appUser.plan !== 'gold') {
       router.push('/modal/paywall');
       return;
     }
-    setSettings(prev => ({ ...prev, [key]: !prev[key] }));
+    setPreferences(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
   const onLogout = async () => {
@@ -41,6 +44,23 @@ export default function Preferences() {
     router.replace('/login');
   };
 
+  useEffect(() => {
+    setPreferences(appUser.preferences || DEFAULT_PREFERENCES);
+  }, [appUser]);
+
+  //save new settings on screen back
+
+  useEffect(() => {
+    let event = navigation.addListener('beforeRemove', async () => {
+      if (isModified && appUser) {
+        await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
+      }
+    });
+    return () => {
+      event();
+    };
+  }, [preferences, appUser, navigation]);
+
   return (
     <>
       <Container safeArea="none" className="justify-between">
@@ -51,7 +71,7 @@ export default function Preferences() {
               <View key={item}>
                 <Toggle
                   onPress={() => onToggle(item, true)}
-                  checked={settings[item]}
+                  checked={preferences[item]}
                   label={t(`preferences.${item}.label`)}
                 />
                 {t(`preferences.${item}.helperText`) && (
@@ -71,8 +91,8 @@ export default function Preferences() {
           {['pushOnMessage', 'pushOnLike', 'pushOnConnect'].map(item => (
             <Toggle
               key={item}
-              onPress={() => onToggle(item, true)}
-              checked={settings[item]}
+              onPress={() => onToggle(item)}
+              checked={preferences[item]}
               label={t(`preferences.${item}.label`)}
             />
           ))}
