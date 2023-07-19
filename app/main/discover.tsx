@@ -8,7 +8,7 @@ import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
 import { NoResults } from 'components';
 
 // TODO: remover depois de testes
-import { bubbleData } from '@utils/mockData/bubbleData';
+// import { bubbleData } from '@utils/mockData/bubbleData';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 
@@ -34,14 +34,16 @@ export default function Discover() {
     },
   ];
 
-  // useEffect(() => {
-  //   //TODO: rename "cards" to "recommendations"
-  //   dispatch(getCards(appUser));
-  // }, [dispatch, appUser]);
+  useEffect(() => {
+    //TODO: rename "cards" to "recommendations"
+    dispatch(getCards(appUser));
+  }, [dispatch, appUser]);
 
   const handleBubblePress = (item: unknown, index: number) => {
     router.push('/modal/userprofile');
   };
+
+  console.log('>>>> cards', cards.items);
 
   return (
     <View className="flex-1">
@@ -55,30 +57,26 @@ export default function Discover() {
         <ButtonIcon icon="tune" onPress={() => router.push('/modal/filters')} />
       </View>
       {isLoading && <Spinner showBackground={false} />}
-      {/* {cards.items?.length > 0 && ( */}
-      {!isLoading && (
-        <BubbleView
-          //TODO: remover depois de testes
-          // data={cards.items}
+      {!isLoading && cards.items?.length > 0 && (
+        <>
+          <BubbleView data={cards.items} onItemPress={handleBubblePress} />
 
-          data={bubbleData}
-          onItemPress={handleBubblePress}
-        />
+          <ButtonIcon
+            icon="refresh"
+            className={classNames('absolute bottom-4 right-4')}
+            variant="primary"
+            size="medium"
+            onPress={() => {
+              //TODO: logica correta na integração
+              updateEnergy('recharge');
+            }}
+          />
+        </>
       )}
-      {/* )} */}
 
-      <ButtonIcon
-        icon="refresh"
-        className={classNames('absolute bottom-4 right-4')}
-        variant="primary"
-        size="medium"
-        onPress={() => {
-          //TODO: logica correta na integração
-          updateEnergy('recharge');
-        }}
-      />
-
-      {/* {cards.items?.length === 0 && <NoResults variant="discover" />} */}
+      {!isLoading && cards.items?.length === 0 && (
+        <NoResults variant="discover" />
+      )}
     </View>
   );
 }

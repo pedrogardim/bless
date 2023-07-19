@@ -51,7 +51,7 @@ export const authRequest = async (
 
 const showErrorMessage = err => {
   if (!isAlertVisible) {
-    Alert.alert(i18n.t('errorMessages.err_network'), err.message, [
+    Alert.alert(i18n.t('ui.err_network'), err.message, [
       {
         text: 'OK',
         onPress: () => {

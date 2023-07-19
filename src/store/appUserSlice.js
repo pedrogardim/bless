@@ -71,22 +71,26 @@ export const updateUserEnergy = (_id, energyLevel) => async dispatch => {
 };
 
 export const logoutUser = userData => async dispatch => {
-  dispatch(setUser({ ...userData, _id: null }));
-  const token = await getExpoPushToken();
-  const newUser = {
-    ...userData,
-    expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
-  };
+  try {
+    dispatch(setUser({ ...userData, _id: null }));
+    const token = await getExpoPushToken();
+    const newUser = {
+      ...userData,
+      expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
+    };
 
-  await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
-  await AsyncStorage.removeItem('jwtToken');
+    await AsyncStorage.removeItem('jwtToken');
 
-  await dispatch(
-    setAppStatusVar({
-      key: 'tokenExpired',
-      value: true,
-    }),
-  );
+    await dispatch(
+      setAppStatusVar({
+        key: 'tokenExpired',
+        value: true,
+      }),
+    );
+    await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+  } catch (err) {
+    throw new Error(err);
+  }
 };
 
 export const deleteUser = userId => async dispatch => {
