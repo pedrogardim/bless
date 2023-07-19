@@ -1,0 +1,54 @@
+import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { updateUser } from '@store/appUserSlice';
+import { setProfilingUserKey, setProfilingUser } from '@store/profilingSlice';
+import checkValidation from '@utils/checkValidation';
+
+const useProfileForm = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const { appUser } = useSelector(state => state.appUser);
+  const { profilingUser } = useSelector(state => state.profilingUser);
+  const [errors, setErrors] = useState({});
+  const isModified = useRef(false);
+
+  const onSave = async () => {
+    await dispatch(updateUser(appUser._id, profilingUser));
+    isModified.current = false;
+    router.push('main/profile');
+  };
+
+  const onChange = (key, value) => {
+    dispatch(setProfilingUserKey({ key, value }));
+    isModified.current = true;
+    let error = checkValidation(key, value);
+
+    setErrors(prev => {
+      const newErrors = { ...prev };
+      if (error) {
+        newErrors[key] = t(`validation.${error}`);
+      } else {
+        delete newErrors[key];
+      }
+      return newErrors;
+    });
+  };
+
+  useEffect(() => {
+    dispatch(setProfilingUser(appUser));
+  }, []);
+
+  return {
+    user: profilingUser,
+    errors,
+    isModified,
+    onChange,
+    onSave,
+  };
+};
+
+export default useProfileForm;
