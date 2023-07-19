@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 
 interface DatePickerProps {
-  initialDate: Date;
+  date: Date;
   onChange: (newDate: Date) => void;
   label?: string;
   inline?: boolean;
@@ -22,7 +22,7 @@ interface DatePickerProps {
 }
 
 const DatePicker = ({
-  initialDate,
+  date,
   onChange,
   label,
   inline,
@@ -31,7 +31,6 @@ const DatePicker = ({
   style,
 }: DatePickerProps) => {
   const { t } = useTranslation();
-  const [date, setDate] = useState(initialDate || new Date());
   //only for IOS
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -50,9 +49,7 @@ const DatePicker = ({
   const openIOSPicker = () => setModalOpen(true);
 
   const onDateChange = (_: any, selectedDate: Date | undefined) => {
-    const currentDate = selectedDate;
     onChange(selectedDate as Date /* .toUTCString() */);
-    setDate(currentDate as Date);
   };
 
   let content;
