@@ -22,7 +22,7 @@ const Birthday = () => {
         <DatePicker
           inline
           onChange={date => onChange('birthday', date)}
-          initialDate={user.profile[screen]}
+          date={user.profile[screen]}
         />
 
         {isTouched && errorMessage && (
