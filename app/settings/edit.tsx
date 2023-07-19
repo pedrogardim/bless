@@ -1,69 +1,58 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-
-import { useDispatch } from 'react-redux';
-import { logoutUser, deleteUser } from '@store/appUserSlice';
-import { useSelector } from 'react-redux';
-import { useRouter, Stack } from 'expo-router';
+import { useRouter, Stack, useNavigation } from 'expo-router';
 
 import {
   Button,
   ButtonBar,
-  Container,
   Input,
   ScrollContainer,
   Toggle,
   UserPhoto,
-  TextLink,
   Modal,
 } from 'uikit';
 import { DatePicker } from 'components';
-
-const MOCK_USER = {
-  email: 'redacted@example.com',
-  profile: {
-    fistName: 'Anna',
-    lastName: 'Smith',
-    birthday: new Date('2001-06-26'),
-    gender: 'female',
-    bio: '',
-    images: ['https://source.unsplash.com/featured/?young-woman'],
-    smoke: true,
-    children: false,
-  },
-};
+import useProfileForm from '@hooks/useProfileForm';
 
 export default function EditProfile() {
   const { t } = useTranslation();
-  const [firstName, setFirstName] = useState(MOCK_USER.profile.fistName);
-  const [lastName, setLastName] = useState(MOCK_USER.profile.lastName);
-  const [birthday, setBirthday] = useState(MOCK_USER.profile.birthday);
-  const [gender, setGender] = useState(MOCK_USER.profile.gender);
-  const [bio, setBio] = useState<string>(MOCK_USER.profile.bio);
-  const [smoke, setSmoke] = useState<boolean>(MOCK_USER.profile.smoke);
-  const [children, setChildren] = useState<boolean>(MOCK_USER.profile.children);
-
-  const [openModal, setOpenModal] = useState<boolean>(false);
-
   const router = useRouter();
-  const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
+  const navigation = useNavigation();
 
-  const onLogout = async () => {
-    await dispatch(logoutUser(appUser));
-    router.replace('/login');
-  };
+  const [discardChangesModal, setDiscardChangesModal] =
+    useState<boolean>(false);
 
-  const onDeleteAccount = async () => {
-    await dispatch(deleteUser(appUser));
-    router.replace('/login');
-  };
+  const { user, errors, isModified, onChange, onSave } = useProfileForm();
+
+  const {
+    firstName,
+    lastName,
+    birthday,
+    gender,
+    bio,
+    smoke,
+    children,
+    images,
+  } = user.profile || {};
 
   const genderOptions = [
     { label: t('profiling.gender.female'), value: 'female' },
     { label: t('profiling.gender.male'), value: 'male' },
   ];
+
+  useEffect(() => {
+    let event = navigation.addListener('beforeRemove', e => {
+      if (!isModified.current) {
+        return;
+      }
+      e.preventDefault();
+      setDiscardChangesModal(true);
+    });
+    return () => {
+      event();
+    };
+  }, [isModified, navigation]);
 
   return (
     <>
@@ -72,7 +61,7 @@ export default function EditProfile() {
         <View className="gap-y-4 items-center">
           <UserPhoto
             className="h-40 w-40 rounded-full"
-            source={{ uri: MOCK_USER.profile.images[0] }}
+            source={{ uri: images && images[0] }}
             buttonIcon="edit"
             onPress={() => router.push('/settings/myphotos')}
             onButtonPress={() => router.push('/settings/myphotos')}
@@ -81,78 +70,80 @@ export default function EditProfile() {
             label={t('profiling.name.labelName')}
             placeholder={t('profiling.name.placeholderName')}
             value={firstName}
-            onChange={setFirstName}
+            onChange={v => onChange('firstName', v)}
+            error={!!errors?.firstName}
+            helperText={errors.firstName}
           />
           <Input
             label={t('profiling.name.labelLastName')}
             placeholder={t('profiling.name.placeholderLastName')}
             value={lastName}
-            onChange={setLastName}
+            onChange={v => onChange('lastName', v)}
+            error={!!errors.lastName}
+            helperText={errors.lastName}
           />
           <DatePicker
-            initialDate={birthday}
-            onChange={setBirthday}
+            date={birthday}
+            onChange={v => onChange('birthday', v)}
             label={t('profiling.birthday.label')}
+            error={!!errors.birthday}
+            helperText={errors.birthday}
           />
           <Input
             disabled
             label={t('profile.fields.email')}
-            value={MOCK_USER.email}
+            value={user.email}
           />
           <ButtonBar
             options={genderOptions}
             value={gender}
             label={t('profiling.gender.title')}
-            onChange={setGender}
+            onChange={v => onChange('gender', v)}
           />
           <Input
             label={t('profile.fields.bio')}
             placeholder={t('profile.placeholder.bio')}
             type="textarea"
             value={bio}
-            onChange={setBio}
+            onChange={v => onChange('bio', v)}
           />
           <Toggle
-            onPress={() => setSmoke(p => !p)}
+            onPress={() => onChange('smoke', !smoke)}
             checked={smoke}
             label={t('profile.fields.smoke')}
           />
           <Toggle
-            onPress={() => setChildren(p => !p)}
+            onPress={() => onChange('children', !children)}
             checked={children}
             label={t('profile.fields.haveChildren')}
           />
         </View>
         <View className="gap-y-8 my-4 items-center">
-          <Button label={t('ui.save')} block size="medium" />
           <Button
-            label={t('profile.logout')}
+            label={t('ui.save')}
             block
-            variant="secondary"
-            size="small"
-            onPress={onLogout}
-            className="mb-6"
-          />
-          <TextLink
-            label={t('profile.deleteAccount')}
-            align="center"
-            className="text-danger text-h5"
-            onPress={() => setOpenModal(true)}
+            size="medium"
+            onPress={onSave}
+            disabled={Object.keys(errors).length > 0}
           />
         </View>
       </ScrollContainer>
+
       <Modal
-        show={openModal}
-        title={t('profile.deleteAccountModal.title')}
-        text={t('profile.deleteAccountModal.text')}
-        onClose={() => setOpenModal(false)}
+        show={discardChangesModal}
+        title={t('profile.discardChangesModal.title')}
+        text={t('profile.discardChangesModal.text')}
+        onClose={() => setDiscardChangesModal(false)}
         ctaPrimary={{
-          label: t('ui.confirm'),
-          onPress: onDeleteAccount,
+          label: t('ui.discart'),
+          onPress: () => {
+            isModified.current = false;
+            router.back();
+          },
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
-          onPress: () => setOpenModal(false),
+          onPress: () => setDiscardChangesModal(false),
         }}
         variant="danger"
       />

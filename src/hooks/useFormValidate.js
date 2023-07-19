@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from '@store/appUserSlice';
 import { setProfilingUserKey } from '@store/profilingSlice';
 import { birthdayToYearAge } from '@utils';
+import checkValidation from '@utils/checkValidation';
 
 const useFormValidate = key => {
   const router = useRouter();
@@ -17,21 +18,12 @@ const useFormValidate = key => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const validateOnLoad = useCallback(() => {
+  useEffect(() => {
     validate(key, value);
-  }, [validate, key, value]);
+  }, [value]);
 
   useEffect(() => {
-    validateOnLoad();
-  }, [validateOnLoad]);
-
-  useEffect(() => {
-    if (
-      key === 'name' ||
-      key === 'lastname' ||
-      key === 'location' ||
-      key === 'expoPushTokens'
-    ) {
+    if (key === 'location' || key === 'expoPushTokens') {
       setValue(profilingUser[key]);
     } else if (key === 'relationship') {
       setValue(profilingUser.preferences[key]);
@@ -41,7 +33,6 @@ const useFormValidate = key => {
   }, [profilingUser, key]);
 
   const onChange = (field, newValue) => {
-    validate(field, newValue);
     setTouched(true);
     dispatch(setProfilingUserKey({ key: field, value: newValue }));
   };
@@ -75,71 +66,10 @@ const useFormValidate = key => {
   };
 
   const validate = useCallback(
-    async (field, newValue) => {
-      let error = null;
-      console.log('>>>>>>>>>>>>> validate', field, newValue);
-
-      switch (field) {
-        case 'rules':
-        case 'startUsing':
-        case 'location':
-        case 'notifications':
-          break;
-
-        case 'name':
-          if (newValue?.length < 3) {
-            error = 'nameTooShort';
-          }
-          if (newValue?.length >= 25) {
-            error = 'nameTooLong';
-          }
-          break;
-
-        case 'birthday':
-          if (!newValue) {
-            error = 'dateEmpty';
-          } else {
-            let isUnder18 =
-              new Date(newValue) >
-              new Date(new Date().setFullYear(new Date().getFullYear() - 18));
-            if (isUnder18) {
-              error = 'only18plus';
-            }
-          }
-          break;
-
-        case 'gender':
-        case 'relationship':
-          if (!newValue) {
-            error = 'selectOneOption';
-          }
-          break;
-
-        case 'images':
-          if (!newValue || newValue.length === 0) {
-            error = 'atLeastOneImage';
-          }
-          break;
-
-        case 'interests':
-          if (!newValue || newValue.length < 5) {
-            error = 'atLeast5Interests';
-          }
-          break;
-
-        default:
-          if (!newValue && !error) {
-            error = 'cantBeEmpty';
-          }
-          break;
-      }
-
+    (field, newValue) => {
+      let error = checkValidation(field, newValue);
       setIsValid(!error);
-      if (error) {
-        setErrorMessage(t(`validation.${error}`));
-      } else {
-        setErrorMessage(null);
-      }
+      setErrorMessage(error ? t(`validation.${error}`) : null);
     },
     [t],
   );
