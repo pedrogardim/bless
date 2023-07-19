@@ -1,4 +1,8 @@
-export type EnergyActionKey = 'like' | 'dislike' | 'recharge';
+export type EnergyActionKey =
+  | 'like'
+  | 'dislike'
+  | 'recharge'
+  | 'changeSortMode';
 
 export interface EnergyAction {
   operation: 'add' | 'set';
