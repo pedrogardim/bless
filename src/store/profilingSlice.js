@@ -9,13 +9,8 @@ const profilingSlice = createSlice({
     },
     setProfilingUserKey(state, action) {
       const { key, value } = action.payload;
-      console.log('>>> Slice', key, value);
-      if (
-        key === 'name' ||
-        key === 'lastname' ||
-        key === 'location' ||
-        key === 'expoPushTokens'
-      ) {
+      // console.log('>>> Slice', key, value);
+      if (key === 'location' || key === 'expoPushTokens') {
         state.profilingUser[key] = value;
       } else if (key === 'relationship') {
         state.profilingUser.preferences[key] = value;
