@@ -26,9 +26,6 @@ export default function Profile() {
           <UserPhoto
             className="h-40 w-40 rounded-full"
             source={{ uri: appUser.profile.images[0] }}
-            buttonIcon="edit"
-            onPress={() => router.push('/settings/myphotos')}
-            onButtonPress={() => router.push('/settings/myphotos')}
           />
           {/*=Name=*/}
           <View className="flex-row items-center">
