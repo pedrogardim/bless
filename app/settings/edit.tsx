@@ -100,11 +100,6 @@ export default function EditProfile() {
             label={t('profiling.gender.title')}
             onChange={v => onChange('gender', v)}
           />
-          <DatePicker
-            initialDate={birthday}
-            onChange={setBirthday}
-            label={t('profiling.birthday.label')}
-          />
           <Input
             label={t('profile.fields.bio')}
             placeholder={t('profile.placeholder.bio')}
