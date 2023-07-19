@@ -46,8 +46,7 @@ const useFormValidate = key => {
 
   const onProfilingDone = async () => {
     const userAge = birthdayToYearAge(profilingUser.profile.birthday);
-    const userPreferences = {
-      showMe: true,
+    const userFilter = {
       showMen: profilingUser.profile.gender === 'female',
       showWomen: profilingUser.profile.gender === 'male',
       distance: 99999,
@@ -55,9 +54,19 @@ const useFormValidate = key => {
       relationship: profilingUser.preferences.relationship,
     };
 
+    const userPreferences = {
+      invisibleMode: false,
+      blockSuggestion: false,
+      blockInstant: false,
+      pushOnMessage: true,
+      pushOnLike: true,
+      pushOnConnect: true,
+    };
+
     const userData = {
       ...profilingUser,
       preferences: userPreferences,
+      filter: userFilter,
       plan: 'free',
     };
 
