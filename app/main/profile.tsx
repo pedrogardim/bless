@@ -2,12 +2,13 @@ import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { Link } from 'expo-router';
-import { Text, ButtonIcon, Image, UserBadge } from 'uikit';
+import { Link, useRouter } from 'expo-router';
+import { Text, ButtonIcon, Image, UserBadge, UserPhoto } from 'uikit';
 import { BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from '@utils';
 
 export default function Profile() {
+  const router = useRouter();
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
   return (
@@ -22,21 +23,24 @@ export default function Profile() {
         {/*=UserInfo+Buttons=*/}
         <View className="items-center justify-between gap-y-2 my-auto">
           {/*=Image=*/}
-          <Image
-            source={{ uri: appUser.profile.images[0] }}
+          <UserPhoto
             className="h-40 w-40 rounded-full"
+            source={{ uri: appUser.profile.images[0] }}
+            buttonIcon="edit"
+            onPress={() => router.push('/settings/myphotos')}
+            onButtonPress={() => router.push('/settings/myphotos')}
           />
           {/*=Name=*/}
           <View className="flex-row items-center">
-            <Text size="h2" bold>
+            <Text size="h3" bold>
               {`${appUser.profile.firstName || ''}, ${birthdayToYearAge(
                 appUser.profile.birthday,
               )}`}
             </Text>
-            {appUser.plan === 'gold' && <UserBadge className="m-2" />}
+            <UserBadge className="m-2 ml-3" />
           </View>
           {/*=Buttons=*/}
-          <View className="flex-row justify-evenly w-full my-2">
+          <View className="flex-row justify-evenly w-full my-3">
             <View className="items-center">
               <Link href="/settings/edit" asChild>
                 <ButtonIcon
