@@ -89,9 +89,15 @@ export default function Interests() {
           onPress={() => {}}
           label={t('profiling.interests.suggest')}
           block
+          className="mt-8"
         />
 
-        <Button onPress={() => {}} label={t('ui.save')} block />
+        <Button
+          onPress={() => {}}
+          label={t('ui.save')}
+          block
+          className="mb-6"
+        />
       </View>
     </ScrollContainer>
   );
