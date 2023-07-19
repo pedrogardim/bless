@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSelector, useDispatch } from 'react-redux';
 import { getCards } from '@store/cardsSlice';
+import { setAppStatusVar } from '@store/appStatusSlice';
 import useEnergy from '@hooks/useEnergy';
 import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
 import { NoResults } from 'components';
@@ -39,6 +40,12 @@ export default function Discover() {
   }, [dispatch, sortMode]);
 
   const handleBubblePress = (item: unknown, index: number) => {
+    dispatch(
+      setAppStatusVar({
+        key: 'userProfile',
+        value: item,
+      }),
+    );
     router.push('/modal/userprofile');
   };
 
@@ -46,8 +53,6 @@ export default function Discover() {
     if (selectedMode !== sortMode) updateEnergy('changeSortMode');
     setSortMode(selectedMode);
   };
-
-  console.log('>>>> cards', cards.items);
 
   return (
     <View className="flex-1">
