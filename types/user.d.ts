@@ -1,18 +1,18 @@
 export interface User {
   _id: string;
-  email: string;
-  profile: {
-    fistName: string;
-    lastName: string;
-    birthday: Date;
-    gender: string;
-    bio: string;
-    images: string[];
-    smoke: boolean;
-    children: boolean;
+  email?: string;
+  profile?: {
+    fistName?: string;
+    lastName?: string;
+    birthday?: Date;
+    gender?: string;
+    bio?: string;
+    images?: string[];
+    smoke?: boolean;
+    children?: boolean;
+    interests?: string[];
   };
-  interests: string[];
-  preferences: {
+  preferences?: {
     invisibleMode: boolean;
     blockSuggestion: boolean;
     blockInstant: boolean;
@@ -20,7 +20,7 @@ export interface User {
     pushOnLike: boolean;
     pushOnConnect: boolean;
   };
-  filter: {
+  filter?: {
     showMen: boolean;
     showMe: boolean;
     showWomen: boolean;
@@ -28,25 +28,25 @@ export interface User {
     ageRange: number[];
     relationship: string;
   };
-  location: {
+  location?: {
     type: 'Point';
     coordinates: number[];
   };
-  plan: string;
-  planExpirationDate: Date;
-  expoPushTokens: string[];
-  fbId: string;
-  socialAuthType: string;
-  affiliateId: string;
-  platform: string;
-  createdAt: Date;
-  lastLoginAt: Date;
-  lastActivityAt: Date;
-  energyLevel: number;
-  affiliates: string[];
+  plan?: string;
+  planExpirationDate?: Date;
+  expoPushTokens?: string[];
+  fbId?: string;
+  socialAuthType?: string;
+  affiliateId?: string;
+  platform?: string;
+  createdAt?: Date;
+  lastLoginAt?: Date;
+  lastActivityAt?: Date;
+  energyLevel?: number;
+  affiliates?: string[];
 }
 
 export interface UserRecommendation extends User {
-  distance_in_meters: number;
-  affinity: number;
+  distance_in_meters?: number;
+  affinity?: number;
 }
