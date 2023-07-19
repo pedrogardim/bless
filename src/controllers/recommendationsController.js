@@ -14,6 +14,11 @@ export const getCards = async (req, reply) => {
   try {
     const user = req.body.userData;
     // console.log('>>>>>>>>>  ', user);
+
+    //TODO: implementar sortMode (affinity / distance)
+    const sortMode = req.body.sortMode;
+    console.log('>>>>>>>>>  sortMode', sortMode);
+
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
 
@@ -42,8 +47,8 @@ export const getCards = async (req, reply) => {
     swipes = swipes.concat(userId);
 
     // / query2 - cards que correspondem aos filtros
-    const ageRange0 = user.preferences.ageRange[0] || 18;
-    const ageRange1 = user.preferences.ageRange[1] || 100;
+    const ageRange0 = user.filter.ageRange[0] || 18;
+    const ageRange1 = user.filter.ageRange[1] || 100;
 
     const dateRange0 = moment().subtract(ageRange0, 'years').toDate();
     const dateRange1 = moment().subtract(ageRange1, 'years').toDate();
@@ -60,20 +65,18 @@ export const getCards = async (req, reply) => {
       };
     }
 
-    if (user.preferences.showMe) {
-      query2['preferences.showMe'] = true;
-    }
+    query2['preferences.invisibleMode'] = false;
 
     if (user.profile.gender === 'male') {
-      query2['preferences.showMen'] = true;
+      query2['filter.showMen'] = true;
     }
     if (user.profile.gender === 'female') {
-      query2['preferences.showWomen'] = true;
+      query2['filter.showWomen'] = true;
     }
 
-    if (user.preferences.showMen && !user.preferences.showWomen) {
+    if (user.filter.showMen && !user.filter.showWomen) {
       query2['profile.gender'] = 'male';
-    } else if (user.preferences.showWomen && !user.preferences.showMen) {
+    } else if (user.filter.showWomen && !user.filter.showMen) {
       query2['profile.gender'] = 'female';
     }
 
@@ -83,7 +86,7 @@ export const getCards = async (req, reply) => {
     let pipeline = [];
 
     // inclui filtro geolocation se user tem location
-    if (user.location && user.preferences.distance >= 0) {
+    if (user.location && user.filter.distance >= 0) {
       pipeline.push({
         $geoNear: {
           near: {
@@ -94,7 +97,7 @@ export const getCards = async (req, reply) => {
             ],
           },
           distanceField: 'distance_in_meters',
-          maxDistance: user.preferences.distance * 1000,
+          maxDistance: user.filter.distance * 1000,
           query: query2,
         },
       });
@@ -107,10 +110,13 @@ export const getCards = async (req, reply) => {
     pipeline.push({
       $project: {
         _id: 1,
-        name: 1,
         likeBack: 1,
         distance_in_meters: 1,
         plan: 1,
+        //TODO: calcular o valor da afinidade
+        affinity: { $rand: {} },
+        'profile.firstName': 1,
+        'profile.lastName': 1,
         'profile.birthday': 1,
         'profile.bio': 1,
         'profile.images': 1,
@@ -131,11 +137,7 @@ export const getCards = async (req, reply) => {
 
     //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
     //buscar os sem localização que cumprem o query2 (gênero)
-    if (
-      cards.length === 0 &&
-      user.location &&
-      user.preferences.distance === 99999
-    ) {
+    if (cards.length === 0 && user.location && user.filter.distance === 99999) {
       cards = await User.find({
         ...query2,
         location: { $exists: false },
@@ -145,13 +147,15 @@ export const getCards = async (req, reply) => {
         cards = await insertAdCards(cards);
       }
 
+      // console.log('>>>>>>>>>>>>> cards1', cards);
       return { data: cards, swipesLeft };
     }
 
-    if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
-      cards = await insertAdCards(cards);
-    }
+    // if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
+    //   cards = await insertAdCards(cards);
+    // }
 
+    // console.log('>>>>>>>>>>>>> cards2', cards);
     return { data: cards, swipesLeft };
   } catch (err) {
     throw boom.boomify(err);
