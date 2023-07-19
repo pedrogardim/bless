@@ -40,10 +40,14 @@ export const cardsSlice = createSlice({
   },
 });
 
-export const getCards = userData => async dispatch => {
+export const getCards = (userData, sortMode) => async dispatch => {
   dispatch(setIsLoading(true));
   try {
-    const response = await authRequest('users/getCards', { userData }, 'POST');
+    const response = await authRequest(
+      'users/getCards',
+      { userData, sortMode },
+      'POST',
+    );
     const { data } = response;
 
     // dispatch(updateSwipesLeft(data.swipesLeft));
