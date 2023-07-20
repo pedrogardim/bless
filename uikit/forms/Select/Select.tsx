@@ -20,7 +20,14 @@ export interface SelectProps {
   style?: object[];
 }
 
-const Select: React.FC<SelectProps> = ({ options, value, onSelect, style, helperText, error = false }) => {
+const Select: React.FC<SelectProps> = ({
+  options,
+  value,
+  onSelect,
+  style,
+  helperText,
+  error = false
+}) => {
   return (
     <View style={style}>
       {options.map((item: Option, index: number) => {
@@ -38,7 +45,7 @@ const Select: React.FC<SelectProps> = ({ options, value, onSelect, style, helper
               'rounded-full',
               'bg-gray-1',
               selected && 'bg-primary border-primary',
-              'flex-row items-center justify-between',
+              'flex-row items-center justify-between'
             )}
           >
             <>
@@ -54,10 +61,10 @@ const Select: React.FC<SelectProps> = ({ options, value, onSelect, style, helper
           </TouchableHighlight>
         );
       })}
-            {helperText && (
+      {helperText && (
         <Text
           size="h7"
-          className={classNames("mt-1", "text-gray-2", error && "text-danger")}
+          className={classNames('mt-1', 'text-gray-2', error && 'text-danger')}
         >
           {helperText}
         </Text>

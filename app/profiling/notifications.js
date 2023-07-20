@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Stack, Link } from 'expo-router';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useProfilingForm from '@hooks/useProfilingForm';
-import { getExpoPushToken } from '@utils/notificationsUtils';
+import useProfilingForm from 'hooks/useProfilingForm';
+import { getExpoPushToken } from 'utils/notificationsUtils';
 import {
   Button,
   Container,
@@ -11,7 +11,7 @@ import {
   Banner,
   Image,
   Spinner,
-  TextLink,
+  TextLink
 } from 'uikit';
 
 const Notifications = () => {
@@ -54,7 +54,7 @@ const Notifications = () => {
             {t(`profiling.${screen}.description`)}
           </Text>
           <Image
-            source={require('@assets/images/profiling-notifications.jpg')}
+            source={require('assets/images/profiling-notifications.jpg')}
             className="w-[180] h-[180] object-contain self-center mb-4 rounded-full"
           />
 

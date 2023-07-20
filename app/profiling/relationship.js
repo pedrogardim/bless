@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useProfilingForm from '@hooks/useProfilingForm';
+import useProfilingForm from 'hooks/useProfilingForm';
 import { Select, Button, Container, Text } from 'uikit';
 
 const Relationship = () => {
@@ -14,7 +14,7 @@ const Relationship = () => {
     { label: t('profiling.relationship.friendship'), value: 'friendship' },
     { label: t('profiling.relationship.dating'), value: 'dating' },
     { label: t('profiling.relationship.wedding'), value: 'wedding' },
-    { label: t('profiling.relationship.any'), value: 'any' },
+    { label: t('profiling.relationship.any'), value: 'any' }
   ];
 
   return (

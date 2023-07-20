@@ -8,10 +8,10 @@ export default {
   component: NavBar,
   argTypes: {
     bold: {
-      control: { type: 'boolean' },
+      control: { type: 'boolean' }
     },
-    onChange: { action: 'onChange' },
-  },
+    onChange: { action: 'onChange' }
+  }
 } as Meta;
 
 const Template: StoryFn<NavBarProps> = () => {
@@ -22,14 +22,14 @@ const Template: StoryFn<NavBarProps> = () => {
     { label: 'Ativas', value: 'Ativas', icon: 'set-center' },
     { label: 'Me Curtiram', value: 'Me Curtiram', icon: 'bullseye-arrow' },
     { label: 'Eu Curti', value: 'Eu Curti', icon: 'heart' },
-    { label: 'Eu Passei', value: 'Eu Passei', icon: 'close' },
+    { label: 'Eu Passei', value: 'Eu Passei', icon: 'close' }
   ];
 
   const optionsBottom = [
     { label: 'Explorar', value: 'Explorar', icon: 'chart-bubble' },
     { label: 'Conexões', value: 'Conexões', icon: 'heart' },
     { label: 'Chat', value: 'Chat', icon: 'message' },
-    { label: 'Perfil', value: 'Perfil', icon: 'account' },
+    { label: 'Perfil', value: 'Perfil', icon: 'account' }
   ];
 
   return (

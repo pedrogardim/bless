@@ -13,12 +13,12 @@ export type Point3D = {
 
 export const polar2ortho = (r: number, rad: number) => ({
   x: r * Math.cos(rad),
-  y: r * Math.sin(rad),
+  y: r * Math.sin(rad)
 });
 
 export const ortho2polar = (x: number, y: number) => ({
   r: Math.sqrt(x ** 2 + y ** 2),
-  rad: Math.atan2(y, x),
+  rad: Math.atan2(y, x)
 });
 
 export const distance2D = (first: Point2D, second: Point2D) =>
@@ -36,7 +36,7 @@ export const intervalIntersection = (
   left: number,
   right: number,
   clampLeft: number,
-  clampRight: number,
+  clampRight: number
 ) => {
   const intersection =
     clamp(right, clampLeft, clampRight) - clamp(left, clampLeft, clampRight);

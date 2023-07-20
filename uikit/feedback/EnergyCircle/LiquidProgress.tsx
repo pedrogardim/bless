@@ -14,7 +14,7 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
   frontWaveColor,
   backWaveColor,
   fill,
-  size,
+  size
 }) => {
   const SIZE = size;
   const AnimatedSvg = Animated.createAnimatedComponent(Svg);
@@ -26,11 +26,11 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
       Animated.timing(progress, {
         toValue: 2,
         duration: 5000,
-        useNativeDriver: true,
+        useNativeDriver: true
       }),
       {
-        resetBeforeIteration: true,
-      },
+        resetBeforeIteration: true
+      }
     ).start();
   }, []);
 
@@ -38,7 +38,7 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
     Animated.spring(fillAnim, {
       toValue: fill,
       useNativeDriver: true,
-      tension: 20,
+      tension: 20
     }).start();
   }, [fill]);
 
@@ -48,7 +48,7 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
         'overflow-hidden rounded-full',
         `w-[${size}] h-[${size}]`,
         'aspect-square',
-        'bg-gray-0',
+        'bg-gray-0'
       )}
     >
       <Animated.View
@@ -59,10 +59,10 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
             {
               translateY: fillAnim.interpolate({
                 inputRange: [0, 1],
-                outputRange: [SIZE / 2, -SIZE / 2],
-              }),
-            },
-          ],
+                outputRange: [SIZE / 2, -SIZE / 2]
+              })
+            }
+          ]
         }}
       >
         <AnimatedSvg
@@ -75,12 +75,12 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
                 translateX: progress.interpolate({
                   inputRange: [0, 1, 2],
                   outputRange: [0, (280 * SIZE) / 280, 0],
-                  extrapolate: 'clamp',
-                }),
+                  extrapolate: 'clamp'
+                })
               },
               { scale: 0.8 },
-              { translateY: 7 },
-            ],
+              { translateY: 7 }
+            ]
           }}
           viewBox={`0 0 560 20`}
         >
@@ -111,13 +111,13 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
                 translateX: progress.interpolate({
                   inputRange: [0, 1, 2],
                   outputRange: [0, (-600 * SIZE) / 280, 0],
-                  extrapolate: 'clamp',
-                }),
+                  extrapolate: 'clamp'
+                })
               },
-              { scale: 1.2 },
+              { scale: 1.2 }
             ],
             backgroundColor: 'transparent',
-            position: 'absolute',
+            position: 'absolute'
           }}
           viewBox={`0 0 560 20`}
         >
@@ -144,7 +144,7 @@ const LiquidProgress: React.FC<LiquidProgressProps> = ({
           style={{
             transform: [{ translateY: (SIZE / 280) * -110 }, { scale: 1 }],
             backgroundColor: 'transparent',
-            position: 'absolute',
+            position: 'absolute'
           }}
           viewBox={`0 0 560 20`}
         >

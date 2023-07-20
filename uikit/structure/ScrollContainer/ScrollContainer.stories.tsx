@@ -1,5 +1,4 @@
 import React from 'react';
-import { View } from 'react-native';
 import { StoryFn, Meta } from '@storybook/react';
 
 import Text from '../../foundation/Text/Text';
@@ -11,16 +10,15 @@ export default {
   component: Container,
   argTypes: {
     bold: {
-      control: { type: 'boolean' },
-    },
-  },
+      control: { type: 'boolean' }
+    }
+  }
 } as Meta;
 
-const Template: StoryFn<ContainerProps> = args => (
-    <Container>
-      <Text>Text here</Text>
-    </Container>
-
+const Template: StoryFn<ContainerProps> = () => (
+  <Container>
+    <Text>Text here</Text>
+  </Container>
 );
 
 export const ContainerStory = Template.bind({});

@@ -15,28 +15,28 @@ const StatusTag: React.FC<StatusTagProps> = ({ variant, label, style }) => {
     affinity: 'set-center',
     distance: 'map-marker',
     posts: 'image-plus',
-    connections: 'link',
+    connections: 'link'
   }[variant];
 
   const containerStyle = {
     affinity: 'bg-primary-dark-2 py-1 px-2',
     distance: 'bg-primary-dark-2 py-1 px-2',
     posts: 'bg-gray-1 px-2 h-6',
-    connections: 'bg-gray-1 px-2 h-6',
+    connections: 'bg-gray-1 px-2 h-6'
   }[variant];
 
   const textStyle = {
     affinity: 'text-primary font-sans-bold text-h4',
     distance: 'text-primary font-sans-bold text-h4',
     posts: 'text-gray-3 text-h6',
-    connections: 'text-gray-3 text-h6',
+    connections: 'text-gray-3 text-h6'
   }[variant];
 
   const iconStyle = {
     affinity: 'text-primary text-h3 mr-1',
     distance: 'text-primary text-h3 mr-1',
     posts: 'text-gray-3 text-h4 mr-1',
-    connections: 'text-gray-3 text-h4 mr-1',
+    connections: 'text-gray-3 text-h4 mr-1'
   }[variant];
 
   return (
@@ -45,7 +45,7 @@ const StatusTag: React.FC<StatusTagProps> = ({ variant, label, style }) => {
       className={classnames(
         'flex-row justify-between self-start items-center',
         'rounded-lg',
-        containerStyle,
+        containerStyle
       )}
     >
       <Icon name={icon} className={classnames(iconStyle, 'mr-1')} />

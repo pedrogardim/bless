@@ -1,1 +1,1 @@
-export { default as BadgeCounter } from "./BadgeCounter";
+export { default as BadgeCounter } from './BadgeCounter';

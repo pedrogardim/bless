@@ -24,7 +24,7 @@ const PhotoSelector: React.FC<PhotoSelectorProps> = ({
   onItemDelete,
   helperText,
   error,
-  style,
+  style
 }) => {
   return (
     <View style={style}>
@@ -48,20 +48,20 @@ const PhotoSelector: React.FC<PhotoSelectorProps> = ({
                     'overflow-hidden',
                     'justify-center items-center',
                     !item && 'bg-gray-1 border-2 border-gray-3 border-dotted',
-                    error && index === 0 && 'border-danger',
+                    error && index === 0 && 'border-danger'
                   )}
                 >
                   <Icon
                     name="plus"
                     className={classNames(
                       'text-h1 text-gray-3',
-                      error && index === 0 && 'text-danger',
+                      error && index === 0 && 'text-danger'
                     )}
                   />
                 </TouchableOpacity>
               )}
             </View>
-          ),
+          )
         )}
       </View>
       {helperText && (

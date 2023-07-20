@@ -20,7 +20,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
   options,
   selection,
   onSelect,
-  style,
+  style
 }) => {
   return (
     <View style={style} className={classNames('flex flex-row flex-wrap')}>

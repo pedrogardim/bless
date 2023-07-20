@@ -21,7 +21,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
   const widthInterpolation = animatedValue.interpolate({
     inputRange: [0, 100],
     outputRange: ['0%', '100%'],
-    extrapolate: 'clamp',
+    extrapolate: 'clamp'
   });
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
     Animated.timing(animatedValue, {
       toValue: value,
       duration: 1000, // Animation duration in milliseconds
-      useNativeDriver: false,
+      useNativeDriver: false
     }).start();
   }, [animatedValue, value]);
 
@@ -46,13 +46,13 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
   const bgColors: Colors = {
     success: 'bg-success',
     warning: 'bg-warning',
-    danger: 'bg-danger',
+    danger: 'bg-danger'
   };
 
   const textColors: Colors = {
     success: 'text-background',
     warning: 'text-background',
-    danger: 'text-gray3',
+    danger: 'text-gray3'
   };
   return (
     <TouchableOpacity onPress={onPress}>
@@ -61,14 +61,14 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
         className={classNames(
           'flex flex-row h-4 rounded-lg bg-warning',
           'bg-gray-1',
-          'w-full',
+          'w-full'
         )}
       >
         <Animated.View
           style={{ width: widthInterpolation }}
           className={classNames(
             'self-start px-[5px] rounded-lg transition-all',
-            bgColors[status],
+            bgColors[status]
           )}
         >
           {value > 11 && (
@@ -77,7 +77,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
                 size="h7"
                 className={classNames(
                   'self-center font-sans-bold',
-                  textColors[status],
+                  textColors[status]
                 )}
               >
                 {energyValue}%
@@ -89,7 +89,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
               size="h7"
               className={classNames(
                 'self-center font-sans-bold h-4',
-                textColors[status],
+                textColors[status]
               )}
             >
               &nbsp;
@@ -101,7 +101,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
             size="h7"
             className={classNames(
               'self-center font-sans-bold ml-1 mb-1',
-              textColors[status],
+              textColors[status]
             )}
           >
             {energyValue}%

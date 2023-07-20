@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
 import { Button, Text, Modal } from 'uikit';
 import DateTimePicker, {
-  DateTimePickerAndroid,
+  DateTimePickerAndroid
 } from '@react-native-community/datetimepicker';
 
 import classNames from 'classnames';
@@ -28,7 +28,7 @@ const DatePicker = ({
   inline,
   error,
   helperText,
-  style,
+  style
 }: DatePickerProps) => {
   const { t } = useTranslation();
   //only for IOS
@@ -43,7 +43,7 @@ const DatePicker = ({
       // locale: 'pt-BR',
       value: new Date(date),
       onChange: onDateChange,
-      display: 'spinner',
+      display: 'spinner'
     });
 
   const openIOSPicker = () => setModalOpen(true);
@@ -92,7 +92,7 @@ const DatePicker = ({
             'border border-gray-1',
             'focus:border-gray-4',
             error && 'border-danger',
-            'flex-row items-center',
+            'flex-row items-center'
           )}
           onPress={isIOS ? openIOSPicker : openAndroidPicker}
         >
@@ -101,7 +101,7 @@ const DatePicker = ({
               'font-sans',
               'text-gray-5',
               'py-3 px-4',
-              'w-full',
+              'w-full'
             )}
           >
             {dateString}
@@ -130,7 +130,7 @@ const DatePicker = ({
             className={classNames(
               'mt-1',
               'text-gray-2',
-              error && 'text-danger',
+              error && 'text-danger'
             )}
           >
             {helperText}

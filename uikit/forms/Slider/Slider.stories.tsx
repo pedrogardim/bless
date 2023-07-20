@@ -7,8 +7,8 @@ export default {
   title: 'Forms',
   component: Slider,
   argTypes: {
-    onPress: { action: 'onPress' },
-  },
+    onPress: { action: 'onPress' }
+  }
 } as Meta;
 
 const TestComponent = () => {
@@ -36,7 +36,7 @@ const TestComponent = () => {
         max={100}
         step={1}
         onChange={setValue2}
-      /> 
+      />
     </>
   );
 };
@@ -45,6 +45,6 @@ const Template: Story<SliderProps> = args => <TestComponent />;
 
 export const SliderStory = Template.bind({});
 SliderStory.args = {
-  style: [{ margin: 4 }],
+  style: [{ margin: 4 }]
 };
 SliderStory.storyName = 'Slider';

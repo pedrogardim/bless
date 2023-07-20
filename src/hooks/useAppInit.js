@@ -1,10 +1,10 @@
 import { useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
+import { updateUser } from 'store/appUserSlice';
 
-import { getExpoPushToken } from '@utils/notificationsUtils';
+import { getExpoPushToken } from 'utils/notificationsUtils';
 
-import { getLocation, getDistanceFromLatLonInKm } from '@utils/locationUtils';
+import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
 
@@ -18,7 +18,7 @@ const useAppInit = ({ navigation }) => {
   const initApp = useCallback(async () => {
     const [location, token] = await Promise.all([
       getLocation(),
-      getExpoPushToken(),
+      getExpoPushToken()
     ]);
 
     const needToUpdateLocation =
@@ -26,7 +26,7 @@ const useAppInit = ({ navigation }) => {
       (!currentLocation ||
         getDistanceFromLatLonInKm(
           ...currentLocation.coordinates,
-          ...location.coordinates,
+          ...location.coordinates
         ) > 1);
 
     const needToAddToken =
@@ -42,8 +42,8 @@ const useAppInit = ({ navigation }) => {
       ...(needToAddToken && {
         expoPushTokens: currentPushTokens
           ? [...currentPushTokens, token]
-          : [token],
-      }),
+          : [token]
+      })
     };
 
     dispatch(updateUser(appUser._id, updatedUser));

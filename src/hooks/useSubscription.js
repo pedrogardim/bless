@@ -3,7 +3,7 @@ import { Platform, Alert } from 'react-native';
 import Purchases from 'react-native-purchases';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
+import { updateUser } from 'store/appUserSlice';
 
 import Constants from 'expo-constants';
 
@@ -18,9 +18,7 @@ const useSubscription = () => {
   const { t } = useTranslation();
 
   const checkUpdateUserPlan = async customerInfo => {
-    const targetPlan = !!customerInfo.entitlements.active.gold
-      ? 'gold'
-      : 'free';
+    const targetPlan = customerInfo.entitlements.active.gold ? 'gold' : 'free';
 
     // console.log('>>> Subscription | targetPlan ', targetPlan);
     // console.log('>>> Subscription | appUser.plan ', appUser.plan);
@@ -48,12 +46,12 @@ const useSubscription = () => {
       if (Platform.OS === 'android') {
         await Purchases.configure({
           apiKey: androidRevCatKey,
-          appUserID: appUser._id,
+          appUserID: appUser._id
         });
       } else {
         await Purchases.configure({
           apiKey: iosRevCatKey,
-          appUserID: appUser._id,
+          appUserID: appUser._id
         });
       }
 
@@ -88,7 +86,7 @@ const useSubscription = () => {
       await Purchases.setAttributes({
         $displayName: appUser.name,
         $email: appUser.email,
-        $campaign: appUser.affiliateId || null,
+        $campaign: appUser.affiliateId || null
       });
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
@@ -105,7 +103,7 @@ const useSubscription = () => {
     fetchOfferings,
     buyPackage,
     isLoading,
-    setIsLoading,
+    setIsLoading
   };
 };
 

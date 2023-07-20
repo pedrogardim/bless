@@ -1,6 +1,6 @@
 /* @flow */
 
-import * as React from 'react';
+import React from 'react';
 import { Animated, PanResponder, View, Platform } from 'react-native';
 
 import { distance2D } from '../math/utils';
@@ -10,20 +10,16 @@ type Props = {
   onLayout?: (event: any) => void;
   onPan?: (arg0: number, arg1: number, a: boolean) => void;
   onPress?: () => any;
-  findSnapPoint?: (number, number) => { x: number; y: number };
+  findSnapPoint?: (arg0: number, arg1: number) => { x: number; y: number };
   children: React.Node;
 };
 
 class PanView extends React.Component<Props, void> {
   props: Props;
-
-  currentX: number = 0;
-
-  currentY: number = 0;
-
+  currentX = 0;
+  currentY = 0;
   pan: Animated.ValueXY = new Animated.ValueXY();
-
-  dragging: boolean = false;
+  dragging = false;
 
   panResponder: PanResponder = PanResponder.create({
     onStartShouldSetPanResponder: () => {
@@ -32,7 +28,7 @@ class PanView extends React.Component<Props, void> {
       }
       return false;
     },
-    onMoveShouldSetPanResponder: (e: Object, gestureState: Object) =>
+    onMoveShouldSetPanResponder: (e: object, gestureState: object) =>
       Math.abs(gestureState.dx) > 10 || Math.abs(gestureState.dy) > 10,
     onPanResponderGrant: () => {
       this.pan.stopAnimation();
@@ -44,23 +40,23 @@ class PanView extends React.Component<Props, void> {
         null,
         {
           dx: this.pan.x,
-          dy: this.pan.y,
-        },
+          dy: this.pan.y
+        }
       ],
-      { useNativeDriver: false },
+      { useNativeDriver: false }
     ),
-    onPanResponderRelease: (e: Object, gestureState: Object) => {
+    onPanResponderRelease: (e: object, gestureState: object) => {
       this.pan.flattenOffset();
       this.handlePanResponderRelease(gestureState);
       this.dragging = false;
-    },
+    }
   });
 
   static defaultProps = {
     onLayout: null,
     onPan: null,
     onPress: null,
-    findSnapPoint: null,
+    findSnapPoint: null
   };
 
   componentDidMount() {
@@ -94,7 +90,7 @@ class PanView extends React.Component<Props, void> {
         toValue: { x: -x, y: -y },
         friction: 10,
         tension: 40,
-        useNativeDriver: false,
+        useNativeDriver: false
       }).start();
     } else {
       this.pan.setValue({ x: -x, y: -y });
@@ -109,19 +105,19 @@ class PanView extends React.Component<Props, void> {
     if (this.props.findSnapPoint) {
       const snap = this.props.findSnapPoint(
         -this.currentX + -vx * inertia,
-        -this.currentY + -vy * inertia,
+        -this.currentY + -vy * inertia
       );
       Animated.spring(this.pan, {
         velocity: { x: vx, y: vy },
         toValue: { x: -snap.x, y: -snap.y },
         friction: 10,
         tension: 40,
-        useNativeDriver: false,
+        useNativeDriver: false
       }).start();
     } else {
       Animated.decay(this.pan, {
         velocity: { x: vx, y: vy },
-        useNativeDriver: false,
+        useNativeDriver: false
       }).start();
     }
   }

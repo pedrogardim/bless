@@ -11,6 +11,6 @@ i18n.use(initReactI18next).init({
   fallbackLng: 'pt',
   lng: getLocales()[0].languageCode,
   interpolation: {
-    escapeValue: false,
-  },
+    escapeValue: false
+  }
 });

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useProfilingForm from '@hooks/useProfilingForm';
+import useProfilingForm from 'hooks/useProfilingForm';
 import { Select, Button, Container, Text } from 'uikit';
 
 const Gender = () => {
@@ -12,7 +12,7 @@ const Gender = () => {
 
   const options = [
     { label: t('profiling.gender.female'), value: 'female' },
-    { label: t('profiling.gender.male'), value: 'male' },
+    { label: t('profiling.gender.male'), value: 'male' }
   ];
 
   return (

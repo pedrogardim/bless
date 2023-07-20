@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from '@utils/http';
+import { authRequest } from 'utils/http';
 
 export const appSettingsSlice = createSlice({
   name: 'appSettings',
@@ -7,8 +7,8 @@ export const appSettingsSlice = createSlice({
   reducers: {
     storeSettings(state, action) {
       state.appSettings = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const loadSettings = _id => async dispatch => {

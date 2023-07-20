@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import useProfilingForm from '@hooks/useProfilingForm';
+import useProfilingForm from 'hooks/useProfilingForm';
 import {
   Button,
   Container,
@@ -10,10 +10,10 @@ import {
   Banner,
   Accordion,
   ScrollContainer,
-  TagCloud,
+  TagCloud
 } from 'uikit';
 
-import { interestCloud } from '@utils/interestCloud';
+import { interestCloud } from 'utils/interestCloud';
 
 const Interests = () => {
   const screen = 'interests';
@@ -23,19 +23,19 @@ const Interests = () => {
 
   const [showAccordion, setShowAccordion] = useState(0);
   const [selectedInterests, setSelectedInterests] = useState(
-    user.profile.interests || [],
+    user.profile.interests || []
   );
 
   const getInterests = interestList =>
     interestList.map(interest => ({
       value: interest,
-      label: t(`MyInterests.${interest}`),
+      label: t(`MyInterests.${interest}`)
     }));
 
   const toggleElement = itemValue => {
     if (selectedInterests.includes(itemValue)) {
       const updatedInterests = selectedInterests.filter(
-        element => element !== itemValue,
+        element => element !== itemValue
       );
       onChange(screen, updatedInterests);
       setSelectedInterests(updatedInterests);

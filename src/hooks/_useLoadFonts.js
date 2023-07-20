@@ -7,7 +7,7 @@ SplashScreen.preventAutoHideAsync();
 export const useLoadFonts = () => {
   const [fontsLoaded] = useFonts({
     'Nunito-Bold': require('../../assets/fonts/Nunito-Bold.ttf'),
-    'Nunito-Regular': require('../../assets/fonts/Nunito-Regular.ttf'),
+    'Nunito-Regular': require('../../assets/fonts/Nunito-Regular.ttf')
   });
 
   useEffect(() => {

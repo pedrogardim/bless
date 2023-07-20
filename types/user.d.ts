@@ -2,7 +2,7 @@ export interface User {
   _id: string;
   email?: string;
   profile?: {
-    fistName?: string;
+    firstName?: string;
     lastName?: string;
     birthday?: Date;
     gender?: string;
@@ -49,4 +49,5 @@ export interface User {
 export interface UserRecommendation extends User {
   distance_in_meters?: number;
   affinity?: number;
+  likeBack?: boolean;
 }

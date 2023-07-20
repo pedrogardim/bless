@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Stack, Link } from 'expo-router';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useProfilingForm from '@hooks/useProfilingForm';
-import { getLocation } from '@utils/locationUtils';
+import useProfilingForm from 'hooks/useProfilingForm';
+import { getLocation } from 'utils/locationUtils';
 import {
   Button,
   Container,
@@ -11,7 +11,7 @@ import {
   Banner,
   Image,
   Spinner,
-  TextLink,
+  TextLink
 } from 'uikit';
 
 const Location = () => {
@@ -48,7 +48,7 @@ const Location = () => {
             {t(`profiling.${screen}.title`)}
           </Text>
           <Image
-            source={require('@assets/images/profiling-location.jpg')}
+            source={require('assets/images/profiling-location.jpg')}
             className="w-[180] h-[180] object-contain self-center mb-4 rounded-full"
           />
           <Text size="h6" className="text-gray-3 mb-4">

@@ -17,7 +17,7 @@ const Toggle: React.FC<ToggleProps> = ({
   checked,
   disabled,
   onPress,
-  style,
+  style
 }) => {
   const { colors } = theme;
 
@@ -30,7 +30,7 @@ const Toggle: React.FC<ToggleProps> = ({
       style={style}
       className={classNames(
         'flex-row justify-between items-center self-stretch',
-        !label && 'self-start',
+        !label && 'self-start'
       )}
     >
       {label && (
@@ -46,7 +46,7 @@ const Toggle: React.FC<ToggleProps> = ({
           checked ? ' bg-primary-dark-2' : 'bg-gray-1',
           label && 'self-end',
           'rounded-full',
-          'h-[30px] w-[50px]',
+          'h-[30px] w-[50px]'
         )}
       >
         <View
@@ -55,7 +55,7 @@ const Toggle: React.FC<ToggleProps> = ({
             disabled ? 'bg-primary-dark-1' : 'bg-primary ',
             'rounded-full',
             'h-[30px] w-[30px]',
-            'transition-all ease-in-out duration-500',
+            'transition-all ease-in-out duration-500'
           )}
         />
       </TouchableHighlight>

@@ -3,7 +3,7 @@ import {
   Image as RNImage,
   View,
   ImageSourcePropType,
-  ViewStyle,
+  ViewStyle
 } from 'react-native';
 import classNames from 'classnames';
 import { Skeleton } from '../Skeleton';
@@ -18,7 +18,7 @@ export interface ImageProps {
 const Image: React.FC<ImageProps> = ({
   source,
   style,
-  blurRadius = undefined,
+  blurRadius = undefined
 }) => {
   const [loaded, setLoaded] = useState(false);
 
