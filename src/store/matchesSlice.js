@@ -1,7 +1,7 @@
 import { t } from 'i18next';
 import { createSlice } from '@reduxjs/toolkit';
-import { sendPushNotification } from '@utils/notificationsUtils';
-import { authRequest } from '@utils/http';
+import { sendPushNotification } from 'utils/notificationsUtils';
+import { authRequest } from 'utils/http';
 
 export const matchesSlice = createSlice({
   name: 'matches',

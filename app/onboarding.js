@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useRouter } from 'expo-router';
-import { setAppStatusVar } from '@store/appStatusSlice';
+import { setAppStatusVar } from 'store/appStatusSlice';
 import { Container, Text, Button, TextLink, Image } from 'uikit';
 import Swiper from 'react-native-swiper';
 
@@ -28,7 +28,7 @@ const Onboarding = () => {
       text: t('Onboarding.text1'),
       image: (
         <Image
-          source={require('@assets/images/onboarding-image1-2x.png')}
+          source={require('assets/images/onboarding-image1-2x.png')}
           className="w-[310] h-[238] self-center mt-8"
         />
       ),
@@ -38,7 +38,7 @@ const Onboarding = () => {
       text: t('Onboarding.text2'),
       image: (
         <Image
-          source={require('@assets/images/onboarding-image2.jpg')}
+          source={require('assets/images/onboarding-image2.jpg')}
           className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
         />
       ),
@@ -48,7 +48,7 @@ const Onboarding = () => {
       text: t('Onboarding.text3'),
       image: (
         <Image
-          source={require('@assets/images/onboarding-image3.jpg')}
+          source={require('assets/images/onboarding-image3.jpg')}
           className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
         />
       ),

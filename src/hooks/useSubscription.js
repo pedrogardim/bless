@@ -3,7 +3,7 @@ import { Platform, Alert } from 'react-native';
 import Purchases from 'react-native-purchases';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
+import { updateUser } from 'store/appUserSlice';
 
 import Constants from 'expo-constants';
 

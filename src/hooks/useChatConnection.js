@@ -8,13 +8,13 @@ import {
   loadMessages,
   addLocalMessage,
   saveMessage,
-} from '@store/messagesSlice';
-import { updateLastMessage } from '@store/matchesSlice';
-import { clearChat } from '@store/messagesSlice';
+} from 'store/messagesSlice';
+import { updateLastMessage } from 'store/matchesSlice';
+import { clearChat } from 'store/messagesSlice';
 
-import { sendPushNotification } from '@utils/notificationsUtils';
-import { pickOrTakePictureAsync, uploadAudio } from '@utils/mediaUtils';
-import { authRequest } from '@utils/http';
+import { sendPushNotification } from 'utils/notificationsUtils';
+import { pickOrTakePictureAsync, uploadAudio } from 'utils/mediaUtils';
+import { authRequest } from 'utils/http';
 
 const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();

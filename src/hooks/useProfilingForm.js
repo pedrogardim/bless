@@ -2,10 +2,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
-import { setProfilingUserKey } from '@store/profilingSlice';
-import { birthdayToYearAge } from '@utils';
-import checkValidation from '@utils/checkValidation';
+import { updateUser } from 'store/appUserSlice';
+import { setProfilingUserKey } from 'store/profilingSlice';
+import { birthdayToYearAge } from 'utils';
+import checkValidation from 'utils/checkValidation';
 
 const useProfilingForm = (...fields) => {
   const router = useRouter();

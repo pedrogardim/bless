@@ -13,7 +13,7 @@ import {
   CustomDay,
   ChatHeader,
 } from 'components/Chat';
-import { messages } from '@utils/mockData/messages';
+import { messages } from 'utils/mockData/messages';
 
 export default function Chat() {
   const router = useRouter();

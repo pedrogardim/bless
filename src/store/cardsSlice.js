@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from '@utils/http';
-import { tutorialMockUser } from '@utils/swipeUtils';
+import { authRequest } from 'utils/http';
+import { tutorialMockUser } from 'utils/swipeUtils';
 
 import {
   setAppStatusVar,

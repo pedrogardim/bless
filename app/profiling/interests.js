@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import useProfilingForm from '@hooks/useProfilingForm';
+import useProfilingForm from 'hooks/useProfilingForm';
 import {
   Button,
   Container,
@@ -13,7 +13,7 @@ import {
   TagCloud,
 } from 'uikit';
 
-import { interestCloud } from '@utils/interestCloud';
+import { interestCloud } from 'utils/interestCloud';
 
 const Interests = () => {
   const screen = 'interests';
