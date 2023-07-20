@@ -1,14 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { Select, Button, Container, Text } from 'uikit';
 
 const Gender = () => {
   const screen = 'gender';
   const { t } = useTranslation();
   const { user, isTouched, errorMessage, onChange, onSubmit } =
-    useFormValidate(screen);
+    useProfilingForm(screen);
 
   const options = [
     { label: t('profiling.gender.female'), value: 'female' },

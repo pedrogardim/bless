@@ -40,7 +40,7 @@ export default function Preferences() {
   };
 
   const onDeleteAccount = async () => {
-    await dispatch(deleteUser(appUser));
+    await dispatch(deleteUser(appUser._id));
     router.replace('/login');
   };
 
