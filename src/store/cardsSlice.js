@@ -31,6 +31,11 @@ export const cardsSlice = createSlice({
         ...(i === 2 && tutorialMockUser)
       }));
     },
+    removeCard(state, action) {
+      state.cards.items = state.cards.items.filter(
+        card => card._id !== action.payload
+      );
+    },
     setIsBlocked(state, action) {
       state.isBlockedByAd = action.payload;
     },
@@ -135,6 +140,7 @@ export const triggerAdCardBlock = () => async dispatch => {
 export const {
   setCards,
   loadTutorialCards,
+  removeCard,
   setIsBlocked,
   setIsLoading,
   setProgress
