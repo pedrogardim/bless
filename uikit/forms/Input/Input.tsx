@@ -3,7 +3,7 @@ import {
   View,
   TextInput,
   KeyboardTypeOptions,
-  InputModeOptions,
+  InputModeOptions
 } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
@@ -41,7 +41,7 @@ const Input: React.FC<InputProps> = ({
   helperText,
   error,
   icon,
-  style,
+  style
 }) => {
   return (
     <View style={style}>
@@ -59,7 +59,7 @@ const Input: React.FC<InputProps> = ({
           'focus:border-gray-4',
           error && 'border-danger',
           'flex-row items-center',
-          type === 'textarea' && 'rounded-3xl h-22 items-start',
+          type === 'textarea' && 'rounded-3xl h-22 items-start'
         )}
       >
         {icon && <Icon name={icon} className="absolute left-3" />}
@@ -71,7 +71,7 @@ const Input: React.FC<InputProps> = ({
             'py-3 px-4',
             icon && 'pl-10',
             'w-full',
-            type === 'textarea' && 'h-full p-4',
+            type === 'textarea' && 'h-full p-4'
           )}
           onChangeText={onChange}
           value={value}

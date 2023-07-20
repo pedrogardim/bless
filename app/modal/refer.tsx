@@ -6,7 +6,7 @@ import { Container, Text, ScrollContainer, ButtonIcon, Button } from 'uikit';
 import {
   FAQAccordeon,
   FriendsTable,
-  HeaderImage,
+  HeaderImage
 } from 'components/Refer/partials';
 
 import { MOCK_FRIENDS } from 'utils/mockData/referals';

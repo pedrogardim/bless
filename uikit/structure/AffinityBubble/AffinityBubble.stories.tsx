@@ -7,7 +7,7 @@ import AffinityBubble, { AffinityBubbleProps } from './AffinityBubble';
 export default {
   title: 'Structure',
   component: AffinityBubble,
-  argTypes: {},
+  argTypes: {}
 } as Meta;
 
 const Template: StoryFn<AffinityBubbleProps> = args => (
@@ -17,7 +17,7 @@ const Template: StoryFn<AffinityBubbleProps> = args => (
         imageUrl:
           'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=1600',
         affinity: 0.9,
-        distance: 24,
+        distance: 24
       }}
       className="h-[200] w-[200]"
     />

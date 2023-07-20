@@ -21,8 +21,8 @@ const useNotificationsListeners = ({ navigation }) => {
             dispatch(
               openNewMatchModal({
                 userData: userData,
-                matchId: conversationId,
-              }),
+                matchId: conversationId
+              })
             );
           });
         }
@@ -37,21 +37,21 @@ const useNotificationsListeners = ({ navigation }) => {
           case 'message':
             navigation.navigate('Chat', {
               userData: userData,
-              matchId: conversationId,
+              matchId: conversationId
             });
             break;
           case 'match':
             dispatch(
               openNewMatchModal({
                 userData: userData,
-                matchId: conversationId,
-              }),
+                matchId: conversationId
+              })
             );
             break;
           case 'likeReceived':
             navigation.navigate('ReceivedLikes', {
               userData: userData,
-              matchId: null,
+              matchId: null
             });
             break;
         }
@@ -59,7 +59,7 @@ const useNotificationsListeners = ({ navigation }) => {
 
     return () => {
       Notifications.removeNotificationSubscription(
-        notificationListener.current,
+        notificationListener.current
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };

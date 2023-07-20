@@ -13,7 +13,7 @@ export const matchesSlice = createSlice({
     },
     removeMatch(state, action) {
       state.matches = state.matches.filter(
-        match => match._id !== action.payload,
+        match => match._id !== action.payload
       );
     },
     startLoading(state) {
@@ -25,11 +25,11 @@ export const matchesSlice = createSlice({
     updateLastMessage(state, action) {
       const { matchId, message } = action.payload;
       const matchToUpdateIndex = state.matches.findIndex(
-        match => match._id === matchId,
+        match => match._id === matchId
       );
       state.matches[matchToUpdateIndex].lastMessage = message;
-    },
-  },
+    }
+  }
 });
 
 export const loadMatches = _id => async dispatch => {
@@ -49,9 +49,9 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
       'matches',
       {
         userId: user._id,
-        itemId: item._id,
+        itemId: item._id
       },
-      'POST',
+      'POST'
     );
     await dispatch(loadMatches(user._id));
     await sendPushNotification({
@@ -61,8 +61,8 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
       data: {
         type: 'match',
         conversationId: response.data._id,
-        userData: user,
-      },
+        userData: user
+      }
     });
     return response.data._id;
   } catch (err) {
@@ -85,6 +85,6 @@ export const {
   startLoading,
   stopLoading,
   removeMatch,
-  updateLastMessage,
+  updateLastMessage
 } = matchesSlice.actions;
 export default matchesSlice.reducer;

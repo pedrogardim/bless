@@ -17,7 +17,7 @@ import {
   UserBadge,
   TagCloud,
   TextLink,
-  ButtonIcon,
+  ButtonIcon
 } from 'uikit';
 import { BlockUserModal, ConnectActionBarWrapper } from 'components';
 
@@ -51,7 +51,7 @@ export default function UserProfile() {
               'rounded-t-[30px] bg-background',
               '-top-10 h-full',
               'p-4 pt-6',
-              'items-center',
+              'items-center'
             )}
           >
             <View
@@ -86,7 +86,7 @@ export default function UserProfile() {
               <View
                 className={classNames(
                   'flex-row justify-center gap-x-4',
-                  'mb-2',
+                  'mb-2'
                 )}
               ></View>
               <Text
@@ -100,7 +100,7 @@ export default function UserProfile() {
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({
                 value: tag,
-                label: t(`MyInterests.${tag}`),
+                label: t(`MyInterests.${tag}`)
               }))}
             />
             {userProfile.profile.interests.length > 0 && (

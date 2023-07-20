@@ -25,13 +25,13 @@ export default function Discover() {
     {
       value: 'affinity',
       label: t('topTabsDiscovery.affinity'),
-      icon: 'set-center',
+      icon: 'set-center'
     },
     {
       value: 'distance',
       label: t('topTabsDiscovery.distance'),
-      icon: 'map-marker',
-    },
+      icon: 'map-marker'
+    }
   ];
 
   useEffect(() => {
@@ -43,8 +43,8 @@ export default function Discover() {
     dispatch(
       setAppStatusVar({
         key: 'userProfile',
-        value: item,
-      }),
+        value: item
+      })
     );
     router.push('/modal/userprofile');
   };

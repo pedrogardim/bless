@@ -6,7 +6,7 @@ import ButtonIcon, { ButtonIconProps } from './ButtonIcon';
 
 export default {
   title: 'Actions',
-  component: ButtonIcon,
+  component: ButtonIcon
 } as Meta;
 
 const Template: Story<ButtonIconProps> = () => (
@@ -33,6 +33,6 @@ ButtonIconStory.args = {
   variant: 'primary',
   size: 'medium',
   icon: 'chevron-right',
-  disabled: false,
+  disabled: false
 };
 ButtonIconStory.storyName = 'ButtonIcon';

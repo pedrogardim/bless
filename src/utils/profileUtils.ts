@@ -3,5 +3,5 @@ export const moreAboutMeIconsMap = {
   education: 'school',
   civilStatus: 'heart',
   children: 'baby-face-outline',
-  drink: 'glass-wine',
+  drink: 'glass-wine'
 };

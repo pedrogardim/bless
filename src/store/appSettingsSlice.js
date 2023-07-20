@@ -7,8 +7,8 @@ export const appSettingsSlice = createSlice({
   reducers: {
     storeSettings(state, action) {
       state.appSettings = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const loadSettings = _id => async dispatch => {

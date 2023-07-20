@@ -7,7 +7,7 @@ export const messagesSlice = createSlice({
     messages: [],
     messageCount: 0,
     isLoading: true,
-    currentlyPlaying: null,
+    currentlyPlaying: null
   },
   reducers: {
     storeMessages(state, action) {
@@ -30,8 +30,8 @@ export const messagesSlice = createSlice({
     },
     setCurrentlyPlaying(state, action) {
       state.currentlyPlaying = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const saveMessage = message => async dispatch => {
@@ -48,7 +48,7 @@ export const loadMessages =
     dispatch(setIsLoading(true));
     try {
       const response = await authRequest(
-        `messages/${conversationId}?skip=${skip}&limit=${limit}`,
+        `messages/${conversationId}?skip=${skip}&limit=${limit}`
       );
       dispatch(storeMessages(response.data));
       dispatch(setIsLoading(false));
@@ -63,7 +63,7 @@ export const loadMoreMessages =
   async dispatch => {
     try {
       const response = await authRequest(
-        `messages/${conversationId}?skip=${skip}&limit=${limit}`,
+        `messages/${conversationId}?skip=${skip}&limit=${limit}`
       );
       dispatch(pushMessages(response.data));
     } catch (err) {
@@ -77,6 +77,6 @@ export const {
   pushMessages,
   clearChat,
   setIsLoading,
-  setCurrentlyPlaying,
+  setCurrentlyPlaying
 } = messagesSlice.actions;
 export default messagesSlice.reducer;

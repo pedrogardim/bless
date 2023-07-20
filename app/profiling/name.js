@@ -9,7 +9,7 @@ const Name = () => {
   const screen = 'name';
   const { user, errors, onChange, onSubmit, isModified } = useProfilingForm(
     'firstName',
-    'lastName',
+    'lastName'
   );
 
   return (

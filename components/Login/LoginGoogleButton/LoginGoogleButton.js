@@ -22,14 +22,14 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
-    iosClientId,
+    iosClientId
   });
 
   useEffect(() => {
     const getUserData = async accessToken => {
       try {
         const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-          headers: { Authorization: `Bearer ${accessToken}` },
+          headers: { Authorization: `Bearer ${accessToken}` }
         });
         const data = await resp.json();
         const affiliateId = await getAffiliateId();
@@ -37,8 +37,8 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
         await dispatch(
           loginSignup({
             key: 'email',
-            userData: { email: data.email, name: data.name, affiliateId },
-          }),
+            userData: { email: data.email, name: data.name, affiliateId }
+          })
         );
 
         onLogin();

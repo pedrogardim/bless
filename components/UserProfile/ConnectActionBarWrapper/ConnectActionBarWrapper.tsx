@@ -11,7 +11,7 @@ import Animated, {
   useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated';
 
 interface ConnectButtonBarProps {
@@ -23,7 +23,7 @@ interface ConnectButtonBarProps {
 const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   userId,
   itemId,
-  children,
+  children
 }) => {
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -51,7 +51,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     },
     onEndDrag: e => {
       isScrolling.value = false;
-    },
+    }
   });
 
   const actionBar = useAnimatedStyle(() => {
@@ -60,10 +60,10 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
         {
           translateY: withTiming(translateYButtonBar.value, {
             duration: 750,
-            easing: Easing.inOut(Easing.ease),
-          }),
-        },
-      ],
+            easing: Easing.inOut(Easing.ease)
+          })
+        }
+      ]
     };
   });
 

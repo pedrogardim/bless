@@ -10,7 +10,7 @@ export const getLocation = async () => {
 
   return {
     type: 'Point',
-    coordinates: [coords.longitude, coords.latitude],
+    coordinates: [coords.longitude, coords.latitude]
   };
 };
 

@@ -46,7 +46,7 @@ const useProfileForm = () => {
     errors,
     isModified,
     onChange,
-    onSave,
+    onSave
   };
 };
 

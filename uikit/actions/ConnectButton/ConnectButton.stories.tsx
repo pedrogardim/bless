@@ -1,20 +1,20 @@
-import React from "react";
-import { View } from "react-native";
-import { Story, Meta } from "@storybook/react";
+import React from 'react';
+import { View } from 'react-native';
+import { Story, Meta } from '@storybook/react';
 
-import ConnectButton, { ConnectButtonProps } from "./ConnectButton";
+import ConnectButton, { ConnectButtonProps } from './ConnectButton';
 
 export default {
-  title: "Actions",
+  title: 'Actions',
   component: ConnectButton,
-  argTypes: {},
+  argTypes: {}
 } as Meta;
 
 const Template: Story<ConnectButtonProps> = () => (
   <View>
-    {["dislike", "like", "instant"].map((type) => (
+    {['dislike', 'like', 'instant'].map(type => (
       <View className="flex flex-row items-center" key={type}>
-        {["large", "medium", "small"].map((size) => (
+        {['large', 'medium', 'small'].map(size => (
           <ConnectButton
             type={type}
             size={size}
@@ -28,4 +28,4 @@ const Template: Story<ConnectButtonProps> = () => (
 );
 
 export const ConnectButtonBarStory = Template.bind({});
-ConnectButtonBarStory.storyName = "Connect Button";
+ConnectButtonBarStory.storyName = 'Connect Button';

@@ -7,8 +7,8 @@ export const adsSlice = createSlice({
   reducers: {
     storeAds(state, action) {
       state.ads = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const loadAds = _id => async dispatch => {

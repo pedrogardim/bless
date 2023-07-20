@@ -13,7 +13,7 @@ export default function Match() {
       <View className="items-center">
         <Image
           source={{
-            uri: 'https://images.pexels.com/photos/3765114/pexels-photo-3765114.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load',
+            uri: 'https://images.pexels.com/photos/3765114/pexels-photo-3765114.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load'
           }}
           className="w-[200] h-[200] ml-24 rounded-full"
         />
@@ -24,7 +24,7 @@ export default function Match() {
         />
         <Image
           source={{
-            uri: 'https://images.pexels.com/photos/16943627/pexels-photo-16943627/free-photo-of-hombre-camisa-sombrero-en-pie.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load',
+            uri: 'https://images.pexels.com/photos/16943627/pexels-photo-16943627/free-photo-of-hombre-camisa-sombrero-en-pie.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load'
           }}
           className="w-[200] h-[200] mr-24 -mt-28 rounded-full"
         />

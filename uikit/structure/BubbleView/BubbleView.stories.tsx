@@ -7,17 +7,17 @@ const MOCK_USERS = [
   ...Array(20).fill({
     profile: {
       images: [
-        'https://images.pexels.com/photos/785667/pexels-photo-785667.jpeg?auto=compress&cs=tinysrgb&w=1600',
-      ],
+        'https://images.pexels.com/photos/785667/pexels-photo-785667.jpeg?auto=compress&cs=tinysrgb&w=1600'
+      ]
     },
     affinity: Math.random(),
-    distance_in_meters: Math.random() * 24000,
-  }),
+    distance_in_meters: Math.random() * 24000
+  })
 ];
 
 export default {
   title: 'Structure',
-  component: BubbleView,
+  component: BubbleView
 } as Meta;
 
 const Template: StoryFn<BubbleViewProps<any>> = () => (

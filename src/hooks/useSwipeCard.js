@@ -40,21 +40,21 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     dispatch(
       openNewMatchModal({
         userData: cards.items[cardNumber],
-        matchId: matchId,
-      }),
+        matchId: matchId
+      })
     );
 
   const undoSwipe = async () => {
     const matchToUndo = matches.find(
-      match => match.userData._id === cards.items[swiperCardIndex - 1]._id,
+      match => match.userData._id === cards.items[swiperCardIndex - 1]._id
     )?._id;
 
     await dispatch(
       undoRelation(
         appUser._id,
         cards.items[swiperCardIndex - 1]._id,
-        matchToUndo,
-      ),
+        matchToUndo
+      )
     );
     setSwiperCardIndex(prev => prev - 1);
     setButtonsBlocked(false);
@@ -127,13 +127,13 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
       data: {
         type: 'likeReceived',
         conversationId: null,
-        userData: appUser,
-      },
+        userData: appUser
+      }
     });
 
     // verifica se cardUser._id deu like back
     const relationBack = await dispatch(
-      getRelationBack(cardUser._id, appUser._id),
+      getRelationBack(cardUser._id, appUser._id)
     );
 
     setIsSavingRelation(false);
@@ -166,7 +166,7 @@ const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
     onUndo,
     swiperCardIndex,
     isAdCard,
-    isTutorialCard,
+    isTutorialCard
   };
 };
 

@@ -19,7 +19,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
   show = false,
   userProfile,
   onClose,
-  style,
+  style
 }) => {
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
@@ -46,11 +46,11 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
       variant="danger"
       ctaSecondary={{
         label: t('blockModal.cancel'),
-        onPress: onClose,
+        onPress: onClose
       }}
       ctaPrimary={{
         label: t('blockModal.block'),
-        onPress: () => handleOnBlock(),
+        onPress: () => handleOnBlock()
       }}
       style={style}
     />

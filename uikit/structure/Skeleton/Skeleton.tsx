@@ -18,8 +18,8 @@ const Skeleton: React.FC<SkeletonProps> = ({ style, duration = 1500 }) => {
         Animated.timing(animatedValue, {
           toValue: 1,
           duration,
-          useNativeDriver: false,
-        }),
+          useNativeDriver: false
+        })
       ).start();
     };
 
@@ -35,8 +35,8 @@ const Skeleton: React.FC<SkeletonProps> = ({ style, duration = 1500 }) => {
     outputRange: [
       theme?.colors?.gray[1],
       theme?.colors?.gray[3],
-      theme?.colors?.gray[1],
-    ],
+      theme?.colors?.gray[1]
+    ]
   });
 
   return (

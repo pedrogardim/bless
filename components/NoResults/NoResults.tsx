@@ -29,7 +29,7 @@ const imagesVariants = {
   likesReceived: require('assets/images/noresults-receivedLikes.jpg'),
   likes: require('assets/images/noresults-likes.jpg'),
   dislikes: require('assets/images/noresults-dislikes.jpg'),
-  chats: require('assets/images/noresults-chats.jpg'),
+  chats: require('assets/images/noresults-chats.jpg')
 };
 
 const bottomComponent: BottomComponentType = {
@@ -38,7 +38,7 @@ const bottomComponent: BottomComponentType = {
   likesReceived: <BannerReferAFriend />,
   likes: <BannerReferAFriend />,
   dislikes: <BannerReferAFriend />,
-  chats: null,
+  chats: null
 };
 
 const NoResults: React.FC<NoResultsProps> = ({ style, variant }) => {

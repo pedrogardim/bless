@@ -18,7 +18,7 @@ const CUBE_DIRECTIONS = [
   Cube(0, -1, 1),
   Cube(-1, 0, 1),
   Cube(-1, 1, 0),
-  Cube(0, 1, -1),
+  Cube(0, 1, -1)
 ];
 
 type Direction = 0 | 1 | 2 | 3 | 4 | 5;
@@ -50,7 +50,7 @@ function* cubeSpiral(center: Hex = Cube(0, 0, 0)) {
 const HexGrid = (size: number) => {
   const hexToPixel = (hex: Hex) => ({
     x: size * Math.sqrt(3) * (hex.q + hex.r / 2),
-    y: size * (3 / 2) * hex.r,
+    y: size * (3 / 2) * hex.r
   });
 
   return {
@@ -65,7 +65,7 @@ const HexGrid = (size: number) => {
         }
       }
       return hexPoints;
-    },
+    }
   };
 };
 

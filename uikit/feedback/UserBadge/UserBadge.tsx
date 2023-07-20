@@ -14,7 +14,7 @@ const UserBadge: React.FC<UserBadgeProps> = ({
   variant = 'gold',
   width = 22,
   height = 28,
-  style,
+  style
 }) => {
   return (
     <Svg

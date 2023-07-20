@@ -14,23 +14,23 @@ const TopBar = () => {
     {
       label: t('topTabs.matches'),
       value: '/main/connections/matches',
-      icon: 'set-center',
+      icon: 'set-center'
     },
     {
       label: t('topTabs.likesReceived'),
       value: '/main/connections/likesReceived',
-      icon: 'bullseye-arrow',
+      icon: 'bullseye-arrow'
     },
     {
       label: t('topTabs.likes'),
       value: '/main/connections/likes',
-      icon: 'heart',
+      icon: 'heart'
     },
     {
       label: t('topTabs.dislikes'),
       value: '/main/connections/dislikes',
-      icon: 'close',
-    },
+      icon: 'close'
+    }
   ];
 
   const handleOptionChange = (value: string) => {

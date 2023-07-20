@@ -9,7 +9,7 @@ export const interestCloud = {
     'dancing',
     'knittingOrCrocheting',
     'crafts',
-    'collectingStampsOrCoins',
+    'collectingStampsOrCoins'
   ],
   sports: [
     'soccer',
@@ -21,7 +21,7 @@ export const interestCloud = {
     'volleyball',
     'martialArts',
     'yoga',
-    'skiingOrSnowboarding',
+    'skiingOrSnowboarding'
   ],
   language: [
     'english',
@@ -33,7 +33,7 @@ export const interestCloud = {
     'arabic',
     'russian',
     'portuguese',
-    'italian',
+    'italian'
   ],
   occupation: [
     'teacher',
@@ -45,7 +45,7 @@ export const interestCloud = {
     'artist',
     'scientist',
     'chef',
-    'architect',
+    'architect'
   ],
   religion: [
     'christianity',
@@ -57,7 +57,7 @@ export const interestCloud = {
     'atheism',
     'agnosticism',
     'paganism',
-    'bahaIFaith',
+    'bahaIFaith'
   ],
   music: [
     'rock',
@@ -69,7 +69,7 @@ export const interestCloud = {
     'country',
     'electronic',
     'reggae',
-    'metal',
+    'metal'
   ],
   travelAndAdventure: [
     'backpacking',
@@ -81,7 +81,7 @@ export const interestCloud = {
     'skydiving',
     'mountainClimbing',
     'wildlifeSafaris',
-    'culturalExploration',
+    'culturalExploration'
   ],
   foodAndCulinary: [
     'italianCuisine',
@@ -93,7 +93,7 @@ export const interestCloud = {
     'barbecue',
     'gourmetDining',
     'brazilianCuisine',
-    'sweetsAndDesserts',
+    'sweetsAndDesserts'
   ],
   fitnessAndWellness: [
     'running',
@@ -105,6 +105,6 @@ export const interestCloud = {
     'weightLifting',
     'zumbaOrDanceFitness',
     'kickboxing',
-    'taiChiOrQiGong',
-  ],
+    'taiChiOrQiGong'
+  ]
 };

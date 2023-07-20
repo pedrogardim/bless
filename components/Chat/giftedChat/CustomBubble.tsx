@@ -13,11 +13,11 @@ const CustomBubble = (props: BubbleProps<any>) => (
         }} */
         timeTextStyle={{
           right: {
-            fontFamily: 'Nunito_400Regular',
+            fontFamily: 'Nunito_400Regular'
           },
           left: {
-            fontFamily: 'Nunito_400Regular',
-          },
+            fontFamily: 'Nunito_400Regular'
+          }
         }}
       />
     )}
@@ -27,25 +27,25 @@ const CustomBubble = (props: BubbleProps<any>) => (
         borderBottomRightRadius: 0,
         borderTopRightRadius: 16,
         padding: 8,
-        backgroundColor: theme?.colors?.primary['dark-2'],
+        backgroundColor: theme?.colors?.primary['dark-2']
       },
       left: {
         borderRadius: 16,
         borderBottomLeftRadius: 0,
         borderTopLeftRadius: 16,
         padding: 8,
-        backgroundColor: theme?.colors?.gray[1],
-      },
+        backgroundColor: theme?.colors?.gray[1]
+      }
     }}
     textStyle={{
       right: {
         color: 'white',
-        fontFamily: 'Nunito_400Regular',
+        fontFamily: 'Nunito_400Regular'
       },
       left: {
         color: 'white',
-        fontFamily: 'Nunito_400Regular',
-      },
+        fontFamily: 'Nunito_400Regular'
+      }
     }}
   />
 );

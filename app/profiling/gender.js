@@ -12,7 +12,7 @@ const Gender = () => {
 
   const options = [
     { label: t('profiling.gender.female'), value: 'female' },
-    { label: t('profiling.gender.male'), value: 'male' },
+    { label: t('profiling.gender.male'), value: 'male' }
   ];
 
   return (

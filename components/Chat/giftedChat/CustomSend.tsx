@@ -10,8 +10,8 @@ const CustomSend = (props: SendProps<any>) => (
     sendButtonProps={{
       style: {
         marginBottom: 5,
-        padding: 8,
-      },
+        padding: 8
+      }
     }}
   >
     <Icon name="send" className="text-h3" />

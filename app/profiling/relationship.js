@@ -14,7 +14,7 @@ const Relationship = () => {
     { label: t('profiling.relationship.friendship'), value: 'friendship' },
     { label: t('profiling.relationship.dating'), value: 'dating' },
     { label: t('profiling.relationship.wedding'), value: 'wedding' },
-    { label: t('profiling.relationship.any'), value: 'any' },
+    { label: t('profiling.relationship.any'), value: 'any' }
   ];
 
   return (

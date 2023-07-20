@@ -17,10 +17,10 @@ module.exports = function (api) {
             utils: './src/utils',
             hooks: './src/hooks',
             assets: './assets',
-            context: './src/context',
-          },
-        },
-      ],
-    ],
+            context: './src/context'
+          }
+        }
+      ]
+    ]
   };
 };

@@ -8,10 +8,10 @@ export default {
   component: ButtonBar,
   argTypes: {
     bold: {
-      control: { type: 'boolean' },
+      control: { type: 'boolean' }
     },
-    onChange: { action: 'onChange' },
-  },
+    onChange: { action: 'onChange' }
+  }
 } as Meta;
 
 const Template: StoryFn<ButtonBarProps> = args => (
@@ -23,7 +23,7 @@ const Template: StoryFn<ButtonBarProps> = args => (
         { label: 'Lorem', value: 'lrn' },
         { label: 'Ipsum', value: 'ips' },
         { label: 'Dorum', value: 'drm' },
-        { label: 'Daemon', value: 'dem' },
+        { label: 'Daemon', value: 'dem' }
       ]}
       value={'ips'}
     />
@@ -31,7 +31,7 @@ const Template: StoryFn<ButtonBarProps> = args => (
       {...args}
       options={[
         { label: 'Lorem', value: 'lrn' },
-        { label: 'Ipsum', value: 'ips' },
+        { label: 'Ipsum', value: 'ips' }
       ]}
       label={undefined}
       value={'ips'}
@@ -44,8 +44,8 @@ ButtonBarStory.args = {
   options: [
     { label: 'Lorem', value: 'lrn' },
     { label: 'Ipsum', value: 'ips' },
-    { label: 'Dorum', value: 'drm' },
+    { label: 'Dorum', value: 'drm' }
   ],
-  label: 'Label',
+  label: 'Label'
 };
 ButtonBarStory.storyName = 'Button Bar';

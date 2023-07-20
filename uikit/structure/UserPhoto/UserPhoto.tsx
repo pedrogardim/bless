@@ -3,7 +3,7 @@ import {
   View,
   TouchableOpacity,
   ImageSourcePropType,
-  Platform,
+  Platform
 } from 'react-native';
 import classNames from 'classnames';
 import Image from '../Image/Image';
@@ -34,21 +34,21 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   buttonIcon,
   onPress,
   onButtonPress,
-  style,
+  style
 }) => {
   const buttonProps = {
     edit: {
       icon: 'pencil',
-      variant: 'primary',
+      variant: 'primary'
     },
     delete: {
       icon: 'delete',
-      variant: 'primary',
+      variant: 'primary'
     },
     undo: {
       icon: 'undo-variant',
-      variant: 'tertiary',
-    },
+      variant: 'tertiary'
+    }
   }[buttonIcon as string];
 
   const blurAmount = Platform.OS === 'ios' ? 9 : 15;

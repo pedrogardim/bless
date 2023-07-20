@@ -23,10 +23,10 @@ const appStatusSlice = createSlice({
     appStatus: {
       onboardingCompleted: false,
       tutorialCompleted: false,
-      swipesLeft: 0,
+      swipesLeft: 0
     },
     newMatchModal: { open: false, matchId: null, userData: {} },
-    payWallModalOpen: false,
+    payWallModalOpen: false
   } as appStatusState,
   reducers: {
     setAppStatusVar(state, action: PayloadAction<{ [key: string]: any }>) {
@@ -44,7 +44,7 @@ const appStatusSlice = createSlice({
       state.appStatus = {
         swipesLeft: 0,
         onboardingCompleted: false,
-        tutorialCompleted: false,
+        tutorialCompleted: false
       };
     },
     openNewMatchModal(state, action) {
@@ -65,8 +65,8 @@ const appStatusSlice = createSlice({
     },
     setTutorialCompleted(state) {
       state.appStatus.tutorialCompleted = true;
-    },
-  },
+    }
+  }
 });
 
 export const {
@@ -78,6 +78,6 @@ export const {
   decrementSwipeCount,
   openPayWallModalModal,
   closePayWallModalModal,
-  setTutorialCompleted,
+  setTutorialCompleted
 } = appStatusSlice.actions;
 export default appStatusSlice.reducer;

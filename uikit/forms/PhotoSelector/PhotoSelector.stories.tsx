@@ -9,8 +9,8 @@ export default {
   component: PhotoSelector,
   argTypes: {
     onItemSelect: { action: 'onItemSelect' },
-    onItemDelete: { action: 'onItemDelete' },
-  },
+    onItemDelete: { action: 'onItemDelete' }
+  }
 } as Meta;
 
 const Template: StoryFn<PhotoSelectorProps> = args => (
@@ -27,7 +27,7 @@ const Template: StoryFn<PhotoSelectorProps> = args => (
       {...args}
       images={[
         'https://images.pexels.com/photos/428328/pexels-photo-428328.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'https://images.pexels.com/photos/3754285/pexels-photo-3754285.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'https://images.pexels.com/photos/3754285/pexels-photo-3754285.jpeg?auto=compress&cs=tinysrgb&w=1600'
       ]}
     />
   </ScrollView>
