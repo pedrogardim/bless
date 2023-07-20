@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { Modal } from 'uikit';
 import type { UserRecommendation } from 'types/user';
-import { getCards, saveRelation } from 'store/cardsSlice';
+import { getCards, removeCard, saveRelation } from 'store/cardsSlice';
 import { deleteMatch } from 'store/matchesSlice';
 
 interface BlockUserModalProps {
@@ -34,7 +34,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
         dispatch(deleteMatch(match));
       }
     });
-    dispatch(getCards(appUser));
+    dispatch(removeCard(userProfile._id));
     onClose();
   };
 
