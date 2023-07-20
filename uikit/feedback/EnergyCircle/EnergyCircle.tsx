@@ -48,7 +48,14 @@ const EnergyCircle: React.FC<EnergyCircleProps> = ({ value, style }) => {
           'absolute self-center flex-row w-full justify-center',
         )}
       >
-        <Text size="h1" bold className="text-center">
+        <Text
+          size="h1"
+          bold
+          className={classNames(
+            'text-center',
+            status === 'warning' && 'text-background',
+          )}
+        >
           {value}%
         </Text>
       </View>
