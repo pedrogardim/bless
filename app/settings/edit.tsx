@@ -145,7 +145,7 @@ export default function EditProfile() {
           label: t('ui.cancel'),
           onPress: () => setDiscardChangesModal(false),
         }}
-        variant="danger"
+        variant="warning"
       />
     </>
   );
