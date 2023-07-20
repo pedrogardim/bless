@@ -387,11 +387,11 @@
       "deleteAccount": "Deletar minha conta",
       "deleteAccountModal": {
         "title": "Atenção!",
-        "text": "Esta ação não poderá ser desfeita.\n\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
+        "text": "Esta ação não poderá ser desfeita.\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
       "discardChangesModal": {
         "title": "Atenção!",
-        "text": "As mudanças não serão guardadas!\n\nAinda assim, deseja continuar?"
+        "text": "As mudanças não serão guardadas!\nAinda assim, deseja continuar?"
       },
       "photoSelector": {
         "modifyPhoto": "Modificar foto",
