@@ -100,6 +100,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
         className={classNames(
           disabled && 'text-background',
           size === 'medium' ? 'text-h1' : 'text-h3',
+          variant === 'warning' && 'text-background',
         )}
       />
     </TouchableHighlight>
