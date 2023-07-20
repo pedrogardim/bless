@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { Button, Container, Text, Banner } from 'uikit';
 import { PhotoSelector } from 'components';
 
@@ -9,7 +9,7 @@ const Images = () => {
   const screen = 'images';
   const { t } = useTranslation();
   const { user, isTouched, errorMessage, onChange, onSubmit } =
-    useFormValidate(screen);
+    useProfilingForm(screen);
 
   return (
     <Container className="flex gap-y-8 justify-between">
