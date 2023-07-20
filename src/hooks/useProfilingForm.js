@@ -7,41 +7,37 @@ import { setProfilingUserKey } from '@store/profilingSlice';
 import { birthdayToYearAge } from '@utils';
 import checkValidation from '@utils/checkValidation';
 
-const useFormValidate = key => {
+const useProfilingForm = (...fields) => {
   const router = useRouter();
-  const [errorMessage, setErrorMessage] = useState(null);
-  const [isValid, setIsValid] = useState(false);
-  const [isTouched, setTouched] = useState(false);
-  const [value, setValue] = useState();
+  const [errors, setErrors] = useState({});
+  const [isModified, setIsModified] = useState({});
   const { appUser } = useSelector(state => state.appUser);
   const { profilingUser } = useSelector(state => state.profilingUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  useEffect(() => {
-    validate(key, value);
-  }, [value]);
+  console.log(profilingUser);
 
   useEffect(() => {
-    if (key === 'location' || key === 'expoPushTokens') {
-      setValue(profilingUser[key]);
-    } else if (key === 'relationship') {
-      setValue(profilingUser.preferences[key]);
-    } else {
-      setValue(profilingUser.profile[key]);
-    }
-  }, [profilingUser, key]);
+    fields.forEach(field => validate(field, profilingUser.profile[field]));
+  }, [appUser]);
 
   const onChange = (field, newValue) => {
-    setTouched(true);
+    validate(field, newValue);
     dispatch(setProfilingUserKey({ key: field, value: newValue }));
+    if ((field === 'firstName' || field === 'lastName') && newValue.length <= 3)
+      return;
+    setIsModified(prev => ({ ...prev, [field]: true }));
   };
 
-  const onSubmit = async route => {
-    validate(key, value);
-    setTouched(true);
+  const onSubmit = async newRoute => {
+    setIsModified(prev => {
+      let newModified = { ...prev };
+      fields.forEach(field => (newModified[field] = true));
+      return newModified;
+    });
     // setTimeout(isValid && router.push(route), 500);
-    isValid && router.push(route);
+    Object.values(errors).length === 0 && router.push(newRoute);
   };
 
   const onProfilingDone = async () => {
@@ -51,7 +47,7 @@ const useFormValidate = key => {
       showWomen: profilingUser.profile.gender === 'male',
       distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
-      relationship: profilingUser.preferences.relationship,
+      relationship: profilingUser.filter.relationship,
     };
 
     const userPreferences = {
@@ -75,24 +71,29 @@ const useFormValidate = key => {
   };
 
   const validate = useCallback(
-    (field, newValue) => {
-      let error = checkValidation(field, newValue);
-      setIsValid(!error);
-      setErrorMessage(error ? t(`validation.${error}`) : null);
+    (key, newValue) => {
+      let error = checkValidation(key, newValue);
+      setErrors(prev => {
+        const newErrors = { ...prev };
+        if (error) {
+          newErrors[key] = t(`validation.${error}`);
+        } else {
+          delete newErrors[key];
+        }
+        return newErrors;
+      });
     },
     [t],
   );
 
   return {
     user: profilingUser,
-    value,
-    isValid,
-    errorMessage,
-    isTouched,
+    errors,
+    isModified,
     onChange,
     onSubmit,
     onProfilingDone,
   };
 };
 
-export default useFormValidate;
+export default useProfilingForm;

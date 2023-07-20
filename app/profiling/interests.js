@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import {
   Button,
   Container,
@@ -18,12 +18,12 @@ import { interestCloud } from '@utils/interestCloud';
 const Interests = () => {
   const screen = 'interests';
   const { t } = useTranslation();
-  const { user, isTouched, errorMessage, onChange, onSubmit } =
-    useFormValidate(screen);
+  const { user, isModified, errors, onChange, onSubmit } =
+    useProfilingForm(screen);
 
   const [showAccordion, setShowAccordion] = useState(0);
   const [selectedInterests, setSelectedInterests] = useState(
-    user.profile.interests,
+    user.profile.interests || [],
   );
 
   const getInterests = interestList =>
@@ -55,7 +55,7 @@ const Interests = () => {
           <Text size="h6" className="text-gray-3 mb-6">
             {t(`profiling.${screen}.description`)}
           </Text>
-          {!(isTouched && errorMessage) && (
+          {!(isModified.interests && errors.interests) && (
             <Banner
               variant="success"
               title={t(`profiling.${screen}.bannerTitle`)}
@@ -63,7 +63,7 @@ const Interests = () => {
               className="mb-4"
             />
           )}
-          {isTouched && errorMessage && (
+          {isModified.interests && errors.interests && (
             <Banner
               variant="danger"
               // title={errorMessage}
