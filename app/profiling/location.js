@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Stack, Link } from 'expo-router';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { getLocation } from '@utils/locationUtils';
 import {
   Button,
@@ -17,7 +17,7 @@ import {
 const Location = () => {
   const screen = 'location';
   const { t } = useTranslation();
-  const { onChange, onSubmit } = useFormValidate(screen);
+  const { onChange, onSubmit } = useProfilingForm(screen);
   const [isLoading, setIsLoading] = useState(false);
 
   const onSubmitHandle = async () => {

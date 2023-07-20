@@ -5,7 +5,7 @@ import { setProfilingUser } from '@store/profilingSlice';
 import { setUser } from '@store/appUserSlice';
 import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Button, ButtonIcon } from 'uikit';
+import { ButtonIcon } from 'uikit';
 
 const OnboardingStack = ({ navigation }) => {
   const router = useRouter();
@@ -37,7 +37,14 @@ const OnboardingStack = ({ navigation }) => {
   ///// -----
 
   const loadAppUserData = useCallback(() => {
-    dispatch(setProfilingUser(appUser));
+    //add empty profile and filter to avoid crashing
+    dispatch(
+      setProfilingUser({
+        ...appUser,
+        profile: { birthday: new Date(), interests: [], images: [] },
+        filter: {},
+      }),
+    );
   }, [dispatch, appUser]);
 
   useEffect(() => {

@@ -188,8 +188,10 @@
       }
     },
     "validation": {
-      "nameTooShort": "Seu nome deve ter no mínimo 3 caracteres",
-      "nameTooLong": "Seu nome deve ter no máximo 25 caracteres",
+      "firstNameTooShort": "Seu nome deve ter no mínimo 3 caracteres",
+      "firstNameTooLong": "Seu nome deve ter no máximo 25 caracteres",
+      "lastNameTooShort": "Seu sobrenome deve ter no mínimo 3 caracteres",
+      "lastNameTooLong": "Seu sobrenome deve ter no máximo 25 caracteres",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
       "dateEmpty": "Selecione uma data",
       "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",
@@ -390,6 +392,14 @@
       "discardChangesModal": {
         "title": "Atenção!",
         "text": "As mudanças não serão guardadas!\n\nAinda assim, deseja continuar?"
+      },
+      "photoSelector": {
+        "modifyPhoto": "Modificar foto",
+        "removePhoto": "Remover foto",
+        "launchCamera": "Abrir câmera",
+        "fromGallery": "Escolher da galeria",
+        "makeMain": "Escolher como principal",
+        "photoUpload": "Adicionar fotos"
       },
       "logout": "Desconectar"
     },
