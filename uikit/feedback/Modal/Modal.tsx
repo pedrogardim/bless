@@ -16,7 +16,7 @@ export interface ModalProps {
   text?: string;
   children?: JSX.Element;
   onClose?: VoidFunction;
-  closeable?: Boolean;
+  closeable?: boolean;
   ctaPrimary: Cta;
   ctaSecondary?: Cta;
   variant?: 'primary' | 'warning' | 'danger';
@@ -34,7 +34,7 @@ const Modal: React.FC<ModalProps> = ({
   ctaSecondary,
   variant = 'primary',
   closeable = false,
-  children,
+  children
 }) => {
   if (!show) {
     return null;

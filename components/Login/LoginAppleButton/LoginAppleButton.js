@@ -20,8 +20,8 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-          AppleAuthentication.AppleAuthenticationScope.EMAIL,
-        ],
+          AppleAuthentication.AppleAuthenticationScope.EMAIL
+        ]
       });
 
       const parts = credential?.identityToken
@@ -29,8 +29,8 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
         .map(part =>
           Buffer.from(
             part.replace(/-/g, '+').replace(/_/g, '/'),
-            'base64',
-          ).toString(),
+            'base64'
+          ).toString()
         );
 
       const payload = JSON.parse(parts[1]);
@@ -44,9 +44,9 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
             name: `${credential?.fullName.givenName || ''} ${
               credential?.fullName.familyName || ''
             }`,
-            affiliateId,
-          },
-        }),
+            affiliateId
+          }
+        })
       );
       setIsLoading(false);
       onLogin();

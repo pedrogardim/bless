@@ -17,8 +17,8 @@ const profilingSlice = createSlice({
       } else {
         state.profilingUser.profile[key] = value;
       }
-    },
-  },
+    }
+  }
 });
 
 export const { setProfilingUser, setProfilingUserKey } = profilingSlice.actions;

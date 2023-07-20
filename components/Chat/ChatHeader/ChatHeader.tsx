@@ -8,7 +8,7 @@ interface ChatHeaderProps {}
 
 const MOCK_USER = {
   firstName: 'Grace',
-  profileImage: 'https://source.unsplash.com/featured/?woman',
+  profileImage: 'https://source.unsplash.com/featured/?woman'
 };
 
 const ChatHeader: React.FC<ChatHeaderProps> = ({}) => {

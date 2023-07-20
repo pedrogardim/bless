@@ -11,13 +11,13 @@ export const reportUser = async ({
   targetId,
   reporterId,
   message,
-  matchId,
+  matchId
 }: Report) => {
   try {
     await authRequest(
       'report',
       { targetId, reporterId, message, ...(matchId && { matchId }) } as any,
-      'POST',
+      'POST'
     );
   } catch (err) {
     throw new Error(err);

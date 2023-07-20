@@ -9,9 +9,9 @@ export default {
   component: Skeleton,
   argTypes: {
     bold: {
-      control: { type: 'boolean' },
-    },
-  },
+      control: { type: 'boolean' }
+    }
+  }
 } as Meta;
 
 const Template: StoryFn<SkeletonProps> = args => (

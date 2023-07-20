@@ -1,1 +1,1 @@
-export { default as EnergyBar } from "./EnergyBar";
+export { default as EnergyBar } from './EnergyBar';

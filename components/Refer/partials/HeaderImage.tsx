@@ -27,7 +27,7 @@ export default function HeaderImage() {
           width: screeWidth * 2,
           right: -screeWidth / 2,
           height: screenHeight,
-          top: -screenHeight / 2,
+          top: -screenHeight / 2
         }}
       >
         <Image
@@ -36,7 +36,7 @@ export default function HeaderImage() {
           style={{
             height: screenHeight / 2,
             width: screeWidth,
-            right: screeWidth / 2,
+            right: screeWidth / 2
           }}
         />
         <View className="absolute w-full h-full bg-black opacity-40 z-10" />

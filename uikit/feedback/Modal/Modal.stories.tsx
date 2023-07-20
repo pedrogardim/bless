@@ -9,8 +9,8 @@ export default {
   title: 'Feedback',
   component: Modal,
   argTypes: {
-    onClose: { action: 'onClose' },
-  },
+    onClose: { action: 'onClose' }
+  }
 } as Meta;
 
 const Template: Story<ModalProps> = args => {
@@ -20,7 +20,7 @@ const Template: Story<ModalProps> = args => {
   const ctaPrimary = { label: 'Ok', onPress: () => setShowModal(false) };
   const ctaSecondary = {
     label: 'Cancelar',
-    onPress: () => setShowModal(false),
+    onPress: () => setShowModal(false)
   };
 
   return (

@@ -23,7 +23,7 @@ const _sentDate = (lastMessage: Message) => {
 const ChatListItem: React.FC<ChatListItemProps> = ({
   item,
   onPress,
-  style,
+  style
 }) => {
   return (
     <TouchableOpacity onPress={onPress}>

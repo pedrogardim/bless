@@ -14,7 +14,7 @@ const ImageText: React.FC<ImageTextProps> = ({
   style,
   title,
   text,
-  imgSource,
+  imgSource
 }) => {
   return (
     <View style={style} className="items-center">

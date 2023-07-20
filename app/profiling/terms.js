@@ -18,7 +18,7 @@ const Terms = () => {
   const isCloseToBottom = ({
     layoutMeasurement,
     contentOffset,
-    contentSize,
+    contentSize
   }) => {
     const paddingToBottom = 20;
     return (

@@ -1,19 +1,19 @@
-import React from "react";
-import { StoryFn, Meta } from "@storybook/react";
+import React from 'react';
+import { StoryFn, Meta } from '@storybook/react';
 
-import Text, { TextProps } from "./Text";
+import Text, { TextProps } from './Text';
 
 export default {
-  title: "Foundation",
+  title: 'Foundation',
   component: Text,
   argTypes: {
     bold: {
-      control: { type: "boolean" },
-    },
-  },
+      control: { type: 'boolean' }
+    }
+  }
 } as Meta;
 
-const Template: StoryFn<TextProps> = (args) => (
+const Template: StoryFn<TextProps> = args => (
   <>
     <Text size="h1" {...args}>
       This is a H1
@@ -41,4 +41,4 @@ const Template: StoryFn<TextProps> = (args) => (
 
 export const TextStory = Template.bind({});
 TextStory.args = { bold: false };
-TextStory.storyName = "Text"
+TextStory.storyName = 'Text';

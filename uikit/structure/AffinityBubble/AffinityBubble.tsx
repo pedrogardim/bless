@@ -33,7 +33,7 @@ const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
       className={classNames(
         'w-full h-full',
         'justify-center items-center',
-        'rounded-full overflow-hidden',
+        'rounded-full overflow-hidden'
       )}
       style={style}
     >
@@ -45,7 +45,7 @@ const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
         className={classNames(
           'py-1 px-2 bottom-4 absolute',
           'bg-[#00000060] rounded-2xl overflow-hidden',
-          'flex-row',
+          'flex-row'
         )}
       >
         <Icon name="set-center" />

@@ -16,7 +16,7 @@ export const httpRequest = async (url, data = null, method = 'GET') => {
     const response = await axios({
       method,
       url: `${apiUrl}/${url}`,
-      data,
+      data
     });
     return response;
   } catch (err) {
@@ -29,7 +29,7 @@ export const authRequest = async (
   url,
   data = null,
   method = 'GET',
-  headers = {},
+  headers = {}
 ) => {
   try {
     // console.log('>>>>>>>>>>>> authRequest', url, data, method);
@@ -39,7 +39,7 @@ export const authRequest = async (
       url: `${apiUrl}/${url}`,
       method,
       data,
-      headers: { Authorization: `Bearer ${jwtToken}`, ...headers },
+      headers: { Authorization: `Bearer ${jwtToken}`, ...headers }
     };
     const response = await axios(options);
     return response;
@@ -56,8 +56,8 @@ const showErrorMessage = err => {
         text: 'OK',
         onPress: () => {
           isAlertVisible = false;
-        },
-      },
+        }
+      }
     ]);
     isAlertVisible = true;
   }

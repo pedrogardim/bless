@@ -28,39 +28,39 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
   disabled = false,
   icon,
   onPress = () => {},
-  style,
+  style
 }) => {
   const { colors } = theme;
 
   const containedStyling = {
     primary: {
       disabled: 'bg-primary-dark-1',
-      enabled: 'bg-primary',
+      enabled: 'bg-primary'
     },
     secondary: {
       disabled: 'bg-gray-1',
-      enabled: 'bg-gray-1 border border-gray-4',
+      enabled: 'bg-gray-1 border border-gray-4'
     },
     tertiary: {
       disabled: 'bg-gray-1',
-      enabled: 'bg-gray-1 opacity-80',
+      enabled: 'bg-gray-1 opacity-80'
     },
     success: {
       disabled: 'bg-success-dark',
-      enabled: 'bg-success',
+      enabled: 'bg-success'
     },
     warning: {
       disabled: 'bg-warning-dark',
-      enabled: 'bg-warning',
+      enabled: 'bg-warning'
     },
     danger: {
       disabled: 'bg-danger-dark',
-      enabled: 'bg-danger',
+      enabled: 'bg-danger'
     },
     transparent: {
       disabled: 'bg-tranparent',
-      enabled: '',
-    },
+      enabled: ''
+    }
   }[variant][disabled ? 'disabled' : 'enabled'];
 
   const underlayColor = {
@@ -70,12 +70,12 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
     success: colors.success.light,
     warning: colors.success.light,
     danger: colors.danger.light,
-    transparent: '#00000030',
+    transparent: '#00000030'
   }[variant];
 
   const containedPaddingStyling = {
     small: 'p-2',
-    medium: 'p-4',
+    medium: 'p-4'
   }[size];
 
   return (
@@ -91,7 +91,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
         'justify-center',
         'flex-row',
         'items-center',
-        'self-center',
+        'self-center'
       )}
       style={style}
     >
@@ -100,7 +100,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
         className={classNames(
           disabled && 'text-background',
           size === 'medium' ? 'text-h1' : 'text-h3',
-          variant === 'warning' && 'text-background',
+          variant === 'warning' && 'text-background'
         )}
       />
     </TouchableHighlight>

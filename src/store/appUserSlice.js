@@ -14,8 +14,8 @@ export const appUserSlice = createSlice({
     },
     setUserEnergy(state, action) {
       state.appUser.energyLevel = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const loadUser = _id => async dispatch => {
@@ -34,7 +34,7 @@ export const loginSignup =
       const response = await httpRequest(
         'auth/loginSignup',
         { key, userData: { ...userData, platform: Platform.OS } },
-        'POST',
+        'POST'
       );
 
       await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
@@ -42,8 +42,8 @@ export const loginSignup =
         await dispatch(
           setAppStatusVar({
             key: 'tokenExpired',
-            value: false,
-          }),
+            value: false
+          })
         );
         await dispatch(setUser(response.data.user));
       }
@@ -76,7 +76,7 @@ export const logoutUser = userData => async dispatch => {
     const token = await getExpoPushToken();
     const newUser = {
       ...userData,
-      expoPushTokens: userData.expoPushTokens.filter(e => e !== token),
+      expoPushTokens: userData.expoPushTokens.filter(e => e !== token)
     };
 
     await AsyncStorage.removeItem('jwtToken');
@@ -84,8 +84,8 @@ export const logoutUser = userData => async dispatch => {
     await dispatch(
       setAppStatusVar({
         key: 'tokenExpired',
-        value: true,
-      }),
+        value: true
+      })
     );
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
   } catch (err) {

@@ -16,8 +16,8 @@ const Onboarding = () => {
     dispatch(
       setAppStatusVar({
         key: 'onboardingCompleted',
-        value: true,
-      }),
+        value: true
+      })
     );
     router.push('/login');
   };
@@ -31,7 +31,7 @@ const Onboarding = () => {
           source={require('assets/images/onboarding-image1-2x.png')}
           className="w-[310] h-[238] self-center mt-8"
         />
-      ),
+      )
     },
     {
       title: t('Onboarding.header2'),
@@ -41,7 +41,7 @@ const Onboarding = () => {
           source={require('assets/images/onboarding-image2.jpg')}
           className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
         />
-      ),
+      )
     },
     {
       title: t('Onboarding.header3'),
@@ -51,8 +51,8 @@ const Onboarding = () => {
           source={require('assets/images/onboarding-image3.jpg')}
           className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
         />
-      ),
-    },
+      )
+    }
   ];
 
   return (

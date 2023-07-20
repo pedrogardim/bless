@@ -6,8 +6,8 @@ export const getButtonsFill = (x: number) => {
   const dislikeBtn = x / -xTresh;
   const likeBtn = x / xTresh;
 
-  let trimmedResults = [dislikeBtn, likeBtn].map(val =>
-    val > 1 ? 1 : val <= 0 ? 0 : val,
+  const trimmedResults = [dislikeBtn, likeBtn].map(val =>
+    val > 1 ? 1 : val <= 0 ? 0 : val
   );
 
   return trimmedResults;
@@ -27,7 +27,7 @@ export const tutorialMockUser = {
       education: ['primary_school'],
       civilStatus: ['single'],
       children: ['no_children'],
-      drink: ['no'],
-    },
-  },
+      drink: ['no']
+    }
+  }
 };

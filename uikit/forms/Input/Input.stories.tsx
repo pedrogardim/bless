@@ -9,26 +9,26 @@ export default {
   argTypes: {
     variant: {
       options: ['primary', 'secondary', 'success', 'warning', 'danger'],
-      control: { type: 'radio' },
+      control: { type: 'radio' }
     },
     type: {
       options: ['text', 'textarea'],
-      control: { type: 'radio' },
+      control: { type: 'radio' }
     },
     size: {
       options: ['small', 'medium'],
-      control: { type: 'radio' },
+      control: { type: 'radio' }
     },
     label: {
-      control: { type: 'text' },
+      control: { type: 'text' }
     },
     disabled: {
-      control: { type: 'boolean' },
+      control: { type: 'boolean' }
     },
     block: {
-      control: { type: 'boolean' },
-    },
-  },
+      control: { type: 'boolean' }
+    }
+  }
 } as Meta;
 
 const DemoComponent = (args: InputProps) => {
@@ -86,6 +86,6 @@ InputStory.args = {
   inputMode: undefined,
   keyboardType: undefined,
   disabled: false,
-  error: undefined,
+  error: undefined
 };
 InputStory.storyName = 'Input';

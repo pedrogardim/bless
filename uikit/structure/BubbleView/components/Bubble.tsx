@@ -190,7 +190,7 @@ class Bubble extends React.Component<Props, State> {
     if (!this.state.visible) {
       return null;
     }
-    const { children, initialPosition, onPress, ...rest } = this.props;
+    const { children, ...rest } = this.props;
 
     const positionStyle = createStyleFromPosition(
       this.position,

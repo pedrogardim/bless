@@ -7,7 +7,7 @@ import EnergyCircle, { EnergyCircleProps } from './EnergyCircle';
 
 export default {
   title: 'Feedback',
-  component: EnergyCircle,
+  component: EnergyCircle
 } as Meta;
 
 const Template: Story<EnergyCircleProps> = args => {

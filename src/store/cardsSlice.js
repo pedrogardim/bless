@@ -5,7 +5,7 @@ import { tutorialMockUser } from 'utils/swipeUtils';
 import {
   setAppStatusVar,
   updateSwipesLeft,
-  decrementSwipeCount,
+  decrementSwipeCount
 } from './appStatusSlice';
 import { loadMatches } from './matchesSlice';
 
@@ -15,7 +15,7 @@ export const cardsSlice = createSlice({
     cards: { items: [] },
     isBlockedByAd: false,
     adTimerProgress: 0,
-    isLoading: false,
+    isLoading: false
   },
   reducers: {
     setCards: (state, action) => {
@@ -28,7 +28,7 @@ export const cardsSlice = createSlice({
       state.cards.items = [...Array(4)].map((_, i) => ({
         tutorialCard: true,
         index: i,
-        ...(i === 2 && tutorialMockUser),
+        ...(i === 2 && tutorialMockUser)
       }));
     },
     setIsBlocked(state, action) {
@@ -36,8 +36,8 @@ export const cardsSlice = createSlice({
     },
     setProgress(state, action) {
       state.adTimerProgress = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const getCards = (userData, sortMode) => async dispatch => {
@@ -46,15 +46,15 @@ export const getCards = (userData, sortMode) => async dispatch => {
     const response = await authRequest(
       'users/getCards',
       { userData, sortMode },
-      'POST',
+      'POST'
     );
     const { data } = response;
 
     // dispatch(updateSwipesLeft(data.swipesLeft));
     dispatch(
       setCards({
-        items: data.data || [],
-      }),
+        items: data.data || []
+      })
     );
     dispatch(setIsLoading(false));
   } catch (err) {
@@ -62,8 +62,8 @@ export const getCards = (userData, sortMode) => async dispatch => {
       await dispatch(
         setAppStatusVar({
           key: 'tokenExpired',
-          value: true,
-        }),
+          value: true
+        })
       );
     }
 
@@ -75,7 +75,7 @@ export const getCards = (userData, sortMode) => async dispatch => {
 export const getRelationBack = (userId, targetUserId) => async dispatch => {
   try {
     const response = await authRequest(
-      `relations/getRelationBack/${userId}/${targetUserId}`,
+      `relations/getRelationBack/${userId}/${targetUserId}`
     );
     return response.data;
   } catch (err) {
@@ -91,9 +91,9 @@ export const saveRelation = (userId, itemId, type) => async dispatch => {
       {
         userId,
         itemId,
-        type,
+        type
       },
-      'POST',
+      'POST'
     );
   } catch (err) {
     throw new Error(err);
@@ -105,7 +105,7 @@ export const undoRelation = (userId, itemId, matchId) => async dispatch => {
     const response = await authRequest(
       'relations/undoRelation',
       { userId, itemId, matchId },
-      'PUT',
+      'PUT'
     );
     if (matchId) {
       dispatch(loadMatches(userId));
@@ -137,6 +137,6 @@ export const {
   loadTutorialCards,
   setIsBlocked,
   setIsLoading,
-  setProgress,
+  setProgress
 } = cardsSlice.actions;
 export default cardsSlice.reducer;

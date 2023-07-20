@@ -24,7 +24,7 @@ const NavBar: React.FC<NavBarProps> = ({
   variant = 'top',
   options,
   onChange = () => {},
-  style,
+  style
 }) => (
   <View className={classNames('my-1')} style={style}>
     <View
@@ -32,7 +32,7 @@ const NavBar: React.FC<NavBarProps> = ({
         'flex flex-row',
         'rounded-full',
         variant === 'bottom' ? 'bg-gray-1' : 'bg-gray-0',
-        variant === 'bottom' ? 'p-2' : 'p-1',
+        variant === 'bottom' ? 'p-2' : 'p-1'
       )}
     >
       {options.map((opt, index) => {
@@ -49,14 +49,14 @@ const NavBar: React.FC<NavBarProps> = ({
               'items-center',
               'rounded-full',
               variant === 'bottom' ? 'py-2 px-3' : 'py-1 px-3',
-              selected && 'bg-primary',
+              selected && 'bg-primary'
             )}
           >
             <Icon
               name={opt.icon}
               className={classNames(
                 'text-h3 self-center',
-                selected ? 'text-white' : 'text-gray-3',
+                selected ? 'text-white' : 'text-gray-3'
               )}
             />
 

@@ -18,7 +18,7 @@ const LoginFacebookButton = () => {
 
   const [request, response, promptAsync] = Facebook.useAuthRequest({
     clientId: appId,
-    responseType: ResponseType.Code,
+    responseType: ResponseType.Code
   });
 
   useEffect(() => {
@@ -37,7 +37,7 @@ const LoginFacebookButton = () => {
       const { access_token } = await accessTokenRequest.json();
 
       const userInfoResponse = await fetch(
-        `https://graph.facebook.com/me?fields=name,email&access_token=${access_token}`,
+        `https://graph.facebook.com/me?fields=name,email&access_token=${access_token}`
       );
 
       const data = await userInfoResponse.json();
@@ -46,8 +46,8 @@ const LoginFacebookButton = () => {
       dispatch(
         loginSignup({
           key: 'email',
-          userData: { email: data.email, name: data.name, affiliateId },
-        }),
+          userData: { email: data.email, name: data.name, affiliateId }
+        })
       );
     };
 
@@ -61,7 +61,7 @@ const LoginFacebookButton = () => {
     appId,
     redirectURI,
     clientSecret,
-    getAffiliateId,
+    getAffiliateId
   ]);
 
   return (

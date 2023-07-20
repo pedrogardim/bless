@@ -8,7 +8,7 @@ import {
   Container,
   ScrollContainer,
   Slider,
-  Text,
+  Text
 } from 'uikit';
 
 export default function Filter() {
@@ -23,26 +23,26 @@ export default function Filter() {
   const genderOptions = [
     { label: t('filters.women'), value: 'women' },
     { label: t('filters.men'), value: 'men' },
-    { label: t('filters.both'), value: 'both' },
+    { label: t('filters.both'), value: 'both' }
   ];
 
   const relationOptions = [
     { label: t('filters.friendship'), value: 'friendship' },
     { label: t('filters.dating'), value: 'dating' },
     { label: t('filters.wedding'), value: 'wedding' },
-    { label: t('filters.any'), value: 'any' },
+    { label: t('filters.any'), value: 'any' }
   ];
 
   const smokingOptions = [
     { label: t('filters.not_smoking'), value: 'not_smoking' },
     { label: t('filters.smoking'), value: 'smoking' },
-    { label: t('filters.any'), value: 'any' },
+    { label: t('filters.any'), value: 'any' }
   ];
 
   const childrenOptions = [
     { label: t('filters.no_children'), value: 'no_children' },
     { label: t('filters.children'), value: 'children' },
-    { label: t('filters.any'), value: 'any' },
+    { label: t('filters.any'), value: 'any' }
   ];
 
   return (

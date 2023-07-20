@@ -15,7 +15,7 @@ export default function Profile() {
   //to avoid error when deleting account
   const { images, firstName, birthday } = appUser?.profile || {
     images: [],
-    birthday: new Date(),
+    birthday: new Date()
   };
 
   return (

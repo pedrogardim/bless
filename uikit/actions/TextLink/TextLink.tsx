@@ -14,7 +14,7 @@ export interface TextLinkProps {
 const alignment = {
   left: 'self-start',
   center: 'self-center',
-  right: 'self-end',
+  right: 'self-end'
 };
 
 const TextLink: React.FC<TextLinkProps> = ({
@@ -22,7 +22,7 @@ const TextLink: React.FC<TextLinkProps> = ({
   align = 'left',
   disabled = false,
   onPress = () => {},
-  style,
+  style
 }) => {
   return (
     <TouchableOpacity

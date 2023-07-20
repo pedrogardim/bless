@@ -19,12 +19,12 @@ const Distorter = (
   sphereR: number,
   screenW: number,
   screenH: number,
-  scaleR: number,
+  scaleR: number
 ) => {
   const zoom = (input: Point3D): Point3D => ({
     x: input.x * scaleR,
     y: input.y * scaleR,
-    z: input.z * scaleR,
+    z: input.z * scaleR
   });
 
   const fisheye = (input: Point3D): Point3D => {
@@ -63,7 +63,7 @@ const Distorter = (
         distanceX - edge - buffer,
         0,
         buffer / 3,
-        edge + buffer,
+        edge + buffer
       );
       x = absMinus(x, delta);
     }
@@ -75,7 +75,7 @@ const Distorter = (
         distanceY - edge - buffer,
         0,
         buffer / 3,
-        edge + buffer,
+        edge + buffer
       );
       y = absMinus(y, delta);
     }

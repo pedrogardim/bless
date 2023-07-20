@@ -8,7 +8,7 @@ export const matchesSlice = createSlice({
     swipeHistory: [],
     isLoading: true,
     isSaving: false,
-    userDetails: null,
+    userDetails: null
   },
   reducers: {
     setReceivedLikes(state, action) {
@@ -34,22 +34,22 @@ export const matchesSlice = createSlice({
     },
     removeReceivedLikesItem(state, action) {
       state.receivedLikes = state.receivedLikes.filter(
-        item => item._id !== action.payload,
+        item => item._id !== action.payload
       );
     },
     removeSwipeHistoryItem(state, action) {
       state.swipeHistory = state.swipeHistory.filter(
-        item => item.userData._id !== action.payload,
+        item => item.userData._id !== action.payload
       );
     },
     changeRelationType(state, action) {
       const { userId, newType } = action.payload;
       const targetIndex = state.swipeHistory.findIndex(
-        item => item.userData._id === userId,
+        item => item.userData._id === userId
       );
       state.swipeHistory[targetIndex].type = newType;
-    },
-  },
+    }
+  }
 });
 
 export const loadReceivedLikes = (_id, matches) => async dispatch => {
@@ -58,7 +58,7 @@ export const loadReceivedLikes = (_id, matches) => async dispatch => {
     const response = await authRequest(`relations/getReceivedLikes/${_id}`);
     const matchedUsers = [...new Set(matches.map(match => match.userData._id))];
     const filteredArray = response.data.filter(
-      swipe => !matchedUsers.includes(swipe._id),
+      swipe => !matchedUsers.includes(swipe._id)
     );
     dispatch(setReceivedLikes(filteredArray));
     dispatch(stopLoading());
@@ -74,7 +74,7 @@ export const loadSwipeHistory = (_id, matches) => async dispatch => {
     const response = await authRequest(`relations/${_id}`);
     const matchedUsers = [...new Set(matches.map(match => match.userData._id))];
     const filteredArray = response.data.filter(
-      swipe => !matchedUsers.includes(swipe.userData._id),
+      swipe => !matchedUsers.includes(swipe.userData._id)
     );
     dispatch(setSwipeHistory(filteredArray));
     dispatch(stopLoading());
@@ -104,7 +104,7 @@ export const switchRelationType =
       await authRequest(
         'relations/switchRelationType',
         { relationId, userId, newType },
-        'PUT',
+        'PUT'
       );
       dispatch(changeRelationType({ relationId, userId, newType }));
       dispatch(stopSaving());
@@ -124,6 +124,6 @@ export const {
   setUserDetails,
   removeSwipeHistoryItem,
   removeReceivedLikesItem,
-  changeRelationType,
+  changeRelationType
 } = matchesSlice.actions;
 export default matchesSlice.reducer;

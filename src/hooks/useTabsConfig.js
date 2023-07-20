@@ -13,33 +13,33 @@ export const useTabsConfig = isBlockedByAd => {
       tabBarInactiveTintColor: isBlockedByAd ? 'lightgray' : 'gray',
       tabBarShowLabel: false,
       tabBarIndicatorStyle: { backgroundColor: colors.primary },
-      swipeEnabled: false,
+      swipeEnabled: false
     },
 
     swipe: {
       tabBarIcon: ({ color }) => <Icon name="cards" color={color} size={26} />,
-      headerShown: false,
+      headerShown: false
     },
     chat: {
       tabBarIcon: ({ color }) => <Icon name="chat" color={color} size={26} />,
-      title: t('tabs.myConexions'),
+      title: t('tabs.myConexions')
     },
     likes: {
       tabBarIcon: ({ color }) => <Icon name="heart" color={color} size={26} />,
-      title: t('tabs.receivedLikes'),
+      title: t('tabs.receivedLikes')
     },
     historic: {
       tabBarIcon: ({ color }) => (
         <Icon name="history" color={color} size={26} />
       ),
-      title: t('tabs.viewedPeople'),
+      title: t('tabs.viewedPeople')
     },
     profile: {
       tabBarIcon: ({ color }) => (
         <Icon name="account" color={color} size={26} />
       ),
       title: t('tabs.profile'),
-      headerShown: false,
-    },
+      headerShown: false
+    }
   };
 };

@@ -23,7 +23,7 @@ import profilingReducer from './profilingSlice';
 
 const persistConfig = {
   key: 'root',
-  storage: AsyncStorage,
+  storage: AsyncStorage
 };
 
 const rootReducer = combineReducers({
@@ -35,12 +35,12 @@ const rootReducer = combineReducers({
   cards: cardsReducer,
   ads: adsReducer,
   relations: relationsReducer,
-  profilingUser: profilingReducer,
+  profilingUser: profilingReducer
 });
 
 export const store = configureStore({
   reducer: rootReducer,
-  middleware: [thunk],
+  middleware: [thunk]
 });
 
 setupListeners(store.dispatch);

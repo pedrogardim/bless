@@ -24,15 +24,15 @@ const BottomBar = () => {
     {
       label: t('bottomTabs.discover'),
       value: '/main/discover',
-      icon: 'chart-bubble',
+      icon: 'chart-bubble'
     },
     {
       label: t('bottomTabs.connections'),
       value: '/main/connections/matches',
-      icon: 'heart',
+      icon: 'heart'
     },
     { label: t('bottomTabs.chat'), value: '/main/chatList', icon: 'message' },
-    { label: t('bottomTabs.profile'), value: '/main/profile', icon: 'account' },
+    { label: t('bottomTabs.profile'), value: '/main/profile', icon: 'account' }
   ];
 
   const handleOptionChange = (value: string) => {

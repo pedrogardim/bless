@@ -15,8 +15,8 @@ const useSetupDeepLink = () => {
       dispatch(
         setAppStatusVar({
           key: 'affiliateId',
-          value: data?.queryParams?.id,
-        }),
+          value: data?.queryParams?.id
+        })
       );
     }
   };

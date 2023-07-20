@@ -12,7 +12,7 @@ import {
   useFonts,
   Nunito_400Regular,
   Nunito_400Regular_Italic,
-  Nunito_700Bold,
+  Nunito_700Bold
 } from '@expo-google-fonts/nunito';
 
 export default function Layout() {
@@ -20,7 +20,7 @@ export default function Layout() {
   const [fontsLoaded] = useFonts({
     Nunito_700Bold,
     Nunito_400Regular,
-    Nunito_400Regular_Italic,
+    Nunito_400Regular_Italic
   });
 
   if (!fontsLoaded) {
@@ -47,7 +47,7 @@ export default function Layout() {
     headerBackTitleVisible: false,
     headerTintColor: '#FFFFFF',
     headerTransparent: true,
-    headerShown: false,
+    headerShown: false
   };
 
   const screenOptions = {
@@ -55,18 +55,18 @@ export default function Layout() {
     headerShown: true,
     headerStyle: {
       backgroundColor: '#343434',
-      elevation: 0,
+      elevation: 0
     },
     headerTransparent: false,
     headerShadowVisible: false,
-    headerTitleStyle: { fontFamily: 'Nunito_700Bold', fontSize: 24 },
+    headerTitleStyle: { fontFamily: 'Nunito_700Bold', fontSize: 24 }
   };
 
   const modalOptions = {
     headerLeft: null,
     headerRight: renderCloseButton,
     presentation: 'modal',
-    headerShown: true,
+    headerShown: true
   };
 
   return (

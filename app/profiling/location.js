@@ -11,7 +11,7 @@ import {
   Banner,
   Image,
   Spinner,
-  TextLink,
+  TextLink
 } from 'uikit';
 
 const Location = () => {

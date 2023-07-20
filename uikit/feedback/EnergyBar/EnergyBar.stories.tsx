@@ -6,7 +6,7 @@ import EnergyBar, { EnergyBarProps } from './EnergyBar';
 
 export default {
   title: 'Feedback',
-  component: EnergyBar,
+  component: EnergyBar
 } as Meta;
 
 const Template: Story<EnergyBarProps> = args => {

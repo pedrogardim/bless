@@ -18,42 +18,42 @@ const ConnectButton: React.FC<ConnectButtonProps> = ({
   size = 'medium',
   disabled,
   onPress = () => {},
-  style,
+  style
 }) => {
   const sizeStyling = {
     small: {
       container: 'h-[45] w-[45]',
-      icon: 'text-[20px]',
+      icon: 'text-[20px]'
     },
     medium: {
       container: 'h-[78] w-[78]',
-      icon: 'text-[30px]',
+      icon: 'text-[30px]'
     },
     large: {
       container: 'h-[99] w-[99]',
-      icon: 'text-[38px]',
-    },
+      icon: 'text-[38px]'
+    }
   }[size];
 
   const colorStyling = {
     like: {
       container: 'bg-primary',
-      icon: 'text-white',
+      icon: 'text-white'
     },
     dislike: {
       container: 'bg-white',
-      icon: 'text-danger',
+      icon: 'text-danger'
     },
     instant: {
       container: 'bg-white',
-      icon: 'text-success',
-    },
+      icon: 'text-success'
+    }
   }[type];
 
   const icon = {
     like: 'heart',
     dislike: 'close-thick',
-    instant: 'lightning-bolt',
+    instant: 'lightning-bolt'
   }[type];
 
   return (
@@ -67,7 +67,7 @@ const ConnectButton: React.FC<ConnectButtonProps> = ({
         'flex',
         'flex-row',
         'justify-center',
-        'items-center',
+        'items-center'
       )}
       style={style}
     >

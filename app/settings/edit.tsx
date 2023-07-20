@@ -10,7 +10,7 @@ import {
   ScrollContainer,
   Toggle,
   UserPhoto,
-  Modal,
+  Modal
 } from 'uikit';
 import { DatePicker } from 'components';
 import useProfileForm from 'hooks/useProfileForm';
@@ -33,16 +33,16 @@ export default function EditProfile() {
     bio,
     smoke,
     children,
-    images,
+    images
   } = user.profile || {};
 
   const genderOptions = [
     { label: t('profiling.gender.female'), value: 'female' },
-    { label: t('profiling.gender.male'), value: 'male' },
+    { label: t('profiling.gender.male'), value: 'male' }
   ];
 
   useEffect(() => {
-    let event = navigation.addListener('beforeRemove', e => {
+    const event = navigation.addListener('beforeRemove', e => {
       if (!isModified.current) {
         return;
       }
@@ -139,11 +139,11 @@ export default function EditProfile() {
           onPress: () => {
             isModified.current = false;
             router.back();
-          },
+          }
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
-          onPress: () => setDiscardChangesModal(false),
+          onPress: () => setDiscardChangesModal(false)
         }}
         variant="warning"
       />

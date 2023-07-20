@@ -22,7 +22,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
   label,
   options,
   onChange = () => {},
-  style,
+  style
 }) => (
   <View className="my-1 self-stretch" style={style}>
     {label && (
@@ -36,7 +36,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
         'border border-gray-2',
         'rounded-full',
         'bg-gray-1',
-        'h-10',
+        'h-10'
       )}
     >
       {options.map((opt, index) => {
@@ -53,7 +53,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
               'justify-center',
               'items-center',
               'rounded-full',
-              selected && 'bg-primary outline',
+              selected && 'bg-primary outline'
             )}
           >
             <Text size="h6" bold={selected}>

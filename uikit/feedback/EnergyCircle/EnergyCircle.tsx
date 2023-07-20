@@ -32,7 +32,7 @@ const EnergyCircle: React.FC<EnergyCircleProps> = ({ value, style }) => {
         'items-center justify-center',
         'self-center',
         'w-full',
-        'aspect-square',
+        'aspect-square'
       )}
       style={style}
       onLayout={onViewLayout}
@@ -45,7 +45,7 @@ const EnergyCircle: React.FC<EnergyCircleProps> = ({ value, style }) => {
       />
       <View
         className={classNames(
-          'absolute self-center flex-row w-full justify-center',
+          'absolute self-center flex-row w-full justify-center'
         )}
       >
         <Text
@@ -53,7 +53,7 @@ const EnergyCircle: React.FC<EnergyCircleProps> = ({ value, style }) => {
           bold
           className={classNames(
             'text-center',
-            status === 'warning' && 'text-background',
+            status === 'warning' && 'text-background'
           )}
         >
           {value}%

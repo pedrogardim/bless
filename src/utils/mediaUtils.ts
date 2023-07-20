@@ -4,7 +4,7 @@ import {
   requestCameraPermissionsAsync,
   launchCameraAsync,
   launchImageLibraryAsync,
-  ImagePickerAsset,
+  ImagePickerAsset
 } from 'expo-image-picker';
 import Constants from 'expo-constants';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
@@ -18,8 +18,8 @@ const compressImage = async (image: ImagePickerAsset) => {
     [{ resize: { height: newHeight } }],
     {
       format: SaveFormat.JPEG,
-      compress: 0.4,
-    },
+      compress: 0.4
+    }
   );
   return compressedImage;
 };
@@ -28,7 +28,7 @@ export async function pickOrTakePictureAsync(
   onImageUploaded: (url: string) => void,
   setIsUploading: (isUploading: boolean) => void,
   isCamera: boolean,
-  route?: string,
+  route?: string
 ) {
   console.log('>>>>>>> pickOrTakePictureAsync', 1);
 
@@ -61,7 +61,7 @@ export async function pickOrTakePictureAsync(
     const image = {
       uri: compressedImage.uri,
       type: 'image/jpeg',
-      name: `${messageIdGenerator()}.jpg`,
+      name: `${messageIdGenerator()}.jpg`
     };
     const imgForm = new FormData();
     imgForm.append('route', route);
@@ -70,7 +70,7 @@ export async function pickOrTakePictureAsync(
     try {
       const urlResponse = await authRequest('storage/upload', imgForm, 'POST', {
         Accept: 'application/json',
-        'Content-Type': 'multipart/form-data',
+        'Content-Type': 'multipart/form-data'
       });
 
       setIsUploading(false);
@@ -88,13 +88,13 @@ export async function uploadAudio(
   uri: string,
   onAudioUploaded: (url: string) => void,
   setIsUploading: (isUploading: boolean) => void,
-  route?: string,
+  route?: string
 ) {
   setIsUploading(true);
   const audio = {
     uri,
     name: `${messageIdGenerator()}.m4a`,
-    type: 'audio/mp4',
+    type: 'audio/mp4'
   };
   const audioForm = new FormData();
   audioForm.append('route', route);
@@ -103,7 +103,7 @@ export async function uploadAudio(
   try {
     const urlResponse = await authRequest('storage/upload', audioForm, 'POST', {
       Accept: 'application/json',
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'multipart/form-data'
     });
 
     setIsUploading(false);

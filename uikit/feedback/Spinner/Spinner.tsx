@@ -20,7 +20,7 @@ const Spinner = ({
   size = 64,
   color = theme.colors.primary.DEFAULT,
   thickness = 5,
-  showBackground = true,
+  showBackground = true
 }: SpinnerProps) => {
   return (
     <>

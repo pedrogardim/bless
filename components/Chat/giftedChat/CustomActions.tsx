@@ -13,7 +13,7 @@ const CustomActions = (props: ActionsProps) => {
         // [t('profile.photoSelector.fromGallery')]: () => sendImage(false),
         [t('profile.photoSelector.launchCamera')]: () => {},
         [t('profile.photoSelector.fromGallery')]: () => {},
-        [t('ui.cancel')]: () => {},
+        [t('ui.cancel')]: () => {}
       }}
       icon={() => <Icon name="camera" />}
     />
