@@ -7,14 +7,14 @@ import { SocketContext } from '../context/socket';
 import {
   loadMessages,
   addLocalMessage,
-  saveMessage,
-} from '@store/messagesSlice';
-import { updateLastMessage } from '@store/matchesSlice';
-import { clearChat } from '@store/messagesSlice';
+  saveMessage
+} from 'store/messagesSlice';
+import { updateLastMessage } from 'store/matchesSlice';
+import { clearChat } from 'store/messagesSlice';
 
-import { sendPushNotification } from '@utils/notificationsUtils';
-import { pickOrTakePictureAsync, uploadAudio } from '@utils/mediaUtils';
-import { authRequest } from '@utils/http';
+import { sendPushNotification } from 'utils/notificationsUtils';
+import { pickOrTakePictureAsync, uploadAudio } from 'utils/mediaUtils';
+import { authRequest } from 'utils/http';
 
 const useChatConnection = ({ matchId, userData }) => {
   const dispatch = useDispatch();
@@ -54,12 +54,12 @@ const useChatConnection = ({ matchId, userData }) => {
         createdAt: message.createdAt,
         text: message.text,
         user: {
-          _id: message.senderId,
+          _id: message.senderId
         },
         _id: message.msgId,
         image: message.image,
         location: message.location,
-        audio: message.audio,
+        audio: message.audio
       };
       dispatch(addLocalMessage(newMessage));
       dispatch(
@@ -68,9 +68,9 @@ const useChatConnection = ({ matchId, userData }) => {
           message: {
             text: message.text,
             userId: message.senderId,
-            createdAt: message.createdAt,
-          },
-        }),
+            createdAt: message.createdAt
+          }
+        })
       );
       setTypingText(null);
     });
@@ -80,7 +80,7 @@ const useChatConnection = ({ matchId, userData }) => {
       navigation.navigate('VideoChat', {
         initialCallState: 'INCOMING_CALL',
         matchId,
-        userData,
+        userData
       });
     });
   }, [dispatch, matchId, socket, navigation, userData]);
@@ -99,7 +99,7 @@ const useChatConnection = ({ matchId, userData }) => {
       receiverId: userData._id,
       createdAt: new Date(),
       msgId: message[0]._id,
-      messageType: message[0].image ? 'image' : null,
+      messageType: message[0].image ? 'image' : null
     };
     socket.emit('message', messageToSave);
     dispatch(saveMessage(messageToSave));
@@ -108,7 +108,7 @@ const useChatConnection = ({ matchId, userData }) => {
       ...message[0],
       createdAt: message[0].createdAt.toISOString(),
       messageType: message[0].image ? 'image' : null,
-      sent: true,
+      sent: true
     };
     dispatch(addLocalMessage(messageToChat));
 
@@ -122,9 +122,9 @@ const useChatConnection = ({ matchId, userData }) => {
             ? 'Audio 🔊'
             : message[0].text,
           userId: appUser._id,
-          createdAt: new Date(),
-        },
-      }),
+          createdAt: new Date()
+        }
+      })
     );
     sendPushNotification({
       receiverId: userData._id,
@@ -137,8 +137,8 @@ const useChatConnection = ({ matchId, userData }) => {
       data: {
         type: 'message',
         conversationId: matchId,
-        userData: appUser,
-      },
+        userData: appUser
+      }
     });
   };
 
@@ -149,18 +149,18 @@ const useChatConnection = ({ matchId, userData }) => {
           //this id is temp, only for the sender, on reload, message will take MongoDB id
           _id: Math.random(),
           user: {
-            _id: appUser._id,
+            _id: appUser._id
           },
           image: url,
-          createdAt: new Date(),
-        },
+          createdAt: new Date()
+        }
       ]);
     };
     pickOrTakePictureAsync(
       sendMessageWithImage,
       setIsUploading,
       isCamera,
-      `chat/${matchId}/`,
+      `chat/${matchId}/`
     );
   };
 
@@ -171,11 +171,11 @@ const useChatConnection = ({ matchId, userData }) => {
           //this id is temp, only for the sender, on reload, message will take MongoDB id
           _id: Math.random(),
           user: {
-            _id: appUser._id,
+            _id: appUser._id
           },
           audio: url,
-          createdAt: new Date(),
-        },
+          createdAt: new Date()
+        }
       ]);
     };
     uploadAudio(uri, sendMessageWithAudio, setIsUploading, `chat/${matchId}/`);
@@ -188,7 +188,7 @@ const useChatConnection = ({ matchId, userData }) => {
     sendImage,
     sendAudio,
     isUploading,
-    completeUserData,
+    completeUserData
   };
 };
 

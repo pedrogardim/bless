@@ -2,10 +2,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
-import { setProfilingUserKey } from '@store/profilingSlice';
-import { birthdayToYearAge } from '@utils';
-import checkValidation from '@utils/checkValidation';
+import { updateUser } from 'store/appUserSlice';
+import { setProfilingUserKey } from 'store/profilingSlice';
+import { birthdayToYearAge } from 'utils';
+import checkValidation from 'utils/checkValidation';
 
 const useProfilingForm = (...fields) => {
   const router = useRouter();
@@ -47,7 +47,7 @@ const useProfilingForm = (...fields) => {
       showWomen: profilingUser.profile.gender === 'male',
       distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
-      relationship: profilingUser.filter.relationship,
+      relationship: profilingUser.filter.relationship
     };
 
     const userPreferences = {
@@ -56,14 +56,14 @@ const useProfilingForm = (...fields) => {
       blockInstant: false,
       pushOnMessage: true,
       pushOnLike: true,
-      pushOnConnect: true,
+      pushOnConnect: true
     };
 
     const userData = {
       ...profilingUser,
       preferences: userPreferences,
       filter: userFilter,
-      plan: 'free',
+      plan: 'free'
     };
 
     await dispatch(updateUser(appUser._id, userData));
@@ -83,7 +83,7 @@ const useProfilingForm = (...fields) => {
         return newErrors;
       });
     },
-    [t],
+    [t]
   );
 
   return {
@@ -92,7 +92,7 @@ const useProfilingForm = (...fields) => {
     isModified,
     onChange,
     onSubmit,
-    onProfilingDone,
+    onProfilingDone
   };
 };
 

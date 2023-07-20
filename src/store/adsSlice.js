@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from '@utils/http';
+import { authRequest } from 'utils/http';
 
 export const adsSlice = createSlice({
   name: 'ads',
@@ -7,8 +7,8 @@ export const adsSlice = createSlice({
   reducers: {
     storeAds(state, action) {
       state.ads = action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const loadAds = _id => async dispatch => {

@@ -9,17 +9,17 @@ import {
   Banner,
   Accordion,
   ScrollContainer,
-  TagCloud,
+  TagCloud
 } from 'uikit';
 
-import { interestCloud } from '@utils/interestCloud';
+import { interestCloud } from 'utils/interestCloud';
 
 export default function Interests() {
   const { t } = useTranslation();
 
   const [showAccordion, setShowAccordion] = useState(0);
   const [selectedInterests, setSelectedInterests] = useState(
-    [],
+    []
     // user.profile.interests,
   );
 
@@ -28,7 +28,7 @@ export default function Interests() {
   const getInterests = interestList =>
     interestList.map(interest => ({
       value: interest,
-      label: t(`MyInterests.${interest}`),
+      label: t(`MyInterests.${interest}`)
     }));
 
   const toggleElement = itemValue => {

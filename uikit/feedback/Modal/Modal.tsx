@@ -16,7 +16,7 @@ export interface ModalProps {
   text?: string;
   children?: JSX.Element;
   onClose?: VoidFunction;
-  closeable?: Boolean;
+  closeable?: boolean;
   ctaPrimary: Cta;
   ctaSecondary?: Cta;
   variant?: 'primary' | 'warning' | 'danger';
@@ -34,7 +34,7 @@ const Modal: React.FC<ModalProps> = ({
   ctaSecondary,
   variant = 'primary',
   closeable = false,
-  children,
+  children
 }) => {
   if (!show) {
     return null;
@@ -43,8 +43,8 @@ const Modal: React.FC<ModalProps> = ({
   return (
     <RNModal visible={show} animationType="fade" transparent>
       <Backdrop onPress={onClose} />
-      <View className="flex justify-center m-auto z-20">
-        <View style={style} className="flex p-6 rounded-3xl bg-background">
+      <View style={style} className="flex justify-center m-auto z-20">
+        <View className="flex p-6 rounded-3xl bg-background">
           {closeable && (
             <TouchableOpacity
               onPress={onClose}

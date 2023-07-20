@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateUserEnergy } from '@store/appUserSlice';
+import { updateUserEnergy } from 'store/appUserSlice';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
   dislike: { operation: 'add', value: -5 },
   changeSortMode: { operation: 'add', value: -10 },
-  recharge: { operation: 'set', value: 50 },
+  recharge: { operation: 'set', value: 50 }
 };
 
 const useEnergy = () => {
   const { appUser } = useSelector((state: any) => state.appUser);
   const [energyLevel, setEnergyLevel] = useState<number>(
-    appUser.energyLevel || 50,
+    appUser.energyLevel || 50
   );
   const dispatch = useDispatch();
   useEffect(() => {
@@ -36,7 +36,7 @@ const useEnergy = () => {
   return {
     energyLevel,
     setEnergyLevel,
-    updateEnergy,
+    updateEnergy
   };
 };
 export default useEnergy;

@@ -8,11 +8,11 @@ export const bubbleData = [
       interests: ['cooking', 'cycling', 'mandarin', 'architect', 'rock'],
       birthday: '2000-05-15T19:28:34.292Z',
       gender: 'female',
-      bio: 'A cycling enthusiast who loves to cook and practice Mandarin. Works as an architect. Often found jamming to rock music.',
+      bio: 'A cycling enthusiast who loves to cook and practice Mandarin. Works as an architect. Often found jamming to rock music.'
     },
     plan: 'free',
     distance_in_meters: 50000,
-    affinity: 0.85,
+    affinity: 0.85
   },
   {
     _id: '507f1f77bcf86cd799439012',
@@ -23,11 +23,11 @@ export const bubbleData = [
       interests: ['writing', 'golf', 'spanish', 'doctor', 'pop'],
       birthday: '1985-03-20T12:15:30.292Z',
       gender: 'female',
-      bio: 'Passionate writer and golfer. Fluent in Spanish. Works as a doctor. Loves listening to pop music.',
+      bio: 'Passionate writer and golfer. Fluent in Spanish. Works as a doctor. Loves listening to pop music.'
     },
     plan: 'gold',
     distance_in_meters: 75000,
-    affinity: 0.68,
+    affinity: 0.68
   },
   {
     _id: '507f1f77bcf86cd799439013',
@@ -38,11 +38,11 @@ export const bubbleData = [
       interests: ['painting', 'tennis', 'german', 'lawyer', 'classical'],
       birthday: '1989-06-22T10:18:30.292Z',
       gender: 'female',
-      bio: 'A painter who loves playing tennis. Fluent in German. Works as a lawyer. Enjoys classical music.',
+      bio: 'A painter who loves playing tennis. Fluent in German. Works as a lawyer. Enjoys classical music.'
     },
     plan: 'gold',
     distance_in_meters: 60000,
-    affinity: 0.9,
+    affinity: 0.9
   },
   {
     _id: '507f1f77bcf86cd799439014',
@@ -55,15 +55,15 @@ export const bubbleData = [
         'swimming',
         'french',
         'entrepreneur',
-        'hipHop',
+        'hipHop'
       ],
       birthday: '1995-08-25T09:20:30.292Z',
       gender: 'female',
-      bio: 'Enjoys knitting and crocheting. Avid swimmer. Fluent in French. Entrepreneur who loves hip hop music.',
+      bio: 'Enjoys knitting and crocheting. Avid swimmer. Fluent in French. Entrepreneur who loves hip hop music.'
     },
     plan: 'free',
     distance_in_meters: 70000,
-    affinity: 0.92,
+    affinity: 0.92
   },
   {
     _id: '507f1f77bcf86cd799439015',
@@ -76,15 +76,15 @@ export const bubbleData = [
         'martialArts',
         'mandarin',
         'writer',
-        'jazz',
+        'jazz'
       ],
       birthday: '1990-07-28T08:20:30.292Z',
       gender: 'female',
-      bio: 'Stamp and coin collector. Practices martial arts. Fluent in Mandarin. Works as a writer. Enjoys jazz music.',
+      bio: 'Stamp and coin collector. Practices martial arts. Fluent in Mandarin. Works as a writer. Enjoys jazz music.'
     },
     plan: 'gold',
     distance_in_meters: 80000,
-    affinity: 0.75,
+    affinity: 0.75
   },
   {
     _id: '507f1f77bcf86cd799439016',
@@ -95,11 +95,11 @@ export const bubbleData = [
       interests: ['photography', 'yoga', 'arabic', 'chef', 'country'],
       birthday: '1992-04-16T14:30:30.292Z',
       gender: 'female',
-      bio: 'Photography enthusiast and yoga practitioner. Fluent in Arabic. Works as a chef. Loves country music.',
+      bio: 'Photography enthusiast and yoga practitioner. Fluent in Arabic. Works as a chef. Loves country music.'
     },
     plan: 'free',
     distance_in_meters: 820000,
-    affinity: 0.8,
+    affinity: 0.8
   },
   {
     _id: '507f1f77bcf86cd799439017',
@@ -112,15 +112,15 @@ export const bubbleData = [
         'volleyball',
         'russian',
         'scientist',
-        'electronic',
+        'electronic'
       ],
       birthday: '1988-05-19T15:40:30.292Z',
       gender: 'female',
-      bio: 'Dancer and volleyball player. Fluent in Russian. Works as a scientist. Enjoys electronic music.',
+      bio: 'Dancer and volleyball player. Fluent in Russian. Works as a scientist. Enjoys electronic music.'
     },
     plan: 'gold',
     distance_in_meters: 250000,
-    affinity: 0.92,
+    affinity: 0.92
   },
   {
     _id: '507f1f77bcf86cd799439018',
@@ -131,11 +131,11 @@ export const bubbleData = [
       interests: ['crafts', 'soccer', 'portuguese', 'artist', 'reggae'],
       birthday: '1996-06-12T16:50:30.292Z',
       gender: 'female',
-      bio: 'Craft lover and soccer fan. Fluent in Portuguese. Works as an artist. Reggae music enthusiast.',
+      bio: 'Craft lover and soccer fan. Fluent in Portuguese. Works as an artist. Reggae music enthusiast.'
     },
     plan: 'free',
     distance_in_meters: 980000,
-    affinity: 0.96,
+    affinity: 0.96
   },
   {
     _id: '507f1f77bcf86cd799439019',
@@ -148,15 +148,15 @@ export const bubbleData = [
         'swimming',
         'japanese',
         'entrepreneur',
-        'hipHop',
+        'hipHop'
       ],
       birthday: '1994-07-20T12:24:30.292Z',
       gender: 'female',
-      bio: 'Plays multiple musical instruments and enjoys swimming. Fluent in Japanese. Entrepreneur with a taste for hip hop music.',
+      bio: 'Plays multiple musical instruments and enjoys swimming. Fluent in Japanese. Entrepreneur with a taste for hip hop music.'
     },
     plan: 'gold',
     distance_in_meters: 450000,
-    affinity: 0.75,
+    affinity: 0.75
   },
   {
     _id: '507f1f77bcf86cd799439020',
@@ -167,11 +167,11 @@ export const bubbleData = [
       interests: ['writing', 'basketball', 'french', 'doctor', 'pop'],
       birthday: '1985-03-21T11:35:30.292Z',
       gender: 'female',
-      bio: 'A writer who loves playing basketball. Fluent in French. Working as a doctor. Loves pop music.',
+      bio: 'A writer who loves playing basketball. Fluent in French. Working as a doctor. Loves pop music.'
     },
     plan: 'free',
     distance_in_meters: 760000,
-    affinity: 0.88,
+    affinity: 0.88
   },
   {
     _id: '507f1f77bcf86cd799439021',
@@ -182,11 +182,11 @@ export const bubbleData = [
       interests: ['gardening', 'tennis', 'italian', 'lawyer', 'classical'],
       birthday: '1993-09-14T10:14:30.292Z',
       gender: 'female',
-      bio: 'A gardening enthusiast who loves playing tennis. Fluent in Italian. Works as a lawyer. Enjoy classical music.',
+      bio: 'A gardening enthusiast who loves playing tennis. Fluent in Italian. Works as a lawyer. Enjoy classical music.'
     },
     plan: 'gold',
     distance_in_meters: 500000,
-    affinity: 0.53,
+    affinity: 0.53
   },
   {
     _id: '507f1f77bcf86cd799439022',
@@ -199,15 +199,15 @@ export const bubbleData = [
         'cycling',
         'spanish',
         'engineer',
-        'hipHop',
+        'hipHop'
       ],
       birthday: '1982-08-15T09:10:30.292Z',
       gender: 'female',
-      bio: 'Enjoys knitting and crocheting. Avid cyclist. Fluent in Spanish. Works as an engineer. Hip hop music enthusiast.',
+      bio: 'Enjoys knitting and crocheting. Avid cyclist. Fluent in Spanish. Works as an engineer. Hip hop music enthusiast.'
     },
     plan: 'free',
     distance_in_meters: 600000,
-    affinity: 0.85,
+    affinity: 0.85
   },
   {
     _id: '507f1f77bcf86cd799439023',
@@ -220,15 +220,15 @@ export const bubbleData = [
         'martialArts',
         'mandarin',
         'writer',
-        'jazz',
+        'jazz'
       ],
       birthday: '1998-07-18T07:22:30.292Z',
       gender: 'female',
-      bio: 'Loves collecting stamps and coins. Practices martial arts. Fluent in Mandarin. Works as a writer. Jazz music enthusiast.',
+      bio: 'Loves collecting stamps and coins. Practices martial arts. Fluent in Mandarin. Works as a writer. Jazz music enthusiast.'
     },
     plan: 'gold',
     distance_in_meters: 300000,
-    affinity: 0.65,
+    affinity: 0.65
   },
   {
     _id: '507f1f77bcf86cd799439024',
@@ -239,11 +239,11 @@ export const bubbleData = [
       interests: ['photography', 'soccer', 'german', 'chef', 'rock'],
       birthday: '1995-06-11T08:24:30.292Z',
       gender: 'female',
-      bio: 'Photography lover and soccer fan. Fluent in German. Works as a chef. Loves rock  music.',
+      bio: 'Photography lover and soccer fan. Fluent in German. Works as a chef. Loves rock  music.'
     },
     plan: 'free',
     distance_in_meters: 280000,
-    affinity: 0.78,
+    affinity: 0.78
   },
   {
     _id: '507f1f77bcf86cd799439025',
@@ -254,10 +254,10 @@ export const bubbleData = [
       interests: ['crafts', 'running', 'russian', 'teacher', 'electronic'],
       birthday: '1991-05-16T14:50:30.292Z',
       gender: 'female',
-      bio: 'Craft lover and an avid runner. Fluent in Russian. Works as a teacher. Enjoys electronic music.',
+      bio: 'Craft lover and an avid runner. Fluent in Russian. Works as a teacher. Enjoys electronic music.'
     },
     plan: 'gold',
     distance_in_meters: 360000,
-    affinity: 0.89,
-  },
+    affinity: 0.89
+  }
 ];

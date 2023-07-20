@@ -7,11 +7,11 @@ const CustomInputToolbar = (props: InputToolbarProps<any>) => (
       flexDirection: 'row',
       backgroundColor: 'transparent',
       borderTopWidth: 0,
-      alignItems: 'center',
+      alignItems: 'center'
     }}
     accessoryStyle={{
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: 'center'
     }}
   />
 );

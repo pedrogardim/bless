@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from '@store/appUserSlice';
+import { loginSignup } from 'store/appUserSlice';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
-import useBranchDeepLink from '@hooks/useBranchDeepLink';
+import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 
@@ -22,14 +22,14 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
-    iosClientId,
+    iosClientId
   });
 
   useEffect(() => {
     const getUserData = async accessToken => {
       try {
         const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-          headers: { Authorization: `Bearer ${accessToken}` },
+          headers: { Authorization: `Bearer ${accessToken}` }
         });
         const data = await resp.json();
         const affiliateId = await getAffiliateId();
@@ -37,8 +37,8 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
         await dispatch(
           loginSignup({
             key: 'email',
-            userData: { email: data.email, name: data.name, affiliateId },
-          }),
+            userData: { email: data.email, name: data.name, affiliateId }
+          })
         );
 
         onLogin();

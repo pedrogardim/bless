@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dimensions, View } from 'react-native';
 
 import { useRouter } from 'expo-router';
@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { birthdayToYearAge } from '@utils';
+import { birthdayToYearAge } from 'utils';
 
 import {
   Container,
@@ -17,9 +17,9 @@ import {
   UserBadge,
   TagCloud,
   TextLink,
-  ButtonIcon,
+  ButtonIcon
 } from 'uikit';
-import { ConnectActionBarWrapper } from 'components';
+import { BlockUserModal, ConnectActionBarWrapper } from 'components';
 
 export default function UserProfile() {
   const router = useRouter();
@@ -27,6 +27,8 @@ export default function UserProfile() {
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
   const { userProfile } = useSelector(state => state.appStatus.appStatus);
+  const [openBlockModal, setOpenBlockModal] = useState(false);
+  const [openReportModal, setOpenReportModal] = useState(false);
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function UserProfile() {
               'rounded-t-[30px] bg-background',
               '-top-10 h-full',
               'p-4 pt-6',
-              'items-center',
+              'items-center'
             )}
           >
             <View
@@ -84,7 +86,7 @@ export default function UserProfile() {
               <View
                 className={classNames(
                   'flex-row justify-center gap-x-4',
-                  'mb-2',
+                  'mb-2'
                 )}
               ></View>
               <Text
@@ -96,9 +98,9 @@ export default function UserProfile() {
               </Text>
             </View>
             <TagCloud
-              options={userProfile.profile.interests.map(tag => ({
+              options={userProfile.profile.interests.map((tag: string) => ({
                 value: tag,
-                label: t(`MyInterests.${tag}`),
+                label: t(`MyInterests.${tag}`)
               }))}
             />
             {userProfile.profile.interests.length > 0 && (
@@ -110,7 +112,7 @@ export default function UserProfile() {
               <View className="flex-row flex-wrap gap-2">
                 {userProfile.profile.images
                   .slice(1, userProfile.profile.images.length)
-                  .map(image => (
+                  .map((image: string) => (
                     <Image
                       key={image}
                       source={{ uri: image }}
@@ -121,12 +123,25 @@ export default function UserProfile() {
               </View>
             </View>
             <View className="flex-row mt-4 w-full justify-between px-4">
-              <TextLink label="Bloquear usuário" className="text-gray-3" />
+              <TextLink
+                label="Bloquear usuário"
+                className="text-gray-3"
+                onPress={() => setOpenBlockModal(true)}
+              />
               <TextLink label="Denunciar usuário" className="text-gray-3" />
             </View>
           </View>
         </Container>
       </ConnectActionBarWrapper>
+      <BlockUserModal
+        show={openBlockModal}
+        userProfile={userProfile}
+        onClose={() => {
+          setOpenBlockModal(false);
+          router.back();
+        }}
+        className="mx-4"
+      />
     </>
   );
 }

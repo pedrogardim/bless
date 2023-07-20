@@ -1,9 +1,9 @@
 import { useRef, useContext, useState, useEffect, useCallback } from 'react';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { SocketContext } from '../context/socket';
-import { httpRequest } from '@utils/http';
+import { httpRequest } from 'utils/http';
 
-// import { sendPushNotification } from '@utils/notificationsUtils';
+// import { sendPushNotification } from 'utils/notificationsUtils';
 
 const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
   const socket = useContext(SocketContext);
@@ -37,7 +37,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
       console.log(
         userData.name.padStart(20, ' '),
         '>>> setRemoteCam',
-        remoteCamState,
+        remoteCamState
       );
       setIsRemoteCamEnabled(remoteCamState);
     });
@@ -63,7 +63,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
     twilioVideo.current.connect({
       accessToken: token,
       enableNetworkQualityReporting: true,
-      dominantSpeakerEnabled: true,
+      dominantSpeakerEnabled: true
     });
   };
 
@@ -90,7 +90,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
   const fetchToken = async () => {
     try {
       const response = await httpRequest(
-        `auth/joinVideoRoom/${matchId}/${userData.name}`,
+        `auth/joinVideoRoom/${matchId}/${userData.name}`
       );
       return response.data;
     } catch (error) {
@@ -111,7 +111,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
       .then(isEnabled => {
         socket.emit('setRemoteCam', {
           roomId: matchId,
-          remoteCamState: isEnabled,
+          remoteCamState: isEnabled
         });
         setIsLocalCamEnabled(isEnabled);
       });
@@ -129,7 +129,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
     console.log(
       userData.name.padStart(20, ' '),
       '>>> onRoomDidDisconnect error',
-      error,
+      error
     );
     setCallState(null);
   };
@@ -138,7 +138,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
     console.log(
       userData.name.padStart(20, ' '),
       '>>> onRoomDidFailToConnect error',
-      error,
+      error
     );
     setCallState(null);
   };
@@ -150,9 +150,9 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
         ...videoTracks,
         [
           track.trackSid,
-          { participantSid: participant.sid, videoTrackSid: track.trackSid },
-        ],
-      ]),
+          { participantSid: participant.sid, videoTrackSid: track.trackSid }
+        ]
+      ])
     );
   };
 
@@ -170,7 +170,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
       'isLocalUser',
       isLocalUser,
       'quality',
-      quality,
+      quality
     );
   };
 
@@ -180,7 +180,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
       `roomName: ${roomName}`,
       `roomSid: ${roomSid}`,
       'participant:',
-      participant,
+      participant
     );
   };
 
@@ -192,8 +192,8 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
         message:
           'To run this demo we need permission to access your microphone',
         buttonNegative: 'Cancel',
-        buttonPositive: 'OK',
-      },
+        buttonPositive: 'OK'
+      }
     );
   };
 
@@ -202,7 +202,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
       title: 'Need permission to access camera',
       message: 'To run this demo we need permission to access your camera',
       buttonNegative: 'Cancel',
-      buttonPositive: 'OK',
+      buttonPositive: 'OK'
     });
   };
 
@@ -224,7 +224,7 @@ const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
     onDominantSpeakerDidChange,
     isLocalAudioEnabled,
     isLocalCamEnabled,
-    isRemoteCamEnabled,
+    isRemoteCamEnabled
   };
 };
 

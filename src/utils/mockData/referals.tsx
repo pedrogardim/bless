@@ -5,7 +5,7 @@ export const MOCK_FRIENDS = [
     date: new Date('2023-05-19'),
     day: true,
     week: true,
-    profilePic: 'https://source.unsplash.com/featured/?young-woman',
+    profilePic: 'https://source.unsplash.com/featured/?young-woman'
   },
   {
     _id: '1',
@@ -13,7 +13,7 @@ export const MOCK_FRIENDS = [
     date: new Date('2023-05-23'),
     day: true,
     week: false,
-    profilePic: 'https://source.unsplash.com/featured/?young-man2',
+    profilePic: 'https://source.unsplash.com/featured/?young-man2'
   },
   {
     _id: '2',
@@ -21,7 +21,7 @@ export const MOCK_FRIENDS = [
     date: new Date('2023-05-24'),
     day: true,
     week: false,
-    profilePic: 'https://source.unsplash.com/featured/?young-woman3',
+    profilePic: 'https://source.unsplash.com/featured/?young-woman3'
   },
   {
     _id: '3',
@@ -29,6 +29,6 @@ export const MOCK_FRIENDS = [
     date: new Date('2023-05-27'),
     day: true,
     week: true,
-    profilePic: 'https://source.unsplash.com/featured/?young-man',
-  },
+    profilePic: 'https://source.unsplash.com/featured/?young-man'
+  }
 ];

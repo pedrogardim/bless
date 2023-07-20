@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from '@store/appUserSlice';
-import { setProfilingUserKey, setProfilingUser } from '@store/profilingSlice';
-import checkValidation from '@utils/checkValidation';
+import { updateUser } from 'store/appUserSlice';
+import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
+import checkValidation from 'utils/checkValidation';
 
 const useProfileForm = () => {
   const { t } = useTranslation();
@@ -46,7 +46,7 @@ const useProfileForm = () => {
     errors,
     isModified,
     onChange,
-    onSave,
+    onSave
   };
 };
 

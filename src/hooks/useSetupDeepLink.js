@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import * as Linking from 'expo-linking';
 import { useDispatch } from 'react-redux';
-import { setAppStatusVar } from '@store/appStatusSlice';
+import { setAppStatusVar } from 'store/appStatusSlice';
 
 const useSetupDeepLink = () => {
   const dispatch = useDispatch();
@@ -15,8 +15,8 @@ const useSetupDeepLink = () => {
       dispatch(
         setAppStatusVar({
           key: 'affiliateId',
-          value: data?.queryParams?.id,
-        }),
+          value: data?.queryParams?.id
+        })
       );
     }
   };

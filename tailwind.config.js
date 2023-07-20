@@ -5,7 +5,7 @@ module.exports = {
     './src/**/*.{js,jsx,ts,tsx}',
     './uikit/**/*.{js,jsx,ts,tsx}',
     './app/**/*.{js,jsx,ts,tsx}',
-    './components/**/*.{js,jsx,ts,tsx}',
+    './components/**/*.{js,jsx,ts,tsx}'
   ],
   theme: {
     colors: {
@@ -18,7 +18,7 @@ module.exports = {
         'dark-2': '#51443A',
         'light-1': '#D19F74',
         'light-2': '#D6AA85',
-        'light-3': '#DFBB9E',
+        'light-3': '#DFBB9E'
       },
       teste: '#414141',
       gray: {
@@ -30,17 +30,17 @@ module.exports = {
         '2-80': '#7B7B7BCC',
         3: '#979797',
         4: '#BABABA',
-        5: '#E0E0E0',
+        5: '#E0E0E0'
       },
       background: '#343434',
       danger: { DEFAULT: '#F46463', light: '#F79191', dark: '#924F4F' },
       success: { DEFAULT: '#7CA859', light: '#A6C38D', dark: '#526840' },
-      warning: { DEFAULT: '#EEC24F', light: '#F2CE73', dark: '#896C24' },
+      warning: { DEFAULT: '#EEC24F', light: '#F2CE73', dark: '#896C24' }
     },
     fontFamily: {
       sans: ['Nunito_400Regular', 'sans-serif'],
       'sans-bold': ['Nunito_700Bold', 'sans-serif'],
-      'sans-italic': ['Nunito_400Regular_Italic', 'sans-serif'],
+      'sans-italic': ['Nunito_400Regular_Italic', 'sans-serif']
     },
     fontSize: {
       '3xl': '32px',
@@ -57,13 +57,13 @@ module.exports = {
       h4: '18px',
       h5: '16px',
       h6: '14px',
-      h7: '12px',
+      h7: '12px'
     },
     extend: {
       borderRadius: {
-        '4xl': '32px',
-      },
-    },
+        '4xl': '32px'
+      }
+    }
   },
-  plugins: [],
+  plugins: []
 };

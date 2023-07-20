@@ -69,7 +69,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
     sphereRadius: 500,
     focusZoomScale: 1.6,
     onItemFocus: null,
-    onItemBlur: null,
+    onItemBlur: null
   };
 
   constructor(props: Props<T>) {
@@ -102,7 +102,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
   get center(): Point2D {
     return {
       x: this.width / 2,
-      y: this.height / 2,
+      y: this.height / 2
     };
   }
 
@@ -138,7 +138,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
       SPHERE_RADIUS * zoom,
       this.width,
       this.height,
-      zoom,
+      zoom
     );
     this.bubbles.forEach(_ => this.updateBubbleNative(_));
   }
@@ -147,11 +147,11 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
     const { x, y, z } = this.distort({
       x: bubbleInfo.position.x + this.pan.x,
       y: bubbleInfo.position.y + this.pan.y,
-      z: bubbleInfo.position.z,
+      z: bubbleInfo.position.z
     });
     const blurredStrength = Math.min(
       1,
-      distance2D({ x, y }, { x: 0, y: 0 }) / BUBBLE_DISTANCE,
+      distance2D({ x, y }, { x: 0, y: 0 }) / BUBBLE_DISTANCE
     );
     const blurredOpacity = 1 - this.zoomProgress * blurredStrength * 0.8;
     if (bubbleInfo.element) {
@@ -159,9 +159,9 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
         {
           x: x + this.center.x,
           y: y + this.center.y,
-          z,
+          z
         },
-        blurredOpacity,
+        blurredOpacity
       );
     }
   }
@@ -188,9 +188,9 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
           toValue: 1,
           duration: 600,
           easing: Easing.out(Easing.quad),
-          useNativeDriver: false,
+          useNativeDriver: false
         });
-      }),
+      })
     ).start(() => {
       // clear listeners
       this.animatedValues.forEach(animatedValue => {
@@ -204,7 +204,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
       this.zoomProgressAnim.stopAnimation(() => {
         Animated.spring(this.zoomProgressAnim, {
           toValue: 1,
-          useNativeDriver: false,
+          useNativeDriver: false
         }).start(({ finished }) => {
           if (
             finished &&
@@ -229,7 +229,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
       this.zoomProgressAnim.stopAnimation(() => {
         Animated.spring(this.zoomProgressAnim, {
           toValue: 0,
-          useNativeDriver: false,
+          useNativeDriver: false
         }).start();
       });
       if (this.props.onItemBlur) {
@@ -265,7 +265,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
     const bubble = this.bubbles[index];
     const invertedPan = {
       x: -this.pan.x,
-      y: -this.pan.y,
+      y: -this.pan.y
     };
 
     if (this.props.onItemPress && this.focusedBubble?.index === index) {
@@ -283,7 +283,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
     const position = {
       x: coord.x,
       y: coord.y,
-      z: 0,
+      z: 0
     };
     return (
       <Bubble
@@ -292,7 +292,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
             element,
             position,
             data: item,
-            index,
+            index
           };
         }}
         key={index}
@@ -310,7 +310,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
     const bubbles = this.grid
       .coords(this.props.data.length)
       .map((coord, index) =>
-        this.renderBubble(coord, this.props.data[index], index),
+        this.renderBubble(coord, this.props.data[index], index)
       );
 
     return (
@@ -333,8 +333,8 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignSelf: 'stretch',
-  },
+    alignSelf: 'stretch'
+  }
 });
 
 export default BubbleView;

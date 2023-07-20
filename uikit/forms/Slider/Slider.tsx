@@ -15,7 +15,7 @@ export interface SliderProps {
   labelFormat?: (x: number | number[]) => string;
   setIsScrollBlocked?: React.Dispatch<React.SetStateAction<boolean>>;
   onChange?: (
-    x: number | number[],
+    x: number | number[]
   ) => void | React.Dispatch<React.SetStateAction<number | number[]>>;
   onChangeCompleted?: (x: number | number[]) => void;
   className?: string;
@@ -33,13 +33,13 @@ const Slider = ({
   setIsScrollBlocked = () => {},
   onChange = () => {},
   onChangeCompleted = () => {},
-  style,
+  style
 }: SliderProps) => {
   const rangeThumbDistance = 2;
 
   const colors = {
     primary: theme?.colors?.primary?.DEFAULT,
-    gray: theme?.colors?.gray[2],
+    gray: theme?.colors?.gray[2]
   };
 
   const valueWithThumbDistance =

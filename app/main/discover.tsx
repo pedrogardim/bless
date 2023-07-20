@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSelector, useDispatch } from 'react-redux';
-import { getCards } from '@store/cardsSlice';
-import { setAppStatusVar } from '@store/appStatusSlice';
-import useEnergy from '@hooks/useEnergy';
+import { getCards } from 'store/cardsSlice';
+import { setAppStatusVar } from 'store/appStatusSlice';
+import useEnergy from 'hooks/useEnergy';
 import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
 import { NoResults } from 'components';
 import classNames from 'classnames';
@@ -25,13 +25,13 @@ export default function Discover() {
     {
       value: 'affinity',
       label: t('topTabsDiscovery.affinity'),
-      icon: 'set-center',
+      icon: 'set-center'
     },
     {
       value: 'distance',
       label: t('topTabsDiscovery.distance'),
-      icon: 'map-marker',
-    },
+      icon: 'map-marker'
+    }
   ];
 
   useEffect(() => {
@@ -43,8 +43,8 @@ export default function Discover() {
     dispatch(
       setAppStatusVar({
         key: 'userProfile',
-        value: item,
-      }),
+        value: item
+      })
     );
     router.push('/modal/userprofile');
   };

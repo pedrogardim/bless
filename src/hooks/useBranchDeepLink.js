@@ -76,7 +76,7 @@ const useBranchDeepLink = () => {
   };
 
   return {
-    getAffiliateId,
+    getAffiliateId
   };
 };
 

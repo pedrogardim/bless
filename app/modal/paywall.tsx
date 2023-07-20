@@ -17,7 +17,7 @@ export default function Refer() {
   const { t } = useTranslation();
   return (
     <ImageBackground
-      source={require('@assets/images/paywall-background.jpg')}
+      source={require('assets/images/paywall-background.jpg')}
       resizeMode="cover"
     >
       <View className="absolute w-full h-full bg-background opacity-80 top-0 left-0 p-4" />

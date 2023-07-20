@@ -27,16 +27,16 @@ export default function HeaderImage() {
           width: screeWidth * 2,
           right: -screeWidth / 2,
           height: screenHeight,
-          top: -screenHeight / 2,
+          top: -screenHeight / 2
         }}
       >
         <Image
-          source={require('@assets/images/onboarding-image2.jpg')}
+          source={require('assets/images/onboarding-image2.jpg')}
           className="bottom-0 absolute"
           style={{
             height: screenHeight / 2,
             width: screeWidth,
-            right: screeWidth / 2,
+            right: screeWidth / 2
           }}
         />
         <View className="absolute w-full h-full bg-black opacity-40 z-10" />

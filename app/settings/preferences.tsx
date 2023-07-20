@@ -4,7 +4,7 @@ import { Container, Toggle, Text, Button, TextLink, Modal } from 'uikit';
 import { View } from 'react-native';
 import { Stack, useNavigation, useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutUser, deleteUser, updateUser } from '@store/appUserSlice';
+import { logoutUser, deleteUser, updateUser } from 'store/appUserSlice';
 
 const DEFAULT_PREFERENCES = {
   invisibleMode: false,
@@ -12,7 +12,7 @@ const DEFAULT_PREFERENCES = {
   blockInstant: false,
   pushOnMessage: true,
   pushOnLike: true,
-  pushOnConnect: true,
+  pushOnConnect: true
 };
 
 export default function Preferences() {
@@ -51,7 +51,7 @@ export default function Preferences() {
   //save new settings on screen back
 
   useEffect(() => {
-    let event = navigation.addListener('beforeRemove', async () => {
+    const event = navigation.addListener('beforeRemove', async () => {
       if (isModified && appUser) {
         await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
       }
@@ -121,11 +121,11 @@ export default function Preferences() {
         onClose={() => setOpenModal(false)}
         ctaPrimary={{
           label: t('ui.confirm'),
-          onPress: onDeleteAccount,
+          onPress: onDeleteAccount
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
-          onPress: () => setOpenModal(false),
+          onPress: () => setOpenModal(false)
         }}
         variant="danger"
       />

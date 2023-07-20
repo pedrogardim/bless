@@ -45,11 +45,11 @@ export default function LikesReceived() {
         text={t('connections.likesReceivedFreeModal.text')}
         ctaSecondary={{
           label: t('connections.likesReceivedFreeModal.cancel'),
-          onPress: () => setOpenModal(false),
+          onPress: () => setOpenModal(false)
         }}
         ctaPrimary={{
           label: t('connections.likesReceivedFreeModal.ok'),
-          onPress: () => setOpenModal(false),
+          onPress: () => setOpenModal(false)
         }}
       />
     </>

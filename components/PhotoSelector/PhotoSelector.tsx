@@ -8,8 +8,8 @@ import { useActionSheet } from '@expo/react-native-action-sheet';
 
 import {
   pickOrTakePictureAsync,
-  removeFileFromStorage,
-} from '@utils/mediaUtils';
+  removeFileFromStorage
+} from 'utils/mediaUtils';
 
 interface PhotoSelectorProps {
   images: string[];
@@ -54,7 +54,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
     const options = [
       t('profile.photoSelector.launchCamera'),
       t('profile.photoSelector.fromGallery'),
-      t('ui.cancel'),
+      t('ui.cancel')
     ];
 
     showActionSheetWithOptions(
@@ -67,9 +67,9 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
           onImageUploaded,
           setIsUploading,
           selectedIndex === 0 ? true : false,
-          `users/${appUser._id}/`,
+          `users/${appUser._id}/`
         );
-      },
+      }
     );
   };
 
@@ -77,7 +77,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
     const options = [
       t('profile.photoSelector.makeMain'),
       t('profile.photoSelector.removePhoto'),
-      t('ui.cancel'),
+      t('ui.cancel')
     ];
 
     showActionSheetWithOptions(
@@ -94,7 +94,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
           default:
             return;
         }
-      },
+      }
     );
   };
 

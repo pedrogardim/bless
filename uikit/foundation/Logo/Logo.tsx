@@ -1,9 +1,9 @@
-import * as React from "react";
-import Svg, { Path } from "react-native-svg";
-import { theme } from "../../../tailwind.config";
+import * as React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import { theme } from '../../../tailwind.config';
 
 export interface LogoProps {
-  color: "primary" | "secondary";
+  color: 'primary' | 'secondary';
   label?: boolean;
   style?: object[];
   width?: number;
@@ -11,14 +11,14 @@ export interface LogoProps {
 }
 
 const Logo: React.FC<LogoProps> = ({
-  color = "primary",
+  color = 'primary',
   label = false,
   width = 123,
   height = 183,
-  style,
+  style
 }) => {
   const { primary, white } = theme?.colors;
-  const fill = color === "primary" ? primary["light-1"] : white;
+  const fill = color === 'primary' ? primary['light-1'] : white;
   return (
     <Svg
       width={width}

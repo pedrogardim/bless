@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Platform, KeyboardAvoidingView } from 'react-native';
 import {
   SafeAreaView,
-  type SafeAreaViewProps,
+  type SafeAreaViewProps
 } from 'react-native-safe-area-context';
 
 export interface ContainerProps extends SafeAreaViewProps {

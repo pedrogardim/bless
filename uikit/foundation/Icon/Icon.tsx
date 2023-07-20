@@ -12,11 +12,11 @@ export interface IconProps {
 const Icon: React.FC<IconProps> = ({ style, name, onPress }) => {
   const defaultStyles = {
     fontSize: 24,
-    color: 'white',
+    color: 'white'
   };
   const parsedStyle = {
     ...defaultStyles,
-    ...(style && (style as object[]).reduce((a, b) => ({ ...a, ...b }))),
+    ...(style && (style as object[]).reduce((a, b) => ({ ...a, ...b })))
   };
 
   return <IconComponent onPress={onPress} name={name} style={parsedStyle} />;
