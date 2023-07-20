@@ -1,14 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { Select, Button, Container, Text } from 'uikit';
 
 const Relationship = () => {
   const screen = 'relationship';
   const { t } = useTranslation();
   const { user, isTouched, errorMessage, onChange, onSubmit } =
-    useFormValidate(screen);
+    useProfilingForm(screen);
 
   const options = [
     { label: t('profiling.relationship.friendship'), value: 'friendship' },
@@ -26,7 +26,7 @@ const Relationship = () => {
 
         <Select
           options={options}
-          value={user.preferences.relationship}
+          value={user.filter.relationship}
           onSelect={selected => onChange(screen, selected)}
           error={isTouched && errorMessage}
           helperText={isTouched && errorMessage}

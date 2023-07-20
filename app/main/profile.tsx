@@ -11,6 +11,13 @@ export default function Profile() {
   const router = useRouter();
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
+
+  //to avoid error when deleting account
+  const { images, firstName, birthday } = appUser?.profile || {
+    images: [],
+    birthday: new Date(),
+  };
+
   return (
     <View className="flex-1">
       <View className="flex-row items-center justify-end absolute w-full z-10">
@@ -25,7 +32,7 @@ export default function Profile() {
           {/*=Image=*/}
           <UserPhoto
             className="h-40 w-40 rounded-full"
-            source={{ uri: appUser.profile.images[0] }}
+            source={{ uri: images[0] }}
             buttonIcon="edit"
             onPress={() => router.push('/settings/myphotos')}
             onButtonPress={() => router.push('/settings/myphotos')}
@@ -33,9 +40,7 @@ export default function Profile() {
           {/*=Name=*/}
           <View className="flex-row items-center">
             <Text size="h3" bold>
-              {`${appUser.profile.firstName || ''}, ${birthdayToYearAge(
-                appUser.profile.birthday,
-              )}`}
+              {`${firstName || ''}, ${birthday && birthdayToYearAge(birthday)}`}
             </Text>
             <UserBadge className="m-2 ml-3" />
           </View>

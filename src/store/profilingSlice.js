@@ -13,7 +13,7 @@ const profilingSlice = createSlice({
       if (key === 'location' || key === 'expoPushTokens') {
         state.profilingUser[key] = value;
       } else if (key === 'relationship') {
-        state.profilingUser.preferences[key] = value;
+        state.profilingUser.filter[key] = value;
       } else {
         state.profilingUser.profile[key] = value;
       }

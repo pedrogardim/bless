@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Stack } from 'expo-router';
 
-import useFormValidate from '@hooks/useFormValidate';
 import {
   Button,
   Input,

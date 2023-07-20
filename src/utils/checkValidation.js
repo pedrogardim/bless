@@ -9,15 +9,21 @@ const checkValidation = (field, value) => {
       break;
 
     case 'firstName':
-    case 'lastName':
       if (value?.length < 3) {
-        error = 'nameTooShort';
+        error = 'firstNameTooShort';
       }
       if (value?.length >= 25) {
-        error = 'nameTooLong';
+        error = 'firstNameTooLong';
       }
       break;
-
+    case 'lastName':
+      if (value?.length < 3) {
+        error = 'lastNameTooShort';
+      }
+      if (value?.length >= 25) {
+        error = 'lastNameTooLong';
+      }
+      break;
     case 'birthday':
       if (!value) {
         error = 'dateEmpty';
