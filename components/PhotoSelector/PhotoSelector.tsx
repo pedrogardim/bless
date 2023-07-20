@@ -9,7 +9,7 @@ import { useActionSheet } from '@expo/react-native-action-sheet';
 import {
   pickOrTakePictureAsync,
   removeFileFromStorage,
-} from '@utils/mediaUtils';
+} from 'utils/mediaUtils';
 
 interface PhotoSelectorProps {
   images: string[];

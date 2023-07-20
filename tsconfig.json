@@ -14,11 +14,11 @@
     "paths": {
       "uikit/*": ["./uikit/*"],
       "components/*": ["./components/*"],
-      "@store/*": ["./src/store/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@context/*": ["./src/context/*"],
-      "@hooks/*": ["./src/hooks/*"],
-      "@assets/*": ["./assets/*"],
+      "utils/*": ["./src/utils/*"],
+      "store/*": ["./src/store/*"],
+      "context/*": ["./src/context/*"],
+      "hooks/*": ["./src/hooks/*"],
+      "assets/*": ["./assets/*"]
     }
   },
   "exclude": [

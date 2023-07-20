@@ -12,7 +12,7 @@ import {
   TagCloud,
 } from 'uikit';
 
-import { interestCloud } from '@utils/interestCloud';
+import { interestCloud } from 'utils/interestCloud';
 
 export default function Interests() {
   const { t } = useTranslation();

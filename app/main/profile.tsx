@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { Link, useRouter } from 'expo-router';
 import { Text, ButtonIcon, Image, UserBadge, UserPhoto } from 'uikit';
 import { BannerReferAFriend } from 'components/Banners';
-import { birthdayToYearAge } from '@utils';
+import { birthdayToYearAge } from 'utils';
 
 export default function Profile() {
   const router = useRouter();

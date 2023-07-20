@@ -19,17 +19,14 @@ type State = {
 const NATURAL_SIZE = 200;
 const OPACITY_RADIUS_MIN = 40;
 
-const createStyleFromPosition = (
-  position: Point3D,
-  baseOpacity: number = 1,
-) => {
+const createStyleFromPosition = (position: Point3D, baseOpacity = 1) => {
   const { x, y, z } = position;
   const radius = z / 2;
   let opacity = baseOpacity;
   if (radius < OPACITY_RADIUS_MIN) {
     opacity = Math.max(
       0,
-      Easing.easeOutQuad(radius, -0.5, baseOpacity + 0.5, OPACITY_RADIUS_MIN),
+      Easing.easeOutQuad(radius, -0.5, baseOpacity + 0.5, OPACITY_RADIUS_MIN)
     );
   }
   return {
@@ -37,8 +34,8 @@ const createStyleFromPosition = (
     transform: [
       { translateX: x - NATURAL_SIZE / 2 },
       { translateY: y - NATURAL_SIZE / 2 },
-      { scale: z / NATURAL_SIZE },
-    ],
+      { scale: z / NATURAL_SIZE }
+    ]
   };
 };
 
@@ -46,19 +43,14 @@ class Bubble extends React.Component<Props, State> {
   props: Props;
 
   state: State = {
-    visible: true,
+    visible: true
   };
 
   element: any;
-
-  opacity: number = 1;
-
-  highlightOpacity: number = 1;
-
-  highlighted: boolean = false;
-
+  opacity = 1;
+  highlightOpacity = 1;
+  highlighted = false;
   position: Point3D;
-
   highlightOpacityAnim: Animated.Value = new Animated.Value(1);
 
   constructor(props: Props) {
@@ -81,41 +73,41 @@ class Bubble extends React.Component<Props, State> {
     this.highlightOpacityAnim.removeAllListeners();
   }
 
-  setPosition(position: Point3D, opacity: number = 1) {
+  setPosition(position: Point3D, opacity = 1) {
     this.position = position;
     this.opacity = opacity;
     // do not render if size <= 0
     if (position.z <= 0 || opacity <= 0) {
       if (this.state.visible) {
         this.setState({
-          visible: false,
+          visible: false
         });
       }
     } else {
       if (!this.state.visible) {
         this.setState({
-          visible: true,
+          visible: true
         });
       }
       this.updateNative();
     }
   }
 
-  setNativeProps(nativeProps: Object) {
+  setNativeProps(nativeProps: object) {
     // forward setNativeProps to element
     if (this.element && typeof this.element.setNativeProps === 'function') {
       this.element.setNativeProps(nativeProps);
     }
   }
 
-  setHighlightOpacityTo = (value: number, duration: number = 250) => {
+  setHighlightOpacityTo = (value: number, duration = 250) => {
     if (duration > 0) {
       this.highlightOpacityAnim.stopAnimation(() => {
         Animated.timing(this.highlightOpacityAnim, {
           toValue: value,
           duration,
           easing: RNEasing.inOut(RNEasing.quad),
-          useNativeDriver: false,
+          useNativeDriver: false
         }).start();
       });
     } else {
@@ -127,8 +119,8 @@ class Bubble extends React.Component<Props, State> {
     this.setNativeProps({
       style: createStyleFromPosition(
         this.position,
-        this.opacity * this.highlightOpacity,
-      ),
+        this.opacity * this.highlightOpacity
+      )
     });
   };
 
@@ -137,8 +129,8 @@ class Bubble extends React.Component<Props, State> {
       { x, y },
       {
         x: NATURAL_SIZE / 2,
-        y: NATURAL_SIZE / 2,
-      },
+        y: NATURAL_SIZE / 2
+      }
     );
     return distance < NATURAL_SIZE / 2;
   };
@@ -177,7 +169,7 @@ class Bubble extends React.Component<Props, State> {
   handleResponderMove = ({ nativeEvent }: any) => {
     const hit = this.isTouchWithinHitCircle(
       nativeEvent.locationX,
-      nativeEvent.locationY,
+      nativeEvent.locationY
     );
     if (!hit) {
       this.endHighlight();
@@ -202,7 +194,7 @@ class Bubble extends React.Component<Props, State> {
 
     const positionStyle = createStyleFromPosition(
       this.position,
-      this.opacity * this.highlightOpacity,
+      this.opacity * this.highlightOpacity
     );
     const styleList = [styles.circle, positionStyle];
 
@@ -233,8 +225,8 @@ const styles = StyleSheet.create({
     width: NATURAL_SIZE,
     height: NATURAL_SIZE,
     borderRadius: NATURAL_SIZE / 2,
-    overflow: 'hidden',
-  },
+    overflow: 'hidden'
+  }
 });
 
 export default Bubble;

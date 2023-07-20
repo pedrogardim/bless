@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from '@utils/http';
+import { authRequest } from 'utils/http';
 
 export const appSettingsSlice = createSlice({
   name: 'appSettings',

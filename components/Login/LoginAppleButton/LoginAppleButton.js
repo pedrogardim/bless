@@ -2,9 +2,9 @@ import React from 'react';
 import { useRouter } from 'expo-router';
 import { Buffer } from 'buffer';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from '@store/appUserSlice';
+import { loginSignup } from 'store/appUserSlice';
 import * as AppleAuthentication from 'expo-apple-authentication';
-import useBranchDeepLink from '@hooks/useBranchDeepLink';
+import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 

@@ -13,7 +13,7 @@ import {
   Modal,
 } from 'uikit';
 import { DatePicker } from 'components';
-import useProfileForm from '@hooks/useProfileForm';
+import useProfileForm from 'hooks/useProfileForm';
 
 export default function EditProfile() {
   const { t } = useTranslation();

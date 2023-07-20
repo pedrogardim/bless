@@ -1,6 +1,6 @@
 import { FC, ReactNode } from 'react';
-import useEnergy from '@hooks/useEnergy';
-import { saveRelation } from '@store/cardsSlice';
+import useEnergy from 'hooks/useEnergy';
+import { saveRelation } from 'store/cardsSlice';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { useDispatch } from 'react-redux';

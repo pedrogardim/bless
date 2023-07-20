@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateUserEnergy } from '@store/appUserSlice';
+import { updateUserEnergy } from 'store/appUserSlice';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
 const energyActions: EnergyActions = {

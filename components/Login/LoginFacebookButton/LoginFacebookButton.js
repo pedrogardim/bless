@@ -4,9 +4,9 @@ import { Button } from 'uikit';
 import * as Facebook from 'expo-auth-session/providers/facebook';
 import { ResponseType } from 'expo-auth-session';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from '@store/appUserSlice';
+import { loginSignup } from 'store/appUserSlice';
 import { useTranslation } from 'react-i18next';
-import useBranchDeepLink from '@hooks/useBranchDeepLink';
+import useBranchDeepLink from 'hooks/useBranchDeepLink';
 
 const LoginFacebookButton = () => {
   const dispatch = useDispatch();

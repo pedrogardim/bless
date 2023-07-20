@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch, batch } from 'react-redux';
-import { sendPushNotification } from '@utils/notificationsUtils';
+import { sendPushNotification } from 'utils/notificationsUtils';
 import { useTranslation } from 'react-i18next';
-import { getRelationBack, saveRelation } from '@store/cardsSlice';
-import { saveMatch } from '@store/matchesSlice';
-import { getCards, undoRelation } from '@store/cardsSlice';
-import { openNewMatchModal, setTutorialCompleted } from '@store/appStatusSlice';
+import { getRelationBack, saveRelation } from 'store/cardsSlice';
+import { saveMatch } from 'store/matchesSlice';
+import { getCards, undoRelation } from 'store/cardsSlice';
+import { openNewMatchModal, setTutorialCompleted } from 'store/appStatusSlice';
 
 const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
   const dispatch = useDispatch();

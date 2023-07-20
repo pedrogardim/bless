@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from '@store/appUserSlice';
+import { loginSignup } from 'store/appUserSlice';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
-import useBranchDeepLink from '@hooks/useBranchDeepLink';
+import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 

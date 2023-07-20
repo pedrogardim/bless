@@ -9,7 +9,7 @@ import {
   HeaderImage,
 } from 'components/Refer/partials';
 
-import { MOCK_FRIENDS } from '@utils/mockData/referals';
+import { MOCK_FRIENDS } from 'utils/mockData/referals';
 
 export default function Refer() {
   const { t } = useTranslation();

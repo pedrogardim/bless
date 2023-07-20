@@ -4,7 +4,7 @@ import { Container, Toggle, Text, Button, TextLink, Modal } from 'uikit';
 import { View } from 'react-native';
 import { Stack, useNavigation, useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutUser, deleteUser, updateUser } from '@store/appUserSlice';
+import { logoutUser, deleteUser, updateUser } from 'store/appUserSlice';
 
 const DEFAULT_PREFERENCES = {
   invisibleMode: false,

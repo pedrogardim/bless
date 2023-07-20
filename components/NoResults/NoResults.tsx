@@ -24,12 +24,12 @@ export interface NoResultsProps {
 }
 
 const imagesVariants = {
-  discover: require('@assets/images/noresults-discover.jpg'),
-  matches: require('@assets/images/noresults-matches.jpg'),
-  likesReceived: require('@assets/images/noresults-receivedLikes.jpg'),
-  likes: require('@assets/images/noresults-likes.jpg'),
-  dislikes: require('@assets/images/noresults-dislikes.jpg'),
-  chats: require('@assets/images/noresults-chats.jpg'),
+  discover: require('assets/images/noresults-discover.jpg'),
+  matches: require('assets/images/noresults-matches.jpg'),
+  likesReceived: require('assets/images/noresults-receivedLikes.jpg'),
+  likes: require('assets/images/noresults-likes.jpg'),
+  dislikes: require('assets/images/noresults-dislikes.jpg'),
+  chats: require('assets/images/noresults-chats.jpg'),
 };
 
 const bottomComponent: BottomComponentType = {
