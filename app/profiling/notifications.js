@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Stack, Link } from 'expo-router';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { getExpoPushToken } from '@utils/notificationsUtils';
 import {
   Button,
@@ -17,7 +17,7 @@ import {
 const Notifications = () => {
   const screen = 'notifications';
   const { t } = useTranslation();
-  const { onChange, onProfilingDone, onSubmit } = useFormValidate(screen);
+  const { onChange, onProfilingDone, onSubmit } = useProfilingForm(screen);
   const [isLoading, setIsLoading] = useState(false);
 
   const onSubmitHandle = async () => {

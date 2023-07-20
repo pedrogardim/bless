@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useFormValidate from '@hooks/useFormValidate';
+import useProfilingForm from '@hooks/useProfilingForm';
 import { Button, Container, Text } from 'uikit';
 import { DatePicker } from 'components';
 
@@ -9,8 +9,8 @@ const Birthday = () => {
   const { t } = useTranslation();
 
   const screen = 'birthday';
-  const { user, value, isTouched, errorMessage, onChange, onSubmit } =
-    useFormValidate(screen);
+  const { user, isModified, errors, onChange, onSubmit } =
+    useProfilingForm(screen);
 
   return (
     <Container className="flex justify-between">
@@ -25,9 +25,9 @@ const Birthday = () => {
           date={user.profile[screen]}
         />
 
-        {isTouched && errorMessage && (
+        {isModified[screen] && !!errors[screen] && (
           <Text size="h7" className="text-danger mt-2">
-            {errorMessage}
+            {errors[screen]}
           </Text>
         )}
       </View>

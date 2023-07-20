@@ -26,7 +26,6 @@ const useProfileForm = () => {
     dispatch(setProfilingUserKey({ key, value }));
     isModified.current = true;
     let error = checkValidation(key, value);
-
     setErrors(prev => {
       const newErrors = { ...prev };
       if (error) {
