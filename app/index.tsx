@@ -32,9 +32,7 @@ export default function Index() {
       // console.log('>>> Index | appUser', appUser);
       // console.log('>>> Index | isUserComplete', isUserComplete);
 
-      if (!appStatus.onboardingCompleted) {
-        router.replace('/onboarding');
-      } else if (appUser?._id && !isUserComplete) {
+      if (appUser?._id && !isUserComplete) {
         // TODO: fix purchaseLogin loading
         // purchaseLogin();
         router.replace('/profiling');
@@ -43,6 +41,12 @@ export default function Index() {
         // TODO: fix purchaseLogin loading
         // purchaseLogin();
         router.replace('/main/discover');
+      } else if (!appStatus.onboardingCompleted) {
+        //TODO
+        //onboardingCompleted moved to here (see prev commit)
+        //to avoid redirecting to onboarding if user exists
+        //appStatus.onboardingCompleted is not setting to true
+        router.replace('/onboarding');
       } else {
         router.replace('/login');
       }
