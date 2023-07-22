@@ -90,14 +90,14 @@ export default function Interests() {
               </View>
             ))}
         </View>
-
-        <Button
+        {/* TODO: implement suggestion button */}
+        {/* <Button
           variant="secondary"
           onPress={() => {}}
           label={t('profiling.interests.suggest')}
           block
           className="mt-8"
-        />
+        /> */}
 
         <Button onPress={onSave} label={t('ui.save')} block className="mb-6" />
       </View>
