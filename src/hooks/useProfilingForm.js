@@ -16,8 +16,6 @@ const useProfilingForm = (...fields) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  console.log(profilingUser);
-
   useEffect(() => {
     fields.forEach(field => validate(field, profilingUser.profile[field]));
   }, [appUser]);
