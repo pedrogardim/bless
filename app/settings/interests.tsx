@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Stack } from 'expo-router';
 
-import useProfileForm from '@hooks/useProfileForm';
+import useProfileForm from 'hooks/useProfileForm';
 
 import {
   Button,
@@ -15,8 +15,7 @@ import {
 } from 'uikit';
 
 import { interestCloud } from 'utils/interestCloud';
-
-import { searchValidation } from '@utils/searchUtils';
+import { searchValidation } from 'utils/searchUtils';
 
 export default function Interests() {
   const { t } = useTranslation();
