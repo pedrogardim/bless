@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { Modal } from 'uikit';
 import type { UserRecommendation } from 'types/user';
-import { getCards, removeCard, saveRelation } from 'store/cardsSlice';
+import { removeCard, saveRelation } from 'store/cardsSlice';
 import { deleteMatch } from 'store/matchesSlice';
 
 interface BlockUserModalProps {
@@ -18,6 +18,7 @@ interface BlockUserModalProps {
 const BlockUserModal: React.FC<BlockUserModalProps> = ({
   show = false,
   userProfile,
+  matchId,
   onClose,
   style
 }) => {
