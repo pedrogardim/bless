@@ -14,7 +14,7 @@ export interface ModalProps {
   show: boolean;
   title: string;
   text?: string;
-  children?: JSX.Element;
+  children?: JSX.Element | JSX.Element[];
   onClose?: VoidFunction;
   closeable?: boolean;
   ctaPrimary: Cta;

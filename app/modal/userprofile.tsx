@@ -19,7 +19,11 @@ import {
   TextLink,
   ButtonIcon
 } from 'uikit';
-import { BlockUserModal, ConnectActionBarWrapper } from 'components';
+import {
+  BlockUserModal,
+  ConnectActionBarWrapper,
+  ReportUserModal
+} from 'components';
 
 export default function UserProfile() {
   const router = useRouter();
@@ -128,7 +132,11 @@ export default function UserProfile() {
                 className="text-gray-3"
                 onPress={() => setOpenBlockModal(true)}
               />
-              <TextLink label="Denunciar usuário" className="text-gray-3" />
+              <TextLink
+                label="Denunciar usuário"
+                className="text-gray-3"
+                onPress={() => setOpenReportModal(true)}
+              />
             </View>
           </View>
         </Container>
@@ -138,6 +146,15 @@ export default function UserProfile() {
         userProfile={userProfile}
         onClose={() => {
           setOpenBlockModal(false);
+          router.back();
+        }}
+        className="mx-4"
+      />
+      <ReportUserModal
+        show={openReportModal}
+        userProfile={userProfile}
+        onClose={() => {
+          setOpenReportModal(false);
           router.back();
         }}
         className="mx-4"
