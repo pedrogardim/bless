@@ -20,11 +20,32 @@ export default function Filter() {
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const { gender, relation, smoking, children, ageRange, distance } =
-    userFilter;
+  const {
+    showMen,
+    showWomen,
+    relation,
+    smoking,
+    children,
+    ageRange,
+    distance
+  } = userFilter;
+
+  const gender = showMen && showWomen ? 'both' : showWomen ? 'women' : 'men';
+
+  const relationValue = relation || 'any';
+  const smokingValue = smoking || 'any';
+  const childrenValue = children || 'any';
 
   const onChange = (key: string, value: any) => {
-    setUserFilter(prev => ({ ...prev, [key]: value }));
+    if (key === 'gender') {
+      setUserFilter(prev => ({
+        ...prev,
+        showMen: value === 'men' || value === 'both',
+        showWomen: value === 'women' || value === 'both'
+      }));
+    } else {
+      setUserFilter(prev => ({ ...prev, [key]: value }));
+    }
   };
 
   const genderOptions = [
@@ -100,19 +121,19 @@ export default function Filter() {
           <ButtonBar
             options={relationOptions}
             label={t('filters.ilookfor')}
-            value={relation}
+            value={relationValue}
             onChange={v => onChange('relation', v)}
           />
           <View>
             <ButtonBar
               options={smokingOptions}
               label={t('filters.iprefer')}
-              value={smoking}
+              value={smokingValue}
               onChange={v => onChange('smoking', v)}
             />
             <ButtonBar
               options={childrenOptions}
-              value={children}
+              value={childrenValue}
               onChange={v => onChange('children', v)}
             />
           </View>
