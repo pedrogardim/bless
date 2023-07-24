@@ -36,8 +36,9 @@ export default function Discover() {
 
   useEffect(() => {
     //TODO: rename "cards" to "recommendations"
+    //TODO: detect filter change to consume energy
     dispatch(getCards(appUser, sortMode));
-  }, [dispatch, sortMode]);
+  }, [dispatch, sortMode, appUser]);
 
   const handleBubblePress = (item: unknown, index: number) => {
     dispatch(
