@@ -39,7 +39,7 @@ const useProfileForm = () => {
 
   useEffect(() => {
     dispatch(setProfilingUser(appUser));
-  }, []);
+  }, [appUser]);
 
   return {
     user: profilingUser,
