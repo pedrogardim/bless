@@ -454,11 +454,12 @@
     },
 
     "reportModal": {
-      "report": "Denunciar",
-      "reportThisUser": "Denunciar este usuário",
-      "blockThisUser": "Bloquear este usuário",
-      "reportDisclaimer": "Tem certeza? Se você está conectado a este usuário vocês serão desconectados.",
-      "inputPlaceholder": "Explique um pouco o ocorrido"
+      "title": "Denunciar usuário",
+      "text": "Envie-nos o motivo da denúncia.\nAnalisaremos o breve possível.",
+      "inputPlaceholder": "Escreva o motivo",
+      "disclaimer": "Ao denunciar, você também bloquerá {{name}}. Vocês não poderão se conectar futuramente.\nEsta ação não poderá ser desfeita.",
+      "cancel": "Cancelar",
+      "report": "Denunciar"
     },
 
     "old": "------------------------------------------------------------------------",
