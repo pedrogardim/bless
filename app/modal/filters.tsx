@@ -1,6 +1,9 @@
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateUser } from 'store/appUserSlice';
 
 import {
   Button,
@@ -13,12 +16,22 @@ import {
 
 export default function Filter() {
   const { t } = useTranslation();
-  const [gender, setGender] = useState('men');
-  const [relation, setRelation] = useState('any');
-  const [smoking, setSmoking] = useState('any');
-  const [children, setChildren] = useState('any');
-  const [age, setAge] = useState<number[]>([25, 35]);
-  const [distance, setDistance] = useState<number>(99999);
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const { appUser } = useSelector(state => state.appUser);
+  const [userFilter, setUserFilter] = useState(appUser.filter);
+  const { showGender, relation, smoking, children, ageRange, distance } =
+    userFilter;
+
+  const relationValue = relation || 'any';
+  const smokingValue = smoking || 'any';
+  const childrenValue = children || 'any';
+  const showGenderValue =
+    showGender || (appUser.profile.gender === 'male' ? 'women' : 'men');
+
+  const onChange = (key: string, value: any) => {
+    setUserFilter(prev => ({ ...prev, [key]: value }));
+  };
 
   const genderOptions = [
     { label: t('filters.women'), value: 'women' },
@@ -45,6 +58,16 @@ export default function Filter() {
     { label: t('filters.any'), value: 'any' }
   ];
 
+  const onSave = async () => {
+    await dispatch(
+      updateUser(appUser._id, {
+        ...appUser,
+        filter: userFilter
+      })
+    );
+    router.back();
+  };
+
   return (
     <ScrollContainer>
       <Container safeArea="android">
@@ -55,19 +78,17 @@ export default function Filter() {
           <ButtonBar
             options={genderOptions}
             label={t('filters.show')}
-            value={gender}
-            onChange={value => {
-              setGender(value);
-            }}
+            value={showGenderValue}
+            onChange={v => onChange('showGender', v)}
           />
           <Slider
             label={t('filters.age')}
             labelFormat={a => `${a[0]} - ${a[1]} ${t('filters.years')}`}
-            value={age}
+            value={ageRange}
             min={18}
             max={100}
             step={1}
-            onChange={setAge}
+            onChange={v => onChange('ageRange', v)}
           />
           <Slider
             label={t('filters.distance')}
@@ -79,36 +100,30 @@ export default function Filter() {
             max={6}
             step={1}
             value={distance}
-            onChange={setDistance}
+            onChange={v => onChange('distance', v)}
           />
 
           <ButtonBar
             options={relationOptions}
             label={t('filters.ilookfor')}
-            value={relation}
-            onChange={value => {
-              setRelation(value);
-            }}
+            value={relationValue}
+            onChange={v => onChange('relation', v)}
           />
           <View>
             <ButtonBar
               options={smokingOptions}
               label={t('filters.iprefer')}
-              value={smoking}
-              onChange={value => {
-                setSmoking(value);
-              }}
+              value={smokingValue}
+              onChange={v => onChange('smoking', v)}
             />
             <ButtonBar
               options={childrenOptions}
-              value={children}
-              onChange={value => {
-                setChildren(value);
-              }}
+              value={childrenValue}
+              onChange={v => onChange('children', v)}
             />
           </View>
         </View>
-        <Button label={t('ui.save')} block className="mt-10" />
+        <Button label={t('ui.save')} block className="mt-10" onPress={onSave} />
       </Container>
     </ScrollContainer>
   );
