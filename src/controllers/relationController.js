@@ -195,10 +195,35 @@ export const getReceivedLikes = async (req, res) => {
         },
       },
       {
+        $lookup: {
+          from: 'matches',
+          let: { userId: '$userData._id' },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $in: ['$$userId', '$match'] },
+                    { $in: [userId, '$match'] },
+                  ],
+                },
+              },
+            },
+          ],
+          as: 'matches',
+        },
+      },
+      {
+        $match: {
+          matches: [],
+        },
+      },
+      {
         $project: {
           _id: 1,
+          matches: 1,
           createdAt: '$swipes.createdAt',
-          'userData.name': 1,
+          'userData.name': '$userData.profile.firstName',
           'userData.profileImage': {
             $arrayElemAt: ['$userData.profile.images', 0],
           },
