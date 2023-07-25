@@ -56,11 +56,7 @@ export const loadReceivedLikes = (_id, matches) => async dispatch => {
   try {
     dispatch(startLoading());
     const response = await authRequest(`relations/getReceivedLikes/${_id}`);
-    const matchedUsers = [...new Set(matches.map(match => match.userData._id))];
-    const filteredArray = response.data.filter(
-      swipe => !matchedUsers.includes(swipe._id)
-    );
-    dispatch(setReceivedLikes(filteredArray));
+    dispatch(setReceivedLikes(response.data));
     dispatch(stopLoading());
   } catch (err) {
     dispatch(stopLoading());
