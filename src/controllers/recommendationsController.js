@@ -67,18 +67,20 @@ export const getCards = async (req, reply) => {
 
     query2['preferences.invisibleMode'] = false;
 
-    if (user.profile.gender === 'male') {
-      query2['filter.showMen'] = true;
-    }
-    if (user.profile.gender === 'female') {
-      query2['filter.showWomen'] = true;
-    }
-
-    if (user.filter.showMen && !user.filter.showWomen) {
+    //check my filter, to get recommended users
+    if (user.filter.showGender === 'men') {
       query2['profile.gender'] = 'male';
-    } else if (user.filter.showWomen && !user.filter.showMen) {
+    } else if (user.filter.showGender === 'women') {
       query2['profile.gender'] = 'female';
     }
+
+    //check recommended users filter, to match me
+    query2['$or'] = [
+      { 'filter.showGender': 'both' },
+      {
+        'filter.showGender': user.profile.gender === 'male' ? 'men' : 'women',
+      },
+    ];
 
     // console.log('query2');
     // console.dir(query2, { depth: null });
