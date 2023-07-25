@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
 import { RefreshControl, View } from 'react-native';
-import { useRouter } from 'expo-router';
 import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
@@ -12,22 +11,16 @@ import useGetCompleteProfile from 'hooks/useGetCompleteProfile';
 
 export default function Matches() {
   const { t } = useTranslation();
-  const router = useRouter();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { matches, isLoading } = useSelector(state => state.matches);
 
-  const { isLoading: isProfileLoading, loadUserData } = useGetCompleteProfile();
+  const { isLoading: isProfileLoading, loadUserData } = useGetCompleteProfile({
+    modal: true
+  });
 
   const onItemPress = async (id: string) => {
-    const userData = await loadUserData(id);
-    dispatch(
-      setAppStatusVar({
-        key: 'userProfile',
-        value: userData
-      })
-    );
-    router.push('/modal/userprofile');
+    await loadUserData(id);
   };
 
   const load = useCallback(() => {
