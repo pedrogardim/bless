@@ -41,8 +41,7 @@ const useProfilingForm = (...fields) => {
   const onProfilingDone = async () => {
     const userAge = birthdayToYearAge(profilingUser.profile.birthday);
     const userFilter = {
-      showMen: profilingUser.profile.gender === 'female',
-      showWomen: profilingUser.profile.gender === 'male',
+      showGender: profilingUser.profile.gender === 'female' ? 'men' : 'women',
       distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
       relationship: profilingUser.filter.relationship
