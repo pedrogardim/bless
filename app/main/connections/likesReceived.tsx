@@ -24,7 +24,6 @@ export default function LikesReceived() {
   // const userPlan = 'gold';
 
   const openUserModal = async (userId: string) => {
-    console.log(userId);
     await loadUserData(userId);
   };
 
