@@ -222,6 +222,7 @@ export const getReceivedLikes = async (req, res) => {
         $project: {
           _id: 1,
           createdAt: '$swipes.createdAt',
+          'userData._id': 1,
           'userData.name': '$userData.profile.firstName',
           'userData.profileImage': {
             $arrayElemAt: ['$userData.profile.images', 0],
