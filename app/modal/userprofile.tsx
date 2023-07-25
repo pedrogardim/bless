@@ -61,14 +61,20 @@ export default function UserProfile() {
             <View
               className={classNames('flex-row justify-center gap-x-4', 'mb-2')}
             >
-              <StatusTag
-                variant="affinity"
-                label={Math.round(userProfile.affinity * 100)}
-              />
-              <StatusTag
-                variant="distance"
-                label={Math.floor(userProfile.distance_in_meters / 1000) + 'km'}
-              />
+              {userProfile.affinity && (
+                <StatusTag
+                  variant="affinity"
+                  label={Math.round(userProfile.affinity * 100)}
+                />
+              )}
+              {userProfile.distance_in_meters && (
+                <StatusTag
+                  variant="distance"
+                  label={
+                    Math.floor(userProfile.distance_in_meters / 1000) + 'km'
+                  }
+                />
+              )}
             </View>
             {/* <Text size="h7" className="text-gray-3">
               {`${t(
