@@ -20,32 +20,17 @@ export default function Filter() {
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const {
-    showMen,
-    showWomen,
-    relation,
-    smoking,
-    children,
-    ageRange,
-    distance
-  } = userFilter;
-
-  const gender = showMen && showWomen ? 'both' : showWomen ? 'women' : 'men';
+  const { showGender, relation, smoking, children, ageRange, distance } =
+    userFilter;
 
   const relationValue = relation || 'any';
   const smokingValue = smoking || 'any';
   const childrenValue = children || 'any';
+  const showGenderValue =
+    showGender || (appUser.profile.gender === 'male' ? 'women' : 'men');
 
   const onChange = (key: string, value: any) => {
-    if (key === 'gender') {
-      setUserFilter(prev => ({
-        ...prev,
-        showMen: value === 'men' || value === 'both',
-        showWomen: value === 'women' || value === 'both'
-      }));
-    } else {
-      setUserFilter(prev => ({ ...prev, [key]: value }));
-    }
+    setUserFilter(prev => ({ ...prev, [key]: value }));
   };
 
   const genderOptions = [
@@ -93,8 +78,8 @@ export default function Filter() {
           <ButtonBar
             options={genderOptions}
             label={t('filters.show')}
-            value={gender}
-            onChange={v => onChange('gender', v)}
+            value={showGenderValue}
+            onChange={v => onChange('showGender', v)}
           />
           <Slider
             label={t('filters.age')}
