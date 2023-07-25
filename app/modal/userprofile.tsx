@@ -61,6 +61,7 @@ export default function UserProfile() {
             <View
               className={classNames('flex-row justify-center gap-x-4', 'mb-2')}
             >
+              {/* TODO: Remover IFs */}
               {userProfile.affinity && (
                 <StatusTag
                   variant="affinity"
