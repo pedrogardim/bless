@@ -45,38 +45,6 @@ export const cardsSlice = createSlice({
   }
 });
 
-export const getCards = (userData, sortMode) => async dispatch => {
-  dispatch(setIsLoading(true));
-  try {
-    const response = await authRequest(
-      'users/getCards',
-      { userData, sortMode },
-      'POST'
-    );
-    const { data } = response;
-
-    // dispatch(updateSwipesLeft(data.swipesLeft));
-    dispatch(
-      setCards({
-        items: data.data || []
-      })
-    );
-    dispatch(setIsLoading(false));
-  } catch (err) {
-    if (err.toString().indexOf('401') >= 0) {
-      await dispatch(
-        setAppStatusVar({
-          key: 'tokenExpired',
-          value: true
-        })
-      );
-    }
-
-    dispatch(setIsLoading(false));
-    //    throw new Error(err);
-  }
-};
-
 export const getRelationBack = (userId, targetUserId) => async dispatch => {
   try {
     const response = await authRequest(

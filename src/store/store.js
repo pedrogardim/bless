@@ -2,7 +2,7 @@ import React from 'react';
 import { configureStore } from '@reduxjs/toolkit';
 import { combineReducers } from 'redux';
 import { setupListeners } from '@reduxjs/toolkit/query';
-import thunk from 'redux-thunk';
+// import thunk from 'redux-thunk';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -21,6 +21,11 @@ import adsReducer from './adsSlice';
 import relationsReducer from './relationsSlice';
 import profilingReducer from './profilingSlice';
 
+import { userApi } from './userApi';
+import { matchApi } from './matchApi';
+import { relationApi } from './relationApi';
+import { recommendationApi } from './recommendationApi';
+
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage
@@ -35,12 +40,26 @@ const rootReducer = combineReducers({
   cards: cardsReducer,
   ads: adsReducer,
   relations: relationsReducer,
-  profilingUser: profilingReducer
+  profilingUser: profilingReducer,
+  [userApi.reducerPath]: userApi.reducer,
+  [matchApi.reducerPath]: matchApi.reducer,
+  [relationApi.reducerPath]: relationApi.reducer,
+  [recommendationApi.reducerPath]: recommendationApi.reducer
 });
 
 export const store = configureStore({
   reducer: rootReducer,
-  middleware: [thunk]
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        // Ignore these action types
+        ignoredActions: ['persist/PERSIST']
+      }
+    })
+      .concat(userApi.middleware)
+      .concat(matchApi.middleware)
+      .concat(relationApi.middleware)
+      .concat(recommendationApi.middleware)
 });
 
 setupListeners(store.dispatch);

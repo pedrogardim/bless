@@ -1,7 +1,7 @@
 import { FC, ReactNode } from 'react';
 import useEnergy from 'hooks/useEnergy';
 import { saveRelation } from 'store/cardsSlice';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { ConnectButton } from 'uikit/actions';
@@ -26,7 +26,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   children
 }) => {
   const router = useRouter();
-  const params = useLocalSearchParams();
   const { updateEnergy } = useEnergy();
   const dispatch = useDispatch();
 
