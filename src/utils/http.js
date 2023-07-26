@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
 import Constants from 'expo-constants';
+import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from 'i18next';
 import axios from 'axios';
@@ -62,3 +63,16 @@ const showErrorMessage = err => {
     isAlertVisible = true;
   }
 };
+
+export const baseQuery = fetchBaseQuery({ baseUrl: apiUrl });
+
+export const authBaseQuery = fetchBaseQuery({
+  baseUrl: apiUrl,
+  prepareHeaders: async headers => {
+    const jwtToken = await AsyncStorage.getItem('jwtToken');
+    if (jwtToken) {
+      headers.set('Authorization', `Bearer ${jwtToken}`);
+    }
+    return headers;
+  }
+});

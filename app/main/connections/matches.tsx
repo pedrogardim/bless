@@ -1,42 +1,40 @@
-import React, { useCallback, useEffect } from 'react';
+import React from 'react';
+import { useRouter } from 'expo-router';
 import { RefreshControl, View } from 'react-native';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
+import { useGetUserMatchesQuery } from 'store/matchApi';
 import { NoResults } from 'components';
-
-import { loadMatches } from 'store/matchesSlice';
-import { setAppStatusVar } from 'store/appStatusSlice';
-import useGetCompleteProfile from 'hooks/useGetCompleteProfile';
+import { ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
 
 export default function Matches() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
+  const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
-  const { matches, isLoading } = useSelector(state => state.matches);
-
-  const { isLoading: isProfileLoading, loadUserData } = useGetCompleteProfile({
-    modal: true
-  });
+  const {
+    data: matches,
+    isLoading,
+    refetch
+  } = useGetUserMatchesQuery(appUser._id);
 
   const onItemPress = async (id: string) => {
-    await loadUserData(id);
+    router.push({
+      pathname: '/modal/userprofile',
+      params: { userProfileId: id }
+    });
   };
 
-  const load = useCallback(() => {
-    if (appUser._id) {
-      dispatch(loadMatches(appUser._id));
-    }
-  }, [appUser, dispatch]);
+  if (isLoading) {
+    return <Spinner showBackground={false} />;
+  }
 
-  useEffect(load, [load]);
-
-  if (matches.length === 0) return <NoResults variant="matches" />;
+  if (!isLoading && matches?.length === 0)
+    return <NoResults variant="matches" />;
 
   return (
     <ScrollContainer
       refreshControl={
-        <RefreshControl refreshing={isLoading} onRefresh={load} />
+        <RefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
     >
       <Text className="text-gray-3 text-center mb-4">
@@ -55,7 +53,6 @@ export default function Matches() {
           />
         ))}
       </View>
-      {isProfileLoading && <Spinner />}
     </ScrollContainer>
   );
 }

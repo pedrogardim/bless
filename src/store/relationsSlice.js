@@ -52,18 +52,6 @@ export const matchesSlice = createSlice({
   }
 });
 
-export const loadReceivedLikes = (_id, matches) => async dispatch => {
-  try {
-    dispatch(startLoading());
-    const response = await authRequest(`relations/getReceivedLikes/${_id}`);
-    dispatch(setReceivedLikes(response.data));
-    dispatch(stopLoading());
-  } catch (err) {
-    dispatch(stopLoading());
-    throw new Error(err);
-  }
-};
-
 export const loadSwipeHistory = (_id, matches) => async dispatch => {
   try {
     dispatch(startLoading());
@@ -73,18 +61,6 @@ export const loadSwipeHistory = (_id, matches) => async dispatch => {
       swipe => !matchedUsers.includes(swipe.userData._id)
     );
     dispatch(setSwipeHistory(filteredArray));
-    dispatch(stopLoading());
-  } catch (err) {
-    dispatch(stopLoading());
-    throw new Error(err);
-  }
-};
-
-export const loadUserDetais = _id => async dispatch => {
-  try {
-    dispatch(startLoading());
-    const response = await authRequest(`users/${_id}`);
-    dispatch(setUserDetails(response.data));
     dispatch(stopLoading());
   } catch (err) {
     dispatch(stopLoading());

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Dimensions, View } from 'react-native';
 
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSelector } from 'react-redux';
 
 import classNames from 'classnames';
@@ -17,22 +17,32 @@ import {
   UserBadge,
   TagCloud,
   TextLink,
-  ButtonIcon
+  ButtonIcon,
+  Spinner
 } from 'uikit';
 import {
   BlockUserModal,
   ConnectActionBarWrapper,
   ReportUserModal
 } from 'components';
+import { useGetUserProfileQuery } from 'store/userApi';
 
 export default function UserProfile() {
   const router = useRouter();
   const screenHeight = Dimensions.get('screen').height;
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
-  const { userProfile } = useSelector(state => state.appStatus.appStatus);
+  // const { userProfile } = useSelector(state => state.appStatus.appStatus);
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
+  const params = useLocalSearchParams();
+  const { userProfileId } = params;
+  const { data: userProfile, isLoading } =
+    useGetUserProfileQuery(userProfileId);
+
+  if (isLoading) {
+    return <Spinner />;
+  }
 
   return (
     <>
