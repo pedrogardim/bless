@@ -58,7 +58,6 @@ export const getUsers = async (req, reply) => {
 export const getUserById = async (req, reply) => {
   try {
     const user = await User.findById(req.params._id);
-    // console.log('user', user);
     return user;
   } catch (err) {
     throw boom.boomify(err);
