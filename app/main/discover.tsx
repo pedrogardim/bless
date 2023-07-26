@@ -62,8 +62,11 @@ export default function Discover() {
       {isLoading && <Spinner showBackground={false} />}
       {!isLoading && recommendations?.length > 0 && (
         <>
-          <BubbleView data={recommendations} onItemPress={handleBubblePress} />
-
+          <BubbleView
+            data={recommendations}
+            onItemPress={handleBubblePress}
+            key={recommendations.length}
+          />
           <ButtonIcon
             icon="refresh"
             className={classNames('absolute bottom-4 right-4')}
