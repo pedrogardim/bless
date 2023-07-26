@@ -17,6 +17,8 @@ const useNotificationsListeners = ({ navigation }) => {
 
         if (type === 'match') {
           batch(() => {
+            //TODO: com novo useQuery para carregar matches, verificar se é necessario
+            //manter este loader aqui
             dispatch(loadMatches(appUser._id));
             dispatch(
               openNewMatchModal({

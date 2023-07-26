@@ -1,62 +1,59 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
 import { View, RefreshControl } from 'react-native';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollContainer, Text, UserPhoto, Spinner } from 'uikit';
+import { Modal, ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
 import { NoResults } from 'components';
-import { loadReceivedLikes } from 'store/relationsSlice';
-import useGetCompleteProfile from 'hooks/useGetCompleteProfile';
+import useEnergy from 'hooks/useEnergy';
+import { useGetReceivedLikesQuery } from 'store/relationApi';
 
 export default function LikesReceived() {
-  const dispatch = useDispatch();
+  const router = useRouter();
   const { t } = useTranslation();
-  const [openModal, setOpenModal] = useState(false);
+  const { updateEnergy } = useEnergy();
+  const { appUser } = useSelector(state => state.appUser);
+
+  const [openAlertModal, setOpenAlertModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { appUser } = useSelector(state => state.appUser);
-  const { receivedLikes, isLoading } = useSelector(state => state.relations);
-
-  const { isLoading: isProfileLoading, loadUserData } = useGetCompleteProfile({
-    modal: true
-  });
+  const {
+    data: receivedLikes,
+    isLoading,
+    refetch
+  } = useGetReceivedLikesQuery(appUser._id);
 
   const userPlan = appUser.plan;
-  // const userPlan = 'gold';
 
-  const openUserModal = async (userId: string) => {
-    await loadUserData(userId);
-  };
-
-  const onPressHandler = (userId: string) => {
+  const onItemPress = (userId: string) => {
     if (userPlan !== 'gold') {
-      setOpenModal(true);
       setSelectedUser(userId);
+      setOpenAlertModal(true);
     } else {
-      openUserModal(userId);
+      openUserProfile(userId);
     }
   };
 
-  const onFreeUserConfirm = () => {
-    //TODO: consumir energia
-    setOpenModal(false);
-    openUserModal(selectedUser as string);
+  const openUserProfile = (userId: string) => {
+    updateEnergy('revealLike');
+    router.push({
+      pathname: '/modal/userprofile',
+      params: { userProfileId: userId }
+    });
   };
 
-  const load = useCallback(() => {
-    if (appUser._id) {
-      dispatch(loadReceivedLikes(appUser._id));
-    }
-  }, [appUser, dispatch]);
+  if (isLoading) {
+    return <Spinner showBackground={false} />;
+  }
 
-  useEffect(load, [load]);
-
-  if (receivedLikes.length === 0) return <NoResults variant="likesReceived" />;
+  if (!isLoading && receivedLikes?.length === 0)
+    return <NoResults variant="likesReceived" />;
 
   return (
     <>
       <ScrollContainer
         refreshControl={
-          <RefreshControl refreshing={isLoading} onRefresh={load} />
+          <RefreshControl refreshing={isLoading} onRefresh={refetch} />
         }
       >
         <Text className="text-gray-3 text-center mb-4">
@@ -72,23 +69,22 @@ export default function LikesReceived() {
               source={{ uri: userData.profileImage }}
               label={userPlan === 'gold' && userData.name}
               className="mb-6 basis-1/2 px-1"
-              onPress={() => onPressHandler(userData._id)}
+              onPress={() => onItemPress(userData._id)}
             />
           ))}
         </View>
       </ScrollContainer>
-      {isProfileLoading && <Spinner />}
       <Modal
-        show={openModal}
+        show={openAlertModal}
         title={t('connections.likesReceivedFreeModal.title')}
         text={t('connections.likesReceivedFreeModal.text')}
         ctaSecondary={{
           label: t('connections.likesReceivedFreeModal.cancel'),
-          onPress: () => setOpenModal(false)
+          onPress: () => setOpenAlertModal(false)
         }}
         ctaPrimary={{
           label: t('connections.likesReceivedFreeModal.ok'),
-          onPress: onFreeUserConfirm
+          onPress: () => openUserProfile(selectedUser as string)
         }}
       />
     </>

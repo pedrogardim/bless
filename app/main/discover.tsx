@@ -1,25 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSelector, useDispatch } from 'react-redux';
-import { getCards } from 'store/cardsSlice';
-import { setAppStatusVar } from 'store/appStatusSlice';
+import { useSelector } from 'react-redux';
 import useEnergy from 'hooks/useEnergy';
 import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
 import { NoResults } from 'components';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
+import { useGetRecommendationsQuery } from 'store/recommendationApi';
 
 type SortMode = 'affinity' | 'distance';
 
 export default function Discover() {
   const router = useRouter();
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
-  const { cards, isLoading } = useSelector(state => state.cards);
-  const [sortMode, setSortMode] = useState<SortMode>('affinity');
   const { updateEnergy } = useEnergy();
+  const [sortMode, setSortMode] = useState<SortMode>('affinity');
+  const {
+    data: recommendations,
+    isLoading,
+    refetch
+  } = useGetRecommendationsQuery({ userData: appUser, sortMode });
 
   const topNavbarOptions = [
     {
@@ -34,20 +36,11 @@ export default function Discover() {
     }
   ];
 
-  useEffect(() => {
-    //TODO: rename "cards" to "recommendations"
-    //TODO: detect filter change to consume energy
-    dispatch(getCards(appUser, sortMode));
-  }, [dispatch, sortMode, appUser]);
-
-  const handleBubblePress = (item: unknown, index: number) => {
-    dispatch(
-      setAppStatusVar({
-        key: 'userProfile',
-        value: item
-      })
-    );
-    router.push('/modal/userprofile');
+  const handleBubblePress = (item: unknown) => {
+    router.push({
+      pathname: '/modal/userprofile',
+      params: { userProfileId: item._id }
+    });
   };
 
   const handleChangeMode = (selectedMode: SortMode) => {
@@ -67,9 +60,9 @@ export default function Discover() {
         <ButtonIcon icon="tune" onPress={() => router.push('/modal/filters')} />
       </View>
       {isLoading && <Spinner showBackground={false} />}
-      {!isLoading && cards.items?.length > 0 && (
+      {!isLoading && recommendations?.length > 0 && (
         <>
-          <BubbleView data={cards.items} onItemPress={handleBubblePress} />
+          <BubbleView data={recommendations} onItemPress={handleBubblePress} />
 
           <ButtonIcon
             icon="refresh"
@@ -77,14 +70,15 @@ export default function Discover() {
             variant="primary"
             size="medium"
             onPress={() => {
-              //TODO: logica correta na integração
-              updateEnergy('recharge');
+              //TODO: aplicar logica correta na integração
+              updateEnergy('reloadRecomendations');
+              refetch();
             }}
           />
         </>
       )}
 
-      {!isLoading && cards.items?.length === 0 && (
+      {!isLoading && recommendations?.length === 0 && (
         <NoResults variant="discover" />
       )}
     </View>
