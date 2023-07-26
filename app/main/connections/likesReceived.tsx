@@ -1,44 +1,83 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import React, { useState, useEffect, useCallback } from 'react';
+import { View, RefreshControl } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollContainer, Text, UserPhoto } from 'uikit';
-// import { NoResults } from 'components';
-import { matches } from '../../../src/utils/mockData/connections';
+import { Modal, ScrollContainer, Text, UserPhoto, Spinner } from 'uikit';
+import { NoResults } from 'components';
+import { loadReceivedLikes } from 'store/relationsSlice';
+import useGetCompleteProfile from 'hooks/useGetCompleteProfile';
 
 export default function LikesReceived() {
+  const dispatch = useDispatch();
   const { t } = useTranslation();
   const [openModal, setOpenModal] = useState(false);
-  // return <NoResults variant="likesReceived" />;
+  const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const userPlan = 'free';
+  const { appUser } = useSelector(state => state.appUser);
+  const { receivedLikes, isLoading } = useSelector(state => state.relations);
 
-  const onPressHandler = () => {
-    if (userPlan === 'free') {
+  const { isLoading: isProfileLoading, loadUserData } = useGetCompleteProfile({
+    modal: true
+  });
+
+  const userPlan = appUser.plan;
+  // const userPlan = 'gold';
+
+  const openUserModal = async (userId: string) => {
+    await loadUserData(userId);
+  };
+
+  const onPressHandler = (userId: string) => {
+    if (userPlan !== 'gold') {
       setOpenModal(true);
+      setSelectedUser(userId);
+    } else {
+      openUserModal(userId);
     }
   };
 
+  const onFreeUserConfirm = () => {
+    //TODO: consumir energia
+    setOpenModal(false);
+    openUserModal(selectedUser as string);
+  };
+
+  const load = useCallback(() => {
+    if (appUser._id) {
+      dispatch(loadReceivedLikes(appUser._id));
+    }
+  }, [appUser, dispatch]);
+
+  useEffect(load, [load]);
+
+  if (receivedLikes.length === 0) return <NoResults variant="likesReceived" />;
+
   return (
     <>
-      <ScrollContainer>
+      <ScrollContainer
+        refreshControl={
+          <RefreshControl refreshing={isLoading} onRefresh={load} />
+        }
+      >
         <Text className="text-gray-3 text-center mb-4">
           {t('connections.likesReceived')}
         </Text>
         <View className="flex-row flex-wrap">
-          {matches.map((user, index) => (
+          {receivedLikes.map(({ userData, relation }) => (
             <UserPhoto
-              blur={userPlan === 'free'}
-              instantConnect={user.connectionType === 'superlike'}
-              isOnline={user.isOnline}
-              key={index}
-              source={{ uri: user.profile.image }}
-              label={userPlan !== 'free' && user.name}
+              blur={userPlan !== 'gold'}
+              instantConnect={relation.type === 'superlike'}
+              isOnline={userData.isOnline}
+              key={userData._id}
+              source={{ uri: userData.profileImage }}
+              label={userPlan === 'gold' && userData.name}
               className="mb-6 basis-1/2 px-1"
-              onPress={onPressHandler}
+              onPress={() => onPressHandler(userData._id)}
             />
           ))}
         </View>
       </ScrollContainer>
+      {isProfileLoading && <Spinner />}
       <Modal
         show={openModal}
         title={t('connections.likesReceivedFreeModal.title')}
@@ -49,7 +88,7 @@ export default function LikesReceived() {
         }}
         ctaPrimary={{
           label: t('connections.likesReceivedFreeModal.ok'),
-          onPress: () => setOpenModal(false)
+          onPress: onFreeUserConfirm
         }}
       />
     </>
