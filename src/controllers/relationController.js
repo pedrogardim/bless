@@ -173,7 +173,12 @@ export const getReceivedLikes = async (req, res) => {
       { $unwind: '$swipes' },
       {
         $match: {
-          $and: [{ 'swipes.uid': userId }, { 'swipes.type': 'like' }],
+          $and: [
+            { 'swipes.uid': userId },
+            {
+              $or: [{ 'swipes.type': 'like' }, { 'swipes.type': 'superlike' }],
+            },
+          ],
         },
       },
       {
@@ -187,6 +192,7 @@ export const getReceivedLikes = async (req, res) => {
       {
         $addFields: {
           userData: { $arrayElemAt: ['$userDetails', 0] },
+          relation: '$swipes',
         },
       },
       {
@@ -195,10 +201,36 @@ export const getReceivedLikes = async (req, res) => {
         },
       },
       {
+        $lookup: {
+          from: 'matches',
+          let: { userId: '$userData._id' },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $in: ['$$userId', '$match'] },
+                    { $in: [userId, '$match'] },
+                  ],
+                },
+              },
+            },
+          ],
+          as: 'matches',
+        },
+      },
+      {
+        $match: {
+          matches: [],
+        },
+      },
+      {
         $project: {
           _id: 1,
           createdAt: '$swipes.createdAt',
-          'userData.name': 1,
+          relation: 1,
+          'userData._id': 1,
+          'userData.name': '$userData.profile.firstName',
           'userData.profileImage': {
             $arrayElemAt: ['$userData.profile.images', 0],
           },
