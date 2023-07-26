@@ -7,15 +7,20 @@ import { onRemoveMatch } from './matchController.js';
 
 export const getRelations = async (req, res) => {
   try {
-    let { userId } = req.params;
+    let { userId, type } = req.params;
     const { limit, skip } = req.query;
+
+    const typeQuery =
+      type === 'like'
+        ? { $or: [{ 'swipes.type': 'like' }, { 'swipes.type': 'superlike' }] }
+        : { 'swipes.type': type };
 
     userId = mongoose.Types.ObjectId(userId);
 
     const relations = await Relation.aggregate([
       { $match: { _id: userId } },
       { $unwind: '$swipes' },
-
+      { $match: typeQuery },
       {
         $lookup: {
           from: 'users',
@@ -37,9 +42,34 @@ export const getRelations = async (req, res) => {
         },
       },
       {
+        $lookup: {
+          from: 'matches',
+          let: { userId: '$userData._id' },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $in: ['$$userId', '$match'] },
+                    { $in: [userId, '$match'] },
+                  ],
+                },
+              },
+            },
+          ],
+          as: 'matches',
+        },
+      },
+      {
+        $match: {
+          matches: [],
+        },
+      },
+      {
         $project: {
           _id: 0,
           type: 1,
+          matches: 1,
           createdAt: 1,
           'userData._id': 1,
           'userData.name': 1,
