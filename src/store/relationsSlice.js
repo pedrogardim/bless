@@ -5,7 +5,8 @@ export const matchesSlice = createSlice({
   name: 'relations',
   initialState: {
     receivedLikes: [],
-    swipeHistory: [],
+    likes: [],
+    dislikes: [],
     isLoading: true,
     isSaving: false,
     userDetails: null
@@ -14,8 +15,11 @@ export const matchesSlice = createSlice({
     setReceivedLikes(state, action) {
       state.receivedLikes = action.payload;
     },
-    setSwipeHistory(state, action) {
-      state.swipeHistory = action.payload;
+    setLikes(state, action) {
+      state.likes = action.payload;
+    },
+    setDislikes(state, action) {
+      state.dislikes = action.payload;
     },
     setUserDetails(state, action) {
       state.userDetails = action.payload;
@@ -38,9 +42,8 @@ export const matchesSlice = createSlice({
       );
     },
     removeSwipeHistoryItem(state, action) {
-      state.swipeHistory = state.swipeHistory.filter(
-        item => item.userData._id !== action.payload
-      );
+      const { type, itemId } = action.payload;
+      state[type] = state[type].filter(item => item.userData._id !== itemId);
     },
     changeRelationType(state, action) {
       const { userId, newType } = action.payload;
@@ -52,15 +55,27 @@ export const matchesSlice = createSlice({
   }
 });
 
-export const loadSwipeHistory = (_id, matches) => async dispatch => {
+export const loadReceivedLikes = (_id, matches) => async dispatch => {
   try {
     dispatch(startLoading());
-    const response = await authRequest(`relations/${_id}`);
-    const matchedUsers = [...new Set(matches.map(match => match.userData._id))];
-    const filteredArray = response.data.filter(
-      swipe => !matchedUsers.includes(swipe.userData._id)
-    );
-    dispatch(setSwipeHistory(filteredArray));
+    const response = await authRequest(`relations/getReceivedLikes/${_id}`);
+    dispatch(setReceivedLikes(response.data));
+    dispatch(stopLoading());
+  } catch (err) {
+    dispatch(stopLoading());
+    throw new Error(err);
+  }
+};
+
+export const loadSwipeHistory = (_id, type) => async dispatch => {
+  try {
+    dispatch(startLoading());
+    const response = await authRequest(`relations/${_id}/${type}`);
+    if (type === 'like') {
+      dispatch(setLikes(response.data));
+    } else {
+      dispatch(setDislikes(response.data));
+    }
     dispatch(stopLoading());
   } catch (err) {
     dispatch(stopLoading());
@@ -86,9 +101,28 @@ export const switchRelationType =
     }
   };
 
+export const undoRelation =
+  (userId, itemId, type, matchId) => async dispatch => {
+    try {
+      const response = await authRequest(
+        'relations/undoRelation',
+        { userId, itemId, matchId },
+        'PUT'
+      );
+      dispatch(removeSwipeHistoryItem({ type, itemId }));
+      if (matchId) {
+        dispatch(loadMatches(userId));
+      }
+      return response;
+    } catch (err) {
+      throw new Error(err);
+    }
+  };
+
 export const {
   setReceivedLikes,
-  setSwipeHistory,
+  setLikes,
+  setDislikes,
   startLoading,
   stopLoading,
   startSaving,
