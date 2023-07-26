@@ -37,7 +37,7 @@ export default function Index() {
         // purchaseLogin();
         router.replace('/profiling');
       } else if (appUser?._id && !!jwtToken) {
-        console.log('>>> redirect discover');
+        // console.log('>>> redirect discover');
         // TODO: fix purchaseLogin loading
         // purchaseLogin();
         router.replace('/main/discover');

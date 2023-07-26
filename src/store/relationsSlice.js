@@ -83,18 +83,6 @@ export const loadSwipeHistory = (_id, type) => async dispatch => {
   }
 };
 
-export const loadUserDetais = _id => async dispatch => {
-  try {
-    dispatch(startLoading());
-    const response = await authRequest(`users/${_id}`);
-    dispatch(setUserDetails(response.data));
-    dispatch(stopLoading());
-  } catch (err) {
-    dispatch(stopLoading());
-    throw new Error(err);
-  }
-};
-
 export const switchRelationType =
   ({ relationId, userId, newType }) =>
   async dispatch => {

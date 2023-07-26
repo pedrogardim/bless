@@ -32,6 +32,7 @@ export const matchesSlice = createSlice({
   }
 });
 
+//TODO: pasar a useQuery
 export const loadMatches = _id => async dispatch => {
   try {
     dispatch(startLoading());
@@ -43,6 +44,7 @@ export const loadMatches = _id => async dispatch => {
   }
 };
 
+//TODO: pasar a useQuery
 export const saveMatch = (user, item) => async (dispatch, getState) => {
   try {
     const response = await authRequest(
@@ -70,6 +72,7 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
   }
 };
 
+//TODO: pasar a useQuery
 export const deleteMatch = match => async dispatch => {
   try {
     const response = await authRequest(`matches/${match._id}`, null, 'DELETE');

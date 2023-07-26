@@ -1,7 +1,9 @@
 export type EnergyActionKey =
   | 'like'
   | 'dislike'
+  | 'revealLike'
   | 'recharge'
+  | 'reloadRecomendations'
   | 'changeSortMode';
 
 export interface EnergyAction {

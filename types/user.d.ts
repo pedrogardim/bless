@@ -51,3 +51,11 @@ export interface UserRecommendation extends User {
   affinity?: number;
   likeBack?: boolean;
 }
+
+export interface UserMatch extends User {
+  _id: string;
+  name?: string;
+  profileImage?: string;
+  connectionType?: string;
+  isOnline?: boolean;
+}
