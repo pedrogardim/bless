@@ -1,9 +1,9 @@
 import React from 'react';
-import { Stack, useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ButtonIcon, Container } from 'uikit';
+import { Container } from 'uikit';
 import {
   CustomComposer,
   CustomInputToolbox,
@@ -19,6 +19,12 @@ export default function Chat() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
+
+  const params = useLocalSearchParams();
+  const { userId } = params;
+
+  //remove on real implementation
+  console.log(userId);
 
   return (
     <Container>
