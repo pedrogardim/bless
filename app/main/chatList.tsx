@@ -1,16 +1,31 @@
 import React, { useState } from 'react';
-import { ScrollContainer, Container, Input, Banner } from 'uikit';
-import { NoResults } from 'components';
-
-import { chats as MOCK_CHAT } from '../../src/utils/mockData/chats';
-import { ChatListItem } from 'components';
+import { RefreshControl } from 'react-native';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
+import { ScrollContainer, Container, Input, Banner, Spinner } from 'uikit';
+import { ChatListItem, NoResults } from 'components';
+import { useGetUserMatchesQuery } from 'store/matchApi';
+import { searchValidation } from 'utils/searchUtils';
 
 export default function ChatList() {
   const { t } = useTranslation();
   const [searchValue, setSearchValue] = useState<string>('');
   const router = useRouter();
+  const { appUser } = useSelector(state => state.appUser);
+  const {
+    data: chatList,
+    isLoading,
+    refetch
+  } = useGetUserMatchesQuery(appUser._id);
+
+  const onItemPress = async (id: string) => {
+    router.push({
+      pathname: '/chat',
+      params: { userId: id }
+    });
+  };
+
   return (
     <Container className="p-0" safeArea="none">
       <Input
@@ -20,22 +35,39 @@ export default function ChatList() {
         icon="magnify"
         className="mb-3"
       />
-      <ScrollContainer>
-        {MOCK_CHAT.length === 0 && <NoResults variant="chats" />}
-        {MOCK_CHAT.map(chat => (
-          <ChatListItem
-            item={chat}
-            key={chat._id}
-            onPress={() => router.push('/chat')}
-          />
-        ))}
-        <Banner
-          variant="warning"
-          title={t('chat.chatlistBannerTitle')}
-          text={t('chat.chatlistNumBannerText')}
-          className="my-4"
-        />
-      </ScrollContainer>
+      {isLoading && <Spinner showBackground={false} />}
+      {!isLoading && (
+        <ScrollContainer
+          refreshControl={
+            <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+          }
+          className="flex-1"
+        >
+          {chatList?.length === 0 && <NoResults variant="chats" />}
+          {chatList?.length > 0 && (
+            <>
+              {/* TODO:search name from BE*/}
+              {chatList
+                .filter(chat =>
+                  searchValidation(chat.userData.name, searchValue)
+                )
+                .map(chat => (
+                  <ChatListItem
+                    item={chat}
+                    key={chat._id}
+                    onPress={() => onItemPress(chat._id)}
+                  />
+                ))}
+              <Banner
+                variant="warning"
+                title={t('chat.chatlistBannerTitle')}
+                text={t('chat.chatlistNumBannerText')}
+                className="my-4"
+              />
+            </>
+          )}
+        </ScrollContainer>
+      )}
     </Container>
   );
 }
