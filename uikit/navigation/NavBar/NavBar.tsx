@@ -3,11 +3,13 @@ import { TouchableOpacity, View } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
 import Icon from '../../foundation/Icon/Icon';
+import { Logo } from 'uikit/foundation';
 
 type Option = {
   value: string;
   label: string;
-  icon: string;
+  icon?: string;
+  logo?: boolean;
 };
 
 export interface NavBarProps {
@@ -52,13 +54,24 @@ const NavBar: React.FC<NavBarProps> = ({
               selected && 'bg-primary'
             )}
           >
-            <Icon
-              name={opt.icon}
-              className={classNames(
-                'text-h3 self-center',
-                selected ? 'text-white' : 'text-gray-3'
-              )}
-            />
+            {opt.icon && (
+              <Icon
+                name={opt.icon as string}
+                className={classNames(
+                  'text-h3 self-center',
+                  selected ? 'text-white' : 'text-gray-3'
+                )}
+              />
+            )}
+
+            {opt.logo && (
+              <Logo
+                color="secondary"
+                width={16}
+                height={24}
+                className="-mb-[6]"
+              />
+            )}
 
             {selected && opt.label && (
               <Text size="h6" className="ml-2">
