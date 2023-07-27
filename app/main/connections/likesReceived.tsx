@@ -46,33 +46,36 @@ export default function LikesReceived() {
     return <Spinner showBackground={false} />;
   }
 
-  if (!isLoading && receivedLikes?.length === 0)
-    return <NoResults variant="likesReceived" />;
-
   return (
     <>
       <ScrollContainer
         refreshControl={
           <RefreshControl refreshing={isLoading} onRefresh={refetch} />
         }
+        className="flex-1"
       >
-        <Text className="text-gray-3 text-center mb-4">
-          {t('connections.likesReceived')}
-        </Text>
-        <View className="flex-row flex-wrap">
-          {receivedLikes.map(({ userData, relation }) => (
-            <UserPhoto
-              blur={userPlan !== 'gold'}
-              instantConnect={relation.type === 'superlike'}
-              isOnline={userData.isOnline}
-              key={userData._id}
-              source={{ uri: userData.profileImage }}
-              label={userPlan === 'gold' && userData.name}
-              className="mb-6 basis-1/2 px-1"
-              onPress={() => onItemPress(userData._id)}
-            />
-          ))}
-        </View>
+        {receivedLikes?.length === 0 && <NoResults variant="likesReceived" />}
+        {receivedLikes?.length > 0 && (
+          <>
+            <Text className="text-gray-3 text-center mb-4">
+              {t('connections.likesReceived')}
+            </Text>
+            <View className="flex-row flex-wrap">
+              {receivedLikes.map(({ userData, relation }) => (
+                <UserPhoto
+                  blur={userPlan !== 'gold'}
+                  instantConnect={relation.type === 'superlike'}
+                  isOnline={userData.isOnline}
+                  key={userData._id}
+                  source={{ uri: userData.profileImage }}
+                  label={userPlan === 'gold' && userData.name}
+                  className="mb-6 basis-1/2 px-1"
+                  onPress={() => onItemPress(userData._id)}
+                />
+              ))}
+            </View>
+          </>
+        )}
       </ScrollContainer>
       <Modal
         show={openAlertModal}
