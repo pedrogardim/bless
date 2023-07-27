@@ -8,6 +8,7 @@ export interface LogoProps {
   style?: object[];
   width?: number;
   height?: number;
+  className?: string;
 }
 
 const Logo: React.FC<LogoProps> = ({

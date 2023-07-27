@@ -14,7 +14,7 @@ const TopBar = () => {
     {
       label: t('topTabs.matches'),
       value: '/main/connections/matches',
-      icon: 'set-center'
+      logo: true
     },
     {
       label: t('topTabs.likesReceived'),
@@ -24,12 +24,12 @@ const TopBar = () => {
     {
       label: t('topTabs.likes'),
       value: '/main/connections/likes',
-      icon: 'heart'
+      icon: 'heart-outline'
     },
     {
       label: t('topTabs.dislikes'),
       value: '/main/connections/dislikes',
-      icon: 'close'
+      icon: 'heart-off-outline'
     }
   ];
 
