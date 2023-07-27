@@ -7,8 +7,18 @@ export const relationApi = createApi({
   endpoints: builder => ({
     getReceivedLikes: builder.query({
       query: _id => `relations/getReceivedLikes/${_id}`
+    }),
+    getLikes: builder.query({
+      query: _id => `relations/${_id}/like`
+    }),
+    getDislikes: builder.query({
+      query: _id => `relations/${_id}/dislike`
     })
   })
 });
 
-export const { useGetReceivedLikesQuery } = relationApi;
+export const {
+  useGetReceivedLikesQuery,
+  useGetLikesQuery,
+  useGetDislikesQuery
+} = relationApi;
