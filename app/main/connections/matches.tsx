@@ -28,31 +28,34 @@ export default function Matches() {
     return <Spinner showBackground={false} />;
   }
 
-  if (!isLoading && matches?.length === 0)
-    return <NoResults variant="matches" />;
-
   return (
     <ScrollContainer
       refreshControl={
         <RefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
+      className="flex-1"
     >
-      <Text className="text-gray-3 text-center mb-4">
-        {t('connections.match')}
-      </Text>
-      <View className="flex-row flex-wrap">
-        {matches.map(({ userData }) => (
-          <UserPhoto
-            instantConnect={userData.connectionType === 'superlike'}
-            isOnline={userData.isOnline}
-            key={userData._id}
-            source={{ uri: userData.profileImage }}
-            label={userData.name}
-            className="mb-6 basis-1/2 px-1"
-            onPress={() => onItemPress(userData._id)}
-          />
-        ))}
-      </View>
+      {matches?.length === 0 && <NoResults variant="matches" />}
+      {matches?.length > 0 && (
+        <>
+          <Text className="text-gray-3 text-center mb-4">
+            {t('connections.match')}
+          </Text>
+          <View className="flex-row flex-wrap">
+            {matches.map(({ userData }) => (
+              <UserPhoto
+                instantConnect={userData.connectionType === 'superlike'}
+                isOnline={userData.isOnline}
+                key={userData._id}
+                source={{ uri: userData.profileImage }}
+                label={userData.name}
+                className="mb-6 basis-1/2 px-1"
+                onPress={() => onItemPress(userData._id)}
+              />
+            ))}
+          </View>
+        </>
+      )}
     </ScrollContainer>
   );
 }
