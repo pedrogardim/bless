@@ -10,14 +10,13 @@ import { allowedDailySwipes, swipesBetweenAds } from './settingsController.js';
 import { updateUserActivity, checkUserPlan } from './userController.js';
 import { insertAdCards } from './adController.js';
 
-export const getCards = async (req, reply) => {
+export const getRecommendations = async (req, reply) => {
   try {
     const user = req.body.userData;
     // console.log('>>>>>>>>>  ', user);
 
     //TODO: implementar sortMode (affinity / distance)
     const sortMode = req.body.sortMode;
-    console.log('>>>>>>>>>  sortMode', sortMode);
 
     const userId = mongoose.Types.ObjectId(user._id);
     updateUserActivity(userId);
@@ -135,30 +134,27 @@ export const getCards = async (req, reply) => {
 
     // console.time('getCards');
 
-    let cards = await User.aggregate(pipeline).limit(allowedDailySwipes);
+    let recommendations = await User.aggregate(pipeline).limit(
+      allowedDailySwipes,
+    );
 
     //se já não há mais users que cumprem os requisitos, e distancia é ilimitada,
     //buscar os sem localização que cumprem o query2 (gênero)
-    if (cards.length === 0 && user.location && user.filter.distance === 99999) {
-      cards = await User.find({
+    if (
+      recommendations.length === 0 &&
+      user.location &&
+      user.filter.distance === 99999
+    ) {
+      recommendations = await User.find({
         ...query2,
         location: { $exists: false },
       }).limit(allowedDailySwipes);
 
-      if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
-        cards = await insertAdCards(cards);
-      }
-
-      // console.log('>>>>>>>>>>>>> cards1', cards);
-      return { data: cards, swipesLeft };
+      return recommendations || [];
     }
 
-    // if ((cards.length > swipesBetweenAds && plan === 'free') || !plan) {
-    //   cards = await insertAdCards(cards);
-    // }
-
     // console.log('>>>>>>>>>>>>> cards2', cards);
-    return { data: cards, swipesLeft };
+    return recommendations || [];
   } catch (err) {
     throw boom.boomify(err);
   }
