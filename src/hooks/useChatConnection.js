@@ -7,7 +7,8 @@ import { SocketContext } from '../context/socket';
 import {
   loadMessages,
   addLocalMessage,
-  saveMessage
+  saveMessage,
+  loadMoreMessages
 } from 'store/messagesSlice';
 import { updateLastMessage } from 'store/matchesSlice';
 import { clearChat } from 'store/messagesSlice';
@@ -16,15 +17,20 @@ import { sendPushNotification } from 'utils/notificationsUtils';
 import { pickOrTakePictureAsync, uploadAudio } from 'utils/mediaUtils';
 import { authRequest } from 'utils/http';
 
-const useChatConnection = ({ matchId, userData }) => {
+const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
-  const [typingText, setTypingText] = useState(false);
-  const [completeUserData, setCompleteUserData] = useState(null);
-  const [isUploading, setIsUploading] = useState(false);
-
-  const { appUser } = useSelector(state => state.appUser);
   const navigation = useNavigation();
   const socket = useContext(SocketContext);
+
+  const [typingText, setTypingText] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+
+  const { appUser } = useSelector(state => state.appUser);
+  const { messages, messageCount, isLoading } = useSelector(
+    state => state.messages
+  );
 
   useEffect(() => {
     initConnectionChat();
@@ -32,16 +38,6 @@ const useChatConnection = ({ matchId, userData }) => {
       closeConnection();
     };
   }, [initConnectionChat, closeConnection, appUser]);
-
-  useEffect(() => {
-    if (userData?._id) {
-      const getCompleteUser = async () => {
-        const response = await authRequest(`users/${userData._id}`);
-        setCompleteUserData(response.data);
-      };
-      getCompleteUser();
-    }
-  }, [userData?._id]);
 
   const initConnectionChat = useCallback(() => {
     dispatch(clearChat());
@@ -62,28 +58,19 @@ const useChatConnection = ({ matchId, userData }) => {
         audio: message.audio
       };
       dispatch(addLocalMessage(newMessage));
-      dispatch(
-        updateLastMessage({
-          matchId,
-          message: {
-            text: message.text,
-            userId: message.senderId,
-            createdAt: message.createdAt
-          }
-        })
-      );
+
       setTypingText(null);
     });
 
-    socket.on('newCall', () => {
-      console.log(userData.name.padStart(20, ' '), '>>> newCall');
-      navigation.navigate('VideoChat', {
-        initialCallState: 'INCOMING_CALL',
-        matchId,
-        userData
-      });
-    });
-  }, [dispatch, matchId, socket, navigation, userData]);
+    // socket.on('newCall', () => {
+    //   console.log(userData.name.padStart(20, ' '), '>>> newCall');
+    //   navigation.navigate('VideoChat', {
+    //     initialCallState: 'INCOMING_CALL',
+    //     matchId,
+    //     userData
+    //   });
+    // });
+  }, [dispatch, matchId, socket, navigation, userId]);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', { roomId: matchId });
@@ -96,7 +83,7 @@ const useChatConnection = ({ matchId, userData }) => {
       roomId: matchId,
       conversationId: matchId,
       senderId: appUser._id,
-      receiverId: userData._id,
+      receiverId: userId,
       createdAt: new Date(),
       msgId: message[0]._id,
       messageType: message[0].image ? 'image' : null
@@ -112,22 +99,8 @@ const useChatConnection = ({ matchId, userData }) => {
     };
     dispatch(addLocalMessage(messageToChat));
 
-    dispatch(
-      updateLastMessage({
-        matchId,
-        message: {
-          text: message[0].image
-            ? 'Foto 📸'
-            : message[0].audio
-            ? 'Audio 🔊'
-            : message[0].text,
-          userId: appUser._id,
-          createdAt: new Date()
-        }
-      })
-    );
     sendPushNotification({
-      receiverId: userData._id,
+      receiverId: userId,
       title: appUser.name,
       text: message[0].image
         ? 'Foto 📸'
@@ -181,6 +154,12 @@ const useChatConnection = ({ matchId, userData }) => {
     uploadAudio(uri, sendMessageWithAudio, setIsUploading, `chat/${matchId}/`);
   };
 
+  const onLoadEarlier = async () => {
+    setIsLoadingEarlier(true);
+    await dispatch(loadMoreMessages(matchId, messages.length));
+    setIsLoadingEarlier(false);
+  };
+
   return {
     socket,
     sendMessage,
@@ -188,7 +167,8 @@ const useChatConnection = ({ matchId, userData }) => {
     sendImage,
     sendAudio,
     isUploading,
-    completeUserData
+    onLoadEarlier,
+    isLoadingEarlier
   };
 };
 

@@ -360,7 +360,8 @@
       "search": "Buscar",
       "chatlistBannerTitle": "Cuidado! Pelo menos por 9 dias",
       "chatlistNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
-      "inputPlaceholder": "Comece a escrever..."
+      "inputPlaceholder": "Comece a escrever...",
+      "loadMoreMessages": "Carregar mais mensagens"
     },
 
     "userDetails": {

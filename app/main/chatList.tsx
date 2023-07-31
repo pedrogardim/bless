@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RefreshControl } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -19,12 +19,20 @@ export default function ChatList() {
     refetch
   } = useGetUserMatchesQuery(appUser._id);
 
-  const onItemPress = async (id: string) => {
+  const onItemPress = async (chat: any) => {
     router.push({
       pathname: '/chat',
-      params: { userId: id }
+      params: {
+        matchId: chat._id,
+        userId: chat.userData._id
+      }
     });
   };
+
+  useEffect(() => {
+    //updateLastMessage replaced by force refetch each time user enters chatList
+    refetch();
+  }, []);
 
   return (
     <Container className="p-0" safeArea="none">
@@ -55,7 +63,7 @@ export default function ChatList() {
                   <ChatListItem
                     item={chat}
                     key={chat._id}
-                    onPress={() => onItemPress(chat._id)}
+                    onPress={() => onItemPress(chat)}
                   />
                 ))}
               <Banner
