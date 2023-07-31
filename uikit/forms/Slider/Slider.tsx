@@ -18,6 +18,7 @@ export interface SliderProps {
     x: number | number[]
   ) => void | React.Dispatch<React.SetStateAction<number | number[]>>;
   onChangeCompleted?: (x: number | number[]) => void;
+  compact?: boolean;
   className?: string;
   style?: object[];
 }
@@ -33,6 +34,7 @@ const Slider = ({
   setIsScrollBlocked = () => {},
   onChange = () => {},
   onChangeCompleted = () => {},
+  compact,
   style
 }: SliderProps) => {
   const rangeThumbDistance = 2;
@@ -42,10 +44,11 @@ const Slider = ({
     gray: theme?.colors?.gray[2]
   };
 
-  const valueWithThumbDistance =
-    typeof value === 'number'
-      ? [value]
-      : [(value as number[])[0], +(value as number[])[1] + rangeThumbDistance];
+  const valueWithThumbDistance = !value
+    ? [0]
+    : typeof value === 'number'
+    ? [value]
+    : [(value as number[])[0], +(value as number[])[1] + rangeThumbDistance];
 
   const handleChange = (v: number[]): void => {
     let newValue: number | number[] = v;
@@ -106,7 +109,11 @@ const Slider = ({
             : valueWithThumbDistance
         }
         trackStyle={{ height: 6, borderRadius: 6 }}
-        thumbStyle={{ height: 30, width: 30, borderRadius: 30 }}
+        thumbStyle={{
+          height: compact ? 18 : 30,
+          width: compact ? 18 : 30,
+          borderRadius: 9999
+        }}
       />
     </View>
   );
