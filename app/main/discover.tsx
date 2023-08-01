@@ -55,7 +55,7 @@ export default function Discover() {
 
   useEffect(() => {
     dispatch(fetchRecommendations(sortMode));
-  }, [appUser, sortMode]);
+  }, [appUser.filter, sortMode]);
 
   return (
     <View className="flex-1">

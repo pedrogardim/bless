@@ -18,11 +18,8 @@ const useEnergy = () => {
     appUser.energyLevel || 50
   );
   const dispatch = useDispatch();
-  useEffect(() => {
-    // TODO: remove || 50 after integrations
-    setEnergyLevel(appUser.energyLevel || 50);
-  }, [appUser]);
-  const updateEnergy = (action: EnergyActionKey) => {
+
+  const updateEnergy = async (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let leftEnergy = energyLevel;
     switch (operation) {
@@ -32,8 +29,7 @@ const useEnergy = () => {
       case 'set':
         leftEnergy = value;
     }
-    dispatch(updateUserEnergy(appUser._id, leftEnergy));
-    setEnergyLevel(leftEnergy);
+    await dispatch(updateUserEnergy(appUser._id, leftEnergy));
   };
   return {
     energyLevel,
