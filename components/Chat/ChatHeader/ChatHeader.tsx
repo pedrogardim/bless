@@ -4,15 +4,24 @@ import { View, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ButtonIcon, Image, Text } from 'uikit';
 
-interface ChatHeaderProps {}
+import { useGetUserProfileQuery } from 'store/userApi';
 
-const MOCK_USER = {
-  firstName: 'Grace',
-  profileImage: 'https://source.unsplash.com/featured/?woman'
-};
+interface ChatHeaderProps {
+  userId?: string;
+}
 
-const ChatHeader: React.FC<ChatHeaderProps> = ({}) => {
+const ChatHeader: React.FC<ChatHeaderProps> = ({ userId }) => {
+  const { data: userProfile, isLoading } = useGetUserProfileQuery(userId);
+
   const router = useRouter();
+
+  const onHeaderPress = () => {
+    router.push({
+      pathname: '/modal/userprofile',
+      params: { userProfileId: userId }
+    });
+  };
+
   return (
     <View className="flex-row items-center border-b border-gray-2 pb-1 -mt-3">
       <ButtonIcon
@@ -20,15 +29,19 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({}) => {
         onPress={() => router.back()}
         size="small"
       />
-      <Image
-        source={{ uri: MOCK_USER.profileImage }}
-        className="h-12 w-12 rounded-full ml-2 mr-4"
-      />
-      <View>
+      <TouchableOpacity
+        className="flex-row items-center"
+        onPress={onHeaderPress}
+      >
+        <Image
+          source={{ uri: userProfile?.profile?.images[0] }}
+          className="h-12 w-12 rounded-full ml-2 mr-4"
+        />
+
         <Text bold size="h4">
-          {MOCK_USER.firstName}
+          {userProfile?.profile?.firstName || ''}
         </Text>
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };

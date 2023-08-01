@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Container } from 'uikit';
+import { Container, Spinner } from 'uikit';
+import useChatConnection from 'hooks/useChatConnection';
 import {
   CustomComposer,
   CustomInputToolbox,
@@ -11,9 +12,11 @@ import {
   CustomBubble,
   CustomActions,
   CustomDay,
-  ChatHeader
+  ChatHeader,
+  CustomLoadEarlier,
+  CustomAudioMessage
 } from 'components/Chat';
-import { messages } from 'utils/mockData/messages';
+import { useSelector } from 'react-redux';
 
 export default function Chat() {
   const router = useRouter();
@@ -21,35 +24,61 @@ export default function Chat() {
   const { t } = useTranslation();
 
   const params = useLocalSearchParams();
-  const { userId } = params;
 
-  //remove on real implementation
-  console.log(userId);
+  const [isRecording, setIsRecording] = useState(false);
+
+  const { messages, messageCount, isLoading } = useSelector(
+    state => state.messages
+  );
+  const { appUser } = useSelector(state => state.appUser);
+
+  const { matchId, userId } = params;
+
+  const {
+    sendMessage,
+    typingText,
+    sendImage,
+    sendAudio,
+    isUploading,
+    onLoadEarlier,
+    isLoadingEarlier
+  } = useChatConnection({
+    matchId,
+    userId
+  });
 
   return (
     <Container>
-      <ChatHeader />
-      {/* {(isUploading || isLoading) && <Spinner />} */}
+      <ChatHeader userId={userId as string} />
+      {(isUploading || isLoading) && <Spinner />}
       <GiftedChat
         messages={messages}
-        onSend={a => console.log('send', a)}
+        onSend={sendMessage}
         locale="pt"
-        user={{ _id: '1' }}
+        user={{ _id: appUser._id }}
         wrapInSafeArea={false}
         renderSend={CustomSend}
-        renderComposer={CustomComposer}
+        renderComposer={props => (
+          <CustomComposer
+            {...props}
+            onRecorded={sendAudio}
+            isRecording={isRecording}
+            setIsRecording={setIsRecording}
+          />
+        )}
         renderInputToolbar={CustomInputToolbox}
         renderBubble={CustomBubble}
-        renderActions={CustomActions}
+        renderActions={props => (
+          <CustomActions {...props} sendImage={sendImage} />
+        )}
         renderDay={CustomDay}
+        renderLoadEarlier={CustomLoadEarlier}
+        renderMessageAudio={props => <CustomAudioMessage {...props} />}
+        onLoadEarlier={onLoadEarlier}
+        loadEarlier={messages?.length < messageCount}
         bottomOffset={insets.bottom}
         placeholder={t('chat.inputPlaceholder') as string}
         renderAvatar={null}
-        // loadEarlier={messages?.length < messageCount}
-        // onLoadEarlier={() => onLoadEarlier()}
-        // isLoadingEarlier={isLoadingEarlier}
-        // renderLoadEarlier={myLoadEarlier}
-        // renderMessageAudio={renderMessageAudio}
       />
     </Container>
   );
