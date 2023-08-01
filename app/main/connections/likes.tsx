@@ -22,7 +22,7 @@ export default function Likes() {
   const onItemPress = async (id: string) => {
     router.push({
       pathname: '/modal/userprofile',
-      params: { userProfileId: id }
+      params: { userProfileId: id, screen: 'likes' }
     });
   };
 

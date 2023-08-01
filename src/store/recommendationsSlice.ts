@@ -50,6 +50,6 @@ export const recommendationsSlice = createSlice({
   }
 });
 
-export const { removeRecommendation } = recommendationsSlice.reducer;
+export const { removeRecommendation } = recommendationsSlice.actions;
 
 export default recommendationsSlice.reducer;

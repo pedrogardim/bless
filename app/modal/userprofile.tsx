@@ -36,7 +36,8 @@ export default function UserProfile() {
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
   const params = useLocalSearchParams();
-  const { userProfileId } = params;
+  const { userProfileId, matchId } = params;
+
   const { data: userProfile, isLoading } =
     useGetUserProfileQuery(userProfileId);
 
@@ -46,7 +47,11 @@ export default function UserProfile() {
 
   return (
     <>
-      <ConnectActionBarWrapper userId={appUser._id} itemId={userProfile._id}>
+      <ConnectActionBarWrapper
+        userId={appUser._id}
+        itemId={userProfile._id}
+        matchId={matchId}
+      >
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Image
             source={{ uri: userProfile.profile.images[0] }}
