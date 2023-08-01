@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'expo-router';
 import { Audio } from 'expo-av';
 import { ButtonIcon, Text } from 'uikit';
 
@@ -18,6 +20,8 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
   setIsRecording,
   onRecorded
 }) => {
+  const router = useRouter();
+  const { appUser } = useSelector(state => state.appUser);
   const [recording, setRecording] = useState<Audio.Recording | null>(null);
   const [duration, setDuration] = useState<string>('00:00');
 
@@ -46,6 +50,10 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
   }, []);
 
   const startRecording = async () => {
+    if (appUser.plan !== 'gold') {
+      router.push('/modal/paywall');
+      return;
+    }
     try {
       setIsRecording(true);
       await Audio.requestPermissionsAsync();
