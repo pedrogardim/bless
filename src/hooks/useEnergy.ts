@@ -14,14 +14,9 @@ const energyActions: EnergyActions = {
 
 const useEnergy = () => {
   const { appUser } = useSelector((state: any) => state.appUser);
-  const [energyLevel, setEnergyLevel] = useState<number>(
-    appUser.energyLevel || 50
-  );
+  const { energyLevel } = appUser;
   const dispatch = useDispatch();
-  useEffect(() => {
-    // TODO: remove || 50 after integrations
-    setEnergyLevel(appUser.energyLevel || 50);
-  }, [appUser]);
+
   const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let leftEnergy = energyLevel;
@@ -33,11 +28,9 @@ const useEnergy = () => {
         leftEnergy = value;
     }
     dispatch(updateUserEnergy(appUser._id, leftEnergy));
-    setEnergyLevel(leftEnergy);
   };
   return {
     energyLevel,
-    setEnergyLevel,
     updateEnergy
   };
 };
