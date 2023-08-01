@@ -13,9 +13,7 @@ const FilterButton: FC<FilterButtonProps> = ({ style }) => {
 
   return (
     <Button
-      // TODO: voltar para a URL comentada apos testes
-      // onPress={() => router.push('/modal/filters')}
-      onPress={() => router.push('/modal/match')}
+      onPress={() => router.push('/modal/filters')}
       label={t('noResults.discover.CTA')}
       icon="tune"
       style={style}
