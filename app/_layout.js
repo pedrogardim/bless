@@ -14,6 +14,7 @@ import {
   Nunito_400Regular_Italic,
   Nunito_700Bold
 } from '@expo-google-fonts/nunito';
+import { SocketProvider } from 'context/socket';
 
 export default function Layout() {
   const router = useRouter();
@@ -72,24 +73,26 @@ export default function Layout() {
   return (
     <ActionSheetProvider>
       <StoreProvider>
-        <Stack screenOptions={stackOptions}>
-          <Stack.Screen name="settings/edit" options={screenOptions} />
-          <Stack.Screen name="settings/interests" options={screenOptions} />
-          <Stack.Screen name="settings/myphotos" options={screenOptions} />
-          <Stack.Screen name="settings/preferences" options={screenOptions} />
-          <Stack.Screen name="modal/filters" options={modalOptions} />
-          <Stack.Screen name="modal/refer" options={modalOptions} />
-          <Stack.Screen name="modal/paywall" options={modalOptions} />
-          <Stack.Screen name="modal/myenergy" options={modalOptions} />
-          <Stack.Screen
-            name="modal/userprofile"
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="modal/match"
-            options={{ presentation: 'modal' }}
-          />
-        </Stack>
+        <SocketProvider>
+          <Stack screenOptions={stackOptions}>
+            <Stack.Screen name="settings/edit" options={screenOptions} />
+            <Stack.Screen name="settings/interests" options={screenOptions} />
+            <Stack.Screen name="settings/myphotos" options={screenOptions} />
+            <Stack.Screen name="settings/preferences" options={screenOptions} />
+            <Stack.Screen name="modal/filters" options={modalOptions} />
+            <Stack.Screen name="modal/refer" options={modalOptions} />
+            <Stack.Screen name="modal/paywall" options={modalOptions} />
+            <Stack.Screen name="modal/myenergy" options={modalOptions} />
+            <Stack.Screen
+              name="modal/userprofile"
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="modal/match"
+              options={{ presentation: 'modal' }}
+            />
+          </Stack>
+        </SocketProvider>
       </StoreProvider>
     </ActionSheetProvider>
   );

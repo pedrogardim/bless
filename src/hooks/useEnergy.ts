@@ -14,9 +14,7 @@ const energyActions: EnergyActions = {
 
 const useEnergy = () => {
   const { appUser } = useSelector((state: any) => state.appUser);
-  const [energyLevel, setEnergyLevel] = useState<number>(
-    appUser.energyLevel || 50
-  );
+  const { energyLevel } = appUser;
   const dispatch = useDispatch();
 
   const updateEnergy = async (action: EnergyActionKey) => {
@@ -33,7 +31,6 @@ const useEnergy = () => {
   };
   return {
     energyLevel,
-    setEnergyLevel,
     updateEnergy
   };
 };
