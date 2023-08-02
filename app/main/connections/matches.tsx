@@ -17,10 +17,10 @@ export default function Matches() {
     refetch
   } = useGetUserMatchesQuery(appUser._id);
 
-  const onItemPress = async (id: string) => {
+  const onItemPress = async (id: string, matchId: string) => {
     router.push({
       pathname: '/modal/userprofile',
-      params: { userProfileId: id }
+      params: { userProfileId: id, screen: 'matches', matchId }
     });
   };
 
@@ -42,7 +42,7 @@ export default function Matches() {
             {t('connections.match')}
           </Text>
           <View className="flex-row flex-wrap">
-            {matches.map(({ userData }) => (
+            {matches.map(({ userData, _id }) => (
               <UserPhoto
                 instantConnect={userData.connectionType === 'superlike'}
                 isOnline={userData.isOnline}
@@ -50,7 +50,7 @@ export default function Matches() {
                 source={{ uri: userData.profileImage }}
                 label={userData.name}
                 className="mb-6 basis-1/2 px-1"
-                onPress={() => onItemPress(userData._id)}
+                onPress={() => onItemPress(userData._id, _id)}
               />
             ))}
           </View>

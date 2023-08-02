@@ -26,7 +26,7 @@ export default function Dislikes() {
   const onItemPress = async (id: string) => {
     router.push({
       pathname: '/modal/userprofile',
-      params: { userProfileId: id }
+      params: { userProfileId: id, screen: 'dislikes' }
     });
   };
 

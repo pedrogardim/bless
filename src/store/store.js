@@ -20,11 +20,11 @@ import cardsReducer from './cardsSlice';
 import adsReducer from './adsSlice';
 import relationsReducer from './relationsSlice';
 import profilingReducer from './profilingSlice';
+import recommendationsReducer from './recommendationsSlice';
 
 import { userApi } from './userApi';
 import { matchApi } from './matchApi';
 import { relationApi } from './relationApi';
-import { recommendationApi } from './recommendationApi';
 
 const persistConfig = {
   key: 'root',
@@ -41,10 +41,10 @@ const rootReducer = combineReducers({
   ads: adsReducer,
   relations: relationsReducer,
   profilingUser: profilingReducer,
+  recommendations: recommendationsReducer,
   [userApi.reducerPath]: userApi.reducer,
   [matchApi.reducerPath]: matchApi.reducer,
-  [relationApi.reducerPath]: relationApi.reducer,
-  [recommendationApi.reducerPath]: recommendationApi.reducer
+  [relationApi.reducerPath]: relationApi.reducer
 });
 
 export const store = configureStore({
@@ -59,7 +59,6 @@ export const store = configureStore({
       .concat(userApi.middleware)
       .concat(matchApi.middleware)
       .concat(relationApi.middleware)
-      .concat(recommendationApi.middleware)
 });
 
 setupListeners(store.dispatch);

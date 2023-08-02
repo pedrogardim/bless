@@ -11,4 +11,4 @@ export const matchApi = createApi({
   })
 });
 
-export const { useGetUserMatchesQuery } = matchApi;
+export const { useGetUserMatchesQuery, useLazyGetUserMatchesQuery } = matchApi;
