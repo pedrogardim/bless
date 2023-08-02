@@ -74,12 +74,9 @@ export const getRecommendations = async (req, reply) => {
     }
 
     //check recommended users filter, to match me
-    query2['$or'] = [
-      { 'filter.showGender': 'both' },
-      {
-        'filter.showGender': user.profile.gender === 'male' ? 'men' : 'women',
-      },
-    ];
+    query2['filter.showGender'] = {
+      $in: ['both', user.profile.gender === 'male' ? 'men' : 'women'],
+    };
 
     // console.log('query2');
     // console.dir(query2, { depth: null });
@@ -108,7 +105,7 @@ export const getRecommendations = async (req, reply) => {
       });
     }
 
-    pipeline.push({
+    const queryProject = {
       $project: {
         _id: 1,
         likeBack: 1,
@@ -127,7 +124,9 @@ export const getRecommendations = async (req, reply) => {
         'profile.moreAboutMe': 1,
         'profile.interests': 1,
       },
-    });
+    };
+
+    pipeline.push(queryProject);
 
     // console.log('pipeline');
     // console.dir(pipeline, { depth: null });
@@ -145,11 +144,15 @@ export const getRecommendations = async (req, reply) => {
       user.location &&
       user.filter.distance === 99999
     ) {
-      recommendations = await User.find({
-        ...query2,
-        location: { $exists: false },
-      }).limit(allowedDailySwipes);
-
+      recommendations = await User.aggregate([
+        {
+          $match: {
+            ...query2,
+            location: { $exists: false },
+          },
+        },
+        queryProject,
+      ]).limit(allowedDailySwipes);
       return recommendations || [];
     }
 
