@@ -1,12 +1,22 @@
 import React from 'react';
-import { Slot } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { Container } from 'uikit';
 import { BottomBar } from 'components';
 
 export default function Layout() {
+  const tabsProps = {
+    screenOptions: { header: () => null },
+    sceneContainerStyle: { backgroundColor: 'transparent' },
+    tabBar: () => null
+  };
+
+  //now using Tabs insted of Slot to prevent unmont of discover screen
+
   return (
     <Container className="justify-between">
-      <Slot />
+      <Tabs {...tabsProps}>
+        <Tabs.Screen name="discover" options={{ unmountOnBlur: false }} />
+      </Tabs>
       <BottomBar />
     </Container>
   );

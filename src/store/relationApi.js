@@ -20,5 +20,8 @@ export const relationApi = createApi({
 export const {
   useGetReceivedLikesQuery,
   useGetLikesQuery,
-  useGetDislikesQuery
+  useGetDislikesQuery,
+  useLazyGetReceivedLikesQuery,
+  useLazyGetLikesQuery,
+  useLazyGetDislikesQuery
 } = relationApi;

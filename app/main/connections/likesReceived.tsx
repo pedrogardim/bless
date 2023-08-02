@@ -39,7 +39,7 @@ export default function LikesReceived() {
     updateEnergy('revealLike');
     router.push({
       pathname: '/modal/userprofile',
-      params: { userProfileId: userId }
+      params: { userProfileId: userId, screen: 'likesReceived' }
     });
   };
 

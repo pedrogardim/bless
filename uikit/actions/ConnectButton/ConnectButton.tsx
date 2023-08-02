@@ -67,7 +67,8 @@ const ConnectButton: React.FC<ConnectButtonProps> = ({
         'flex',
         'flex-row',
         'justify-center',
-        'items-center'
+        'items-center',
+        disabled && 'opacity-30'
       )}
       style={style}
     >
