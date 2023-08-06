@@ -49,8 +49,6 @@ export default function UserProfile() {
 
   // const { user: userProfile, affinity, distance } = data;
 
-  console.log(userProfile);
-
   return (
     <>
       <ConnectActionBarWrapper
