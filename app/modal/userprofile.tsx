@@ -36,21 +36,26 @@ export default function UserProfile() {
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
   const params = useLocalSearchParams();
-  const { userProfileId, matchId } = params;
+  const { userProfileId } = params;
 
-  const { data: userProfile, isLoading } =
-    useGetUserProfileQuery(userProfileId);
+  const { data: userProfile, isLoading } = useGetUserProfileQuery({
+    _id: userProfileId,
+    targetId: appUser._id
+  });
 
   if (isLoading) {
     return <Spinner />;
   }
 
+  // const { user: userProfile, affinity, distance } = data;
+
+  console.log(userProfile);
+
   return (
     <>
       <ConnectActionBarWrapper
         userId={appUser._id}
-        itemId={userProfile._id}
-        matchId={matchId}
+        itemId={userProfileId as string}
       >
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Image
@@ -80,15 +85,13 @@ export default function UserProfile() {
               {userProfile.affinity && (
                 <StatusTag
                   variant="affinity"
-                  label={Math.round(userProfile.affinity * 100)}
+                  label={Math.round(userProfile.affinity)}
                 />
               )}
-              {userProfile.distance_in_meters && (
+              {typeof userProfile.distance !== 'undefined' && (
                 <StatusTag
                   variant="distance"
-                  label={
-                    Math.floor(userProfile.distance_in_meters / 1000) + 'km'
-                  }
+                  label={Math.floor(userProfile.distance) + 'km'}
                 />
               )}
             </View>

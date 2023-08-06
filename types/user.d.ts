@@ -47,7 +47,7 @@ export interface User {
 }
 
 export interface UserRecommendation extends User {
-  distance_in_meters?: number;
+  distance?: number;
   affinity?: number;
   likeBack?: boolean;
 }
