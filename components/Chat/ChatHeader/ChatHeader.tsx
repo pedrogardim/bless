@@ -8,10 +8,14 @@ import { useGetUserProfileQuery } from 'store/userApi';
 
 interface ChatHeaderProps {
   userId?: string;
+  targetId: string;
 }
 
-const ChatHeader: React.FC<ChatHeaderProps> = ({ userId }) => {
-  const { data: userProfile, isLoading } = useGetUserProfileQuery(userId);
+const ChatHeader: React.FC<ChatHeaderProps> = ({ userId, targetId }) => {
+  const { data: userProfile, isLoading } = useGetUserProfileQuery(
+    userId,
+    targetId
+  );
 
   const router = useRouter();
 
