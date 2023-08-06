@@ -1,6 +1,7 @@
 import {
   getUsers,
   getUserById,
+  getUserProfile,
   addUser,
   updateUser,
   updateUserEnergy,
@@ -14,6 +15,7 @@ export const user = (fastify, _, done) => {
   fastify.get('/', getUsers);
   fastify.post('/', addUser);
   fastify.get('/:_id', getUserById);
+  fastify.get('/profile/:_id/:targetId', getUserProfile);
   fastify.put('/:_id', updateUser);
   fastify.put('/energy/:_id', updateUserEnergy);
   fastify.delete('/:_id', deleteUser);
