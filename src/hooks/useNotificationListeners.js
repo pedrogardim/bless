@@ -4,7 +4,7 @@ import { useDispatch, useSelector, batch } from 'react-redux';
 import { openNewMatchModal } from 'store/appStatusSlice';
 import { loadMatches } from 'store/matchesSlice';
 
-const useNotificationsListeners = ({ navigation }) => {
+const useNotificationsListeners = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const notificationListener = useRef();
@@ -37,10 +37,11 @@ const useNotificationsListeners = ({ navigation }) => {
 
         switch (type) {
           case 'message':
-            navigation.navigate('Chat', {
-              userData: userData,
-              matchId: conversationId
-            });
+            //TODO: implement correct nativation with useRouter
+            // navigation.navigate('Chat', {
+            //   userData: userData,
+            //   matchId: conversationId
+            // });
             break;
           case 'match':
             dispatch(
@@ -51,10 +52,11 @@ const useNotificationsListeners = ({ navigation }) => {
             );
             break;
           case 'likeReceived':
-            navigation.navigate('ReceivedLikes', {
-              userData: userData,
-              matchId: null
-            });
+            //TODO: implement correct nativation with useRouter
+            // navigation.navigate('ReceivedLikes', {
+            //   userData: userData,
+            //   matchId: null
+            // });
             break;
         }
       });
@@ -65,7 +67,7 @@ const useNotificationsListeners = ({ navigation }) => {
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, [navigation, dispatch, appUser._id]);
+  }, [dispatch, appUser._id]);
 };
 
 export default useNotificationsListeners;
