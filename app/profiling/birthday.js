@@ -21,8 +21,8 @@ const Birthday = () => {
 
         <DatePicker
           inline
-          onChange={date => onChange('birthday', date)}
-          date={user.profile[screen]}
+          onChange={date => onChange('birthday', date.toJSON())}
+          date={new Date(user.profile[screen])}
         />
 
         {isModified[screen] && !!errors[screen] && (

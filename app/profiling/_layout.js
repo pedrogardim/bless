@@ -41,7 +41,11 @@ const OnboardingStack = ({ navigation }) => {
     dispatch(
       setProfilingUser({
         ...appUser,
-        profile: { birthday: new Date(), interests: [], images: [] },
+        profile: {
+          birthday: new Date().toJSON(),
+          interests: [],
+          images: []
+        },
         filter: {}
       })
     );
