@@ -8,6 +8,7 @@ export const fetchRecommendations = createAsyncThunk(
   async (sortMode: string, { getState }) => {
     //TODO: implement sortMode
     const userData = (getState() as RootState).appUser.appUser;
+    if (!userData || !userData._id) return;
     const response = await authRequest(
       'recommendations/getRecommendations',
       { userData },

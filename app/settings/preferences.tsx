@@ -23,7 +23,7 @@ export default function Preferences() {
   const { appUser } = useSelector(state => state.appUser);
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
   const [isModified, setIsModified] = useState(false);
-  const [openModal, setOpenModal] = useState(false);
+  const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
 
   const onToggle = (key: string, isGold?: boolean) => {
     setIsModified(true);
@@ -40,6 +40,7 @@ export default function Preferences() {
   };
 
   const onDeleteAccount = async () => {
+    setOpenDeleteAccountModal(false);
     await dispatch(deleteUser(appUser._id));
     router.replace('/login');
   };
@@ -52,7 +53,7 @@ export default function Preferences() {
 
   useEffect(() => {
     const event = navigation.addListener('beforeRemove', async () => {
-      if (isModified && appUser) {
+      if (isModified && appUser?._id) {
         await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
       }
     });
@@ -110,22 +111,22 @@ export default function Preferences() {
             label={t('profile.deleteAccount')}
             align="center"
             className="text-danger text-h5"
-            onPress={() => setOpenModal(true)}
+            onPress={() => setOpenDeleteAccountModal(true)}
           />
         </View>
       </Container>
       <Modal
-        show={openModal}
+        show={openDeleteAccountModal}
         title={t('profile.deleteAccountModal.title')}
         text={t('profile.deleteAccountModal.text')}
-        onClose={() => setOpenModal(false)}
+        onClose={() => setOpenDeleteAccountModal(false)}
         ctaPrimary={{
           label: t('ui.confirm'),
           onPress: onDeleteAccount
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
-          onPress: () => setOpenModal(false)
+          onPress: () => setOpenDeleteAccountModal(false)
         }}
         variant="danger"
       />
