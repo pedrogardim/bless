@@ -2,6 +2,7 @@ import React from 'react';
 import { Tabs } from 'expo-router';
 import { Container } from 'uikit';
 import { BottomBar } from 'components';
+import useAppInit from 'hooks/useAppInit';
 
 export default function Layout() {
   const tabsProps = {
@@ -9,6 +10,9 @@ export default function Layout() {
     sceneContainerStyle: { backgroundColor: 'transparent' },
     tabBar: () => null
   };
+
+  //update location and push tokens each time user enters /main
+  useAppInit();
 
   //now using Tabs insted of Slot to prevent unmont of discover screen
 
