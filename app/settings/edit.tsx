@@ -83,8 +83,8 @@ export default function EditProfile() {
             helperText={errors.lastName}
           />
           <DatePicker
-            date={birthday}
-            onChange={v => onChange('birthday', v)}
+            date={new Date(birthday)}
+            onChange={v => onChange('birthday', v.toJSON())}
             label={t('profiling.birthday.label')}
             error={!!errors.birthday}
             helperText={errors.birthday}
