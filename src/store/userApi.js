@@ -6,7 +6,9 @@ export const userApi = createApi({
   baseQuery: authBaseQuery,
   endpoints: builder => ({
     getUserProfile: builder.query({
-      query: _id => `users/${_id}`
+      query: ({ _id, targetId }) => {
+        return `users/profile/${_id}/${targetId}`;
+      }
     })
   })
 });

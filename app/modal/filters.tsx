@@ -20,10 +20,10 @@ export default function Filter() {
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const { showGender, relation, smoking, children, ageRange, distance } =
+  const { showGender, relationship, smoking, children, ageRange, distance } =
     userFilter;
 
-  const relationValue = relation || 'any';
+  const relationValue = relationship || 'any';
   const smokingValue = smoking || 'any';
   const childrenValue = children || 'any';
   const showGenderValue =
@@ -34,9 +34,9 @@ export default function Filter() {
   };
 
   const genderOptions = [
-    { label: t('filters.women'), value: 'women' },
-    { label: t('filters.men'), value: 'men' },
-    { label: t('filters.both'), value: 'both' }
+    { label: t('filters.women'), value: 'female' },
+    { label: t('filters.men'), value: 'male' },
+    { label: t('filters.both'), value: 'any' }
   ];
 
   const relationOptions = [
@@ -107,7 +107,7 @@ export default function Filter() {
             options={relationOptions}
             label={t('filters.ilookfor')}
             value={relationValue}
-            onChange={v => onChange('relation', v)}
+            onChange={v => onChange('relationship', v)}
           />
           <View>
             <ButtonBar

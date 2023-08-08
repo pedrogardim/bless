@@ -49,7 +49,7 @@ export default function Chat() {
 
   return (
     <Container>
-      <ChatHeader userId={userId as string} />
+      <ChatHeader userId={userId as string} targetId={appUser._id} />
       {(isUploading || isLoading) && <Spinner />}
       <GiftedChat
         messages={messages}
