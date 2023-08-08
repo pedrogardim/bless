@@ -54,6 +54,7 @@ export const loginSignup =
 
 export const updateUser = (_id, userData) => async dispatch => {
   try {
+    if (!_id || !userData) return;
     await authRequest(`users/${_id}`, { userData }, 'PUT');
     dispatch(setUser(userData));
   } catch (err) {
@@ -79,15 +80,16 @@ export const logoutUser = userData => async dispatch => {
       expoPushTokens: userData.expoPushTokens.filter(e => e !== token)
     };
 
-    await AsyncStorage.removeItem('jwtToken');
-
     await dispatch(
       setAppStatusVar({
         key: 'tokenExpired',
         value: true
       })
     );
+
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+
+    await AsyncStorage.removeItem('jwtToken');
   } catch (err) {
     throw new Error(err);
   }
