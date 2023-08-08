@@ -71,37 +71,15 @@ export const getUserById = async (req, reply) => {
 
 export const getUserProfile = async (req, reply) => {
   try {
-    console.log('>>>>>> _id', req.params._id);
-    console.log('>>>>>> targetId', req.params.targetId);
     const user = await User.findById(req.params._id);
     const targetUser = await User.findById(req.params.targetId);
-    // console.log(
-    //   '========== user',
-    //   util.inspect(user, { showHidden: false, depth: null }),
-    // );
-
-    /*
-    Filtros:
-
-    showGender: 'women', 'men', 'both',
-    ageRange: [number, number],
-    distance: number,
-    relationship: 'friendship', 'dating', 'wedding', 'any',
-    smoking: 'not_smoking', 'smoking', 'any',
-    children: 'no_children', 'children', 'any'
-
-    Interesses: 
-    */
-
     user.affinity = calculateAffinity(user, targetUser);
-
     if (user.location?.coordinates && targetUser.location?.coordinates) {
       user.distance = calculateDistance(
         user.location.coordinates,
         targetUser.location.coordinates,
       );
     }
-
     return user;
   } catch (err) {
     throw boom.boomify(err);
