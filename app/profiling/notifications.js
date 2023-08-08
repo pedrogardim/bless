@@ -33,15 +33,17 @@ const Notifications = () => {
 
   const renderNextButton = () => {
     return (
-      <Link replace href="/main/discover" className="mt-2" asChild>
-        <TextLink label={t('profiling.skip')} className="text-h5 text-gray-3" />
-      </Link>
+      <TextLink
+        onPress={onSubmitHandle}
+        label={t('profiling.skip')}
+        className="text-h5 text-gray-3 mt-2"
+      />
     );
   };
 
   return (
     <>
-      <Stack.Screen options={{ headerRight: () => renderNextButton() }} />
+      <Stack.Screen options={{ headerRight: renderNextButton }} />
 
       <Container className="flex gap-y-8 justify-between">
         {isLoading && <Spinner label="Loading" />}
