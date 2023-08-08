@@ -23,12 +23,12 @@ export const userSchema = mongoose.Schema({
     pushOnConnect: Boolean,
   },
   filter: {
-    showMen: Boolean,
-    showMe: Boolean,
-    showWomen: Boolean,
     distance: Number,
     ageRange: Array,
     relationship: String,
+    showGender: String,
+    smoking: String,
+    children: String,
   },
   location: mongoose.Schema.Types.Mixed,
   plan: String,
@@ -43,6 +43,8 @@ export const userSchema = mongoose.Schema({
   lastActivityAt: Date,
   energyLevel: Number,
   affiliates: Array,
+  affinity: Number,
+  distance: Number,
 });
 
 // Export Contact model
