@@ -13,7 +13,6 @@ import { insertAdCards } from './adController.js';
 export const getRecommendations = async (req, reply) => {
   try {
     const user = req.body.userData;
-    // console.log('>>>>>>>>>  ', user);
 
     //TODO: implementar sortMode (affinity / distance)
     const sortMode = req.body.sortMode;
@@ -32,11 +31,9 @@ export const getRecommendations = async (req, reply) => {
         return { data: [], swipesLeft };
       }
     }
-    // query 1 - swipes dados pelo user - para nao aparecer novamente
-    const query1 = { _id: user._id };
 
-    const relatedUsers = await Relation.findOne(query1);
-    // console.log('found user likes', relatedUsers);
+    // swipes dados pelo user - para nao aparecer novamente
+    const relatedUsers = await Relation.findOne({ _id: user._id });
 
     let swipes = [];
     if (relatedUsers !== null) {
@@ -96,7 +93,7 @@ export const getRecommendations = async (req, reply) => {
           },
           distanceField: 'distance_in_meters',
           maxDistance: user.filter.distance * 1000,
-          query: query2,
+          // query: query2,
         },
       });
     } else {
@@ -109,7 +106,7 @@ export const getRecommendations = async (req, reply) => {
       $project: {
         _id: 1,
         likeBack: 1,
-        distance_in_meters: 1,
+        distance: { $divide: ['$distance_in_meters', 1000] },
         plan: 1,
         //TODO: calcular o valor da afinidade
         affinity: { $rand: {} },
@@ -127,6 +124,56 @@ export const getRecommendations = async (req, reply) => {
     };
 
     pipeline.push(queryProject);
+
+    // const userLocation = user.location.coordinates;
+
+    // const pipeline = [
+    //   {
+    //     $geoNear: {
+    //       near: { type: 'Point', coordinates: userLocation },
+    //       distanceField: 'distance',
+    //       maxDistance: user.filter.distance * 1000,
+    //       spherical: true,
+    //     },
+    //   },
+    //   {
+    //     $match: {
+    //       _id: { $nin: swipes },
+    //       'profile.images': { $exists: true, $type: 'array', $ne: [] },
+    //       'preferences.invisibleMode': false,
+    //       'profile.gender': { $in: [user.filter.showGender, 'both'] },
+    //       'profile.birthday': {
+    //         $gte: new Date(
+    //           new Date().setFullYear(
+    //             new Date().getFullYear() - user.filter.ageRange[1],
+    //           ),
+    //         ),
+    //         $lte: new Date(
+    //           new Date().setFullYear(
+    //             new Date().getFullYear() - user.filter.ageRange[0],
+    //           ),
+    //         ),
+    //       },
+    //       'filter.relationship': {
+    //         $in: [user.filter.relationship, 'any'],
+    //       },
+    //       'filter.smoking': {
+    //         $in: [user.profile.smoke ? 'smoking' : 'not_smoking', 'any'],
+    //       },
+    //       'filter.children': {
+    //         $in: [user.profile.children ? 'children' : 'no_children', 'any'],
+    //       },
+    //     },
+    //   },
+    //   {
+    //     $project: {
+    //       distance: 1,
+    //       profile: 1,
+    //       filter: 1,
+    //       location: 1,
+    //     },
+    //   },
+    // ];
 
     // console.log('pipeline');
     // console.dir(pipeline, { depth: null });
@@ -156,7 +203,7 @@ export const getRecommendations = async (req, reply) => {
       return recommendations || [];
     }
 
-    // console.log('>>>>>>>>>>>>> cards2', cards);
+    // console.log('>>>>>>>>>>>>> recommendations', recommendations);
     return recommendations || [];
   } catch (err) {
     throw boom.boomify(err);
