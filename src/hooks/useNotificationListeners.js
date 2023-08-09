@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
 import { useDispatch, useSelector, batch } from 'react-redux';
-import { openNewMatchModal } from 'store/appStatusSlice';
-import { loadMatches } from 'store/matchesSlice';
+import { useRouter } from 'expo-router';
 
 const useNotificationsListeners = ({ navigation }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const notificationListener = useRef();
   const responseListener = useRef();
@@ -17,15 +17,10 @@ const useNotificationsListeners = ({ navigation }) => {
 
         if (type === 'match') {
           batch(() => {
-            //TODO: com novo useQuery para carregar matches, verificar se é necessario
-            //manter este loader aqui
-            dispatch(loadMatches(appUser._id));
-            dispatch(
-              openNewMatchModal({
-                userData: userData,
-                matchId: conversationId
-              })
-            );
+            router.push({
+              pathname: '/modal/match',
+              params: { userProfileId: userData._id, matchId: conversationId }
+            });
           });
         }
       });
@@ -43,12 +38,10 @@ const useNotificationsListeners = ({ navigation }) => {
             });
             break;
           case 'match':
-            dispatch(
-              openNewMatchModal({
-                userData: userData,
-                matchId: conversationId
-              })
-            );
+            router.push({
+              pathname: '/modal/match',
+              params: { userProfileId: userData._id, matchId: conversationId }
+            });
             break;
           case 'likeReceived':
             navigation.navigate('ReceivedLikes', {

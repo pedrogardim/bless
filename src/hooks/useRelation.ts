@@ -40,8 +40,10 @@ const useRelation = () => {
     if (relationBack === 'like') {
       const matchId = await saveMatch(appUser, targetUserId);
 
-      //TODO:implement match modal
-      router.push('/modal/match');
+      router.push({
+        pathname: '/modal/match',
+        params: { userProfileId: targetUserId, matchId }
+      });
 
       return matchId;
     } else {
@@ -81,8 +83,10 @@ const useRelation = () => {
 
     setIsSaving(false);
 
-    //TODO:implement match modal
-    router.push('/modal/match');
+    router.push({
+      pathname: '/modal/match',
+      params: { userProfileId: targetUserId, matchId }
+    });
 
     return matchId;
   };
