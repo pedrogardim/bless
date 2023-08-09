@@ -1,30 +1,42 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Container, Image, StatusTag, Text } from 'uikit';
+import { Button, Container, Image, Spinner, StatusTag, Text } from 'uikit';
+import { useSelector } from 'react-redux';
+import { useGetUserProfileQuery } from 'store/userApi';
 
 export default function Match() {
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
   const router = useRouter();
+  const { userProfileId, matchId } = useLocalSearchParams();
+
+  const { data: userProfile, isLoading } = useGetUserProfileQuery({
+    _id: userProfileId,
+    targetId: appUser._id
+  });
+
+  if (isLoading) return <Spinner />;
+
   return (
     <Container className="items-center justify-between">
       <View />
       <View className="items-center">
         <Image
           source={{
-            uri: 'https://images.pexels.com/photos/3765114/pexels-photo-3765114.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load'
+            uri: appUser.profile.images[0]
           }}
           className="w-[200] h-[200] ml-24 rounded-full"
         />
         <StatusTag
           variant="affinity"
-          label="75"
+          label={userProfile?.affinity}
           className="self-end mt-4 mr-2"
         />
         <Image
           source={{
-            uri: 'https://images.pexels.com/photos/16943627/pexels-photo-16943627/free-photo-of-hombre-camisa-sombrero-en-pie.jpeg?auto=compress&cs=tinysrgb&w=500&lazy=load'
+            uri: userProfile?.profile?.images[0]
           }}
           className="w-[200] h-[200] mr-24 -mt-28 rounded-full"
         />
@@ -42,13 +54,25 @@ export default function Match() {
           label={t('match.sendamessage')}
           block
           className="mb-6"
-          onPress={() => router.push('/main/chatList')}
+          onPress={() =>
+            router.replace(
+              matchId
+                ? {
+                    pathname: '/chat',
+                    params: {
+                      matchId: matchId,
+                      userId: userProfile._id
+                    }
+                  }
+                : '/main/chatList'
+            )
+          }
         />
         <Button
           label={t('match.moreconnections')}
           variant="secondary"
           block
-          onPress={() => router.push('/main/discover')}
+          onPress={() => router.replace('/main/discover')}
         />
       </View>
     </Container>
