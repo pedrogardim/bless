@@ -37,11 +37,13 @@ const useNotificationsListeners = () => {
 
         switch (type) {
           case 'message':
-            //TODO: implement correct nativation with useRouter
-            // navigation.navigate('Chat', {
-            //   userData: userData,
-            //   matchId: conversationId
-            // });
+            router.push({
+              pathname: '/chat',
+              params: {
+                matchId: conversationId,
+                userId: userData._id
+              }
+            });
             break;
           case 'match':
             dispatch(
@@ -52,11 +54,7 @@ const useNotificationsListeners = () => {
             );
             break;
           case 'likeReceived':
-            //TODO: implement correct nativation with useRouter
-            // navigation.navigate('ReceivedLikes', {
-            //   userData: userData,
-            //   matchId: null
-            // });
+            router.push('/main/connections/likesReceived');
             break;
         }
       });
