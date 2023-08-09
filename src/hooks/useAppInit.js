@@ -8,12 +8,12 @@ import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
 
-const useAppInit = ({ navigation }) => {
+const useAppInit = () => {
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
-  useNotificationsListeners({ navigation });
+  useNotificationsListeners();
 
   const initApp = useCallback(async () => {
     const [location, token] = await Promise.all([
