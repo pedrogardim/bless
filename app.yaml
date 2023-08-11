@@ -1,15 +1,21 @@
 # [START appengine_websockets_yaml]
-service: api-production
+service: default
 # service: api-staging
-runtime: nodejs
+runtime: nodejs18
 # env: flex
 instance_class: F1
 
 env_variables:
   MONGODB_URI: mongodb+srv://andersonmiranda:6jxHNO7KHO3FeRXE@agape-staging.wkmoghn.mongodb.net/agape
-  GCP_PROJECT_ID: 'agape-app-4502d'
+
+  # conta GCP: agapeapp.3@gmail.com
+  # server URL: 'https://agape-servers-dev.uc.r.appspot.com'
+  GCP_PROJECT_ID: 'agape-servers-dev' 
+
+  # Conta CGP: admin@agape-app.com
   GCP_BUCKET_NAME: 'agape-app-storage'
-  JWT_SECRET: 'VC2000BLESS2023'
+
+  JWT_SECRET: 'AGAPE-APP-2023'
   TWILIO_ACCOUNT_SID: 'AC9fcee037e23348ae38b747c82fea0a0b'
   TWILIO_AUTH_TOKEN: '73d2b9476410a684793fd74343d0814d'
   TWILIO_API_KEY_SID: 'SK4fa2065fc214f18d682473e6d3114b42'
@@ -19,8 +25,8 @@ env_variables:
 # consistently with multiple users. To work across multiple instances, an
 # extra-instance messaging system or data store would be needed.
 
-manual_scaling:
-  instances: 1
+# manual_scaling:
+#   instances: 1
 
 # automatic_scaling:
 #   min_num_instances: 1
