@@ -3,7 +3,8 @@ var packagejson = require('./package.json');
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
-  socketUrl: process.env.SOCKET_SERVER_URL,
+  // socketUrl: process.env.SOCKET_SERVER_URL,
+  socketUrl: process.env.API_SERVER_URL,
   termsUrl: 'https://virtualcase.io/termsandconditions',
   privacyUrl: 'https://virtualcase.io/privacy',
   deepLinkingDomain: 'https://agape-app.com',
@@ -25,11 +26,15 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://api-production.agape-app.com/api/v1';
-  Config.socketUrl = 'https://socket-production.agape-app.com/';
+  // Config.apiUrl = 'https://api-production.agape-app.com/api/v1';
+  // Config.socketUrl = 'https://socket-production.agape-app.com/';
+  Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://api-staging.agape-app.com/api/v1';
-  Config.socketUrl = 'https://socket-staging.agape-app.com/';
+  // Config.apiUrl = 'https://api-staging.agape-app.com/api/v1';
+  // Config.socketUrl = 'https://socket-staging.agape-app.com/';
+  Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
+  Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 }
 
 module.exports = () => {
