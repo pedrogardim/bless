@@ -52,7 +52,6 @@ module.exports = () => {
       orientation: 'portrait',
       icon: './assets/images/icon.png',
       userInterfaceStyle: 'light',
-      scheme: 'agape',
       splash: {
         image: './assets/images/splash.png',
         resizeMode: 'contain',
