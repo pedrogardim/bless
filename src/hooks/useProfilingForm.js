@@ -62,7 +62,8 @@ const useProfilingForm = (...fields) => {
       ...profilingUser,
       preferences: userPreferences,
       filter: userFilter,
-      plan: 'free'
+      plan: 'free',
+      energyLevel: 50
     };
 
     await dispatch(updateUser(appUser._id, userData));
