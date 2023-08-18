@@ -73,7 +73,7 @@ export const getUserProfile = async (req, reply) => {
   try {
     const user = await User.findById(req.params._id);
     const targetUser = await User.findById(req.params.targetId);
-    user.affinity = calculateAffinity(user, targetUser);
+    user.affinity = calculateAffinity(targetUser, user);
     if (user.location?.coordinates && targetUser.location?.coordinates) {
       user.distance = calculateDistance(
         user.location.coordinates,
