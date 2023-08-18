@@ -15,7 +15,7 @@ import {
   Nunito_700Bold
 } from '@expo-google-fonts/nunito';
 import { SocketProvider } from 'context/socket';
-import { PortalProvider } from 'context/Portal';
+import { PortalProvider } from 'context/portal';
 
 export default function Layout() {
   const router = useRouter();
