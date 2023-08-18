@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { NoResults } from 'components';
-import { BubbleView, ButtonIcon, Spinner, NavBar } from 'uikit';
+import { NoResults, LoadingIndicator } from 'components';
+import { BubbleView, ButtonIcon, NavBar } from 'uikit';
 import classNames from 'classnames';
 
 import useEnergy from 'hooks/useEnergy';
@@ -68,7 +68,7 @@ export default function Discover() {
         />
         <ButtonIcon icon="tune" onPress={() => router.push('/modal/filters')} />
       </View>
-      {isLoading && <Spinner showBackground={false} />}
+      {isLoading && <LoadingIndicator showBackground={false} />}
       {!isLoading && recommendations?.length > 0 && (
         <>
           <BubbleView

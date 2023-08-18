@@ -2,7 +2,8 @@ import React from 'react';
 import { View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Container, Image, Spinner, StatusTag, Text } from 'uikit';
+import { Button, Container, Image, StatusTag, Text } from 'uikit';
+import { LoadingIndicator } from 'components';
 import { useSelector } from 'react-redux';
 import { useGetUserProfileQuery } from 'store/userApi';
 
@@ -17,7 +18,7 @@ export default function Match() {
     targetId: appUser._id
   });
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <LoadingIndicator />;
 
   return (
     <Container className="items-center justify-between">
