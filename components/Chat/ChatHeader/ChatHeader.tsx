@@ -12,10 +12,10 @@ interface ChatHeaderProps {
 }
 
 const ChatHeader: React.FC<ChatHeaderProps> = ({ userId, targetId }) => {
-  const { data: userProfile, isLoading } = useGetUserProfileQuery(
-    userId,
+  const { data: userProfile, isLoading } = useGetUserProfileQuery({
+    _id: userId,
     targetId
-  );
+  });
 
   const router = useRouter();
 
