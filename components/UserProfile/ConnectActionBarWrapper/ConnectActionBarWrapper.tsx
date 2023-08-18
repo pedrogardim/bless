@@ -4,7 +4,8 @@ import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import Animated from 'react-native-reanimated';
 
-import { ConnectButton, Spinner } from 'uikit';
+import { ConnectButton } from 'uikit';
+import { LoadingIndicator } from 'components';
 
 import useRelation from 'hooks/useRelation';
 import useActionBarScroll from './useActionBarScroll';
@@ -112,7 +113,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
   return (
     <>
-      {isSaving && <Spinner />}
+      {isSaving && <LoadingIndicator />}
       <Animated.ScrollView
         scrollEventThrottle={16}
         onScroll={scrollHandler}
