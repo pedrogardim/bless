@@ -1,9 +1,10 @@
 import { useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from 'store/appUserSlice';
+import { deepEqual } from 'utils/deepEqual';
 
+import { authRequest } from 'utils/http';
 import { getExpoPushToken } from 'utils/notificationsUtils';
-
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
@@ -16,10 +17,13 @@ const useAppInit = () => {
   useNotificationsListeners();
 
   const initApp = useCallback(async () => {
-    const [location, token] = await Promise.all([
+    const [location, token, { data: dbUser }] = await Promise.all([
       getLocation(),
-      getExpoPushToken()
+      getExpoPushToken(),
+      authRequest(`users/${appUser._id}`)
     ]);
+
+    const hasUserChanged = !deepEqual(dbUser, appUser, ['lastActivityAt']);
 
     const needToUpdateLocation =
       location &&
@@ -32,12 +36,12 @@ const useAppInit = () => {
     const needToAddToken =
       token && (!currentPushTokens || !currentPushTokens.includes(token));
 
-    if (!needToUpdateLocation && !needToAddToken) {
+    if (!needToUpdateLocation && !needToAddToken && !hasUserChanged) {
       return;
     }
 
     const updatedUser = {
-      ...appUser,
+      ...dbUser,
       ...(needToUpdateLocation && { location: location }),
       ...(needToAddToken && {
         expoPushTokens: currentPushTokens
@@ -48,7 +52,7 @@ const useAppInit = () => {
 
     dispatch(updateUser(appUser._id, updatedUser));
     return true;
-  }, [appUser, currentLocation, currentPushTokens, dispatch]);
+  }, [appUser._id, currentLocation, currentPushTokens, dispatch]);
 
   useEffect(() => {
     initApp();
