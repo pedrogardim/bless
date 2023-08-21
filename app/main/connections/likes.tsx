@@ -4,8 +4,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import moment from 'moment';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollContainer, Text, UserPhoto, Spinner } from 'uikit';
-import { NoResults } from 'components';
+import { ScrollContainer, Text, UserPhoto } from 'uikit';
+import { NoResults, LoadingIndicator } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetLikesQuery } from 'store/relationApi';
 
@@ -36,7 +36,7 @@ export default function Likes() {
   };
 
   if (isLoading) {
-    return <Spinner showBackground={false} />;
+    return <LoadingIndicator showBackground={false} />;
   }
 
   return (

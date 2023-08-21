@@ -4,8 +4,8 @@ import { RefreshControl, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useGetUserMatchesQuery } from 'store/matchApi';
-import { NoResults } from 'components';
-import { ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
+import { NoResults, LoadingIndicator } from 'components';
+import { ScrollContainer, Text, UserPhoto } from 'uikit';
 
 export default function Matches() {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ export default function Matches() {
   };
 
   if (isLoading) {
-    return <Spinner showBackground={false} />;
+    return <LoadingIndicator showBackground={false} />;
   }
 
   return (

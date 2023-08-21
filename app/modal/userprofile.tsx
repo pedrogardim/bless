@@ -17,13 +17,13 @@ import {
   UserBadge,
   TagCloud,
   TextLink,
-  ButtonIcon,
-  Spinner
+  ButtonIcon
 } from 'uikit';
 import {
   BlockUserModal,
   ConnectActionBarWrapper,
-  ReportUserModal
+  ReportUserModal,
+  LoadingIndicator
 } from 'components';
 import { useGetUserProfileQuery } from 'store/userApi';
 
@@ -44,7 +44,7 @@ export default function UserProfile() {
   });
 
   if (isLoading) {
-    return <Spinner />;
+    return <LoadingIndicator />;
   }
 
   // const { user: userProfile, affinity, distance } = data;
