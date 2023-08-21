@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserEnergy } from 'store/appUserSlice';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
@@ -8,7 +7,7 @@ const energyActions: EnergyActions = {
   dislike: { operation: 'add', value: -5 },
   revealLike: { operation: 'add', value: -5 },
   changeSortMode: { operation: 'add', value: -10 },
-  reloadRecomendations: { operation: 'add', value: -10 },
+  reloadRecomendations: { operation: 'add', value: -25 },
   recharge: { operation: 'set', value: 50 }
 };
 
