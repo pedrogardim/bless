@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 import Animated from 'react-native-reanimated';
 
 import { ConnectButton } from 'uikit';
-import { LoadingIndicator } from 'components';
+import { LoadingIndicator } from 'components/LoadingIndicator';
 
 import useRelation from 'hooks/useRelation';
 import useActionBarScroll from './useActionBarScroll';
