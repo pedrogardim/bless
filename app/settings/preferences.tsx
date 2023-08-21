@@ -68,25 +68,27 @@ export default function Preferences() {
         <View className="gap-y-3">
           <Stack.Screen options={{ title: t('ui.preferences') }} />
           <View className="px-4 pt-2 pb-4 border border-gray-3 rounded-2xl gap-y-2">
-            {['invisibleMode', 'blockSuggestion', 'blockInstant'].map(item => (
-              <View key={item}>
-                <Toggle
-                  onPress={() => onToggle(item, true)}
-                  checked={preferences[item]}
-                  label={t(`preferences.${item}.label`)}
-                />
-                {t(`preferences.${item}.helperText`) && (
-                  <Text size="h7" className="text-gray-3">
-                    {t(`preferences.${item}.helperText`)}
-                  </Text>
-                )}
-              </View>
-            ))}
+            {['invisibleMode', /* 'blockSuggestion', */ 'blockInstant'].map(
+              item => (
+                <View key={item}>
+                  <Toggle
+                    onPress={() => onToggle(item, true)}
+                    checked={preferences[item]}
+                    label={t(`preferences.${item}.label`)}
+                  />
+                  {t(`preferences.${item}.helperText`) && (
+                    <Text size="h7" className="text-gray-3">
+                      {t(`preferences.${item}.helperText`)}
+                    </Text>
+                  )}
+                </View>
+              )
+            )}
           </View>
           <Text size="h7" className="text-gray-3 self-center mb-4">
             {t(`preferences.goldOnly`)}
           </Text>
-          <Text size="h5" bold className="text-gray-4">
+          {/*  <Text size="h5" bold className="text-gray-4">
             {t(`preferences.notifications`)}
           </Text>
           {['pushOnMessage', 'pushOnLike', 'pushOnConnect'].map(item => (
@@ -96,7 +98,7 @@ export default function Preferences() {
               checked={preferences[item]}
               label={t(`preferences.${item}.label`)}
             />
-          ))}
+          ))} */}
         </View>
         <View className="mt-14 mb-6 items-center">
           <Button
