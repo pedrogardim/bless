@@ -44,7 +44,11 @@ export default function UserProfile() {
   });
 
   if (isLoading) {
-    return <LoadingIndicator />;
+    return (
+      <Container safeArea="none" className="h-full">
+        <LoadingIndicator />
+      </Container>
+    );
   }
 
   // const { user: userProfile, affinity, distance } = data;
