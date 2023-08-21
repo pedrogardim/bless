@@ -4,8 +4,12 @@ import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { openURL } from 'expo-linking';
 import { useTranslation } from 'react-i18next';
-import { LoginGoogleButton, LoginAppleButton } from 'components';
-import { Container, Logo, TextLink, Spinner } from 'uikit';
+import {
+  LoginGoogleButton,
+  LoginAppleButton,
+  LoadingIndicator
+} from 'components';
+import { Container, Logo, TextLink } from 'uikit';
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -18,7 +22,7 @@ const LoginScreen = () => {
   if (isLoading) {
     return (
       <Container>
-        <Spinner showBackground={false} className="m-4" />
+        <LoadingIndicator showBackground={false} className="m-4" />
       </Container>
     );
   }

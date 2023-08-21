@@ -4,15 +4,8 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import useProfilingForm from 'hooks/useProfilingForm';
 import { getExpoPushToken } from 'utils/notificationsUtils';
-import {
-  Button,
-  Container,
-  Text,
-  Banner,
-  Image,
-  Spinner,
-  TextLink
-} from 'uikit';
+import { Button, Container, Text, Banner, Image, TextLink } from 'uikit';
+import { LoadingIndicator } from 'components';
 
 const Notifications = () => {
   const screen = 'notifications';
@@ -46,7 +39,7 @@ const Notifications = () => {
       <Stack.Screen options={{ headerRight: renderNextButton }} />
 
       <Container className="flex gap-y-8 justify-between">
-        {isLoading && <Spinner label="Loading" />}
+        {isLoading && <LoadingIndicator label="Loading" />}
 
         <View>
           <Text size="h2" bold className="mt-8 mb-2">

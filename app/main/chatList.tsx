@@ -3,8 +3,8 @@ import { RefreshControl } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
-import { ScrollContainer, Container, Input, Banner, Spinner } from 'uikit';
-import { ChatListItem, NoResults } from 'components';
+import { ScrollContainer, Container, Input, Banner } from 'uikit';
+import { ChatListItem, NoResults, LoadingIndicator } from 'components';
 import { useGetUserMatchesQuery } from 'store/matchApi';
 import { searchValidation } from 'utils/searchUtils';
 
@@ -43,7 +43,7 @@ export default function ChatList() {
         icon="magnify"
         className="mb-3"
       />
-      {isLoading && <Spinner showBackground={false} />}
+      {isLoading && <LoadingIndicator showBackground={false} />}
       {!isLoading && (
         <ScrollContainer
           refreshControl={

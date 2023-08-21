@@ -3,8 +3,8 @@ import { useRouter } from 'expo-router';
 import { View, RefreshControl } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollContainer, Spinner, Text, UserPhoto } from 'uikit';
-import { NoResults } from 'components';
+import { Modal, ScrollContainer, Text, UserPhoto } from 'uikit';
+import { NoResults, LoadingIndicator } from 'components';
 import useEnergy from 'hooks/useEnergy';
 import { useGetReceivedLikesQuery } from 'store/relationApi';
 
@@ -44,7 +44,7 @@ export default function LikesReceived() {
   };
 
   if (isLoading) {
-    return <Spinner showBackground={false} />;
+    return <LoadingIndicator showBackground={false} />;
   }
 
   return (

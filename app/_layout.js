@@ -15,6 +15,7 @@ import {
   Nunito_700Bold
 } from '@expo-google-fonts/nunito';
 import { SocketProvider } from 'context/socket';
+import { PortalProvider } from 'context/portal';
 
 export default function Layout() {
   const router = useRouter();
@@ -72,28 +73,33 @@ export default function Layout() {
 
   return (
     <ActionSheetProvider>
-      <StoreProvider>
-        <SocketProvider>
-          <Stack screenOptions={stackOptions}>
-            <Stack.Screen name="settings/edit" options={screenOptions} />
-            <Stack.Screen name="settings/interests" options={screenOptions} />
-            <Stack.Screen name="settings/myphotos" options={screenOptions} />
-            <Stack.Screen name="settings/preferences" options={screenOptions} />
-            <Stack.Screen name="modal/filters" options={modalOptions} />
-            <Stack.Screen name="modal/refer" options={modalOptions} />
-            <Stack.Screen name="modal/paywall" options={modalOptions} />
-            <Stack.Screen name="modal/myenergy" options={modalOptions} />
-            <Stack.Screen
-              name="modal/userprofile"
-              options={{ presentation: 'modal' }}
-            />
-            <Stack.Screen
-              name="modal/match"
-              options={{ presentation: 'modal' }}
-            />
-          </Stack>
-        </SocketProvider>
-      </StoreProvider>
+      <PortalProvider>
+        <StoreProvider>
+          <SocketProvider>
+            <Stack screenOptions={stackOptions}>
+              <Stack.Screen name="settings/edit" options={screenOptions} />
+              <Stack.Screen name="settings/interests" options={screenOptions} />
+              <Stack.Screen name="settings/myphotos" options={screenOptions} />
+              <Stack.Screen
+                name="settings/preferences"
+                options={screenOptions}
+              />
+              <Stack.Screen name="modal/filters" options={modalOptions} />
+              <Stack.Screen name="modal/refer" options={modalOptions} />
+              <Stack.Screen name="modal/paywall" options={modalOptions} />
+              <Stack.Screen name="modal/myenergy" options={modalOptions} />
+              <Stack.Screen
+                name="modal/userprofile"
+                options={{ presentation: 'modal' }}
+              />
+              <Stack.Screen
+                name="modal/match"
+                options={{ presentation: 'modal' }}
+              />
+            </Stack>
+          </SocketProvider>
+        </StoreProvider>
+      </PortalProvider>
     </ActionSheetProvider>
   );
 }

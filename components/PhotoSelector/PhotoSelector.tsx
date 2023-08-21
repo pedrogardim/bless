@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Spinner, PhotoSelector as UIPhotoSelector } from 'uikit';
+import { PhotoSelector as UIPhotoSelector } from 'uikit';
+import { LoadingIndicator } from 'components';
 
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
@@ -100,7 +101,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
 
   return (
     <>
-      {isUploading && <Spinner label="Loading" className="-ml-4" />}
+      {isUploading && <LoadingIndicator label="Loading" className="-ml-4" />}
 
       <UIPhotoSelector
         images={images}
