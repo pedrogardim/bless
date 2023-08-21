@@ -49,13 +49,17 @@ export default function Discover() {
   };
 
   const handleChangeMode = (selectedMode: SortMode) => {
-    if (selectedMode !== sortMode) updateEnergy('changeSortMode');
+    if (selectedMode !== sortMode) {
+      updateEnergy('changeSortMode');
+      dispatch(fetchRecommendations(sortMode));
+    }
     setSortMode(selectedMode);
   };
 
   useEffect(() => {
     dispatch(fetchRecommendations(sortMode));
-  }, [appUser.filter, sortMode]);
+    updateEnergy('reloadRecomendations');
+  }, [appUser.filter]);
 
   return (
     <View className="flex-1">
