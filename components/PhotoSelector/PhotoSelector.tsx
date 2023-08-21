@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PhotoSelector as UIPhotoSelector } from 'uikit';
-import { LoadingIndicator } from 'components';
+import { LoadingIndicator } from 'components/LoadingIndicator';
 
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
