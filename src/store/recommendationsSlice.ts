@@ -11,7 +11,7 @@ export const fetchRecommendations = createAsyncThunk(
     if (!userData || !userData._id) return;
     const response = await authRequest(
       'recommendations/getRecommendations',
-      { userData },
+      { userData, sortMode },
       'POST'
     );
     return response.data;
