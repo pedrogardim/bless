@@ -1,8 +1,11 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 import Match from '../models/matchModel.js';
+import User from '../models/userModel.js';
 import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
+
+import { energyActions } from '../utils/energyActions.js';
 
 export const addMatch = async (req, reply) => {
   try {
@@ -20,6 +23,12 @@ export const addMatch = async (req, reply) => {
         createdAt: new Date(),
       },
     });
+
+    await User.updateMany(
+      { _id: { $in: [userId, itemId] } },
+      { $inc: { energyLevel: energyActions.newConnection } },
+    );
+
     // console.log('match', match);
     return match;
   } catch (err) {
