@@ -3,13 +3,13 @@ import { useRouter, usePathname } from 'expo-router';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { NavBar, EnergyBar } from 'uikit';
-import { useSelector } from 'react-redux';
+import useEnergy from 'hooks/useEnergy';
 
 const BottomBar = () => {
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
   const router = useRouter();
   const pathName = usePathname();
+  const { energyLevel, canBeClaimed } = useEnergy({ claimCheckInterval: true });
   const [currentRoute, setCurrentRoute] = useState(pathName);
 
   useEffect(() => {
@@ -43,8 +43,10 @@ const BottomBar = () => {
   return (
     <View>
       <EnergyBar
-        value={appUser.energyLevel}
+        value={energyLevel}
         className="mt-3 mb-2"
+        rechargeAlert={canBeClaimed}
+        rechargeLabel={t('energy.pressToRecharge')}
         onPress={() => router.push('/modal/myenergy')}
       />
       <NavBar
