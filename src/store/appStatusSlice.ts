@@ -4,6 +4,8 @@ interface appStatusState {
   appStatus: {
     [key: string]: any;
     onboardingCompleted: boolean;
+    //timestamp
+    lastClaimed: number;
   };
 }
 
@@ -11,7 +13,8 @@ const appStatusSlice = createSlice({
   name: 'appStatus',
   initialState: {
     appStatus: {
-      onboardingCompleted: false
+      onboardingCompleted: false,
+      lastClaimed: 0
     }
   } as appStatusState,
   reducers: {
@@ -20,7 +23,8 @@ const appStatusSlice = createSlice({
     },
     clearAppStatus(state) {
       state.appStatus = {
-        onboardingCompleted: false
+        onboardingCompleted: false,
+        lastClaimed: 0
       };
     }
   }

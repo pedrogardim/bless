@@ -3,9 +3,12 @@ import { View, Animated, TouchableOpacity } from 'react-native';
 
 import Text from '../../foundation/Text/Text';
 import classNames from 'classnames';
+import { Icon } from 'uikit/foundation';
 
 export interface EnergyBarProps {
   value: number;
+  rechargeAlert?: boolean;
+  rechargeLabel?: string;
   onPress?: Function;
   style?: object[];
   className?: string;
@@ -14,8 +17,16 @@ export interface EnergyBarProps {
 type Status = 'success' | 'warning' | 'danger';
 type Colors = { [key in Status]: string };
 
-const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
+const EnergyBar: React.FC<EnergyBarProps> = ({
+  value,
+  rechargeAlert,
+  rechargeLabel,
+  style,
+  onPress
+}) => {
   const animatedValue = useRef(new Animated.Value(0)).current;
+  const flashingValue = useRef(new Animated.Value(1)).current;
+
   const [energyValue, setEnergyValue] = useState(value);
 
   const widthInterpolation = animatedValue.interpolate({
@@ -39,6 +50,33 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
     }).start();
   }, [animatedValue, value]);
 
+  useEffect(() => {
+    if (!rechargeAlert) return;
+    const animation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(flashingValue, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: false
+        }),
+        Animated.timing(flashingValue, {
+          toValue: 0,
+          duration: 500,
+          useNativeDriver: false
+        }),
+        Animated.timing(flashingValue, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: false
+        })
+      ])
+    );
+
+    animation.start();
+
+    return () => animation.stop();
+  }, [rechargeAlert]);
+
   let status: Status = 'success';
   if (value <= 50) status = 'warning';
   if (value <= 20) status = 'danger';
@@ -59,13 +97,13 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
       <View
         style={style}
         className={classNames(
-          'flex flex-row h-4 rounded-lg bg-warning',
+          'flex flex-row h-4 rounded-lg bg-warning items-center',
           'bg-gray-1',
           'w-full'
         )}
       >
         <Animated.View
-          style={{ width: widthInterpolation }}
+          style={[{ width: widthInterpolation }]}
           className={classNames(
             'self-start px-[5px] rounded-lg transition-all',
             bgColors[status]
@@ -100,12 +138,27 @@ const EnergyBar: React.FC<EnergyBarProps> = ({ value, style, onPress }) => {
           <Text
             size="h7"
             className={classNames(
-              'self-center font-sans-bold ml-1 mb-1',
+              'self-center font-sans-bold ml-1 h-full',
               textColors[status]
             )}
           >
             {energyValue}%
           </Text>
+        )}
+        {rechargeAlert && (
+          <Animated.View
+            className="ml-2 pt-[1] h-full"
+            style={{ opacity: flashingValue }}
+          >
+            <Text
+              bold
+              className={
+                'my-auto self-center text-white h-full text-[9px] text-ellipsis'
+              }
+            >
+              {rechargeLabel}
+            </Text>
+          </Animated.View>
         )}
       </View>
     </TouchableOpacity>
