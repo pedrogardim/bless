@@ -39,12 +39,6 @@ export const loginSignup =
 
       await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
       if (response.data?.user) {
-        await dispatch(
-          setAppStatusVar({
-            key: 'tokenExpired',
-            value: false
-          })
-        );
         await dispatch(setUser(response.data.user));
       }
     } catch (err) {
@@ -79,13 +73,6 @@ export const logoutUser = userData => async dispatch => {
       ...userData,
       expoPushTokens: userData.expoPushTokens.filter(e => e !== token)
     };
-
-    await dispatch(
-      setAppStatusVar({
-        key: 'tokenExpired',
-        value: true
-      })
-    );
 
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
 
