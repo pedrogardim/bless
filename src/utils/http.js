@@ -45,8 +45,8 @@ export const authRequest = async (
     const response = await axios(options);
     return response;
   } catch (err) {
-    showErrorMessage(err);
-    throw new Error(err);
+    if (err.response?.status !== 401) showErrorMessage(err);
+    throw err;
   }
 };
 
