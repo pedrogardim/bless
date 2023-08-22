@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
+import { setAppStatusVar } from 'store/appStatusSlice';
 import { updateUserEnergy } from 'store/appUserSlice';
+import { scheduleDailyClaimNotification } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
 const energyActions: EnergyActions = {
@@ -12,11 +15,21 @@ const energyActions: EnergyActions = {
   recharge: { operation: 'set', value: 50 }
 };
 
-const useEnergy = () => {
+interface UseEnergyArgs {
+  claimCheckInterval?: boolean;
+}
+
+const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
+  const [canBeClaimed, setCanBeClaimed] = useState(false);
+  const { lastClaimed } = useSelector(state => state.appStatus.appStatus);
   const { appUser } = useSelector((state: any) => state.appUser);
   const { energyLevel } = appUser;
   const router = useRouter();
   const dispatch = useDispatch();
+
+  const checkClaim = () =>
+    (+new Date() - lastClaimed) / (1000 * 3600) > 24 && energyLevel < 50;
+  // +new Date() - lastClaimed > 10 * 1000;
 
   const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
@@ -38,9 +51,41 @@ const useEnergy = () => {
     dispatch(updateUserEnergy(appUser._id, energyLeft));
     return energyLeft;
   };
+
+  const recharge = () => {
+    if (!checkClaim()) return;
+    scheduleDailyClaimNotification();
+    setCanBeClaimed(false);
+    dispatch(setAppStatusVar({ key: 'lastClaimed', value: +new Date() }));
+    updateEnergy('recharge');
+  };
+
+  useEffect(() => {
+    if (canBeClaimed && energyLevel >= 50) {
+      scheduleDailyClaimNotification();
+      setCanBeClaimed(false);
+      dispatch(setAppStatusVar({ key: 'lastClaimed', value: +new Date() }));
+    }
+  }, [canBeClaimed]);
+
+  useEffect(() => {
+    if (!claimCheckInterval) return;
+    const intervalId = setInterval(() => {
+      setCanBeClaimed(checkClaim());
+    }, 30000);
+
+    return () => clearInterval(intervalId);
+  }, [energyLevel, lastClaimed]);
+
+  useEffect(() => {
+    setCanBeClaimed(checkClaim());
+  });
+
   return {
     energyLevel,
-    updateEnergy
+    updateEnergy,
+    canBeClaimed,
+    recharge
   };
 };
 export default useEnergy;

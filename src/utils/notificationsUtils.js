@@ -1,5 +1,6 @@
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import { t } from 'i18next';
 import { authRequest } from './http';
 
 Notifications.setNotificationHandler({
@@ -47,4 +48,35 @@ export const sendPushNotification = async notification => {
   } catch (err) {
     throw new Error(err);
   }
+};
+
+export const scheduleDailyClaimNotification = async () => {
+  const { status } = await Notifications.requestPermissionsAsync();
+
+  if (status !== 'granted') {
+    console.log('Permission to access location was denied');
+    return;
+  }
+
+  await Notifications.cancelAllScheduledNotificationsAsync();
+
+  let date = new Date(+new Date() + 24 * 3600 * 1000);
+  // let date = new Date(+new Date() + 10 * 1000);
+
+  const trigger = { date };
+
+  const notificationId = await Notifications.scheduleNotificationAsync({
+    content: {
+      title: t('energy.dailyClaimNotification.title'),
+      body: t('energy.dailyClaimNotification.body'),
+      data: {
+        type: 'dailyClaim'
+      }
+    },
+    trigger
+  });
+
+  console.log('New notification scheduled!!! On: ' + date.toLocaleString());
+
+  return notificationId;
 };
