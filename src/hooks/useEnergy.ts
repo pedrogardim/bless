@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserEnergy } from 'store/appUserSlice';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
@@ -14,19 +15,28 @@ const energyActions: EnergyActions = {
 const useEnergy = () => {
   const { appUser } = useSelector((state: any) => state.appUser);
   const { energyLevel } = appUser;
+  const router = useRouter();
   const dispatch = useDispatch();
 
-  const updateEnergy = async (action: EnergyActionKey) => {
+  const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
-    let leftEnergy = energyLevel;
+    let energyLeft = energyLevel;
     switch (operation) {
       case 'add':
-        leftEnergy = energyLevel + value;
+        energyLeft = energyLevel + value;
+        if (energyLeft < 0) {
+          router.push({
+            pathname: 'modal/myenergy',
+            params: { lowEnergyBlocked: true }
+          });
+          return energyLeft;
+        }
         break;
       case 'set':
-        leftEnergy = value;
+        energyLeft = value;
     }
-    await dispatch(updateUserEnergy(appUser._id, leftEnergy));
+    dispatch(updateUserEnergy(appUser._id, energyLeft));
+    return energyLeft;
   };
   return {
     energyLevel,
