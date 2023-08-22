@@ -35,8 +35,11 @@ export default function Preferences() {
   };
 
   const onLogout = async () => {
-    await dispatch(logoutUser(appUser));
-    router.replace('/login');
+    try {
+      await dispatch(logoutUser(appUser));
+    } catch (err) {
+      router.replace('/login');
+    }
   };
 
   const onDeleteAccount = async () => {
