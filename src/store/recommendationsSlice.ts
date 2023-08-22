@@ -5,9 +5,10 @@ import { authRequest } from 'utils/http';
 
 export const fetchRecommendations = createAsyncThunk(
   'recommendations/fetchRecommendations',
-  async (sortMode: string, { getState }) => {
+  async (_, { getState }) => {
     //TODO: implement sortMode
     const userData = (getState() as RootState).appUser.appUser;
+    const sortMode = (getState() as RootState).recommendations.sortMode;
     if (!userData || !userData._id) return;
     const response = await authRequest(
       'recommendations/getRecommendations',
@@ -21,19 +22,26 @@ export const fetchRecommendations = createAsyncThunk(
 interface RecommendationsState {
   recommendations: UserRecommendation[];
   isLoading: boolean;
+  sortMode: 'affinity' | 'distance';
+  firstTimeFetched: boolean;
 }
 
 export const recommendationsSlice = createSlice({
   name: 'recommendations',
   initialState: {
     recommendations: [],
-    isLoading: false
+    isLoading: false,
+    sortMode: 'affinity',
+    firstTimeFetched: false
   } as RecommendationsState,
   reducers: {
     removeRecommendation: (state, action) => {
       state.recommendations = state.recommendations.filter(
         (rec: UserRecommendation) => rec._id !== action.payload
       );
+    },
+    setSortMode: (state, action) => {
+      state.sortMode = action.payload;
     }
   },
   extraReducers: builder => {
@@ -44,6 +52,7 @@ export const recommendationsSlice = createSlice({
       .addCase(fetchRecommendations.fulfilled, (state, action) => {
         state.isLoading = false;
         state.recommendations = action.payload;
+        state.firstTimeFetched = true;
       })
       .addCase(fetchRecommendations.rejected, state => {
         state.isLoading = false;
@@ -51,6 +60,7 @@ export const recommendationsSlice = createSlice({
   }
 });
 
-export const { removeRecommendation } = recommendationsSlice.actions;
+export const { removeRecommendation, setSortMode } =
+  recommendationsSlice.actions;
 
 export default recommendationsSlice.reducer;
