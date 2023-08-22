@@ -1,11 +1,15 @@
 import React, { useEffect } from 'react';
+import { AxiosError } from 'axios';
 import { useRouter } from 'expo-router';
-import { useSelector } from 'react-redux';
-import useSubscription from '../src/hooks/useSubscription';
-import { Container, Spinner } from 'uikit';
+import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Container } from 'uikit';
+import useSubscription from 'hooks/useSubscription';
+import { setUser } from 'store/appUserSlice';
+import { authRequest } from 'utils/http';
 
 export default function Index() {
+  const dispatch = useDispatch();
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
@@ -31,7 +35,19 @@ export default function Index() {
       // console.log('>>> Index | appStatus', appStatus);
       // console.log('>>> Index | appUser', appUser);
       // console.log('>>> Index | isUserComplete', isUserComplete);
-
+      if (jwtToken) {
+        //TEST jwtToken (expired, etc)
+        try {
+          await authRequest('test');
+        } catch (err) {
+          if ((err as AxiosError).response?.status === 401) {
+            console.log('>>>>Token expired');
+            await AsyncStorage.removeItem('jwtToken');
+            dispatch(setUser({ _id: null }));
+            router.replace('/login');
+          }
+        }
+      }
       if (appUser?._id && !isUserComplete) {
         // TODO: fix purchaseLogin loading
         // purchaseLogin();
