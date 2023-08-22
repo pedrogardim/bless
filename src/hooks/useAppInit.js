@@ -52,7 +52,8 @@ const useAppInit = () => {
 
     dispatch(updateUser(appUser._id, updatedUser));
     return true;
-  }, [appUser._id, currentLocation, currentPushTokens, dispatch]);
+    //TODO: revisar dependecias
+  }, [dispatch]);
 
   useEffect(() => {
     initApp();

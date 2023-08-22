@@ -26,14 +26,15 @@ const useRelation = () => {
   const { updateEnergy } = useEnergy();
 
   const onLike = async (targetUserId: string) => {
+    const energyLeft = updateEnergy('like');
+    if (energyLeft < 0) return;
+
     setIsSaving(true);
 
     await saveRelation(appUser._id, targetUserId, 'like');
 
     // verifica se targetUser deu like back
     const relationBack = await getRelationBack(targetUserId, appUser._id);
-
-    await updateEnergy('like');
 
     setIsSaving(false);
 
@@ -64,14 +65,15 @@ const useRelation = () => {
   };
 
   const onDislike = async (targetUserId: string) => {
+    const energyLeft = updateEnergy('dislike');
+    if (energyLeft < 0) return;
     await saveRelation(appUser._id, targetUserId, 'dislike');
-    await updateEnergy('dislike');
   };
 
   const onInstantConnect = async (targetUserId: string) => {
     if (appUser.plan !== 'gold') {
-      //   router.push('/modal/paywall');
-      //   return;
+      router.push('/modal/paywall');
+      return;
     }
 
     setIsSaving(true);
