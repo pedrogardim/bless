@@ -35,8 +35,9 @@ export default function LikesReceived() {
   };
 
   const openUserProfile = (userId: string) => {
+    const energyLeft = updateEnergy('revealLike');
+    if (energyLeft < 0) return;
     setOpenAlertModal(false);
-    updateEnergy('revealLike');
     router.push({
       pathname: '/modal/userprofile',
       params: { userProfileId: userId, screen: 'likesReceived' }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import useEnergy from 'hooks/useEnergy';
 // import useGyroscope from 'hooks/useGyroscope';
 
@@ -9,6 +9,13 @@ export default function MyEnergy() {
   const { t } = useTranslation();
   const [isAvailable, setIsAvailable] = useState(true);
   const { energyLevel, updateEnergy } = useEnergy();
+  const { lowEnergyBlocked } = useLocalSearchParams();
+
+  const textType = lowEnergyBlocked
+    ? 'lowEnergyBlocked'
+    : isAvailable
+    ? 'avaliable'
+    : 'unavaliable';
 
   const handleButtonPress = () => {
     // TODO: verify if charge is ready
@@ -29,10 +36,10 @@ export default function MyEnergy() {
           onPress={handleButtonPress}
         />
         <Text size="h5" className="text-white text-center" bold>
-          {t(`energy.${isAvailable ? 'avaliable' : 'unavaliable'}.title`)}
+          {t(`energy.${textType}.title`)}
         </Text>
         <Text size="h6" className="text-gray-3 text-center mx-8">
-          {t(`energy.${isAvailable ? 'avaliable' : 'unavaliable'}.text`)}
+          {t(`energy.${textType}.text`)}
         </Text>
         <Link href="/modal/paywall" asChild>
           <Button
