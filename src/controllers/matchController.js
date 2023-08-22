@@ -5,6 +5,8 @@ import User from '../models/userModel.js';
 import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
 
+import { energyActions } from '../utils/energyActions.js';
+
 export const addMatch = async (req, reply) => {
   try {
     let { userId, itemId } = req.body;
@@ -24,7 +26,7 @@ export const addMatch = async (req, reply) => {
 
     await User.updateMany(
       { _id: { $in: [userId, itemId] } },
-      { $inc: { energyLevel: 10 } },
+      { $inc: { energyLevel: energyActions.newConnection } },
     );
 
     // console.log('match', match);
