@@ -41,7 +41,7 @@ const rootReducer = combineReducers({
   ads: adsReducer,
   relations: relationsReducer,
   profilingUser: profilingReducer,
-  recommendations: recommendationsReducer,
+  recommendations: persistReducer(persistConfig, recommendationsReducer),
   [userApi.reducerPath]: userApi.reducer,
   [matchApi.reducerPath]: matchApi.reducer,
   [relationApi.reducerPath]: relationApi.reducer
