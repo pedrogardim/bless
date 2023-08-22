@@ -1,9 +1,11 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import useEnergy from 'hooks/useEnergy';
 import { updateUser } from 'store/appUserSlice';
+import { fetchRecommendations } from 'store/recommendationsSlice';
 
 import {
   Button,
@@ -18,6 +20,7 @@ export default function Filter() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
+  const { updateEnergy } = useEnergy();
   const { appUser } = useSelector(state => state.appUser);
   const [userFilter, setUserFilter] = useState(appUser.filter);
   const { showGender, relationship, smoking, children, ageRange, distance } =
@@ -65,6 +68,9 @@ export default function Filter() {
         filter: userFilter
       })
     );
+    const energyLeft = updateEnergy('reloadRecomendations');
+    if (energyLeft < 0) return;
+    dispatch(fetchRecommendations());
     router.back();
   };
 

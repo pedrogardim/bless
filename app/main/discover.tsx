@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,10 +9,10 @@ import classNames from 'classnames';
 
 import useEnergy from 'hooks/useEnergy';
 
-import { fetchRecommendations } from 'store/recommendationsSlice';
+import { fetchRecommendations, setSortMode } from 'store/recommendationsSlice';
 
 import { AppDispatch, RootState } from 'types/store';
-import { User, UserRecommendation } from 'types/user';
+import { UserRecommendation } from 'types/user';
 
 type SortMode = 'affinity' | 'distance';
 
@@ -20,13 +20,10 @@ export default function Discover() {
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const { t } = useTranslation();
-  const { appUser } = useSelector((state: RootState) => state.appUser);
-  const { recommendations, isLoading } = useSelector(
-    (state: RootState) => state.recommendations
-  );
+  const { recommendations, isLoading, sortMode, firstTimeFetched } =
+    useSelector((state: RootState) => state.recommendations);
 
   const { updateEnergy } = useEnergy();
-  const [sortMode, setSortMode] = useState<SortMode>('affinity');
 
   const topNavbarOptions = [
     {
@@ -50,16 +47,22 @@ export default function Discover() {
 
   const handleChangeMode = (selectedMode: SortMode) => {
     if (selectedMode !== sortMode) {
-      updateEnergy('changeSortMode');
-      dispatch(fetchRecommendations(sortMode));
+      const energyLeft = updateEnergy('changeSortMode');
+      if (energyLeft < 0) return;
+      dispatch(fetchRecommendations());
     }
-    setSortMode(selectedMode);
+    dispatch(setSortMode(selectedMode));
+  };
+
+  const refreshRecommendations = () => {
+    const energyLeft = updateEnergy('reloadRecomendations');
+    if (energyLeft < 0) return;
+    dispatch(fetchRecommendations());
   };
 
   useEffect(() => {
-    dispatch(fetchRecommendations(sortMode));
-    updateEnergy('reloadRecomendations');
-  }, [appUser.filter]);
+    if (!firstTimeFetched) dispatch(fetchRecommendations());
+  }, []);
 
   return (
     <View className="flex-1">
@@ -85,10 +88,7 @@ export default function Discover() {
             className={classNames('absolute bottom-4 right-4')}
             variant="primary"
             size="medium"
-            onPress={() => {
-              updateEnergy('reloadRecomendations');
-              dispatch(fetchRecommendations(sortMode));
-            }}
+            onPress={refreshRecommendations}
           />
         </>
       )}

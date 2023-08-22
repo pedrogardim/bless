@@ -444,6 +444,10 @@
       "unavaliable": {
         "title": "Recarga gratuita não disponível",
         "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga em até 15 minutos após termos enviado o aviso via notificações, clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
+      },
+      "lowEnergyBlocked": {
+        "title": "Energia insuficiente",
+        "text": "Oops! Parece que você não tem energia suficiente para realizar essa ação. \n\nNo Ágape, algumas ações requerem uma certa quantidade de ENERGIA. \n\nPor favor, aguarde a próxima recarga gratuita para continuar usando todas as funcionalidades do App."
       }
     },
 
