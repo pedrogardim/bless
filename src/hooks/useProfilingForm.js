@@ -6,6 +6,7 @@ import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey } from 'store/profilingSlice';
 import { birthdayToYearAge } from 'utils';
 import checkValidation from 'utils/checkValidation';
+import useEnergy from './useEnergy';
 
 const useProfilingForm = (...fields) => {
   const router = useRouter();
@@ -15,6 +16,7 @@ const useProfilingForm = (...fields) => {
   const { profilingUser } = useSelector(state => state.profilingUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const { rescheduleClaim } = useEnergy();
 
   useEffect(() => {
     fields.forEach(field => validate(field, profilingUser.profile[field]));
@@ -66,6 +68,7 @@ const useProfilingForm = (...fields) => {
       energyLevel: 50
     };
 
+    rescheduleClaim();
     await dispatch(updateUser(appUser._id, userData));
     router.replace('/main/discover');
   };
