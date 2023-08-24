@@ -38,7 +38,6 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ userId, targetId }) => {
         onPress={onHeaderPress}
       >
         <UserPhoto
-          loadResolution="sm"
           source={{ uri: userProfile?.profile?.images[0] }}
           className="h-12 w-12 rounded-full ml-2 mr-4"
         />

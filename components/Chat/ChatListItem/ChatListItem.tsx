@@ -31,7 +31,6 @@ const ChatListItem: React.FC<ChatListItemProps> = ({
         <UserPhoto
           source={{ uri: item.userData.profileImage }}
           className="h-14 w-14 rounded-full mx-2 my-3"
-          loadResolution="md"
         />
         <View className="flex-1 flex-row border-b border-gray-1 h-full items-center p-2">
           <View className="flex-1">
