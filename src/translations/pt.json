@@ -472,6 +472,11 @@
       "report": "Denunciar"
     },
 
+    "instantBlockModal": {
+      "title": "Oops!",
+      "text": "Este membro GOLD optou por não receber Conexões Instantâneas"
+    },
+
     "old": "------------------------------------------------------------------------",
 
     "navigation": {

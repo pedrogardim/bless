@@ -43,7 +43,7 @@ export default function UserProfile() {
     targetId: appUser._id
   });
 
-  if (isLoading) {
+  if (isLoading || !userProfile) {
     return (
       <Container safeArea="none" className="h-full">
         <LoadingIndicator />
@@ -51,14 +51,9 @@ export default function UserProfile() {
     );
   }
 
-  // const { user: userProfile, affinity, distance } = data;
-
   return (
     <>
-      <ConnectActionBarWrapper
-        userId={appUser._id}
-        itemId={userProfileId as string}
-      >
+      <ConnectActionBarWrapper itemId={userProfileId as string}>
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Image
             source={{ uri: userProfile.profile.images[0] }}
