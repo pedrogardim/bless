@@ -88,4 +88,4 @@ const fileExists = async fileName => {
 };
 
 const sizeToFilename = (fileName, size) =>
-  fileName.replace('.jpg', '') + `-${size}.jpg`;
+  fileName.replace('.jpg', `-${size}.jpg`);
