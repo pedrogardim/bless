@@ -3,7 +3,8 @@ import {
   View,
   TouchableOpacity,
   ImageSourcePropType,
-  Platform
+  Platform,
+  ImageURISource
 } from 'react-native';
 import classNames from 'classnames';
 import Image from '../Image/Image';
@@ -13,8 +14,9 @@ import Icon from '../../foundation/Icon/Icon';
 import UserStatus from '../../feedback/UserStatus/UserStatus';
 
 export interface UserPhotoProps {
-  source: ImageSourcePropType;
+  source: ImageSourcePropType | ImageURISource;
   label?: string;
+  loadResolution?: 'sm' | 'md';
   isOnline?: undefined | true | false;
   instantConnect?: boolean;
   blur?: boolean;
@@ -28,6 +30,7 @@ export interface UserPhotoProps {
 const UserPhoto: React.FC<UserPhotoProps> = ({
   source,
   label,
+  loadResolution,
   isOnline = undefined,
   instantConnect = false,
   blur = false,
@@ -53,6 +56,16 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
 
   const blurAmount = Platform.OS === 'ios' ? 9 : 15;
 
+  const sourceUri = source as ImageURISource;
+
+  //temporary workaround to avoid error on test unsplash images
+  const imageSource =
+    loadResolution && sourceUri.uri?.includes('storage.googleapis.com')
+      ? {
+          uri: sourceUri.uri.replace('.jpg', '') + `-${loadResolution}.jpg`
+        }
+      : source;
+
   return (
     <TouchableOpacity
       style={style}
@@ -62,7 +75,7 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
     >
       <View className={classNames('w-full')}>
         <Image
-          source={source}
+          source={imageSource}
           blurRadius={blur ? blurAmount : undefined}
           className={classNames('rounded-full aspect-square')}
         />

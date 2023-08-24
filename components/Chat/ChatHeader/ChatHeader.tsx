@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 
 import { useRouter } from 'expo-router';
-import { ButtonIcon, Image, Text } from 'uikit';
+import { ButtonIcon, Text, UserPhoto } from 'uikit';
 
 import { useGetUserProfileQuery } from 'store/userApi';
 
@@ -37,7 +37,8 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ userId, targetId }) => {
         className="flex-row items-center"
         onPress={onHeaderPress}
       >
-        <Image
+        <UserPhoto
+          loadResolution="sm"
           source={{ uri: userProfile?.profile?.images[0] }}
           className="h-12 w-12 rounded-full ml-2 mr-4"
         />
