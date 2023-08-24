@@ -71,11 +71,6 @@ const useRelation = () => {
   };
 
   const onInstantConnect = async (targetUserId: string) => {
-    if (appUser.plan !== 'gold') {
-      router.push('/modal/paywall');
-      return;
-    }
-
     setIsSaving(true);
 
     await saveRelation(appUser._id, targetUserId, 'superlike');
