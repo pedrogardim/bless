@@ -33,9 +33,23 @@ const uploadGCSProcess = (fileData, route) =>
   });
 
 export const upload = async (req, res) => {
-  const image = req.body.image;
+  const file = req.body.file;
+  const mdImage = req.body.mdImage;
+  const smImage = req.body.smImage;
+
   const route = req.body.route.value;
-  return await uploadGCSProcess(image, route);
+
+  //multisize upload?
+  if (smImage && mdImage) {
+    const urls = await Promise.all([
+      uploadGCSProcess(file, route),
+      uploadGCSProcess(mdImage, route),
+      uploadGCSProcess(smImage, route),
+    ]);
+    return urls[0];
+  } else {
+    return await uploadGCSProcess(file, route);
+  }
 };
 
 export const remove = async (req, res) => {
@@ -44,6 +58,11 @@ export const remove = async (req, res) => {
     `https://storage.googleapis.com/${bucketName}/`,
     '',
   );
+
+  if (await fileExists(sizeToFilename(fileName, 'md'))) {
+    await bucket.file(sizeToFilename(fileName, 'md')).delete();
+    await bucket.file(sizeToFilename(fileName, 'sm')).delete();
+  }
   return await bucket.file(fileName).delete();
 };
 
@@ -57,3 +76,16 @@ export const removeFolder = async folder => {
     throw boom.boomify(err);
   }
 };
+
+const fileExists = async fileName => {
+  const file = bucket.file(fileName);
+  try {
+    await file.getMetadata();
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+
+const sizeToFilename = (fileName, size) =>
+  fileName.replace('.jpg', '') + `-${size}.jpg`;
