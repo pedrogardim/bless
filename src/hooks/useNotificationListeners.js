@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname, useRootNavigation } from 'expo-router';
 
 const useNotificationsListeners = () => {
   const dispatch = useDispatch();
@@ -9,6 +9,11 @@ const useNotificationsListeners = () => {
   const { appUser } = useSelector(state => state.appUser);
   const notificationListener = useRef();
   const responseListener = useRef();
+  const navigation = useRootNavigation();
+  const pathname = usePathname();
+
+  const routes = navigation.getState().routes;
+  const navParams = routes[routes.length - 1].params;
 
   useEffect(() => {
     notificationListener.current =
@@ -62,32 +67,31 @@ const useNotificationsListeners = () => {
     };
   }, [dispatch, appUser._id]);
 
-  // Tentativa de evitar notificação ao ter a energia maior de 50
-  // Só functiona com o app aberto
-  // useEffect(() => {
-  //   Notifications.setNotificationHandler({
-  //     handleNotification: async notification => {
-  //       console.log(notification.request?.content);
-  //       console.log('energyLevel', energyLevel);
-  //       if (
-  //         notification.request?.content?.data?.type === 'dailyClaim' &&
-  //         energyLevel >= 50
-  //       ) {
-  //         return {
-  //           shouldShowAlert: false,
-  //           shouldPlaySound: false,
-  //           shouldSetBadge: false
-  //         };
-  //       } else {
-  //         return {
-  //           shouldShowAlert: true,
-  //           shouldPlaySound: true,
-  //           shouldSetBadge: false
-  //         };
-  //       }
-  //     }
-  //   });
-  // }, [energyLevel]);
+  useEffect(() => {
+    Notifications.setNotificationHandler({
+      handleNotification: async notification => {
+        const { conversationId } = notification.request?.content?.data || {};
+        const isChatOpened =
+          conversationId === navParams.matchId && pathname === '/chat';
+        if (isChatOpened) {
+          console.log('>>>NOTIFICATION PREVENTED');
+          return {
+            shouldShowAlert: false,
+            shouldPlaySound: false,
+            shouldSetBadge: false
+          };
+        }
+        return {
+          shouldShowAlert: true,
+          shouldPlaySound: true,
+          shouldSetBadge: true
+        };
+      },
+      handleError: (notificationId, error) => {
+        console.log('>>handleError', notificationId, error);
+      }
+    });
+  }, [navParams, pathname]);
 };
 
 export default useNotificationsListeners;
