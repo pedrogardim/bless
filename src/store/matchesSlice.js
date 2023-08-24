@@ -59,7 +59,9 @@ export const saveMatch = (user, item) => async (dispatch, getState) => {
     await sendPushNotification({
       receiverId: item._id,
       title: t('notification.newAgape.title'),
-      text: `${user.name} ${t('notification.newAgape.areNowConnected')}`,
+      text: `${user.profile.firstName} ${t(
+        'notification.newAgape.areNowConnected'
+      )}`,
       data: {
         type: 'match',
         conversationId: response.data._id,

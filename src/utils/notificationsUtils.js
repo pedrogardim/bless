@@ -3,14 +3,6 @@ import * as Notifications from 'expo-notifications';
 import { t } from 'i18next';
 import { authRequest } from './http';
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false
-  })
-});
-
 export const getExpoPushToken = async () => {
   let token;
   if (Device.isDevice) {
