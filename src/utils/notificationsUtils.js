@@ -50,7 +50,7 @@ export const sendPushNotification = async notification => {
   }
 };
 
-export const scheduleDailyClaimNotification = async () => {
+export const scheduleDailyClaimNotifications = async scheduleDateTimestamp => {
   const { status } = await Notifications.requestPermissionsAsync();
 
   if (status !== 'granted') {
@@ -60,23 +60,29 @@ export const scheduleDailyClaimNotification = async () => {
 
   await Notifications.cancelAllScheduledNotificationsAsync();
 
-  let date = new Date(+new Date() + 24 * 3600 * 1000);
-  // let date = new Date(+new Date() + 10 * 1000);
+  ['dailyClaim', '2dayRemember', '3dayRemember'].forEach(
+    async (notification, index) => {
+      const trigger = {
+        date: new Date(
+          scheduleDateTimestamp +
+            index * (24 + (Math.random() * 6 - 3)) * 60 * 60 * 1000
+        )
+      };
 
-  const trigger = { date };
+      await Notifications.scheduleNotificationAsync({
+        content: {
+          title: t(`energy.notifications.${notification}.title`),
+          body: t(`energy.notifications.${notification}.body`),
+          data: {
+            type: notification
+          }
+        },
+        trigger
+      });
 
-  const notificationId = await Notifications.scheduleNotificationAsync({
-    content: {
-      title: t('energy.dailyClaimNotification.title'),
-      body: t('energy.dailyClaimNotification.body'),
-      data: {
-        type: 'dailyClaim'
-      }
-    },
-    trigger
-  });
-
-  console.log('New notification scheduled!!! On: ' + date.toLocaleString());
-
-  return notificationId;
+      console.log(
+        `New ${notification} notification scheduled!!! On: ${trigger.date.toLocaleString()}`
+      );
+    }
+  );
 };
