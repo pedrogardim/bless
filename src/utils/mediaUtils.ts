@@ -11,27 +11,28 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 
 import { authRequest } from './http';
 
-const compressImage = async (image: ImagePickerAsset) => {
-  const newHeight = image.height > 1920 ? 1920 : image.height;
-  const compressedImage = await manipulateAsync(
-    image.uri,
-    [{ resize: { height: newHeight } }],
-    {
-      format: SaveFormat.JPEG,
-      compress: 0.4
-    }
-  );
-  return compressedImage;
+const processImage = async (image: ImagePickerAsset, size?: number) => {
+  const aspectRatio = image.width / image.height;
+  const greaterDim = aspectRatio >= 1 ? 'width' : 'height';
+  const smallerDim = aspectRatio < 1 ? 'width' : 'height';
+
+  const resizeRule = size
+    ? { [smallerDim]: size }
+    : { [greaterDim]: image[greaterDim] > 1920 ? 1920 : image[greaterDim] };
+
+  const newImage = await manipulateAsync(image.uri, [{ resize: resizeRule }], {
+    format: SaveFormat.JPEG,
+    compress: 0.5
+  });
+  return newImage;
 };
 
 export async function pickOrTakePictureAsync(
   onImageUploaded: (url: string) => void,
   setIsUploading: (isUploading: boolean) => void,
   isCamera: boolean,
-  route?: string
+  route: string
 ) {
-  console.log('>>>>>>> pickOrTakePictureAsync', 1);
-
   if (isCamera) {
     const permission = await requestCameraPermissionsAsync();
     if (!permission.granted) {
@@ -39,16 +40,11 @@ export async function pickOrTakePictureAsync(
     }
   }
 
-  console.log('>>>>>>> pickOrTakePictureAsync', 2);
-
   setIsUploading(true);
-  console.log('>>>>>>> pickOrTakePictureAsync', 3);
 
   const result = await (isCamera
     ? launchCameraAsync()
     : launchImageLibraryAsync());
-
-  console.log('>>>>>>> pickOrTakePictureAsync', 4);
 
   console.log('>>>>>>> result', result);
 
@@ -56,16 +52,42 @@ export async function pickOrTakePictureAsync(
     const pickedImage = result.assets[0];
     console.log('>>>>>>> pickedImage', pickedImage);
 
-    const compressedImage = await compressImage(pickedImage);
+    const fileId = messageIdGenerator();
 
-    const image = {
-      uri: compressedImage.uri,
+    const fullImageFile = await processImage(pickedImage);
+
+    const fullImage = {
+      uri: fullImageFile.uri,
       type: 'image/jpeg',
-      name: `${messageIdGenerator()}.jpg`
+      name: `${fileId}.jpg`
     };
+
     const imgForm = new FormData();
+
     imgForm.append('route', route);
-    imgForm.append('image', image);
+    imgForm.append('file', fullImage);
+
+    //include smaller resized images if is a profile pic
+    if (route.includes('users')) {
+      //route === "users/:id"
+      const mdImageFile = await processImage(pickedImage, 200);
+      const smImageFile = await processImage(pickedImage, 64);
+
+      const mdImage = {
+        uri: mdImageFile.uri,
+        type: 'image/jpeg',
+        name: `${fileId}-md.jpg`
+      };
+
+      const smImage = {
+        uri: smImageFile.uri,
+        type: 'image/jpeg',
+        name: `${fileId}-sm.jpg`
+      };
+
+      imgForm.append('mdImage', mdImage);
+      imgForm.append('smImage', smImage);
+    }
 
     try {
       const urlResponse = await authRequest('storage/upload', imgForm, 'POST', {
@@ -98,7 +120,7 @@ export async function uploadAudio(
   };
   const audioForm = new FormData();
   audioForm.append('route', route);
-  audioForm.append('image', audio);
+  audioForm.append('file', audio);
 
   try {
     const urlResponse = await authRequest('storage/upload', audioForm, 'POST', {
