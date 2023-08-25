@@ -155,7 +155,7 @@
         "description": "Selecione 1 interesse em cada categoria, assim todos conhecem um pouco sobre você. ",
         "bannerTitle": "Feitos um para o outro!",
         "bannerText": "Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Ágape para sugerir suas conexões.",
-        "bannerTitleError": "Escolha pelo menos 5 interesses",
+        "bannerTitleError": "Escolha pelo menos 3 interesses",
         "bannerTextError": "Para que nosso algorítmo possa sugerir as melhores conexões para você.",
         "suggest": "Sugerir outro interesse"
       },
