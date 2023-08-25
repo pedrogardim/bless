@@ -402,6 +402,12 @@
         "makeMain": "Escolher como principal",
         "photoUpload": "Adicionar fotos"
       },
+      "completeProfileBanner": {
+        "title": "Complete seu perfil e ganhe ENERGIA extra",
+        "extraInterests": "Escolha +5 interesses extra",
+        "extraImages": "Escolha +3 imagens extra",
+        "completedBio": "Complete a Bio"
+      },
       "logout": "Desconectar"
     },
 
