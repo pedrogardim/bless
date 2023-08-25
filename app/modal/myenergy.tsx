@@ -1,14 +1,15 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
+// import { useDispatch } from 'react-redux';
+// import { setAppStatusVar } from 'store/appStatusSlice';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
 
-import { setAppStatusVar } from 'store/appStatusSlice';
 import useEnergy from 'hooks/useEnergy';
 // import useGyroscope from 'hooks/useGyroscope';
 
 export default function MyEnergy() {
+  // const dispatch = useDispatch();
   const { t } = useTranslation();
   const { energyLevel, recharge, canBeClaimed } = useEnergy({
     claimCheckInterval: true
@@ -32,13 +33,6 @@ export default function MyEnergy() {
           icon="battery-charging"
           onPress={recharge}
         />
-        {/* <Button
-          variant={'success'}
-          label={'Reset'}
-          onPress={() =>
-            dispatch(setAppStatusVar({ key: 'lastClaimed', value: 0 }))
-          }
-        /> */}
         <Text size="h5" className="text-white text-center" bold>
           {t(`energy.${textType}.title`)}
         </Text>
@@ -53,6 +47,14 @@ export default function MyEnergy() {
           />
         </Link>
       </ScrollContainer>
+      {/* <Button
+        variant={'success'}
+        label={'Reset'}
+        className="absolute bottom-2 right-2"
+        onPress={() =>
+          dispatch(setAppStatusVar({ key: 'nextClaim', value: 0 }))
+        }
+      /> */}
     </Container>
   );
 }
