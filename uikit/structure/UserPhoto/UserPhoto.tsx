@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   TouchableOpacity,
   ImageSourcePropType,
-  Platform
+  Platform,
+  ImageURISource
 } from 'react-native';
 import classNames from 'classnames';
 import Image from '../Image/Image';
@@ -13,7 +14,7 @@ import Icon from '../../foundation/Icon/Icon';
 import UserStatus from '../../feedback/UserStatus/UserStatus';
 
 export interface UserPhotoProps {
-  source: ImageSourcePropType;
+  source: ImageSourcePropType | ImageURISource;
   label?: string;
   isOnline?: undefined | true | false;
   instantConnect?: boolean;
@@ -36,6 +37,9 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   onButtonPress,
   style
 }) => {
+  const [size, setSize] = useState(0);
+  const [loadFailed, setLoadFailed] = useState(false);
+
   const buttonProps = {
     edit: {
       icon: 'pencil',
@@ -51,7 +55,23 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
     }
   }[buttonIcon as string];
 
+  //TODO: TEMP FIX
+  //some old GCS images are single resolution
+  //use loadFailed to fallback to full image if image component gives us error
+  const loadResolution =
+    !size || loadFailed ? null : size <= 64 ? 'sm' : size <= 200 ? 'md' : null;
+
   const blurAmount = Platform.OS === 'ios' ? 9 : 15;
+
+  const sourceUri = source as ImageURISource;
+
+  //TODO: TEMP FIX workaround to avoid error on mock unsplash images
+  const imageSource =
+    loadResolution && sourceUri.uri?.includes('storage.googleapis.com')
+      ? {
+          uri: sourceUri.uri.replace('.jpg', `-${loadResolution}.jpg`)
+        }
+      : source;
 
   return (
     <TouchableOpacity
@@ -59,13 +79,18 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
       className={classNames('items-center')}
       onPress={onPress}
       activeOpacity={0.5}
+      onLayout={event => setSize(event.nativeEvent.layout.height)}
     >
       <View className={classNames('w-full')}>
-        <Image
-          source={source}
-          blurRadius={blur ? blurAmount : undefined}
-          className={classNames('rounded-full aspect-square')}
-        />
+        {/* prevent the image from loading on first render before size is provided */}
+        {!!size && (
+          <Image
+            source={imageSource}
+            blurRadius={blur ? blurAmount : undefined}
+            className={classNames('rounded-full aspect-square')}
+            onError={() => setLoadFailed(true)}
+          />
+        )}
         {buttonIcon && (
           <ButtonIcon
             icon="undo"
