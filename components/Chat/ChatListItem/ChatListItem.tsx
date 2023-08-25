@@ -5,7 +5,7 @@ import { Message, ChatItem } from 'types/chat';
 import moment from 'moment';
 import 'moment/locale/es.js';
 import 'moment/locale/pt.js';
-import { BadgeCounter, Image, Text } from 'uikit';
+import { BadgeCounter, Text, UserPhoto } from 'uikit';
 
 interface ChatListItemProps {
   item: ChatItem;
@@ -28,7 +28,7 @@ const ChatListItem: React.FC<ChatListItemProps> = ({
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={style} className="flex-row items-center">
-        <Image
+        <UserPhoto
           source={{ uri: item.userData.profileImage }}
           className="h-14 w-14 rounded-full mx-2 my-3"
         />

@@ -11,14 +11,16 @@ import { Skeleton } from '../Skeleton';
 export interface ImageProps {
   source: ImageSourcePropType;
   blurRadius?: undefined | number;
+  onError?: (error: any) => void;
   className?: string;
   style?: ViewStyle | ViewStyle[];
 }
 
 const Image: React.FC<ImageProps> = ({
   source,
-  style,
-  blurRadius = undefined
+  blurRadius = undefined,
+  onError,
+  style
 }) => {
   const [loaded, setLoaded] = useState(false);
 
@@ -29,6 +31,7 @@ const Image: React.FC<ImageProps> = ({
         source={source}
         onLoadEnd={() => setLoaded(true)}
         className={classNames('w-full h-full')}
+        onError={onError}
         blurRadius={blurRadius}
       />
     </View>
