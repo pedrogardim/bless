@@ -451,9 +451,19 @@
         "title": "Energia insuficiente",
         "text": "Oops! Parece que você não tem energia suficiente para realizar essa ação. \n\nNo Ágape, algumas ações requerem uma certa quantidade de ENERGIA. \n\nPor favor, aguarde a próxima recarga gratuita para continuar usando todas as funcionalidades do App."
       },
-      "dailyClaimNotification": {
-        "title": "Sua energia está baixa?",
-        "body": "Temos um presente para você"
+      "notifications": {
+        "dailyClaim": {
+          "title": "Você verificou sua energia hoje?",
+          "body": "Temos um presente para você"
+        },
+        "2dayRemember": {
+          "title": "[TODO] 2dayRemember title",
+          "body": "[TODO] 2dayRemember body"
+        },
+        "3dayRemember": {
+          "title": "[TODO] 3dayRemember title",
+          "body": "[TODO] 3dayRemember body"
+        }
       }
     },
     "blockModal": {
