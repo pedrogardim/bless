@@ -116,8 +116,8 @@ module.exports = () => {
         [
           '@config-plugins/react-native-branch',
           {
-            apiKey: 'key_live_ardhxhebaRAM8OEeF9qUobemsAmwl05x',
-            iosAppDomain: 'blessvc.test-app.link'
+            apiKey: 'key_live_asnirZ3rqg27asWwblx0emcoqsmohTID',
+            iosAppDomain: 'aga-p.app.link'
           }
         ]
       ],
