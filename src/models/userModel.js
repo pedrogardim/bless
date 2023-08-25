@@ -30,6 +30,11 @@ export const userSchema = mongoose.Schema({
     smoking: String,
     children: String,
   },
+  rewards: {
+    extraInterests: Boolean,
+    extraImages: Boolean,
+    completedBio: Boolean,
+  },
   location: mongoose.Schema.Types.Mixed,
   plan: String,
   planExpirationDate: Date,
