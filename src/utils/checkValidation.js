@@ -51,8 +51,8 @@ const checkValidation = (field, value) => {
       break;
 
     case 'interests':
-      if (!value || value.length < 5) {
-        error = 'atLeast5Interests';
+      if (!value || value.length < 3) {
+        error = 'atLeast3Interests';
       }
       break;
 
