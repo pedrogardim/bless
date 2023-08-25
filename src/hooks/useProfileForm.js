@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
+import checkRewards from 'utils/rewardsUtils';
 
 const useProfileForm = () => {
   const { t } = useTranslation();
@@ -17,7 +18,10 @@ const useProfileForm = () => {
   const isModified = useRef(false);
 
   const onSave = async () => {
-    await dispatch(updateUser(appUser._id, profilingUser));
+    const updatedRewardsAndEnergy = checkRewards(profilingUser);
+    await dispatch(
+      updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy })
+    );
     isModified.current = false;
     router.push('main/profile');
   };
