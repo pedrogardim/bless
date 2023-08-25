@@ -1,0 +1,47 @@
+import React from 'react';
+import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Text, Icon } from 'uikit';
+import { useSelector } from 'react-redux';
+import { energyRewards } from 'utils/rewardsUtils';
+
+interface BannerCompleteProfileProps {
+  style?: object[];
+  className?: string;
+}
+
+const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
+  style
+}) => {
+  const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
+
+  return (
+    <View
+      className="rounded-xl bg-gray-0 gap-y-1 pt-2 pb-3 px-3 w-full items-center"
+      style={style}
+    >
+      <Text size="h5" bold className="text-center">
+        {t('profile.completeProfileBanner.title')}
+      </Text>
+      {Object.keys(energyRewards).map(key => {
+        return (
+          <View
+            key={key}
+            className="flex-row justify-between items-center w-full px-8"
+          >
+            <Text className="text-gray-4">
+              {t(`profile.completeProfileBanner.${key}`)}
+            </Text>
+            <Icon
+              className={appUser.rewards[key] ? 'text-success' : 'text-danger'}
+              name={appUser.rewards[key] ? 'check' : 'close'}
+            />
+          </View>
+        );
+      })}
+    </View>
+  );
+};
+
+export default BannerCompleteProfile;
