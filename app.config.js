@@ -117,7 +117,7 @@ module.exports = () => {
           '@config-plugins/react-native-branch',
           {
             apiKey: 'REDACTED',
-            iosAppDomain: 'blessvc.test-app.link'
+            iosAppDomain: 'aga-p.app.link'
           }
         ]
       ],
