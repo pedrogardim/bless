@@ -101,7 +101,7 @@ const useChatConnection = ({ matchId, userId }) => {
 
     sendPushNotification({
       receiverId: userId,
-      title: appUser.name,
+      title: appUser.profile.firstName,
       text: message[0].image
         ? 'Foto 📸'
         : message[0].audio
