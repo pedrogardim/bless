@@ -1,7 +1,7 @@
 export interface User {
   _id: string;
   email?: string;
-  profile?: {
+  profile: {
     firstName?: string;
     lastName?: string;
     birthday?: Date;
@@ -32,6 +32,11 @@ export interface User {
     type: 'Point';
     coordinates: number[];
   };
+  rewards: {
+    extraInterests: boolean;
+    extraImages: boolean;
+    completedBio: boolean;
+  };
   plan?: string;
   planExpirationDate?: Date;
   expoPushTokens?: string[];
@@ -46,6 +51,7 @@ export interface User {
   affiliates?: string[];
 }
 
+//TODO update
 export interface UserRecommendation extends User {
   distance?: number;
   affinity?: number;

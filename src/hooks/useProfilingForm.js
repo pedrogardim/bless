@@ -60,8 +60,15 @@ const useProfilingForm = (...fields) => {
       pushOnConnect: true
     };
 
+    const userRewards = {
+      extraInterests: false,
+      extraImages: false,
+      completedBio: false
+    };
+
     const userData = {
       ...profilingUser,
+      rewards: userRewards,
       preferences: userPreferences,
       filter: userFilter,
       plan: 'free',

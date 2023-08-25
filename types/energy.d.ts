@@ -14,3 +14,14 @@ export interface EnergyAction {
 export interface EnergyActions {
   [key in EnergyActionKey]: EnergyAction;
 }
+
+export type EnergyRewardKey = 'extraInterests' | 'extraImages' | 'completedBio';
+export interface EnergyReward {
+  value: number;
+  target: number;
+  field: string;
+}
+
+export interface EnergyRewards {
+  [key in EnergyRewardKey]: EnergyReward;
+}

@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Stack } from 'expo-router';
 import { PhotoSelector } from 'components';
 import { updateUser } from 'store/appUserSlice';
+import checkRewards from 'utils/rewardsUtils';
 
 export default function MyPhotos() {
   const { t } = useTranslation();
@@ -11,10 +12,16 @@ export default function MyPhotos() {
   const { appUser } = useSelector(state => state.appUser);
 
   const onPhotosChanged = async (images: string[]) => {
+    const updatedRewardsAndEnergy = checkRewards({
+      ...appUser,
+      profile: { ...appUser.profile, images }
+    });
+
     //save on photo change to avoid discart changes and having unused photos on GCS
     await dispatch(
       updateUser(appUser._id, {
         ...appUser,
+        ...updatedRewardsAndEnergy,
         profile: { ...appUser.profile, images }
       })
     );
