@@ -7,6 +7,8 @@ import { authRequest } from 'utils/http';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 
+import * as Analytics from 'expo-firebase-analytics';
+
 import useNotificationsListeners from './useNotificationListeners';
 
 const useAppInit = () => {
@@ -15,6 +17,12 @@ const useAppInit = () => {
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
   useNotificationsListeners();
+
+  useEffect(() => {
+    if (appUser._id) {
+      Analytics.setUserId(appUser._id);
+    }
+  }, [appUser._id]);
 
   const initApp = useCallback(async () => {
     const [location, token, { data: dbUser }] = await Promise.all([
