@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 import { useRouter } from 'expo-router';
 import { setAppStatusVar } from 'store/appStatusSlice';
 import { Container, Text, Button, TextLink, Image } from 'uikit';
-import Swiper from 'react-native-swiper';
+import * as Analytics from 'expo-firebase-analytics';
 
 const Onboarding = () => {
   const router = useRouter();
@@ -19,6 +19,7 @@ const Onboarding = () => {
         value: true
       })
     );
+    Analytics.logEvent('onboarding_completed');
     router.push('/login');
   };
 
