@@ -28,7 +28,6 @@ export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const { appUser } = useSelector(state => state.appUser);
 
   const [fontsLoaded] = useFonts({
     Nunito_700Bold,
@@ -37,19 +36,11 @@ export default function Layout() {
   });
 
   useEffect(() => {
-    if (appUser._id) {
-      Analytics.setUserId(appUser._id);
-    }
-  }, [appUser._id]);
-
-  useEffect(() => {
-    if (appUser._id) {
-      Analytics.logEvent('navigation', {
-        pathname,
-        params
-      });
-    }
-  }, [pathname, params, appUser._id]);
+    Analytics.logEvent('navigation', {
+      pathname,
+      params
+    });
+  }, [pathname, params]);
 
   if (!fontsLoaded) {
     return <SplashScreen />;
