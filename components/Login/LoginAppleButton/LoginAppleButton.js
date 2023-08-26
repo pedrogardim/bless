@@ -49,7 +49,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
         })
       );
       setIsLoading(false);
-      onLogin();
+      onLogin('Apple');
     } catch (error) {
       setIsLoading(false);
       if (error.code === 'ERR_REQUEST_CANCELED') {
