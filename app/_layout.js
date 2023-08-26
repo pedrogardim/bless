@@ -1,7 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Platform } from 'react-native';
-import { SplashScreen, Stack, useRouter } from 'expo-router';
+import {
+  SplashScreen,
+  Stack,
+  useRouter,
+  usePathname,
+  useSearchParams
+} from 'expo-router';
 import Constants from 'expo-constants';
+import * as Analytics from 'expo-firebase-analytics';
 import { StoreProvider } from '../src/store/store';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { ButtonIcon } from 'uikit';
@@ -19,11 +26,21 @@ import { PortalProvider } from 'context/portal';
 
 export default function Layout() {
   const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+
   const [fontsLoaded] = useFonts({
     Nunito_700Bold,
     Nunito_400Regular,
     Nunito_400Regular_Italic
   });
+
+  useEffect(() => {
+    Analytics.logEvent('navigation', {
+      pathname,
+      params
+    });
+  }, [pathname, params]);
 
   if (!fontsLoaded) {
     return <SplashScreen />;

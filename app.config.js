@@ -59,6 +59,7 @@ module.exports = () => {
       },
 
       ios: {
+        googleServicesFile: './config/google-services.json',
         supportsTablet: false,
         bundleIdentifier: 'com.agape.app',
         buildNumber: '1',
@@ -118,6 +119,14 @@ module.exports = () => {
           {
             apiKey: 'key_live_ardhxhebaRAM8OEeF9qUobemsAmwl05x',
             iosAppDomain: 'blessvc.test-app.link'
+          }
+        ],
+        [
+          'expo-build-properties',
+          {
+            ios: {
+              useFrameworks: 'static'
+            }
           }
         ]
       ],
