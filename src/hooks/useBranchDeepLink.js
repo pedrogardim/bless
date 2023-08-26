@@ -75,8 +75,40 @@ const useBranchDeepLink = () => {
     // }
   };
 
+  const getAffiliateUrl = async () => {
+    const branchUniversalObject = await branch.createBranchUniversalObject(
+      'canonicalIdentifier223',
+      {
+        title: 'Your Content Title',
+        contentDescription: 'Your Content Description',
+        contentMetadata: {
+          customMetadata: {
+            name: 'John'
+          }
+        }
+      }
+    );
+
+    const linkProperties = {
+      feature: 'sharing',
+      channel: 'facebook',
+      campaign: 'content 123 launch'
+    };
+
+    let controlParams = {
+      $deeplink_path: 'page'
+    };
+
+    const { url } = await branchUniversalObject.generateShortUrl(
+      linkProperties,
+      controlParams
+    );
+    return url;
+  };
+
   return {
-    getAffiliateId
+    getAffiliateId,
+    getAffiliateUrl
   };
 };
 
