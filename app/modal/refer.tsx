@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import useBranchDeepLink from 'hooks/useBranchDeepLink';
+
 import { Container, Text, ScrollContainer, ButtonIcon, Button } from 'uikit';
 
 import {
@@ -13,6 +15,20 @@ import { MOCK_FRIENDS } from 'utils/mockData/referals';
 
 export default function Refer() {
   const { t } = useTranslation();
+  const { getAffiliateUrl } = useBranchDeepLink();
+
+  useEffect(() => {
+    const fetchAffiliateUrl = async () => {
+      try {
+        const url = await getAffiliateUrl();
+        console.log('getAffiliateUrl', url);
+      } catch (error) {
+        console.error('Error fetching affiliate URL:', error);
+      }
+    };
+
+    fetchAffiliateUrl();
+  }, []);
 
   return (
     <ScrollContainer>

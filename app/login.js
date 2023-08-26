@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Platform } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, usePathname, useLocalSearchParams } from 'expo-router';
 import Constants from 'expo-constants';
 import { openURL } from 'expo-linking';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,12 @@ import { Container, Logo, TextLink } from 'uikit';
 
 const LoginScreen = () => {
   const router = useRouter();
+
+  const params = useLocalSearchParams();
+  const path = usePathname();
+  console.log('params >>>', params);
+  console.log('path >>>', path);
+
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const { termsUrl, privacyUrl } = Constants.expoConfig.extra;

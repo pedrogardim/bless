@@ -96,7 +96,7 @@ module.exports = () => {
             data: [
               {
                 scheme: 'https',
-                host: 'blessapp.io',
+                host: '*.agape-app.com',
                 pathPrefix: '/'
               }
             ],
