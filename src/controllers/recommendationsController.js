@@ -36,15 +36,14 @@ export const getRecommendations = async (req, reply) => {
     const dateRange1 = moment().subtract(ageRange1, 'years').toDate();
 
     const pipeline = [
-      user.location?.coordinates &&
-        user.filter.distance < 99999 && {
-          $geoNear: {
-            near: user.location,
-            distanceField: 'distance',
-            maxDistance: user.filter.distance * 1000,
-            spherical: true,
-          },
+      user.location?.coordinates && {
+        $geoNear: {
+          near: user.location,
+          distanceField: 'distance_in_meters',
+          maxDistance: user.filter.distance * 1000,
+          spherical: true,
         },
+      },
       {
         $match: {
           _id: { $nin: swipes },
@@ -102,22 +101,22 @@ export const getRecommendations = async (req, reply) => {
         },
       },
       sortMode === 'affinity' && { $sample: { size: allowedDailySwipes } },
-      sortMode === 'distance' && { $sort: { distance: 1 } },
+      sortMode === 'distance' && { $sort: { distance_in_meters: 1 } },
       {
         $limit: allowedDailySwipes,
       },
       {
         $project: {
-          distance: 1,
+          distance: { $divide: ['$distance_in_meters', 1000] },
           affinity: 1,
           'profile.images': 1,
-          'profile.interests': 1,
         },
       },
     ].filter(stage => !!stage);
 
+    // console.log('>>>>>>>>>>>> sortMode', sortMode);
     // console.log('pipeline');
-    console.dir(pipeline, { depth: null });
+    // console.dir(pipeline, { depth: null });
 
     // console.time('getCards');
 
@@ -134,7 +133,7 @@ export const getRecommendations = async (req, reply) => {
     //   return { ...recUser, affinity: 0.5 + interestsScore };
     // });
 
-    console.log('>>>>>>>>>>>>> recommendations', recommendations);
+    // console.log('>>>>>>>>>>>>> recommendations', recommendations);
     return recommendations || [];
   } catch (err) {
     throw boom.boomify(err);
