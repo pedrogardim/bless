@@ -86,7 +86,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   useEffect(() => {
     if (isClaimReady && energyLevel >= 50) {
-      Analytics.logEvent('energy_claim_lost', {
+      Analytics.logEvent('energy_claim_not_needed', {
         currentEnergy: energyLevel
       });
       rescheduleClaim();
