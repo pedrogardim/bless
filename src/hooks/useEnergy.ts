@@ -11,7 +11,7 @@ const energyActions: EnergyActions = {
   dislike: { operation: 'add', value: -5 },
   revealLike: { operation: 'add', value: -5 },
   changeSortMode: { operation: 'add', value: -10 },
-  reloadRecomendations: { operation: 'add', value: -25 },
+  reloadRecomendations: { operation: 'add', value: -10 },
   recharge: { operation: 'set', value: 50 }
 };
 
