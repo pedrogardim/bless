@@ -79,7 +79,10 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
       className={classNames('items-center')}
       onPress={onPress}
       activeOpacity={0.5}
-      onLayout={event => setSize(event.nativeEvent.layout.height)}
+      onLayout={event => {
+        const { height, width } = event.nativeEvent.layout;
+        setSize(height || width);
+      }}
     >
       <View className={classNames('w-full')}>
         {/* prevent the image from loading on first render before size is provided */}
