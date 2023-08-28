@@ -15,6 +15,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
 }) => {
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
+  const userRewards = appUser.rewards || {};
 
   return (
     <View
@@ -34,8 +35,8 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
               {t(`profile.completeProfileBanner.${key}`)}
             </Text>
             <Icon
-              className={appUser.rewards[key] ? 'text-success' : 'text-danger'}
-              name={appUser.rewards[key] ? 'check' : 'close'}
+              className={userRewards[key] ? 'text-success' : 'text-danger'}
+              name={userRewards[key] ? 'check' : 'close'}
             />
           </View>
         );
