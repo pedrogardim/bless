@@ -29,6 +29,9 @@ export const addMatch = async (req, reply) => {
       { $inc: { energyLevel: energyActions.newConnection } },
     );
 
+    checkAndRewardAffiliate('firstConnection', userId);
+    checkAndRewardAffiliate('firstConnection', itemId);
+
     // console.log('match', match);
     return match;
   } catch (err) {
