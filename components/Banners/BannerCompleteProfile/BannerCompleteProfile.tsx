@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, Icon } from 'uikit';
 import { useSelector } from 'react-redux';
-import { energyRewards } from 'utils/rewardsUtils';
+import { energyRewards } from 'hooks/useRewards';
 
 interface BannerCompleteProfileProps {
   style?: object[];
