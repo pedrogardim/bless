@@ -21,13 +21,12 @@ const useModal = () => {
 
   const hideModal = useCallback(() => {
     setModalProps(prev => ({ ...prev, show: false }));
+    unmount();
   }, []);
 
   useEffect(() => {
     if (modalProps.show) {
       mount(ModalComponent);
-    } else {
-      unmount();
     }
   }, [modalProps]);
 
