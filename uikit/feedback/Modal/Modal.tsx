@@ -19,7 +19,7 @@ export interface ModalProps {
   closeable?: boolean;
   ctaPrimary: Cta;
   ctaSecondary?: Cta;
-  variant?: 'primary' | 'warning' | 'danger';
+  variant?: 'primary' | 'secondary' | 'warning' | 'danger';
   style?: object[];
   className?: string;
 }
