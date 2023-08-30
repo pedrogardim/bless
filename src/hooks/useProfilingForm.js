@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import * as Analytics from 'expo-firebase-analytics';
+import { logEvent } from 'utils/analyticsUtils';
 import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey } from 'store/profilingSlice';
 import { birthdayToYearAge } from 'utils';
@@ -69,7 +69,7 @@ const useProfilingForm = (...fields) => {
       energyLevel: 50
     };
 
-    Analytics.logEvent('profiling_complete');
+    logEvent('profiling_completed');
 
     rescheduleClaim();
     await dispatch(updateUser(appUser._id, userData));

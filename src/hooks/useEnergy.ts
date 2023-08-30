@@ -6,7 +6,7 @@ import { updateUserEnergy } from 'store/appUserSlice';
 import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
-import * as Analytics from 'expo-firebase-analytics';
+import { logEvent } from 'utils/analyticsUtils';
 
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
@@ -40,7 +40,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     switch (operation) {
       case 'add':
         energyLeft = energyLevel + value;
-        Analytics.logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
+        logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
           value,
           operation,
           currentEnergy: energyLevel
@@ -50,7 +50,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
             pathname: 'modal/myenergy',
             params: { lowEnergyBlocked: true }
           });
-          Analytics.logEvent('energy_not_enough', {
+          logEvent('energy_not_enough', {
             value,
             operation,
             currentEnergy: energyLevel
@@ -60,7 +60,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         break;
       case 'set':
         energyLeft = value;
-        Analytics.logEvent('energy_recharged', {
+        logEvent('energy_recharged', {
           currentEnergy: energyLevel
         });
     }
@@ -86,7 +86,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   useEffect(() => {
     if (isClaimReady && energyLevel >= 50) {
-      Analytics.logEvent('energy_claim_not_needed', {
+      logEvent('energy_claim_not_needed', {
         currentEnergy: energyLevel
       });
       rescheduleClaim();

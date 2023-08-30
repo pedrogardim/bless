@@ -6,7 +6,7 @@ import { setUser } from 'store/appUserSlice';
 import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { ButtonIcon } from 'uikit';
-import * as Analytics from 'expo-firebase-analytics';
+import { logEvent } from 'utils/analyticsUtils';
 
 const OnboardingStack = ({ navigation }) => {
   const router = useRouter();
@@ -57,7 +57,7 @@ const OnboardingStack = ({ navigation }) => {
   }, [loadAppUserData]);
 
   useEffect(() => {
-    Analytics.logEvent('profiling_started');
+    logEvent('profiling_started');
   }, []);
 
   const handleFirstScreenBack = () => {
