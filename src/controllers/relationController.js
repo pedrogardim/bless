@@ -132,7 +132,11 @@ export const addRelation = async (req, res) => {
       { $push: { swipes: { uid: itemId, type: type, createdAt: new Date() } } },
       { upsert: true },
     );
+
+    checkAndRewardAffiliate('firstLikeReceived', itemId);
+
     updateUserActivity(userId);
+
     return relation;
   } catch (err) {
     throw boom.boomify(err);
