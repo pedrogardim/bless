@@ -10,7 +10,7 @@ import {
   LoadingIndicator
 } from 'components';
 import { Container, Logo, TextLink } from 'uikit';
-import * as Analytics from 'expo-firebase-analytics';
+import { logEvent } from 'utils/analyticsUtils';
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -20,7 +20,7 @@ const LoginScreen = () => {
 
   const onLoginHandler = method => {
     router.replace('/');
-    Analytics.logEvent('login', { method });
+    logEvent('login', { method });
   };
 
   if (isLoading) {

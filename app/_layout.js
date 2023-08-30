@@ -8,7 +8,7 @@ import {
   useSearchParams
 } from 'expo-router';
 import Constants from 'expo-constants';
-import * as Analytics from 'expo-firebase-analytics';
+import { logEvent } from 'utils/analyticsUtils';
 import { StoreProvider } from '../src/store/store';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { ButtonIcon } from 'uikit';
@@ -36,7 +36,7 @@ export default function Layout() {
   });
 
   useEffect(() => {
-    Analytics.logEvent('navigation', {
+    logEvent('navigation', {
       pathname,
       params
     });
