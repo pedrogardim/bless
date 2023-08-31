@@ -49,7 +49,7 @@ export default function Discover() {
     if (selectedMode !== sortMode) {
       const energyLeft = updateEnergy('changeSortMode');
       if (energyLeft < 0) return;
-      dispatch(fetchRecommendations());
+      dispatch(fetchRecommendations(selectedMode));
     }
     dispatch(setSortMode(selectedMode));
   };
