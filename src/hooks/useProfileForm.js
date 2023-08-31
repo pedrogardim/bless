@@ -6,6 +6,7 @@ import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
 import checkRewards from 'utils/rewardsUtils';
+import { deepEqual } from 'utils/deepEqual';
 
 const useProfileForm = () => {
   const { t } = useTranslation();
@@ -40,6 +41,10 @@ const useProfileForm = () => {
       return newErrors;
     });
   };
+
+  useEffect(() => {
+    isModified.current = !deepEqual(appUser, profilingUser);
+  }, [profilingUser, appUser]);
 
   useEffect(() => {
     dispatch(setProfilingUser(appUser));
