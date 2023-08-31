@@ -54,8 +54,7 @@ const useRewards = () => {
         show: true,
         title: t('profile.profileCompleteModal.title'),
         text: t('profile.profileCompleteModal.text'),
-        variant: 'secondary',
-        ctaPrimary: { label: t('ui.ok') }
+        ctaSecondary: { label: t('ui.ok') }
       });
     }
 

@@ -17,9 +17,9 @@ export interface ModalProps {
   children?: JSX.Element | JSX.Element[];
   onClose?: VoidFunction;
   closeable?: boolean;
-  ctaPrimary: Cta;
+  ctaPrimary?: Cta;
   ctaSecondary?: Cta;
-  variant?: 'primary' | 'secondary' | 'warning' | 'danger';
+  variant?: 'primary' | 'warning' | 'danger';
   style?: object[];
   className?: string;
 }
