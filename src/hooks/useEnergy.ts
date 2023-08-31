@@ -6,6 +6,8 @@ import { updateUserEnergy } from 'store/appUserSlice';
 import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
+import { logEvent } from 'utils/analyticsUtils';
+
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
   dislike: { operation: 'add', value: -5 },
@@ -38,17 +40,31 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     switch (operation) {
       case 'add':
         energyLeft = energyLevel + value;
+        logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
+          value,
+          operation,
+          currentEnergy: energyLevel
+        });
         if (energyLeft < 0) {
           router.push({
             pathname: 'modal/myenergy',
             params: { lowEnergyBlocked: true }
+          });
+          logEvent('energy_not_enough', {
+            value,
+            operation,
+            currentEnergy: energyLevel
           });
           return energyLeft;
         }
         break;
       case 'set':
         energyLeft = value;
+        logEvent('energy_recharged', {
+          currentEnergy: energyLevel
+        });
     }
+
     dispatch(updateUserEnergy(appUser._id, energyLeft));
     return energyLeft;
   };
@@ -70,6 +86,9 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   useEffect(() => {
     if (isClaimReady && energyLevel >= 50) {
+      logEvent('energy_claim_not_needed', {
+        currentEnergy: energyLevel
+      });
       rescheduleClaim();
     }
   }, [isClaimReady]);

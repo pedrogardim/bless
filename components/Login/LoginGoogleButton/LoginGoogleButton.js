@@ -41,7 +41,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
           })
         );
 
-        onLogin();
+        onLogin('Google');
         return;
       } catch (error) {
         setIsLoading(false);
