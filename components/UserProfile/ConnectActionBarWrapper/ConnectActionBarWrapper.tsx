@@ -77,31 +77,33 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   }[screenType];
 
   const handleDislikePress = async () => {
+    let success;
     switch (screenType) {
       case 'matches':
-        await onMatchRemove(matchId as string);
+        success = await onMatchRemove(matchId as string);
         refetchMatches(appUser._id);
         break;
       case 'likes':
-        await onUndo(itemId);
+        success = await onUndo(itemId);
       default:
-        await onDislike(itemId);
+        success = await onDislike(itemId);
         refetchCurrentScreen(appUser._id);
         refetchDislikes(appUser._id);
     }
-    handleAnyPress();
+    if (success) router.back();
   };
 
   const handleLikePress = async () => {
+    let success;
     switch (screenType) {
       case 'dislikes':
-        await onUndo(itemId);
+        success = await onUndo(itemId);
       default:
-        await onLike(itemId);
+        success = await onLike(itemId);
         refetchCurrentScreen(appUser._id);
         refetchLikes(appUser._id);
     }
-    handleAnyPress();
+    if (success) router.back();
   };
 
   const handleInstantLikePress = async () => {
@@ -120,13 +122,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       dispatch(removeRecommendation(itemId));
     }
     refetchCurrentScreen(appUser._id);
-  };
-
-  const handleAnyPress = () => {
-    router.back();
-    if (screenType === 'discover') {
-      dispatch(removeRecommendation(itemId));
-    }
   };
 
   const dislikeDisabled = screenType === 'dislikes';
