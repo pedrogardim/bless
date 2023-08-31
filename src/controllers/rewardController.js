@@ -5,7 +5,6 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
   const user = await User.findById(userId, {
     isRewardCompleted: `$rewards.${rewardType}`,
     referrerId: 1,
-    expoPushTokens: 1,
   });
 
   if (user.isRewardCompleted || !user.referrerId) return;
@@ -18,7 +17,9 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   await incrementDaysOfGold(user.referrerId, daysToReward);
 
-  await User.updateOne(
+  //TODO FIX: updateOne returning { acknowledged: false }
+
+  const res = await User.updateOne(
     { _id: user._id },
     {
       $set: {
@@ -26,24 +27,35 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
       },
     },
   );
+
+  console.log(res);
+
   return;
 };
 
 export const incrementDaysOfGold = async (userId, numberOfDays) => {
-  await User.updateOne(
-    { _id: userId },
+  //aggregate for calculating the new goldUntil.
+  //updateOne doesn't allow $ifNull
+
+  const aggregatedResults = await User.aggregate([
+    { $match: { _id: userId } },
     {
-      $set: {
+      $addFields: {
         goldUntil: {
           $dateAdd: {
-            startDate: '$goldUntil',
+            startDate: { $ifNull: ['$goldUntil', '$$NOW'] },
             unit: 'day',
             amount: numberOfDays,
           },
         },
       },
     },
-  );
+    { $project: { goldUntil: 1 } },
+  ]);
+
+  const newGoldUntil = aggregatedResults[0].goldUntil;
+
+  await User.updateOne({ _id: userId }, { $set: { goldUntil: newGoldUntil } });
 
   await sendExpoPushNotification({
     receiverId: userId,

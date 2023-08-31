@@ -4,6 +4,7 @@ import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
 import { allowedDailySwipes } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
+import { checkAndRewardAffiliate } from './rewardController.js';
 
 export const getRelations = async (req, res) => {
   try {
