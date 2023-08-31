@@ -5,10 +5,10 @@ import { authRequest } from 'utils/http';
 
 export const fetchRecommendations = createAsyncThunk(
   'recommendations/fetchRecommendations',
-  async (_, { getState }) => {
-    //TODO: implement sortMode
+  async (newSortMode: string | undefined, { getState }) => {
     const userData = (getState() as RootState).appUser.appUser;
-    const sortMode = (getState() as RootState).recommendations.sortMode;
+    const sortMode =
+      newSortMode || (getState() as RootState).recommendations.sortMode;
     if (!userData || !userData._id) return;
     const response = await authRequest(
       'recommendations/getRecommendations',
