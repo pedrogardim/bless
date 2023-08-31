@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import useEnergy from './useEnergy';
 
 import { RootState } from 'types/store';
+
+import { removeRecommendation } from 'store/recommendationsSlice';
 
 import {
   saveRelation,
@@ -16,6 +18,7 @@ import {
 import { sendPushNotification } from 'utils/notificationsUtils';
 
 const useRelation = () => {
+  const dispatch = useDispatch();
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -35,6 +38,8 @@ const useRelation = () => {
 
     // verifica se targetUser deu like back
     const relationBack = await getRelationBack(targetUserId, appUser._id);
+
+    dispatch(removeRecommendation(targetUserId));
 
     setIsSaving(false);
 
@@ -61,13 +66,14 @@ const useRelation = () => {
       });
     }
 
-    return null;
+    return true;
   };
 
   const onDislike = async (targetUserId: string) => {
     const energyLeft = updateEnergy('dislike');
     if (energyLeft < 0) return;
     await saveRelation(appUser._id, targetUserId, 'dislike');
+    dispatch(removeRecommendation(targetUserId));
   };
 
   const onInstantConnect = async (targetUserId: string) => {
@@ -85,16 +91,17 @@ const useRelation = () => {
       params: { userProfileId: targetUserId, matchId }
     });
 
-    return matchId;
+    return true;
   };
 
   const onUndo = async (targetUserId: string) => {
     await undoRelation(appUser._id, targetUserId, '');
+    return true;
   };
 
   const onMatchRemove = async (matchId: string) => {
     await removeMatch(matchId);
-    // refetchMatches();
+    return true;
   };
 
   const onBlock = () => {};

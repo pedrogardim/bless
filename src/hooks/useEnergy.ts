@@ -40,7 +40,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         energyLeft = energyLevel + value;
         if (energyLeft < 0) {
           router.push({
-            pathname: 'modal/myenergy',
+            pathname: '/modal/myenergy',
             params: { lowEnergyBlocked: true }
           });
           return energyLeft;
