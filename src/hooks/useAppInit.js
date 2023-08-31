@@ -7,6 +7,8 @@ import { authRequest } from 'utils/http';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 
+import { updateUserId } from 'utils/analyticsUtils';
+
 import useNotificationsListeners from './useNotificationListeners';
 
 const useAppInit = () => {
@@ -15,6 +17,10 @@ const useAppInit = () => {
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
   useNotificationsListeners();
+
+  useEffect(() => {
+    updateUserId(appUser._id);
+  }, [appUser._id]);
 
   const initApp = useCallback(async () => {
     const [location, token, { data: dbUser }] = await Promise.all([

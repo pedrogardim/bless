@@ -10,6 +10,7 @@ import {
   LoadingIndicator
 } from 'components';
 import { Container, Logo, TextLink } from 'uikit';
+import { logEvent } from 'utils/analyticsUtils';
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -17,7 +18,10 @@ const LoginScreen = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
-  const onLoginHandler = () => router.replace('/');
+  const onLoginHandler = method => {
+    router.replace('/');
+    logEvent('login', { method });
+  };
 
   if (isLoading) {
     return (
