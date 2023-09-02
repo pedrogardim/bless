@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
+import { deepEqual } from 'utils/deepEqual';
 import useRewards from 'hooks/useRewards';
 
 const useProfileForm = () => {
@@ -41,6 +42,10 @@ const useProfileForm = () => {
       return newErrors;
     });
   };
+
+  useEffect(() => {
+    isModified.current = !deepEqual(appUser, profilingUser);
+  }, [profilingUser, appUser]);
 
   useEffect(() => {
     dispatch(setProfilingUser(appUser));

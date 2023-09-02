@@ -106,6 +106,8 @@ export default function EditProfile() {
             type="textarea"
             value={bio}
             onChange={v => onChange('bio', v)}
+            error={!!errors.bio}
+            helperText={errors.bio}
           />
           <Toggle
             onPress={() => onChange('smoke', !smoke)}
