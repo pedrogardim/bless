@@ -47,7 +47,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         });
         if (energyLeft < 0) {
           router.push({
-            pathname: 'modal/myenergy',
+            pathname: '/modal/myenergy',
             params: { lowEnergyBlocked: true }
           });
           logEvent('energy_not_enough', {
