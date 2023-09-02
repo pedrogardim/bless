@@ -37,7 +37,9 @@ export default function Preferences() {
   const onLogout = async () => {
     try {
       await dispatch(logoutUser(appUser));
-    } catch (err) {
+      router.replace('/login');
+    } catch (e) {
+      console.log('logout error', e);
       router.replace('/login');
     }
   };
