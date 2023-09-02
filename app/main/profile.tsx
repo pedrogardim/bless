@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link, useRouter } from 'expo-router';
 import { Text, ButtonIcon, Image, UserBadge, UserPhoto } from 'uikit';
-import { BannerReferAFriend } from 'components/Banners';
+import { BannerCompleteProfile, BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from 'utils';
 
 export default function Profile() {
@@ -17,6 +17,10 @@ export default function Profile() {
     images: [],
     birthday: new Date()
   };
+
+  const { extraInterests, extraImages, completedBio } = appUser.rewards || {};
+
+  const profileRewardsCompleted = extraInterests && extraImages && completedBio;
 
   return (
     <View className="flex-1">
@@ -71,7 +75,11 @@ export default function Profile() {
           </View>
         </View>
         {/*==*/}
-        <BannerReferAFriend className="mt-2 mb-auto" />
+        {profileRewardsCompleted ? (
+          <BannerReferAFriend className="mt-2 mb-auto" />
+        ) : (
+          <BannerCompleteProfile className="mt-2 mb-auto" />
+        )}
         <Text className="text-gray-3 text-center mt-3">
           {t('profile.congratsText')}
         </Text>
