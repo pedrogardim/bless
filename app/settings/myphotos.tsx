@@ -4,12 +4,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Stack } from 'expo-router';
 import { PhotoSelector } from 'components';
 import { updateUser } from 'store/appUserSlice';
-import checkRewards from 'utils/rewardsUtils';
+import useRewards from 'hooks/useRewards';
 
 export default function MyPhotos() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
+  const { checkRewards } = useRewards();
 
   const onPhotosChanged = async (images: string[]) => {
     const updatedRewardsAndEnergy = checkRewards({

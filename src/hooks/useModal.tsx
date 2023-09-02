@@ -1,8 +1,11 @@
-import React, { useState, useCallback, ReactNode } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { Modal } from 'uikit';
 import { ModalProps } from 'uikit/feedback/Modal/Modal';
+import { usePortal } from 'context/portal';
 
 const useModal = () => {
+  const { mount, unmount } = usePortal();
+
   const [modalProps, setModalProps] = useState<ModalProps>({
     show: false,
     title: '',
@@ -18,35 +21,46 @@ const useModal = () => {
 
   const hideModal = useCallback(() => {
     setModalProps(prev => ({ ...prev, show: false }));
+    unmount();
   }, []);
 
-  const ModalComponent = () => (
-    <Modal
-      show={modalProps.show}
-      title={modalProps.title}
-      text={modalProps.title}
-      onClose={modalProps.onClose}
-      variant={modalProps.variant}
-      ctaPrimary={{
-        label: modalProps.ctaPrimary.label,
-        onPress: () => {
-          modalProps.ctaPrimary.onPress();
-          hideModal();
-        }
-      }}
-      ctaSecondary={
-        modalProps.ctaSecondary && {
-          label: modalProps.ctaSecondary.label,
+  useEffect(() => {
+    if (modalProps.show) {
+      mount(ModalComponent);
+    }
+  }, [modalProps]);
+
+  const ModalComponent = useMemo(
+    () => (
+      <Modal
+        className="mx-4"
+        show={modalProps.show}
+        title={modalProps.title}
+        text={modalProps.text}
+        onClose={modalProps.onClose}
+        variant={modalProps.variant}
+        ctaPrimary={{
+          label: modalProps.ctaPrimary.label,
           onPress: () => {
-            modalProps.ctaSecondary.onPress();
+            modalProps.ctaPrimary.onPress && modalProps.ctaPrimary.onPress();
             hideModal();
           }
+        }}
+        ctaSecondary={
+          modalProps.ctaSecondary && {
+            label: modalProps.ctaSecondary.label,
+            onPress: () => {
+              modalProps.ctaSecondary?.onPress();
+              hideModal();
+            }
+          }
         }
-      }
-    />
+      />
+    ),
+    [modalProps]
   );
 
-  return [ModalComponent, showModal] as const;
+  return { showModal };
 };
 
 export default useModal;
