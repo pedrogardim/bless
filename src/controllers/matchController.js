@@ -4,7 +4,7 @@ import Match from '../models/matchModel.js';
 import User from '../models/userModel.js';
 import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
-
+import { checkAndRewardAffiliate } from './rewardController.js';
 import { energyActions } from '../utils/energyActions.js';
 
 export const addMatch = async (req, reply) => {
