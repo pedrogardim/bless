@@ -80,7 +80,10 @@ export const onRemoveMatch = async matchId => {
     await Message.deleteMany({
       conversationId: matchId,
     });
-    const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
+    const deletedMatch = await Match.findOneAndUpdate(
+      { _id: matchId },
+      { deleted: true },
+    );
     const removeFiles = await removeFolder(`chat/${matchId}/`);
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
@@ -92,7 +95,7 @@ export const getByUserId = async (req, reply) => {
     let userId = req.params.userId;
     userId = mongoose.Types.ObjectId(userId);
     const pipeline = [
-      { $match: { match: userId } },
+      { $match: { match: userId, deleted: { $ne: true } } },
       { $unwind: '$match' },
       { $match: { match: { $ne: userId } } },
 
