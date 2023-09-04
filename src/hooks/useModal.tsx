@@ -39,18 +39,20 @@ const useModal = () => {
         text={modalProps.text}
         onClose={modalProps.onClose}
         variant={modalProps.variant}
-        ctaPrimary={{
-          label: modalProps.ctaPrimary.label,
-          onPress: () => {
-            modalProps.ctaPrimary.onPress && modalProps.ctaPrimary.onPress();
-            hideModal();
+        ctaPrimary={
+          modalProps.ctaPrimary && {
+            label: modalProps.ctaPrimary?.label,
+            onPress: () => {
+              modalProps.ctaPrimary?.onPress?.();
+              hideModal();
+            }
           }
-        }}
+        }
         ctaSecondary={
           modalProps.ctaSecondary && {
-            label: modalProps.ctaSecondary.label,
+            label: modalProps.ctaSecondary?.label,
             onPress: () => {
-              modalProps.ctaSecondary?.onPress();
+              modalProps.ctaSecondary?.onPress?.();
               hideModal();
             }
           }

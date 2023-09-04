@@ -28,7 +28,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const { appUser } = useSelector((state: any) => state.appUser);
 
   const onImageUploaded = (url: string) => {
-    console.log('url', url);
+    // console.log('url', url);
     onChange([...images, url]);
   };
 

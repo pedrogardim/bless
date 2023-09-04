@@ -71,7 +71,7 @@ const Input: React.FC<InputProps> = ({
             'py-3 px-4',
             icon && 'pl-10',
             'w-full',
-            type === 'textarea' && 'h-full p-4'
+            type === 'textarea' && 'h-full'
           )}
           onChangeText={onChange}
           value={value}
