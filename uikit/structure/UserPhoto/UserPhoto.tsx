@@ -12,6 +12,7 @@ import Text from '../../foundation/Text/Text';
 import ButtonIcon from '../../actions/ButtonIcon/ButtonIcon';
 import Icon from '../../foundation/Icon/Icon';
 import UserStatus from '../../feedback/UserStatus/UserStatus';
+import { ButtonIconProps } from '../../actions/ButtonIcon/ButtonIcon';
 
 export interface UserPhotoProps {
   source: ImageSourcePropType | ImageURISource;
@@ -61,7 +62,7 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   const loadResolution =
     !size || loadFailed ? null : size <= 64 ? 'sm' : size <= 200 ? 'md' : null;
 
-  const blurAmount = Platform.OS === 'ios' ? 9 : 15;
+  const blurAmount = Platform.OS === 'ios' ? 7 : 7;
 
   const sourceUri = source as ImageURISource;
 
@@ -96,11 +97,10 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
         )}
         {buttonIcon && (
           <ButtonIcon
-            icon="undo"
             size="small"
             className="absolute bottom-0 right-0"
             onPress={onButtonPress}
-            {...buttonProps}
+            {...(buttonProps as ButtonIconProps)}
           />
         )}
       </View>

@@ -46,11 +46,11 @@ export async function pickOrTakePictureAsync(
     ? launchCameraAsync()
     : launchImageLibraryAsync());
 
-  console.log('>>>>>>> result', result);
+  // console.log('>>>>>>> result', result);
 
   if (!result.canceled) {
     const pickedImage = result.assets[0];
-    console.log('>>>>>>> pickedImage', pickedImage);
+    // console.log('>>>>>>> pickedImage', pickedImage);
 
     const fileId = messageIdGenerator();
 
