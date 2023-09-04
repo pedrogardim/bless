@@ -19,10 +19,10 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
 
   return (
     <View
-      className="rounded-xl bg-gray-0 gap-y-1 pt-2 pb-3 px-3 w-full items-center"
+      className="rounded-xl bg-gray-0 gap-y-0 pt-2 pb-3 px-3 w-full items-center"
       style={style}
     >
-      <Text size="h5" bold className="text-center">
+      <Text size="h5" bold className="text-center mb-1">
         {t('profile.completeProfileBanner.title')}
       </Text>
       {Object.keys(energyRewards).map(key => {

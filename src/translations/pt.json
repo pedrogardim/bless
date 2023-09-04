@@ -384,7 +384,7 @@
         "title": "Minhas fotos",
         "tip": "Você pode arrastar e soltar para ordenar as fotos.\nA primeira imagem será a foto principal no seu perfil."
       },
-      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!",
+      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários com de 80% de Energia. Aproveite!",
       "deleteAccount": "Deletar minha conta",
       "deleteAccountModal": {
         "title": "Atenção!",
@@ -403,14 +403,14 @@
         "photoUpload": "Adicionar fotos"
       },
       "completeProfileBanner": {
-        "title": "Complete seu perfil e ganhe ENERGIA extra",
-        "extraInterests": "Escolha +5 interesses extra",
-        "extraImages": "Escolha +3 imagens extra",
+        "title": "Ganhe ENERGIA extra\nComplete seu perfil",
+        "extraInterests": "Escolha 5+ interesses extra",
+        "extraImages": "Escolha 3+ imagens extra",
         "completedBio": "Complete a Bio"
       },
       "profileCompleteModal": {
         "title": "Parabéns!",
-        "text": "Você ganhou 30% de energia por adicionar informação extra ao seu perfil"
+        "text": "Você ganhou 50% de energia por adicionar informação extra ao seu perfil"
       },
       "logout": "Desconectar"
     },
