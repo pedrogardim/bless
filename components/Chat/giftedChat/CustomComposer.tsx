@@ -1,5 +1,5 @@
 import { ComposerProps } from 'react-native-gifted-chat';
-import { ButtonIcon, Input } from 'uikit';
+import { Input } from 'uikit';
 import AudioRecorder, { AudioRecorderProps } from './AudioRecorder';
 
 const CustomComposer = (props: ComposerProps & AudioRecorderProps) => {
@@ -8,7 +8,7 @@ const CustomComposer = (props: ComposerProps & AudioRecorderProps) => {
   return (
     <>
       <Input
-        className="flex-shrink mx-2"
+        className="flex-shrink mx-2 h-10 my-1"
         value={text as string}
         onChange={onTextChanged}
       />

@@ -70,7 +70,7 @@ export default function ChatList() {
                 variant="warning"
                 title={t('chat.chatlistBannerTitle')}
                 text={t('chat.chatlistNumBannerText')}
-                className="my-4"
+                className="my-6"
               />
             </>
           )}

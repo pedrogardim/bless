@@ -6,7 +6,7 @@ import Button from '../../actions/Button/Button';
 import Backdrop from './Backdrop';
 
 type Cta = {
-  label: string;
+  label?: string;
   onPress?: VoidFunction;
 };
 
@@ -66,7 +66,7 @@ const Modal: React.FC<ModalProps> = ({
             )}
 
             <View className="flex flex-row justify-center gap-x-4 pt-2">
-              {ctaSecondary && (
+              {ctaSecondary?.label && (
                 <Button
                   label={ctaSecondary.label}
                   onPress={ctaSecondary.onPress}
@@ -74,7 +74,7 @@ const Modal: React.FC<ModalProps> = ({
                   size="small"
                 />
               )}
-              {ctaPrimary && (
+              {ctaPrimary?.label && (
                 <Button
                   label={ctaPrimary.label}
                   onPress={ctaPrimary.onPress}

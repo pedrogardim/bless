@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import useModal from 'hooks/useModal';
 
 export const energyRewards: EnergyRewards = {
-  extraInterests: { value: 30, target: 8, field: 'interests' }, //initial 3 + 5 extra (revisar)
-  extraImages: { value: 30, target: 4, field: 'images' }, //initial 1 + 3 extra
+  extraInterests: { value: 30, target: 5, field: 'interests' }, // 5 ou mais
+  extraImages: { value: 30, target: 3, field: 'images' }, //initial 3 ou mais
   completedBio: { value: 10, field: 'bio' }
 };
 

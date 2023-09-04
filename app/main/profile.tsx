@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link, useRouter } from 'expo-router';
-import { Text, ButtonIcon, Image, UserBadge, UserPhoto } from 'uikit';
+import { Text, ButtonIcon, UserBadge, UserPhoto } from 'uikit';
 import { BannerCompleteProfile, BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from 'utils';
 
@@ -35,7 +35,7 @@ export default function Profile() {
         <View className="items-center justify-between gap-y-2 my-auto">
           {/*=Image=*/}
           <UserPhoto
-            className="h-40 w-40 rounded-full"
+            className="h-36 w-36 rounded-full"
             source={{ uri: images[0] }}
             buttonIcon="edit"
             onPress={() => router.push('/settings/myphotos')}

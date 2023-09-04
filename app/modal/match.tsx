@@ -32,7 +32,7 @@ export default function Match() {
         />
         <StatusTag
           variant="affinity"
-          label={userProfile?.affinity}
+          label={Math.round(userProfile?.affinity)}
           className="self-end mt-4 mr-2"
         />
         <Image
