@@ -13,6 +13,8 @@ export default function Profile() {
   const { appUser } = useSelector(state => state.appUser);
 
   //to avoid error when deleting account
+
+  const { plan } = appUser || {};
   const { images, firstName, birthday } = appUser?.profile || {
     images: [],
     birthday: new Date()
@@ -46,7 +48,7 @@ export default function Profile() {
             <Text size="h3" bold>
               {`${firstName || ''}, ${birthday && birthdayToYearAge(birthday)}`}
             </Text>
-            <UserBadge className="m-2 ml-3" />
+            {plan === 'gold' && <UserBadge className="m-2 ml-3" />}
           </View>
           {/*=Buttons=*/}
           <View className="flex-row justify-evenly w-full my-3">
