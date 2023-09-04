@@ -31,6 +31,8 @@ export type Props<T> = DefaultProps & {
   onItemFocus?: (item: T, index: number) => void;
   onItemPress?: (item: T, index: number) => void;
   onItemBlur?: () => void;
+  className?: string;
+  style?: any[];
 };
 
 class BubbleView<T> extends React.Component<Props<T>, void> {
@@ -318,7 +320,7 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
         ref={element => {
           this.panElement = element;
         }}
-        style={styles.container}
+        style={[styles.container, ...this.props.style]}
         onLayout={this.onLayout}
         onPan={this.onPan}
         onPress={this.onPanViewPress}
