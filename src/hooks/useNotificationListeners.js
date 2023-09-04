@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter, usePathname, useRootNavigation } from 'expo-router';
+import { removeRecommendation } from 'store/recommendationsSlice';
 
 const useNotificationsListeners = () => {
   const dispatch = useDispatch();
@@ -26,6 +27,7 @@ const useNotificationsListeners = () => {
             pathname: '/modal/match',
             params: { userProfileId: userData._id, matchId: conversationId }
           });
+          dispatch(removeRecommendation(userData._id));
         }
       });
 
