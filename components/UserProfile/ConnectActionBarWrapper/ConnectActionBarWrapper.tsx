@@ -84,6 +84,10 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
         refetchMatches(appUser._id);
         break;
       case 'likes':
+        if (appUser.plan !== 'gold') {
+          router.push('/modal/paywall');
+          return;
+        }
         success = await onUndo(itemId);
       default:
         success = await onDislike(itemId);
@@ -97,6 +101,10 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     let success;
     switch (screenType) {
       case 'dislikes':
+        if (appUser.plan !== 'gold') {
+          router.push('/modal/paywall');
+          return;
+        }
         success = await onUndo(itemId);
       default:
         success = await onLike(itemId);
