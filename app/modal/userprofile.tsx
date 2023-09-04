@@ -128,6 +128,7 @@ export default function UserProfile() {
                 value: tag,
                 label: t(`MyInterests.${tag}`)
               }))}
+              selection={appUser?.profile?.interests}
             />
             {userProfile.profile.interests.length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">
