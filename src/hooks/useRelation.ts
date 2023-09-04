@@ -46,7 +46,7 @@ const useRelation = () => {
     if (relationBack === 'like') {
       const matchId = await saveMatch(appUser, targetUserId);
 
-      router.push({
+      router.replace({
         pathname: '/modal/match',
         params: { userProfileId: targetUserId, matchId }
       });
@@ -86,7 +86,7 @@ const useRelation = () => {
 
     setIsSaving(false);
 
-    router.push({
+    router.replace({
       pathname: '/modal/match',
       params: { userProfileId: targetUserId, matchId }
     });

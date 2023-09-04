@@ -116,7 +116,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       setInstantBlockModal(true);
       return;
     }
-    router.back();
+
     await onInstantConnect(itemId);
     if (screenType === 'discover') {
       dispatch(removeRecommendation(itemId));

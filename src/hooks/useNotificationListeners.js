@@ -22,7 +22,7 @@ const useNotificationsListeners = () => {
           notification.request?.content?.data || {};
 
         if (type === 'match') {
-          router.push({
+          router.replace({
             pathname: '/modal/match',
             params: { userProfileId: userData._id, matchId: conversationId }
           });
