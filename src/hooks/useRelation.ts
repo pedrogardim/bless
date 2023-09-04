@@ -74,6 +74,7 @@ const useRelation = () => {
     if (energyLeft < 0) return;
     await saveRelation(appUser._id, targetUserId, 'dislike');
     dispatch(removeRecommendation(targetUserId));
+    return true;
   };
 
   const onInstantConnect = async (targetUserId: string) => {
