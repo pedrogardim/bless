@@ -80,7 +80,7 @@ const useRelation = () => {
     setIsSaving(true);
 
     await saveRelation(appUser._id, targetUserId, 'superlike');
-    await saveRelation(targetUserId, appUser._id, 'superlike');
+    await saveRelation(targetUserId, appUser._id, 'superlikeReceived');
 
     const matchId = await saveMatch(appUser, targetUserId);
 
