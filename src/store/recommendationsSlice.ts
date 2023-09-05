@@ -5,7 +5,7 @@ import { authRequest } from 'utils/http';
 
 export const fetchRecommendations = createAsyncThunk(
   'recommendations/fetchRecommendations',
-  async (newSortMode: string | undefined, { getState }) => {
+  async (newSortMode: string | undefined, { getState, dispatch }) => {
     const userData = (getState() as RootState).appUser.appUser;
     const sortMode =
       newSortMode || (getState() as RootState).recommendations.sortMode;
@@ -42,6 +42,12 @@ export const recommendationsSlice = createSlice({
     },
     setSortMode: (state, action) => {
       state.sortMode = action.payload;
+    },
+    resetRecommendationsSlice: state => {
+      state.recommendations = [];
+      state.isLoading = false;
+      state.sortMode = 'affinity';
+      state.firstTimeFetched = false;
     }
   },
   extraReducers: builder => {
@@ -60,7 +66,7 @@ export const recommendationsSlice = createSlice({
   }
 });
 
-export const { removeRecommendation, setSortMode } =
+export const { removeRecommendation, setSortMode, resetRecommendationsSlice } =
   recommendationsSlice.actions;
 
 export default recommendationsSlice.reducer;
