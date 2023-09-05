@@ -37,10 +37,8 @@ const Notifications = () => {
   return (
     <>
       <Stack.Screen options={{ headerRight: renderNextButton }} />
-
       <Container className="flex gap-y-8 justify-between">
-        {isLoading && <LoadingIndicator label="Loading" />}
-
+        {isLoading && <LoadingIndicator />}
         <View>
           <Text size="h2" bold className="mt-8 mb-2">
             {t(`profiling.${screen}.title`)}
