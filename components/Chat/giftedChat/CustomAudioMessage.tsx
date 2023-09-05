@@ -84,6 +84,16 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
   }, [loadSound]);
 
   useEffect(() => {
+    return () => {
+      if (sound?._loaded) {
+        sound.stopAsync();
+        setIsPlaying(false);
+        setProgress(0);
+      }
+    };
+  }, [sound]);
+
+  useEffect(() => {
     //reset
     if (currentlyPlaying !== currentMessage?._id && isPlaying) {
       sound?.stopAsync();
