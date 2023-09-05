@@ -36,7 +36,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
       const payload = JSON.parse(parts[1]);
       const affiliateId = await getAffiliateId();
 
-      dispatch(
+      await dispatch(
         loginSignup({
           key: 'email',
           userData: {

@@ -20,8 +20,8 @@ export default function Dislikes() {
     refetch
   } = useGetDislikesQuery(appUser._id);
 
-  // const userPlan = appUser.plan;
-  const userPlan = 'gold';
+  const userPlan = appUser.plan;
+  // const userPlan = 'gold';
 
   const onItemPress = async (id: string) => {
     router.push({
