@@ -101,7 +101,11 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
       )}
     >
       {!isRecording && (
-        <ButtonIcon icon="microphone" onPress={startRecording} />
+        <ButtonIcon
+          icon="microphone"
+          onPress={startRecording}
+          className="px-1"
+        />
       )}
       {isRecording && (
         <>
