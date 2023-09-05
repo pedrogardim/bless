@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Container, Spinner } from 'uikit';
+import { Container } from 'uikit';
 import useChatConnection from 'hooks/useChatConnection';
 import {
   CustomComposer,
@@ -17,6 +17,7 @@ import {
   CustomLoadEarlier,
   CustomAudioMessage
 } from 'components/Chat';
+import { LoadingIndicator } from 'components/LoadingIndicator';
 import { useSelector } from 'react-redux';
 
 export default function Chat() {
@@ -51,7 +52,7 @@ export default function Chat() {
   return (
     <Container>
       <ChatHeader userId={userId as string} targetId={appUser._id} />
-      {(isUploading || isLoading) && <Spinner />}
+      {(isUploading || isLoading) && <LoadingIndicator />}
       <GiftedChat
         messages={messages}
         onSend={sendMessage}
