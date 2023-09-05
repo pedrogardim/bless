@@ -101,7 +101,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
 
   return (
     <>
-      {isUploading && <LoadingIndicator label="Loading" className="-ml-4" />}
+      {isUploading && <LoadingIndicator />}
 
       <UIPhotoSelector
         images={images}

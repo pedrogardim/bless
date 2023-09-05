@@ -23,13 +23,7 @@ const LoginScreen = () => {
     logEvent('login', { method });
   };
 
-  if (isLoading) {
-    return (
-      <Container>
-        <LoadingIndicator showBackground={false} className="m-4" />
-      </Container>
-    );
-  }
+  if (isLoading) return <LoadingIndicator showBackground={false} />;
 
   return (
     <Container className="justify-between items-center">
