@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,13 +21,13 @@ import { LoadingIndicator } from 'components/LoadingIndicator';
 import { useSelector } from 'react-redux';
 
 export default function Chat() {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
   const params = useLocalSearchParams();
 
   const [isRecording, setIsRecording] = useState(false);
+  const [inputToolbarHeight, setInputToolbarHeight] = useState(0);
 
   const { messages, messageCount, isLoading } = useSelector(
     state => state.messages
@@ -65,9 +66,10 @@ export default function Chat() {
             onRecorded={sendAudio}
             isRecording={isRecording}
             setIsRecording={setIsRecording}
+            setInputToolbarHeight={setInputToolbarHeight}
           />
         )}
-        renderInputToolbar={CustomInputToolbox}
+        renderInputToolbar={props => <CustomInputToolbox {...props} />}
         renderBubble={CustomBubble}
         renderActions={props => (
           <CustomActions {...props} sendImage={sendImage} />
@@ -77,9 +79,17 @@ export default function Chat() {
         renderMessageAudio={props => <CustomAudioMessage {...props} />}
         onLoadEarlier={onLoadEarlier}
         loadEarlier={messages?.length < messageCount}
-        bottomOffset={insets.bottom}
+        bottomOffset={insets.bottom + 8}
         placeholder={t('chat.inputPlaceholder') as string}
         renderAvatar={null}
+        renderFooter={() => (
+          //to push content up as input grows
+          <View
+            style={{
+              height: inputToolbarHeight - 32
+            }}
+          />
+        )}
       />
     </Container>
   );

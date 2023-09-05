@@ -48,7 +48,7 @@ export async function pickOrTakePictureAsync(
 
   // console.log('>>>>>>> result', result);
 
-  if (!result.canceled) {
+  if (result.assets && result.assets[0]) {
     const pickedImage = result.assets[0];
     // console.log('>>>>>>> pickedImage', pickedImage);
 

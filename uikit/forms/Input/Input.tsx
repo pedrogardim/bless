@@ -24,6 +24,7 @@ export interface InputProps {
   helperText?: string | null;
   error?: boolean | null;
   icon?: string;
+  onLayout?: () => void;
   className?: string;
   style?: object[];
 }
@@ -41,6 +42,7 @@ const Input: React.FC<InputProps> = ({
   helperText,
   error,
   icon,
+  onLayout,
   style
 }) => {
   return (
@@ -59,7 +61,7 @@ const Input: React.FC<InputProps> = ({
           'focus:border-gray-4',
           error && 'border-danger',
           'flex-row items-center',
-          type === 'textarea' && 'rounded-3xl h-22 items-start'
+          type === 'textarea' && 'rounded-3xl h-22 items-start max-h-32'
         )}
       >
         {icon && <Icon name={icon} className="absolute left-3" />}
@@ -76,6 +78,7 @@ const Input: React.FC<InputProps> = ({
           onChangeText={onChange}
           value={value}
           multiline={type === 'textarea'}
+          numberOfLines={type === 'textarea' ? 4 : undefined}
           maxLength={maxLength}
           placeholder={placeholder as string}
           placeholderTextColor={theme?.colors?.gray[3]}
@@ -85,6 +88,7 @@ const Input: React.FC<InputProps> = ({
           inputMode={inputMode}
           keyboardType={keyboardType}
           editable={!disabled}
+          onLayout={onLayout}
         />
       </View>
 

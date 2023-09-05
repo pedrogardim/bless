@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { useRouter, Stack, usePathname } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 import { Alert } from 'react-native';
 import { setProfilingUser } from 'store/profilingSlice';
 import { setUser } from 'store/appUserSlice';
@@ -7,35 +7,14 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { ButtonIcon } from 'uikit';
 import { logEvent } from 'utils/analyticsUtils';
+import { theme } from '../../tailwind.config';
 
-const OnboardingStack = ({ navigation }) => {
+const OnboardingStack = () => {
   const router = useRouter();
   const { t } = useTranslation();
-
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
-  const currentPath = usePathname();
-
-  //TODO: deletar depois de pronto
-  // setup inicial de appUser sem ter que logar
-
-  // para testar em Android, remover comentarios, pis Android não esta logando com Google
-
-  // if (!appUser.name) {
-  //   appUser.name = '';
-  // }
-
-  // if (!appUser.lastname) {
-  //   appUser.lastname = '';
-  // }
-  // if (!appUser.profile) {
-  //   appUser.profile = { images: [] };
-  // }
-  // if (!appUser.preferences) {
-  //   appUser.preferences = {};
-  // }
-
-  ///// -----
+  const { colors } = theme;
 
   const loadAppUserData = useCallback(() => {
     //add empty profile and filter to avoid crashing
@@ -96,6 +75,7 @@ const OnboardingStack = ({ navigation }) => {
         headerBackTitleVisible: false,
         headerTintColor: '#FFFFFF',
         headerTransparent: true,
+        headerStyle: { backgroundColor: colors.background },
         headerLeft: renderBackButton
       }}
     />
