@@ -24,7 +24,7 @@ let lastSelectedItemIndex: null | number = null;
 const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const { t } = useTranslation();
   const { showActionSheetWithOptions } = useActionSheet();
-  const [isUploading, setIsUploading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { appUser } = useSelector((state: any) => state.appUser);
 
   const onImageUploaded = (url: string) => {
@@ -40,10 +40,12 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   };
 
   const removeImage = async index => {
+    setIsLoading(true);
     const success = await removeFileFromStorage(images[index as number]);
     if (success) {
       onChange(images.filter((_, i) => i !== index));
     }
+    setIsLoading(false);
   };
 
   const onGalleryItemPress = (index: number) => {
@@ -66,7 +68,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
         }
         pickOrTakePictureAsync(
           onImageUploaded,
-          setIsUploading,
+          setIsLoading,
           selectedIndex === 0 ? true : false,
           `users/${appUser._id}/`
         );
@@ -101,7 +103,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
 
   return (
     <>
-      {isUploading && <LoadingIndicator label="Loading" className="-ml-4" />}
+      {isLoading && <LoadingIndicator />}
 
       <UIPhotoSelector
         images={images}
