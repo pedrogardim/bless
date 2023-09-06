@@ -21,6 +21,7 @@ import { settings } from './routes/settingsRoute.js';
 import { stats } from './routes/statsRoute.js';
 import { storage } from './routes/storageRoute.js';
 import { user } from './routes/userRoute.js';
+import { rewards } from './routes/rewardsRoute.js';
 import { test } from './routes/testRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
@@ -58,6 +59,7 @@ export const build = async (opts = {}) => {
   app.register(stats, { prefix: '/api/v1/stats' });
   app.register(storage, { prefix: '/api/v1/storage' });
   app.register(user, { prefix: '/api/v1/users' });
+  app.register(rewards, { prefix: '/api/v1/rewards' });
   app.register(test, { prefix: '/api/v1/test' });
 
   await app.ready();
