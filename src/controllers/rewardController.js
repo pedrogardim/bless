@@ -1,5 +1,26 @@
+import mongoose from 'mongoose';
 import User from '../models/userModel.js';
 import { sendExpoPushNotification } from './pushController.js';
+
+export const getUserReferrals = async (req, reply) => {
+  let userId = req.params.id;
+
+  userId = mongoose.Types.ObjectId(userId);
+
+  const referrals = await User.find(
+    {
+      referrerId: userId,
+    },
+    {
+      '1day': '$rewards.firstLikeReceived',
+      '7day': '$rewards.firstConnection',
+      name: '$profile.firstName',
+      profilePic: { $first: '$profile.images' },
+    },
+  );
+
+  return referrals;
+};
 
 export const checkAndRewardAffiliate = async (rewardType, userId) => {
   const user = await User.findById(userId, {
