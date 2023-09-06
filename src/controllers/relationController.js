@@ -4,6 +4,7 @@ import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
 import { allowedDailySwipes } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
+import { checkAndRewardAffiliate } from './rewardController.js';
 
 export const getRelations = async (req, res) => {
   try {
@@ -132,7 +133,11 @@ export const addRelation = async (req, res) => {
       { $push: { swipes: { uid: itemId, type: type, createdAt: new Date() } } },
       { upsert: true },
     );
+
+    checkAndRewardAffiliate('firstLikeReceived', itemId);
+
     updateUserActivity(userId);
+
     return relation;
   } catch (err) {
     throw boom.boomify(err);
