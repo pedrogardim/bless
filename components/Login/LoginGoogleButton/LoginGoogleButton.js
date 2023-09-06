@@ -44,7 +44,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
             userData: { email: data.email, name: data.name, affiliateId }
           })
         );
-
         onLogin('Google');
         return;
       } catch (error) {
@@ -56,6 +55,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
     if (response?.type === 'success') {
       setIsLoading(true);
       getUserData(response.authentication.accessToken);
+      setIsLoading(false);
     }
   }, [response, dispatch, setIsLoading, getAffiliateId]);
 
