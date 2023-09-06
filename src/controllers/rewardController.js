@@ -21,7 +21,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
     { _id: user._id },
     {
       $set: {
-        [`rewards.${rewardType}`]: true,
+        [`rewards.${rewardType}`]: new Date(),
       },
     },
   );
