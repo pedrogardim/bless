@@ -23,13 +23,18 @@ export const saveRelation = async (
   }
 };
 
-export const saveMatch = async (user: User, targetUserId: string) => {
+export const saveMatch = async (
+  user: User,
+  targetUserId: string,
+  isInstant?: boolean
+) => {
   try {
     const response = await authRequest(
       'matches',
       {
         userId: user._id,
-        itemId: targetUserId
+        itemId: targetUserId,
+        isInstant
       },
       'POST'
     );
