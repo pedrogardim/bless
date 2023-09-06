@@ -9,7 +9,7 @@ import { energyActions } from '../utils/energyActions.js';
 
 export const addMatch = async (req, reply) => {
   try {
-    let { userId, itemId } = req.body;
+    let { userId, itemId, isInstant } = req.body;
     userId = mongoose.Types.ObjectId(userId);
     itemId = mongoose.Types.ObjectId(itemId);
 
@@ -22,6 +22,7 @@ export const addMatch = async (req, reply) => {
         text: '',
         createdAt: new Date(),
       },
+      ...(isInstant && { isInstant: true }),
     });
 
     await User.updateMany(
@@ -118,6 +119,7 @@ export const getByUserId = async (req, reply) => {
       {
         $project: {
           lastMessage: 1,
+          isInstant: 1,
           'userData._id': 1,
           'userData.name': '$userData.profile.firstName',
           'userData.profileImage': { $first: '$userData.profile.images' },
