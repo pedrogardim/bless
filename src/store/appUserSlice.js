@@ -4,6 +4,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { httpRequest, authRequest } from 'utils/http';
 import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
+import { resetRecommendationsSlice } from './recommendationsSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -75,6 +76,7 @@ export const logoutUser = userData => async dispatch => {
     };
 
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
+    dispatch(resetRecommendationsSlice());
 
     await AsyncStorage.removeItem('jwtToken');
   } catch (err) {
@@ -89,6 +91,7 @@ export const deleteUser = userId => async dispatch => {
     const response = await authRequest(`users/${userId}`, null, 'DELETE');
     await AsyncStorage.removeItem('jwtToken');
     dispatch(clearAppStatus());
+    dispatch(resetRecommendationsSlice());
     return response.data;
   } catch (err) {
     throw new Error(err);

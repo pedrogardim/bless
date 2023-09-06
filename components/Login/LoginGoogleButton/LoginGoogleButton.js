@@ -8,6 +8,7 @@ import * as Google from 'expo-auth-session/providers/google';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
+import { makeRedirectUri } from 'expo-auth-session';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -22,7 +23,10 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
-    iosClientId
+    iosClientId,
+    redirectUri: makeRedirectUri({
+      scheme: 'com.agape.app'
+    })
   });
 
   useEffect(() => {
@@ -40,7 +44,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
             userData: { email: data.email, name: data.name, affiliateId }
           })
         );
-
         onLogin('Google');
         return;
       } catch (error) {
@@ -52,6 +55,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
     if (response?.type === 'success') {
       setIsLoading(true);
       getUserData(response.authentication.accessToken);
+      setIsLoading(false);
     }
   }, [response, dispatch, setIsLoading, getAffiliateId]);
 
