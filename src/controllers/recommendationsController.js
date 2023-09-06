@@ -7,12 +7,12 @@ import Relation from '../models/relationModel.js';
 
 import { allowedDailySwipes } from './settingsController.js';
 import { updateUserActivity } from './userController.js';
+import { calculateAffinity } from '../utils/affinityScore.js';
 
 export const getRecommendations = async (req, reply) => {
   try {
     const user = req.body.userData;
 
-    //TODO: implementar sortMode (affinity / distance)
     const sortMode = req.body.sortMode;
 
     const userId = mongoose.Types.ObjectId(user._id);
@@ -28,7 +28,6 @@ export const getRecommendations = async (req, reply) => {
     }
     swipes = swipes.concat(userId);
 
-    // / query2 - cards que correspondem aos filtros
     const ageRange0 = user.filter.ageRange[0] || 18;
     const ageRange1 = user.filter.ageRange[1] || 100;
 
@@ -60,12 +59,13 @@ export const getRecommendations = async (req, reply) => {
           'filter.showGender': {
             $in: ['any', user.profile.gender],
           },
-          'filter.smoking': {
-            $in: [user.profile.smoke ? 'smoking' : 'not_smoking', 'any'],
-          },
-          'filter.children': {
-            $in: [user.profile.children ? 'children' : 'no_children', 'any'],
-          },
+          ...(user.filter.children !== 'any' && {
+            'profile.children':
+              user.filter.children === 'children' ? true : false,
+          }),
+          ...(user.filter.smoking !== 'any' && {
+            'profile.smoke': user.filter.smoking === 'smoking' ? true : false,
+          }),
           ...(user.filter.relationship !== 'any' && {
             'filter.relationship': {
               $in: [user.filter.relationship, 'any'],
@@ -93,7 +93,7 @@ export const getRecommendations = async (req, reply) => {
                       0.5,
                     ],
                   },
-                  user.profile.interests.length, // Avoid dividing by 0
+                  user.profile.interests.length,
                 ],
               },
             ],
@@ -114,26 +114,50 @@ export const getRecommendations = async (req, reply) => {
       },
     ].filter(stage => !!stage);
 
-    // console.log('>>>>>>>>>>>> sortMode', sortMode);
-    // console.log('pipeline');
-    // console.dir(pipeline, { depth: null });
-
-    // console.time('getCards');
-
     let recommendations = await User.aggregate(pipeline);
 
-    // recommendations = recommendations.map(recUser => {
-    //   let interestsScore = 0;
-    //   user.profile.interests.forEach(interest => {
-    //     if (recUser.profile.interests.includes(interest)) {
-    //       // Normalize the interest score based on the total number of interests
-    //       interestsScore += 0.5 / user.profile.interests.length;
-    //     }
-    //   });
-    //   return { ...recUser, affinity: 0.5 + interestsScore };
+    //TODO: Remove after QA
+    // console.log(user.filter);
+    // recommendations.forEach(async r => {
+    //   const recUser = await User.findById(r._id);
+    //   let calculatedAffinity = calculateAffinity(user, recUser) / 100;
+    //   if (r.affinity.toFixed(4) !== calculatedAffinity.toFixed(4)) {
+    //     console.log(
+    //       '>>>>>DIFFERENT AFFINITY!!!',
+    //       r.affinity,
+    //       calculatedAffinity,
+    //     );
+
+    //     console.log('>>>>>INTERESTS');
+    //     console.log('>USER:');
+    //     console.log(user.profile.interests);
+    //     console.log('>TARGET:');
+    //     console.log(recUser.profile.interests);
+
+    //     console.log('>>>>>SMOKE');
+    //     console.log('>USER:');
+    //     console.log(user.filter.smoking);
+    //     console.log('>TARGET:');
+    //     console.log(recUser.profile.smoke);
+
+    //     console.log('>>>>>CHILDREN');
+    //     console.log('>USER:');
+    //     console.log(user.filter.children);
+    //     console.log('>TARGET:');
+    //     console.log(recUser.profile.children);
+
+    //     console.log('>>>>>RELATION');
+    //     console.log('>USER:');
+    //     console.log(user.filter.relationship);
+    //     console.log('>TARGET:');
+    //     console.log(recUser.filter.relationship);
+    //   }
+    //   return {
+    //     ...r,
+    //     calculatedAffinity,
+    //   };
     // });
 
-    // console.log('>>>>>>>>>>>>> recommendations', recommendations);
     return recommendations || [];
   } catch (err) {
     throw boom.boomify(err);

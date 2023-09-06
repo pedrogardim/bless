@@ -5,7 +5,7 @@ export const calculateDistance = (coord1, coord2) => {
     { latitude: coord1[1], longitude: coord1[0] },
     { latitude: coord2[1], longitude: coord2[0] },
   );
-  console.log('distance', distance / 1000);
+  //console.log('distance', distance / 1000);
   return distance / 1000;
 };
 
@@ -18,7 +18,7 @@ export const calculateAffinity = (user, targetUser) => {
     user.filter.showGender === 'any'
   ) {
     filterScore += scoreWeight.gender;
-    console.log('1.1 - Gender Matching');
+    //console.log('1.1 - Gender Matching');
   }
 
   // 1.2 - Age Matching
@@ -30,8 +30,9 @@ export const calculateAffinity = (user, targetUser) => {
     targetUserAge <= user.filter.ageRange[1]
   ) {
     filterScore += scoreWeight.age;
-    console.log('targetUserAge', targetUserAge);
-    console.log('1.2 - Age Matching');
+    //TODO: Remove after QA
+    //console.log('targetUserAge', targetUserAge);
+    //console.log('1.2 - Age Matching');
   }
 
   // 1.3 - Distance Matching
@@ -41,36 +42,37 @@ export const calculateAffinity = (user, targetUser) => {
   );
   if (distance <= user.filter.distance) {
     filterScore += scoreWeight.distance;
-    console.log('1.3 - Distance Matching');
+    //console.log('1.3 - Distance Matching');
   }
 
   // 1.4 - Relationship Matching
   if (
     user.filter.relationship === targetUser.filter.relationship ||
-    user.filter.relationship === 'any'
+    user.filter.relationship === 'any' ||
+    targetUser.filter.relationship === 'any'
   ) {
     filterScore += scoreWeight.relationship;
-    console.log('1.4 - Relationship Matching');
+    //console.log('1.4 - Relationship Matching');
   }
 
   // 1.5 - Smoking Matching
   if (
-    (user.profile.smoke && targetUser.filter.smoking === 'smoking') ||
-    (!user.profile.smoke && targetUser.filter.smoking === 'not_smoking') ||
-    targetUser.filter.smoking === 'any'
+    (user.filter.smoking === 'smoking' && targetUser.profile.smoke) ||
+    (user.filter.smoking === 'not_smoking' && !targetUser.profile.smoke) ||
+    user.filter.smoking === 'any'
   ) {
     filterScore += scoreWeight.smoking;
-    console.log('1.5 - Smoking Matching');
+    //console.log('1.5 - Smoking Matching');
   }
 
   // 1.6 - Children Matching
   if (
-    (user.profile.children && targetUser.filter.children === 'children') ||
-    (!user.profile.children && targetUser.filter.children === 'no_children') ||
-    targetUser.filter.children === 'any'
+    (user.filter.children === 'children' && targetUser.profile.children) ||
+    (user.filter.children === 'no_children' && !targetUser.profile.children) ||
+    user.filter.children === 'any'
   ) {
     filterScore += scoreWeight.children;
-    console.log('1.6 - Children Matching');
+    //console.log('1.6 - Children Matching');
   }
 
   // Calculate the maximum filter score based on the scoreWeight object
@@ -92,7 +94,7 @@ export const calculateAffinity = (user, targetUser) => {
       interestsScore += scoreWeight.interests / user.profile.interests.length;
     }
   });
-  console.log('Interests', interestsScore);
+  //console.log('Interests', interestsScore);
 
   // Final Scoring
   // Normalize the filter score by dividing by maxFilterScore and multiplying by 100 minus the weight of interests
@@ -201,4 +203,4 @@ const scoreWeight = {
 
 // Example usage
 // const affinityScore = calculateAffinity(user, targetUser);
-// console.log(`Affinity Score: ${affinityScore}`);
+// //console.log(`Affinity Score: ${affinityScore}`);
