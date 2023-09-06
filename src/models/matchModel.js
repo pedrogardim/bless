@@ -6,6 +6,7 @@ var matchSchema = mongoose.Schema({
   createdAt: Date,
   lastMessage: Object,
   deleted: Boolean,
+  isInstant: Boolean,
 });
 
 export default mongoose.model('Match', matchSchema);
