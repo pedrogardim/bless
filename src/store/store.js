@@ -25,6 +25,7 @@ import recommendationsReducer from './recommendationsSlice';
 import { userApi } from './userApi';
 import { matchApi } from './matchApi';
 import { relationApi } from './relationApi';
+import { referralListApi } from './referralListApi';
 
 const persistConfig = {
   key: 'root',
@@ -44,7 +45,8 @@ const rootReducer = combineReducers({
   recommendations: persistReducer(persistConfig, recommendationsReducer),
   [userApi.reducerPath]: userApi.reducer,
   [matchApi.reducerPath]: matchApi.reducer,
-  [relationApi.reducerPath]: relationApi.reducer
+  [relationApi.reducerPath]: relationApi.reducer,
+  [referralListApi.reducerPath]: referralListApi.reducer
 });
 
 export const store = configureStore({
