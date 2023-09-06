@@ -4,7 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text, Image, BadgeCounter, Icon } from 'uikit';
 
-export default function FriendsTable({ items }) {
+interface ReferralListItem {
+  _id: string;
+  profilePic: string;
+  name: string;
+  '1day': string;
+  '7day': string;
+}
+
+export default function FriendsTable({ items }: { items: ReferralListItem[] }) {
   const { t } = useTranslation();
   return (
     <View className="p-2">
@@ -34,14 +42,14 @@ export default function FriendsTable({ items }) {
           <View className="mr-auto ml-2">
             <Text bold>{item.name}</Text>
             <Text size="h7" className="text-gray-3">
-              {moment(item.date).format('DD/MM/YY')}
+              {moment(item['7day'] || item['1day']).format('DD/MM/YY')}
             </Text>
           </View>
           <View className="w-12  justify-center">
-            {item.day && <Icon name="check" />}
+            {item['1day'] && <Icon name="check" />}
           </View>
           <View className="w-12  justify-center">
-            {item.week && <Icon name="check" />}
+            {item['7day'] && <Icon name="check" />}
           </View>
         </View>
       ))}

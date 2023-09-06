@@ -8,15 +8,21 @@ import {
   FriendsTable,
   HeaderImage
 } from 'components/Refer/partials';
-
-import { MOCK_FRIENDS } from 'utils/mockData/referals';
+import { useGetReferralListQuery } from 'store/referralListApi';
+import { useSelector } from 'react-redux';
+import { LoadingIndicator } from 'components/LoadingIndicator';
 
 export default function Refer() {
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
+  const { data: referralItems, isLoading } = useGetReferralListQuery(
+    appUser._id
+  );
 
   return (
     <ScrollContainer>
-      <Container className="p-0 pb-8">
+      {isLoading && <LoadingIndicator />}
+      <Container className="p-0 pb-16">
         <HeaderImage />
         <View className="w-full gap-y-4 mt-1">
           <Text className="text-center px-6">{t('referAFriend.linkText')}</Text>
@@ -45,7 +51,7 @@ export default function Refer() {
             />
           </View>
           <FAQAccordeon />
-          <FriendsTable items={MOCK_FRIENDS} />
+          {!isLoading && <FriendsTable items={referralItems} />}
         </View>
       </Container>
     </ScrollContainer>
