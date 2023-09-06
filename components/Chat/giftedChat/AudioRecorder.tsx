@@ -96,7 +96,7 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
     <View
       className={classNames(
         isRecording &&
-          'absolute w-full h-full top-0 px-2 flex-row items-center justify-between bg-primary rounded-full',
+          'absolute w-full h-full top-0 px-2 flex-row items-center justify-between bg-primary rounded-full flex-1 ml-1',
         !isRecording && 'mr-2'
       )}
     >
