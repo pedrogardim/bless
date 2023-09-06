@@ -17,9 +17,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   await incrementDaysOfGold(user.referrerId, daysToReward);
 
-  //TODO FIX: updateOne returning { acknowledged: false }
-
-  const res = await User.updateOne(
+  await User.updateOne(
     { _id: user._id },
     {
       $set: {
@@ -27,8 +25,6 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
       },
     },
   );
-
-  console.log(res);
 
   return;
 };
