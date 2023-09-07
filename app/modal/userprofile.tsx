@@ -26,6 +26,7 @@ import {
   LoadingIndicator
 } from 'components';
 import { useGetUserProfileQuery } from 'store/userApi';
+import { isUserGold } from 'utils/planUtils';
 
 export default function UserProfile() {
   const router = useRouter();
@@ -107,7 +108,7 @@ export default function UserProfile() {
                     ` ${userProfile.profile.lasstName}`}
                   , {birthdayToYearAge(userProfile.profile.birthday)}
                 </Text>
-                {userProfile.plan === 'gold' && <UserBadge className="m-2" />}
+                {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
               <View
                 className={classNames(
