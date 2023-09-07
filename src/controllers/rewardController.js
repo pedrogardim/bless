@@ -30,13 +30,19 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   if (user.isRewardCompleted || !user.referrerId) return;
 
-  const daysToReward = rewardType === 'firstConnection' ? 7 : 1;
+  if (!(rewardType === 'firstLikeReceived' || rewardType === 'firstConnection'))
+    return;
 
   if (rewardType === 'firstLikeReceived') {
+    const daysToReward = 1;
     await incrementDaysOfGold(user._id, daysToReward);
+    await incrementDaysOfGold(user.referrerId, daysToReward);
   }
 
-  await incrementDaysOfGold(user.referrerId, daysToReward);
+  if (rewardType === 'firstConnection') {
+    const daysToReward = 7;
+    await incrementDaysOfGold(user.referrerId, daysToReward);
+  }
 
   await User.updateOne(
     { _id: user._id },
