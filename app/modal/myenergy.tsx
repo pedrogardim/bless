@@ -1,22 +1,26 @@
-import React from 'react';
-// import { useDispatch } from 'react-redux';
-// import { setAppStatusVar } from 'store/appStatusSlice';
+import React, { useState } from 'react';
 import { Link, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
 
 import useEnergy from 'hooks/useEnergy';
-// import useGyroscope from 'hooks/useGyroscope';
 
 export default function MyEnergy() {
-  // const dispatch = useDispatch();
   const { t } = useTranslation();
   const { energyLevel, recharge, canBeClaimed } = useEnergy({
     claimCheckInterval: true
   });
+  const [hasJustClaimed, setHasJustClaimed] = useState(false);
   const { lowEnergyBlocked } = useLocalSearchParams();
 
-  const textType = lowEnergyBlocked
+  const handleRechargePress = () => {
+    setHasJustClaimed(true);
+    recharge();
+  };
+
+  const textType = hasJustClaimed
+    ? 'justClaimed'
+    : lowEnergyBlocked
     ? 'lowEnergyBlocked'
     : canBeClaimed
     ? 'avaliable'
@@ -31,7 +35,7 @@ export default function MyEnergy() {
           variant={canBeClaimed ? 'success' : 'secondary'}
           label={t('energy.recharge')}
           icon="battery-charging"
-          onPress={recharge}
+          onPress={handleRechargePress}
         />
         <Text size="h5" className="text-white text-center" bold>
           {t(`energy.${textType}.title`)}
@@ -47,14 +51,6 @@ export default function MyEnergy() {
           />
         </Link>
       </ScrollContainer>
-      {/* <Button
-        variant={'success'}
-        label={'Reset'}
-        className="absolute bottom-2 right-2"
-        onPress={() =>
-          dispatch(setAppStatusVar({ key: 'nextClaim', value: 0 }))
-        }
-      /> */}
     </Container>
   );
 }
