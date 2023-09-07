@@ -1,18 +1,24 @@
 import { useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
+import { Alert } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { updateUser, setUser } from 'store/appUserSlice';
+import { clearAppStatus } from 'store/appStatusSlice';
 import { deepEqual } from 'utils/deepEqual';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { authRequest } from 'utils/http';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
-
 import { updateUserId } from 'utils/analyticsUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
 
 const useAppInit = () => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
+  const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
@@ -28,6 +34,22 @@ const useAppInit = () => {
       getExpoPushToken(),
       authRequest(`users/${appUser._id}`)
     ]);
+
+    if (dbUser === null) {
+      dispatch(setUser({}));
+      await AsyncStorage.removeItem('jwtToken');
+      dispatch(clearAppStatus());
+      router.replace('/login');
+      Alert.alert(t('profile.deletedAccountModal.title'), undefined, [
+        {
+          text: t('profile.deletedAccountModal.ctaLabel')
+        },
+        {
+          text: t('ui.cancel')
+        }
+      ]);
+      return;
+    }
 
     const hasUserChanged = !deepEqual(dbUser, appUser, ['lastActivityAt']);
 
