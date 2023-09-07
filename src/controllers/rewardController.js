@@ -33,7 +33,6 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
   if (
     !(rewardType === 'firstLikeReceived' || rewardType === 'firstConnection')
   ) {
-    console.log('>>Trying to update a invalid reward type:' + rewardType);
     return;
   }
 
