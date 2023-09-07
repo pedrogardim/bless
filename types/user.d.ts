@@ -38,6 +38,7 @@ export interface User {
     completedBio: boolean;
   };
   plan?: string;
+  goldUntil?: Date;
   planExpirationDate?: Date;
   expoPushTokens?: string[];
   fbId?: string;
