@@ -7,6 +7,7 @@ import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
 import { logEvent } from 'utils/analyticsUtils';
+import { isUserGold } from 'utils/planUtils';
 
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
@@ -14,7 +15,8 @@ const energyActions: EnergyActions = {
   revealLike: { operation: 'add', value: -5 },
   changeSortMode: { operation: 'add', value: -10 },
   reloadRecomendations: { operation: 'add', value: -10 },
-  recharge: { operation: 'set', value: 50 }
+  recharge: { operation: 'set', value: 50 },
+  fullRecharge: { operation: 'set', value: 100 }
 };
 
 interface UseEnergyArgs {
@@ -29,34 +31,23 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const checkIsClaimReady = useCallback(
-    () => Date.now() > nextClaim,
-    [nextClaim]
-  );
-
   const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let energyLeft = energyLevel;
+    let shouldUpdate = true;
     switch (operation) {
       case 'add':
         energyLeft = energyLevel + value;
+        if (energyLeft < 0) {
+          let { shouldBlock, preventUpdate } = handleLowEnergy(action);
+          shouldUpdate = !preventUpdate;
+          if (shouldBlock) return energyLeft;
+        }
         logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
           value,
           operation,
           currentEnergy: energyLevel
         });
-        if (energyLeft < 0) {
-          router.push({
-            pathname: '/modal/myenergy',
-            params: { lowEnergyBlocked: true }
-          });
-          logEvent('energy_not_enough', {
-            value,
-            operation,
-            currentEnergy: energyLevel
-          });
-          return energyLeft;
-        }
         break;
       case 'set':
         energyLeft = value;
@@ -65,8 +56,59 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         });
     }
 
-    dispatch(updateUserEnergy(appUser._id, energyLeft));
+    if (shouldUpdate) dispatch(updateUserEnergy(appUser._id, energyLeft));
     return energyLeft;
+  };
+
+  const handleLowEnergy = (action: EnergyActionKey) => {
+    const { operation, value } = energyActions[action as keyof EnergyActions];
+    let shouldBlock = false;
+    let preventUpdate = false;
+
+    if (isUserGold(appUser)) {
+      goldRecharge();
+      preventUpdate = true;
+    } else {
+      router.push({
+        pathname: '/modal/myenergy',
+        params: { lowEnergyBlocked: true }
+      });
+      logEvent('energy_not_enough', {
+        value,
+        operation,
+        currentEnergy: energyLevel
+      });
+      shouldBlock = true;
+    }
+
+    return { shouldBlock, preventUpdate };
+  };
+
+  //gold
+
+  const goldRecharge = () => {
+    updateEnergy('fullRecharge');
+    logEvent('energy_gold_recharged', {});
+    rescheduleClaim();
+  };
+
+  useEffect(() => {
+    if (isUserGold(appUser) && energyLevel === 0) {
+      goldRecharge();
+    }
+  }, [energyLevel, appUser]);
+
+  //daily claim
+
+  const checkIsClaimReady = useCallback(
+    () => Date.now() > nextClaim,
+    [nextClaim]
+  );
+
+  const recharge = () => {
+    if (!(checkIsClaimReady() && energyLevel < 50)) return;
+    rescheduleClaim();
+    updateEnergy('recharge');
   };
 
   const rescheduleClaim = () => {
@@ -78,12 +120,6 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     dispatch(setAppStatusVar({ key: 'nextClaim', value: nextClaimTimestamp }));
   };
 
-  const recharge = () => {
-    if (!(checkIsClaimReady() && energyLevel < 50)) return;
-    rescheduleClaim();
-    updateEnergy('recharge');
-  };
-
   useEffect(() => {
     if (isClaimReady && energyLevel >= 50) {
       logEvent('energy_claim_not_needed', {
@@ -91,16 +127,16 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
       });
       rescheduleClaim();
     }
-  }, [isClaimReady]);
+  }, [isClaimReady, energyLevel]);
 
   useEffect(() => {
-    if (!claimCheckInterval) return;
+    if (!claimCheckInterval || isUserGold(appUser)) return;
     const intervalId = setInterval(() => {
       setIsClaimReady(checkIsClaimReady());
     }, 1000);
 
     return () => clearInterval(intervalId);
-  }, [energyLevel, nextClaim]);
+  }, [energyLevel, nextClaim, appUser]);
 
   useEffect(() => {
     setIsClaimReady(checkIsClaimReady());
