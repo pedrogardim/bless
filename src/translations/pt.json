@@ -448,6 +448,10 @@
       "recharge": "Recarregar",
       "pressToRecharge": "Toque para recarregar",
       "unlimitedRecharges": "Regargas Ilimitadas",
+      "justClaimed": {
+        "title": "Energia Recarregada",
+        "text": "Sua energia foi recarregada com sucesso! \n\nLembre-se, a ENERGIA é a forma como premiamos os usuários mais engajados no Ágape. Com ela, você pode aproveitar as funcionalidades do App sem interrupções.\n\nNão se esqueça de voltar amanhã para sua recarga diária GRATUITA. Mantenha suas notificações ativas para ser avisado!"
+      },
       "avaliable": {
         "title": "Sua reserva de energia",
         "text": "Queremos conectar o maior número de pessoas possível ainda em 2023!\n\nPor isso, algumas das ações no Ágape são recompensadas com ENERGIA, nosso jeito de premiar os mais engajados com o App.\n\nFique de olho nas suas notificações para conseguir recarregar gratuitamente sua reserva de energia."
@@ -455,7 +459,7 @@
       "unavaliable": {
         "title": "Recarga gratuita não disponível",
         "_text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga em até 15 minutos após termos enviado o aviso via notificações, clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos.",
-        "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
+        "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
       },
       "lowEnergyBlocked": {
         "title": "Energia insuficiente",
