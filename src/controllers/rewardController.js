@@ -30,11 +30,8 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   if (user.isRewardCompleted || !user.referrerId) return;
 
-  if (
-    !(rewardType === 'firstLikeReceived' || rewardType === 'firstConnection')
-  ) {
+  if (!(rewardType === 'firstLikeReceived' || rewardType === 'firstConnection'))
     return;
-  }
 
   if (rewardType === 'firstLikeReceived') {
     const daysToReward = 1;
