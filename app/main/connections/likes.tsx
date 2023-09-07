@@ -8,6 +8,7 @@ import { ScrollContainer, Text, UserPhoto } from 'uikit';
 import { NoResults, LoadingIndicator } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetLikesQuery } from 'store/relationApi';
+import { isUserGold } from 'utils/planUtils';
 
 export default function Likes() {
   const { t } = useTranslation();
@@ -15,9 +16,6 @@ export default function Likes() {
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const { data: likes, isLoading, refetch } = useGetLikesQuery(appUser._id);
-
-  const userPlan = appUser.plan;
-  // const userPlan = 'gold';
 
   const onItemPress = async (id: string) => {
     router.push({
@@ -27,7 +25,7 @@ export default function Likes() {
   };
 
   const onUndoPress = async (userId: string) => {
-    if (userPlan !== 'gold') {
+    if (!isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }
