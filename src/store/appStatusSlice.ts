@@ -6,6 +6,8 @@ interface appStatusState {
     onboardingCompleted: boolean;
     //timestamp
     nextClaim: number;
+    lowEnergyFreeModalShown: boolean;
+    lowEnergyGoldModalShown: boolean;
   };
 }
 
@@ -14,7 +16,9 @@ const appStatusSlice = createSlice({
   initialState: {
     appStatus: {
       onboardingCompleted: false,
-      nextClaim: 0
+      nextClaim: 0,
+      lowEnergyFreeModalShown: false,
+      lowEnergyGoldModalShown: false
     }
   } as appStatusState,
   reducers: {
@@ -24,7 +28,9 @@ const appStatusSlice = createSlice({
     clearAppStatus(state) {
       state.appStatus = {
         onboardingCompleted: false,
-        nextClaim: 0
+        nextClaim: 0,
+        lowEnergyFreeModalShown: false,
+        lowEnergyGoldModalShown: false
       };
     }
   }

@@ -427,7 +427,8 @@
       "ops": "Opsss...",
       "tryagain": "Tentar novamente",
       "confirm": "Confirmar",
-      "err_network": "Erro ao conectar com servidor"
+      "err_network": "Erro ao conectar com servidor",
+      "understood": "Entendi"
     },
 
     "paywall": {
@@ -473,6 +474,16 @@
         "3dayRemember": {
           "title": "[TODO] 3dayRemember title",
           "body": "[TODO] 3dayRemember body"
+        }
+      },
+      "tipsModals": {
+        "lowEnergyGold": {
+          "title": "Parabéns!",
+          "text": "Como um usuário especial do Ágape, sua energia foi automaticamente recarregada. Continue aproveitando e explorando todas as funcionalidades do App sem interrupções!"
+        },
+        "lowEnergyFree": {
+          "title": "Ops..",
+          "text": "Parece que você esgotou toda a sua energia. Como usuário padrão do Ágape, você tem direito a uma recarga diária gratuita."
         }
       }
     },
