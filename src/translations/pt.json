@@ -390,7 +390,10 @@
         "title": "Atenção!",
         "text": "Esta ação não poderá ser desfeita.\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
-      "deletedAccountAlert": "Parece que o seu usuário foi deletado de outro dispositivo",
+      "deletedAccountModal": {
+        "title": "Detectamos que seu usuario foi removido do Agape em outro dispositivo.",
+        "ctaLabel": "Criar nova conta"
+      },
       "discardChangesModal": {
         "title": "Atenção!",
         "text": "As mudanças não serão guardadas!\nAinda assim, deseja continuar?"

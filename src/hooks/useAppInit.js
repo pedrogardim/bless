@@ -40,7 +40,14 @@ const useAppInit = () => {
       await AsyncStorage.removeItem('jwtToken');
       dispatch(clearAppStatus());
       router.replace('/login');
-      Alert.alert(t('profile.deletedAccountAlert'));
+      Alert.alert(t('profile.deletedAccountModal.title'), undefined, [
+        {
+          text: t('profile.deletedAccountModal.ctaLabel')
+        },
+        {
+          text: t('ui.cancel')
+        }
+      ]);
       return;
     }
 
