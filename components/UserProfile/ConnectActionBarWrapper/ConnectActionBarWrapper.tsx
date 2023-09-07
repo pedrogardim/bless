@@ -22,6 +22,7 @@ import { useGetUserProfileQuery } from 'store/userApi';
 
 import { RootState } from 'types/store';
 import { useTranslation } from 'react-i18next';
+import { isUserGold } from 'utils/planUtils';
 
 type ScreenType =
   | 'discover'
@@ -84,7 +85,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
         refetchMatches(appUser._id);
         break;
       case 'likes':
-        if (appUser.plan !== 'gold') {
+        if (!isUserGold(appUser)) {
           router.push('/modal/paywall');
           return;
         }
@@ -101,7 +102,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     let success;
     switch (screenType) {
       case 'dislikes':
-        if (appUser.plan !== 'gold') {
+        if (!isUserGold(appUser)) {
           router.push('/modal/paywall');
           return;
         }
@@ -115,7 +116,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   };
 
   const handleInstantLikePress = async () => {
-    if (appUser.plan !== 'gold') {
+    if (!isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }

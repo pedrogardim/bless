@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { Stack, useNavigation, useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { logoutUser, deleteUser, updateUser } from 'store/appUserSlice';
+import { isUserGold } from 'utils/planUtils';
 
 const DEFAULT_PREFERENCES = {
   invisibleMode: false,
@@ -27,7 +28,7 @@ export default function Preferences() {
 
   const onToggle = (key: string, isGold?: boolean) => {
     setIsModified(true);
-    if (isGold && appUser.plan !== 'gold') {
+    if (isGold && !isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }

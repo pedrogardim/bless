@@ -8,6 +8,7 @@ import { ScrollContainer, Text, UserPhoto } from 'uikit';
 import { NoResults, LoadingIndicator } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetDislikesQuery } from 'store/relationApi';
+import { isUserGold } from 'utils/planUtils';
 
 export default function Dislikes() {
   const { t } = useTranslation();
@@ -20,9 +21,6 @@ export default function Dislikes() {
     refetch
   } = useGetDislikesQuery(appUser._id);
 
-  const userPlan = appUser.plan;
-  // const userPlan = 'gold';
-
   const onItemPress = async (id: string) => {
     router.push({
       pathname: '/modal/userprofile',
@@ -31,7 +29,7 @@ export default function Dislikes() {
   };
 
   const onUndoPress = async (userId: string) => {
-    if (userPlan !== 'gold') {
+    if (!isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }

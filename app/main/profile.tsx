@@ -6,6 +6,7 @@ import { Link, useRouter } from 'expo-router';
 import { Text, ButtonIcon, UserBadge, UserPhoto } from 'uikit';
 import { BannerCompleteProfile, BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from 'utils';
+import { isUserGold } from 'utils/planUtils';
 
 export default function Profile() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function Profile() {
             <Text size="h3" bold>
               {`${firstName || ''}, ${birthday && birthdayToYearAge(birthday)}`}
             </Text>
-            {plan === 'gold' && <UserBadge className="m-2 ml-3" />}
+            {isUserGold(appUser) && <UserBadge className="m-2 ml-3" />}
           </View>
           {/*=Buttons=*/}
           <View className="flex-row justify-evenly w-full my-3">

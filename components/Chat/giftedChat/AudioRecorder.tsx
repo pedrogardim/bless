@@ -8,6 +8,7 @@ import { ButtonIcon, Text } from 'uikit';
 //@ts-ignore
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import classNames from 'classnames';
+import { isUserGold } from 'utils/planUtils';
 
 export interface AudioRecorderProps {
   onRecorded: (uri: string | null) => void;
@@ -50,7 +51,7 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
   }, []);
 
   const startRecording = async () => {
-    if (appUser.plan !== 'gold') {
+    if (!isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }
