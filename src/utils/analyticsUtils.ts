@@ -10,6 +10,7 @@ type CustomAnalyticsEvent =
   | 'energy_spent'
   | 'energy_not_enough'
   | 'energy_recharged'
+  | 'energy_gold_recharged'
   | 'energy_claim_not_needed';
 
 export const logEvent = async (event: CustomAnalyticsEvent, params: object) => {
