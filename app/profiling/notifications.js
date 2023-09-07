@@ -61,7 +61,7 @@ const Notifications = () => {
         <Button
           onPress={onSubmitHandle}
           block
-          label={t('profiling.activateLocation')}
+          label={t('profiling.activateNotifications')}
           icon="chevron-right"
         />
       </Container>
