@@ -84,7 +84,7 @@ export default function Profile() {
           <BannerCompleteProfile className="mt-2 mb-auto" />
         )}
         <Text className="text-gray-3 text-center mt-3">
-          {t('profile.congratsText')}
+          {appUser.energyLevel >= 80 ? t('profile.congratsText') : '\n'}
         </Text>
       </View>
     </View>
