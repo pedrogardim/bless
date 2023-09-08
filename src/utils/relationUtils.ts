@@ -86,9 +86,17 @@ export const undoRelation = async (
   }
 };
 
-export const removeMatch = async (matchId: string) => {
+export const removeMatch = async (
+  matchId: string,
+  sourceUser: string,
+  targetUser: string
+) => {
   try {
-    const response = await authRequest(`matches/${matchId}`, null, 'DELETE');
+    const response = await authRequest(
+      `matches/${matchId}`,
+      { sourceUser, targetUser },
+      'DELETE'
+    );
     return response.data._id;
   } catch (err) {
     throw new Error(err);
