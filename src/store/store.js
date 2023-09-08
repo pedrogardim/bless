@@ -61,6 +61,7 @@ export const store = configureStore({
       .concat(userApi.middleware)
       .concat(matchApi.middleware)
       .concat(relationApi.middleware)
+      .concat(referralListApi.middleware)
 });
 
 setupListeners(store.dispatch);
