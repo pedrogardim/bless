@@ -12,6 +12,11 @@ const TopBar = () => {
 
   const routes = [
     {
+      label: t('topTabs.feed'),
+      value: '/main/connections/feed',
+      icon: 'view-list'
+    },
+    {
       label: t('topTabs.matches'),
       value: '/main/connections/matches',
       logo: true
