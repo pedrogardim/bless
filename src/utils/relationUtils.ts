@@ -2,11 +2,12 @@ import { t } from 'i18next';
 import { authRequest } from './http';
 import { sendPushNotification } from './notificationsUtils';
 import { User } from 'types/user';
+import { RelationType } from 'types/relations';
 
 export const saveRelation = async (
   userId: string,
   itemId: string,
-  type: string
+  type: RelationType
 ) => {
   try {
     const res = await authRequest(

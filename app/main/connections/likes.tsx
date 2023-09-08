@@ -9,6 +9,7 @@ import { NoResults, LoadingIndicator } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetLikesQuery } from 'store/relationApi';
 import { isUserGold } from 'utils/planUtils';
+import { RelationType } from 'types/relations';
 
 export default function Likes() {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export default function Likes() {
   const { appUser } = useSelector(state => state.appUser);
   const { data: likes, isLoading, refetch } = useGetLikesQuery(appUser._id);
 
-  const onItemPress = async (id: string, relationType: string) => {
+  const onItemPress = async (id: string, relationType: RelationType) => {
     router.push({
       pathname: '/modal/userprofile',
       params: { userProfileId: id, screen: 'likes', relationType }
