@@ -6,6 +6,7 @@ import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
 import { checkAndRewardAffiliate } from './rewardController.js';
 import { energyActions } from '../utils/energyActions.js';
+import { onSwitchRelationType } from './relationController.js';
 
 export const addMatch = async (req, reply) => {
   try {
@@ -43,7 +44,8 @@ export const addMatch = async (req, reply) => {
 export const removeMatch = async (req, reply) => {
   try {
     const _id = mongoose.Types.ObjectId(req.params._id);
-    const deletedMatch = await onRemoveMatch(_id);
+    const { sourceUser, targetUser } = req.body;
+    const deletedMatch = await onRemoveMatch(_id, sourceUser, targetUser);
     return deletedMatch;
   } catch (err) {
     throw boom.boomify(err);
@@ -76,7 +78,7 @@ export const resetUserMatches = async (req, reply) => {
   }
 };
 
-export const onRemoveMatch = async matchId => {
+export const onRemoveMatch = async (matchId, sourceUserId, targetUserId) => {
   try {
     const deletedMessages = await Message.find({
       conversationId: matchId,
@@ -84,11 +86,13 @@ export const onRemoveMatch = async matchId => {
     await Message.deleteMany({
       conversationId: matchId,
     });
-    const deletedMatch = await Match.findOneAndUpdate(
-      { _id: matchId },
-      { deleted: true },
-    );
+    const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
     const removeFiles = await removeFolder(`chat/${matchId}/`);
+    await onSwitchRelationType({
+      relationId: sourceUserId,
+      userId: targetUserId,
+      newType: 'dislike',
+    });
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
     throw boom.boomify(err);
@@ -99,7 +103,7 @@ export const getByUserId = async (req, reply) => {
     let userId = req.params.userId;
     userId = mongoose.Types.ObjectId(userId);
     const pipeline = [
-      { $match: { match: userId, deleted: { $ne: true } } },
+      { $match: { match: userId } },
       { $unwind: '$match' },
       { $match: { match: { $ne: userId } } },
 
