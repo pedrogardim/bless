@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { setAppStatusVar } from 'store/appStatusSlice';
 import { updateUserEnergy } from 'store/appUserSlice';
 import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
@@ -8,6 +9,7 @@ import { EnergyActionKey, EnergyActions } from 'types/energy';
 
 import { logEvent } from 'utils/analyticsUtils';
 import { isUserGold } from 'utils/planUtils';
+import useModal from './useModal';
 
 const energyActions: EnergyActions = {
   like: { operation: 'add', value: -5 },
@@ -23,11 +25,16 @@ interface UseEnergyArgs {
   claimCheckInterval?: boolean;
 }
 
+type TipModal = 'lowEnergyGold' | 'lowEnergyFree';
+
 const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
+  const { t } = useTranslation();
   const [isClaimReady, setIsClaimReady] = useState(false);
-  const { nextClaim } = useSelector(state => state.appStatus.appStatus);
+  const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } =
+    useSelector(state => state.appStatus.appStatus);
   const { appUser } = useSelector((state: any) => state.appUser);
   const { energyLevel } = appUser;
+  const { showModal } = useModal();
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -93,8 +100,13 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   };
 
   useEffect(() => {
-    if (isUserGold(appUser) && energyLevel === 0) {
-      goldRecharge();
+    if (energyLevel === 0) {
+      if (isUserGold(appUser)) {
+        goldRecharge();
+        showTipModalIfNeeded('lowEnergyGold');
+      } else {
+        showTipModalIfNeeded('lowEnergyFree');
+      }
     }
   }, [energyLevel, appUser]);
 
@@ -141,6 +153,25 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   useEffect(() => {
     setIsClaimReady(checkIsClaimReady());
   });
+
+  //tips
+  const showTipModalIfNeeded = (type: TipModal) => {
+    const haveBeenShown =
+      type === 'lowEnergyFree'
+        ? lowEnergyFreeModalShown
+        : lowEnergyGoldModalShown;
+    if (!haveBeenShown) {
+      showModal({
+        show: true,
+        title: t(`energy.tipsModals.${type}.title`),
+        text: t(`energy.tipsModals.${type}.text`),
+        ctaSecondary: {
+          label: t('ui.understood')
+        }
+      });
+      dispatch(setAppStatusVar({ key: type + 'ModalShown', value: true }));
+    }
+  };
 
   return {
     energyLevel,
