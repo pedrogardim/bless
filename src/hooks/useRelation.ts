@@ -100,8 +100,8 @@ const useRelation = () => {
     return true;
   };
 
-  const onMatchRemove = async (matchId: string) => {
-    await removeMatch(matchId);
+  const onMatchRemove = async (matchId: string, targetUser: string) => {
+    await removeMatch(matchId, appUser._id, targetUser);
     return true;
   };
 
