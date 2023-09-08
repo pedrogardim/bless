@@ -43,7 +43,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const router = useRouter();
   const dispatch = useDispatch();
   const { appUser } = useSelector((state: RootState) => state.appUser);
-  const { screen, matchId } = useLocalSearchParams();
+  const { screen, matchId, relationType } = useLocalSearchParams();
   const {
     onLike,
     onDislike,
@@ -81,7 +81,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     let success;
     switch (screenType) {
       case 'matches':
-        success = await onMatchRemove(matchId as string);
+        success = await onMatchRemove(matchId as string, itemId as string);
         refetchMatches(appUser._id);
         break;
       case 'likes':
@@ -136,7 +136,9 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const dislikeDisabled = screenType === 'dislikes';
   const likeDisabled = screenType === 'likes' || screenType === 'matches';
   const instantLikeDisabled =
-    screenType === 'matches' || screenType === 'likesReceived';
+    screenType === 'matches' ||
+    screenType === 'likesReceived' ||
+    relationType === 'superlike';
 
   return (
     <>
