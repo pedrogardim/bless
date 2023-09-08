@@ -70,8 +70,8 @@ export async function pickOrTakePictureAsync(
     //include smaller resized images if is a profile pic
     if (route.includes('users')) {
       //route === "users/:id"
-      const mdImageFile = await processImage(pickedImage, 200);
-      const smImageFile = await processImage(pickedImage, 64);
+      const mdImageFile = await processImage(pickedImage, 400);
+      const smImageFile = await processImage(pickedImage, 128);
 
       const mdImage = {
         uri: mdImageFile.uri,
