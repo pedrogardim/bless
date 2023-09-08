@@ -9,6 +9,7 @@ import { NoResults, LoadingIndicator } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetLikesQuery } from 'store/relationApi';
 import { isUserGold } from 'utils/planUtils';
+import { RelationType } from 'types/relations';
 
 export default function Likes() {
   const { t } = useTranslation();
@@ -17,10 +18,10 @@ export default function Likes() {
   const { appUser } = useSelector(state => state.appUser);
   const { data: likes, isLoading, refetch } = useGetLikesQuery(appUser._id);
 
-  const onItemPress = async (id: string) => {
+  const onItemPress = async (id: string, relationType: RelationType) => {
     router.push({
       pathname: '/modal/userprofile',
-      params: { userProfileId: id, screen: 'likes' }
+      params: { userProfileId: id, screen: 'likes', relationType }
     });
   };
 
@@ -51,14 +52,14 @@ export default function Likes() {
             {t('connections.likes')}
           </Text>
           <View className="flex-row flex-wrap">
-            {likes.map(({ userData }) => (
+            {likes.map(({ userData, type, createdAt }) => (
               <UserPhoto
                 key={userData._id}
                 source={{ uri: userData.profileImage }}
-                label={moment(userData.createdAt).format('DD/MM/YYYY')}
+                label={moment(createdAt).format('DD/MM/YYYY')}
                 className="mb-6 basis-1/3 px-1"
                 buttonIcon="undo"
-                onPress={() => onItemPress(userData._id)}
+                onPress={() => onItemPress(userData._id, type)}
                 onButtonPress={() => onUndoPress(userData._id)}
               />
             ))}
