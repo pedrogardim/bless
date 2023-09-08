@@ -15,7 +15,8 @@ type Variant =
   | 'likesReceived'
   | 'likes'
   | 'dislikes'
-  | 'chats';
+  | 'chats'
+  | 'feed';
 
 export interface NoResultsProps {
   variant: Variant;
@@ -29,7 +30,8 @@ const imagesVariants = {
   likesReceived: require('assets/images/noresults-receivedLikes.jpg'),
   likes: require('assets/images/noresults-likes.jpg'),
   dislikes: require('assets/images/noresults-dislikes.jpg'),
-  chats: require('assets/images/noresults-chats.jpg')
+  chats: require('assets/images/noresults-chats.jpg'),
+  feed: require('assets/images/noresults-feed.jpg')
 };
 
 const bottomComponent: BottomComponentType = {
@@ -38,6 +40,7 @@ const bottomComponent: BottomComponentType = {
   likesReceived: <BannerReferAFriend />,
   likes: <BannerReferAFriend />,
   dislikes: <BannerReferAFriend />,
+  feed: <BannerReferAFriend />,
   chats: null
 };
 
