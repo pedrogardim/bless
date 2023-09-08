@@ -224,6 +224,10 @@
       "chats": {
         "title": "Bate-papo",
         "text": "Aqui estarão as mensagens entre você e as pessoas conectadas contigo."
+      },
+      "feed": {
+        "title": "Em breve!",
+        "text": "Aqui você verá publicações de pessoas conectadas com você."
       }
     },
 
@@ -268,6 +272,7 @@
     },
 
     "topTabs": {
+      "feed": "Feed",
       "matches": "Ativas",
       "likesReceived": "Me Curtiram",
       "likes": "Eu Curti",
