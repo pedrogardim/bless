@@ -2,7 +2,6 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Relation from '../models/relationModel.js';
 import { updateUserActivity } from './userController.js';
-import { allowedDailySwipes } from './settingsController.js';
 import { onRemoveMatch } from './matchController.js';
 import { checkAndRewardAffiliate } from './rewardController.js';
 
@@ -11,10 +10,9 @@ export const getRelations = async (req, res) => {
     let { userId, type } = req.params;
     const { limit, skip } = req.query;
 
-    const typeQuery =
-      type === 'like'
-        ? { $or: [{ 'swipes.type': 'like' }, { 'swipes.type': 'superlike' }] }
-        : { 'swipes.type': type };
+    const typeQuery = {
+      'swipes.type': type === 'like' ? { $in: ['like', 'superlike'] } : type,
+    };
 
     userId = mongoose.Types.ObjectId(userId);
 
@@ -144,31 +142,6 @@ export const addRelation = async (req, res) => {
   }
 };
 
-export const getFreeUserSwipesLeft = async userId => {
-  const dayAgoDate = new Date(Date.now() - 24 * 3600 * 1000);
-  try {
-    const relation = await Relation.aggregate([
-      { $match: { _id: userId } },
-      { $unwind: '$swipes' },
-      {
-        $match: {
-          'swipes.createdAt': { $gt: dayAgoDate },
-        },
-      },
-      {
-        $project: {
-          _id: 0,
-        },
-      },
-    ]);
-
-    const swipesLeft = allowedDailySwipes - relation.length;
-    return swipesLeft;
-  } catch (err) {
-    throw boom.boomify(err);
-  }
-};
-
 export const undoRelation = async (req, res) => {
   try {
     let { userId, itemId, matchId } = req.body;
@@ -209,9 +182,9 @@ export const getReceivedLikes = async (req, res) => {
       {
         $match: {
           $and: [
-            { 'swipes.uid': userId },
             {
-              $or: [{ 'swipes.type': 'like' }, { 'swipes.type': 'superlike' }],
+              'swipes.uid': userId,
+              'swipes.type': { $in: ['like', 'superlike'] },
             },
           ],
         },
@@ -282,6 +255,19 @@ export const getReceivedLikes = async (req, res) => {
 export const switchRelationType = async (req, res) => {
   try {
     let { relationId, userId, newType } = req.body;
+    const relation = await onSwitchRelationType({
+      relationId,
+      userId,
+      newType,
+    });
+    return relation;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const onSwitchRelationType = async ({ relationId, userId, newType }) => {
+  try {
     relationId = mongoose.Types.ObjectId(relationId);
     userId = mongoose.Types.ObjectId(userId);
 
