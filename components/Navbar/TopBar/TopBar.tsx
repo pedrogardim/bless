@@ -9,8 +9,6 @@ const TopBar = () => {
   const pathName = usePathname();
   const [currentRoute, setCurrentRoute] = useState('');
 
-  console.log(currentRoute);
-
   useEffect(() => {
     setCurrentRoute(pathName);
   }, [pathName]);
