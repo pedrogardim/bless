@@ -224,6 +224,10 @@
       "chats": {
         "title": "Bate-papo",
         "text": "Aqui estarão as mensagens entre você e as pessoas conectadas contigo."
+      },
+      "feed": {
+        "title": "Em breve!",
+        "text": "Aqui você verá publicações de pessoas conectadas com você."
       }
     },
 
@@ -268,6 +272,7 @@
     },
 
     "topTabs": {
+      "feed": "Feed",
       "matches": "Ativas",
       "likesReceived": "Me Curtiram",
       "likes": "Eu Curti",
@@ -382,13 +387,17 @@
       },
       "images": {
         "title": "Minhas fotos",
-        "tip": "Você pode arrastar e soltar para ordenar as fotos.\nA primeira imagem será a foto principal no seu perfil."
+        "tip": "Toque no + para adicionar uma foto.\nToque na foto para definir como principal ou eliminar."
       },
-      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários que tem mais de 80% de Energia. Aproveite!",
+      "congratsText": "Parabéns! Você faz parte de um grupo especial de usuários com mais de 80% de Energia. Aproveite!",
       "deleteAccount": "Deletar minha conta",
       "deleteAccountModal": {
         "title": "Atenção!",
         "text": "Esta ação não poderá ser desfeita.\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
+      },
+      "deletedAccountModal": {
+        "title": "Detectamos que seu usuario foi removido do Agape em outro dispositivo.",
+        "ctaLabel": "Criar nova conta"
       },
       "discardChangesModal": {
         "title": "Atenção!",
@@ -401,6 +410,16 @@
         "fromGallery": "Escolher da galeria",
         "makeMain": "Escolher como principal",
         "photoUpload": "Adicionar fotos"
+      },
+      "completeProfileBanner": {
+        "title": "Ganhe ENERGIA extra\nComplete seu perfil",
+        "extraInterests": "Escolha 5+ interesses extra",
+        "extraImages": "Escolha 3+ imagens extra",
+        "completedBio": "Complete a Bio"
+      },
+      "profileCompleteModal": {
+        "title": "Parabéns!",
+        "text": "Você ganhou 50% de energia por adicionar informação extra ao seu perfil"
       },
       "logout": "Desconectar"
     },
@@ -417,7 +436,8 @@
       "ops": "Opsss...",
       "tryagain": "Tentar novamente",
       "confirm": "Confirmar",
-      "err_network": "Erro ao conectar com servidor"
+      "err_network": "Erro ao conectar com servidor",
+      "understood": "Entendi"
     },
 
     "paywall": {
@@ -438,6 +458,10 @@
       "recharge": "Recarregar",
       "pressToRecharge": "Toque para recarregar",
       "unlimitedRecharges": "Regargas Ilimitadas",
+      "justClaimed": {
+        "title": "Energia Recarregada",
+        "text": "Sua energia foi recarregada com sucesso! \n\nLembre-se, a ENERGIA é a forma como premiamos os usuários mais engajados no Ágape. Com ela, você pode aproveitar as funcionalidades do App sem interrupções.\n\nNão se esqueça de voltar amanhã para sua recarga diária GRATUITA. Mantenha suas notificações ativas para ser avisado!"
+      },
       "avaliable": {
         "title": "Sua reserva de energia",
         "text": "Queremos conectar o maior número de pessoas possível ainda em 2023!\n\nPor isso, algumas das ações no Ágape são recompensadas com ENERGIA, nosso jeito de premiar os mais engajados com o App.\n\nFique de olho nas suas notificações para conseguir recarregar gratuitamente sua reserva de energia."
@@ -445,7 +469,7 @@
       "unavaliable": {
         "title": "Recarga gratuita não disponível",
         "_text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga em até 15 minutos após termos enviado o aviso via notificações, clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos.",
-        "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações no seu, nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
+        "text": "Você tem direito a 1 recarga diária GRATUITA.\n\nE pode fazer a recarga clicando no botão da Bateria acima, enquanto ele estiver ativo.\n\nVerifique se estão ativas as notificações nas configurações do seu dispositivo móvel para não perder nenhum dos avisos."
       },
       "lowEnergyBlocked": {
         "title": "Energia insuficiente",
@@ -463,6 +487,16 @@
         "3dayRemember": {
           "title": "[TODO] 3dayRemember title",
           "body": "[TODO] 3dayRemember body"
+        }
+      },
+      "tipsModals": {
+        "lowEnergyGold": {
+          "title": "Parabéns!",
+          "text": "Como um usuário especial do Ágape, sua energia foi automaticamente recarregada. Continue aproveitando e explorando todas as funcionalidades do App sem interrupções!"
+        },
+        "lowEnergyFree": {
+          "title": "Ops..",
+          "text": "Parece que você esgotou toda a sua energia. Como usuário padrão do Ágape, você tem direito a uma recarga diária gratuita."
         }
       }
     },

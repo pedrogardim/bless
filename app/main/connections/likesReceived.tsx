@@ -7,6 +7,7 @@ import { Modal, ScrollContainer, Text, UserPhoto } from 'uikit';
 import { NoResults, LoadingIndicator } from 'components';
 import useEnergy from 'hooks/useEnergy';
 import { useGetReceivedLikesQuery } from 'store/relationApi';
+import { isUserGold } from 'utils/planUtils';
 
 export default function LikesReceived() {
   const router = useRouter();
@@ -23,10 +24,8 @@ export default function LikesReceived() {
     refetch
   } = useGetReceivedLikesQuery(appUser._id);
 
-  const userPlan = appUser.plan;
-
   const onItemPress = (userId: string) => {
-    if (userPlan !== 'gold') {
+    if (!isUserGold(appUser)) {
       setSelectedUser(userId);
       setOpenAlertModal(true);
     } else {
@@ -65,12 +64,12 @@ export default function LikesReceived() {
             <View className="flex-row flex-wrap">
               {receivedLikes.map(({ userData, relation }) => (
                 <UserPhoto
-                  blur={userPlan !== 'gold'}
+                  blur={!isUserGold(appUser)}
                   instantConnect={relation.type === 'superlike'}
                   isOnline={userData.isOnline}
                   key={userData._id}
                   source={{ uri: userData.profileImage }}
-                  label={userPlan === 'gold' && userData.name}
+                  label={isUserGold(appUser) && userData.name}
                   className="mb-6 basis-1/2 px-1"
                   onPress={() => onItemPress(userData._id)}
                 />

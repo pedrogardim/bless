@@ -22,6 +22,7 @@ import { useGetUserProfileQuery } from 'store/userApi';
 
 import { RootState } from 'types/store';
 import { useTranslation } from 'react-i18next';
+import { isUserGold } from 'utils/planUtils';
 
 type ScreenType =
   | 'discover'
@@ -42,7 +43,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const router = useRouter();
   const dispatch = useDispatch();
   const { appUser } = useSelector((state: RootState) => state.appUser);
-  const { screen, matchId } = useLocalSearchParams();
+  const { screen, matchId, relationType } = useLocalSearchParams();
   const {
     onLike,
     onDislike,
@@ -77,35 +78,45 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   }[screenType];
 
   const handleDislikePress = async () => {
+    let success;
     switch (screenType) {
       case 'matches':
-        await onMatchRemove(matchId as string);
+        success = await onMatchRemove(matchId as string, itemId as string);
         refetchMatches(appUser._id);
         break;
       case 'likes':
-        await onUndo(itemId);
+        if (!isUserGold(appUser)) {
+          router.push('/modal/paywall');
+          return;
+        }
+        success = await onUndo(itemId);
       default:
-        await onDislike(itemId);
+        success = await onDislike(itemId);
         refetchCurrentScreen(appUser._id);
         refetchDislikes(appUser._id);
     }
-    handleAnyPress();
+    if (success) router.back();
   };
 
   const handleLikePress = async () => {
+    let success;
     switch (screenType) {
       case 'dislikes':
-        await onUndo(itemId);
+        if (!isUserGold(appUser)) {
+          router.push('/modal/paywall');
+          return;
+        }
+        success = await onUndo(itemId);
       default:
-        await onLike(itemId);
+        success = await onLike(itemId);
         refetchCurrentScreen(appUser._id);
         refetchLikes(appUser._id);
     }
-    handleAnyPress();
+    if (success) router.back();
   };
 
   const handleInstantLikePress = async () => {
-    if (appUser.plan !== 'gold') {
+    if (!isUserGold(appUser)) {
       router.push('/modal/paywall');
       return;
     }
@@ -114,7 +125,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       setInstantBlockModal(true);
       return;
     }
-    router.back();
+
     await onInstantConnect(itemId);
     if (screenType === 'discover') {
       dispatch(removeRecommendation(itemId));
@@ -122,17 +133,12 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     refetchCurrentScreen(appUser._id);
   };
 
-  const handleAnyPress = () => {
-    router.back();
-    if (screenType === 'discover') {
-      dispatch(removeRecommendation(itemId));
-    }
-  };
-
   const dislikeDisabled = screenType === 'dislikes';
   const likeDisabled = screenType === 'likes' || screenType === 'matches';
   const instantLikeDisabled =
-    screenType === 'matches' || screenType === 'likesReceived';
+    screenType === 'matches' ||
+    screenType === 'likesReceived' ||
+    relationType === 'superlike';
 
   return (
     <>

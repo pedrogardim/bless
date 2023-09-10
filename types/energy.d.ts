@@ -3,6 +3,7 @@ export type EnergyActionKey =
   | 'dislike'
   | 'revealLike'
   | 'recharge'
+  | 'fullRecharge'
   | 'reloadRecomendations'
   | 'changeSortMode';
 

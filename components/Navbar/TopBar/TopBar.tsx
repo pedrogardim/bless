@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { NavBar } from 'uikit';
@@ -8,9 +7,18 @@ const TopBar = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const pathName = usePathname();
-  const [currentRoute, setCurrentRoute] = useState(pathName);
+  const [currentRoute, setCurrentRoute] = useState('');
+
+  useEffect(() => {
+    setCurrentRoute(pathName);
+  }, [pathName]);
 
   const routes = [
+    {
+      label: t('topTabs.feed'),
+      value: '/main/connections/feed',
+      icon: 'view-list'
+    },
     {
       label: t('topTabs.matches'),
       value: '/main/connections/matches',

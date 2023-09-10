@@ -59,9 +59,10 @@ module.exports = () => {
       },
 
       ios: {
+        googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agape.app',
-        buildNumber: '1',
+        buildNumber: '2',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -88,7 +89,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agape.app',
-        versionCode: 1,
+        versionCode: 2,
         intentFilters: [
           {
             action: 'VIEW',
@@ -118,6 +119,14 @@ module.exports = () => {
           {
             apiKey: 'REDACTED',
             iosAppDomain: 'aga-p.app.link'
+          }
+        ],
+        [
+          'expo-build-properties',
+          {
+            ios: {
+              useFrameworks: 'static'
+            }
           }
         ]
       ],
