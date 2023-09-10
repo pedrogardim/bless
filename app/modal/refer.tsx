@@ -10,8 +10,9 @@ import {
   FriendsTable,
   HeaderImage
 } from 'components/Refer/partials';
-
-import { MOCK_FRIENDS } from 'utils/mockData/referals';
+import { useGetReferralListQuery } from 'store/referralListApi';
+import { useSelector } from 'react-redux';
+import { LoadingIndicator } from 'components/LoadingIndicator';
 
 export default function Refer() {
   const { t } = useTranslation();
@@ -29,20 +30,29 @@ export default function Refer() {
 
     fetchAffiliateUrl();
   }, []);
+  const { appUser } = useSelector(state => state.appUser);
+  const { data: referralItems, isLoading } = useGetReferralListQuery(
+    appUser._id
+  );
 
   return (
     <ScrollContainer>
-      <Container className="p-0 pb-8">
+      {/* TODO: uncomment after branch.io implementaion */}
+      {/* {isLoading && <LoadingIndicator />} */}
+      <Container className="p-0 pb-16">
         <HeaderImage />
         <View className="w-full gap-y-4 mt-1">
           <Text className="text-center px-6">{t('referAFriend.linkText')}</Text>
-          <View className="px-4 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
+
+          <Button label={'Em breve!'} variant="primary" size="small" />
+          {/* TODO: uncomment after branch.io implementaion */}
+
+          {/* <View className="px-4 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
             <Text className="text-center mr-2 underline">
               {'https://agape-app.app.link/12345678'}
             </Text>
             <ButtonIcon icon="content-copy" />
           </View>
-
           <Text className="text-center text-gray-3">
             {t('referAFriend.buttonsText')}
           </Text>
@@ -59,9 +69,10 @@ export default function Refer() {
               icon={'whatsapp'}
               size="small"
             />
-          </View>
+          </View> */}
           <FAQAccordeon />
-          <FriendsTable items={MOCK_FRIENDS} />
+          {/* TODO: uncomment after branch.io implementaion */}
+          {/* !isLoading && <FriendsTable items={referralItems} /> */}
         </View>
       </Container>
     </ScrollContainer>

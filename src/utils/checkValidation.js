@@ -9,18 +9,18 @@ const checkValidation = (field, value) => {
       break;
 
     case 'firstName':
-      if (value?.length < 3) {
+      if (value?.trim().length < 3) {
         error = 'firstNameTooShort';
       }
-      if (value?.length >= 25) {
+      if (value?.trim().length >= 25) {
         error = 'firstNameTooLong';
       }
       break;
     case 'lastName':
-      if (value?.length < 3) {
+      if (value?.trim().length < 3) {
         error = 'lastNameTooShort';
       }
-      if (value?.length >= 25) {
+      if (value?.trim().length >= 25) {
         error = 'lastNameTooLong';
       }
       break;
@@ -55,7 +55,9 @@ const checkValidation = (field, value) => {
         error = 'atLeast3Interests';
       }
       break;
-
+    case 'smoke':
+    case 'children':
+      break;
     default:
       if (!value && !error) {
         error = 'cantBeEmpty';

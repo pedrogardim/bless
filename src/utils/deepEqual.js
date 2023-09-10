@@ -22,7 +22,7 @@ export const deepEqual = (objA, objB, propertyWhitelist = []) => {
       (!keysB.includes(key) || !deepEqual(objA[key], objB[key])) &&
       !propertyWhitelist.includes(key)
     ) {
-      console.log(objA[key], objB[key], key);
+      // if (typeof objA[key] !== 'object') console.log(objA[key], objB[key], key);
       return false;
     }
   }

@@ -34,18 +34,19 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ userId, targetId }) => {
         size="small"
       />
       <TouchableOpacity
-        className="flex-row items-center"
+        className="flex-row grow items-center"
         onPress={onHeaderPress}
       >
         <UserPhoto
           source={{ uri: userProfile?.profile?.images[0] }}
-          className="h-12 w-12 rounded-full ml-2 mr-4"
+          className="h-10 w-10 rounded-full mx-2"
         />
 
         <Text bold size="h4">
           {userProfile?.profile?.firstName || ''}
         </Text>
       </TouchableOpacity>
+      <ButtonIcon icon="dots-vertical" onPress={() => {}} size="small" />
     </View>
   );
 };

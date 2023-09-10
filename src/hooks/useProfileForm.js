@@ -5,7 +5,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from 'store/appUserSlice';
 import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
-import checkRewards from 'utils/rewardsUtils';
+import { deepEqual } from 'utils/deepEqual';
+import useRewards from 'hooks/useRewards';
 
 const useProfileForm = () => {
   const { t } = useTranslation();
@@ -16,6 +17,7 @@ const useProfileForm = () => {
   const { profilingUser } = useSelector(state => state.profilingUser);
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);
+  const { checkRewards } = useRewards();
 
   const onSave = async () => {
     const updatedRewardsAndEnergy = checkRewards(profilingUser);
@@ -40,6 +42,10 @@ const useProfileForm = () => {
       return newErrors;
     });
   };
+
+  useEffect(() => {
+    isModified.current = !deepEqual(appUser, profilingUser);
+  }, [profilingUser, appUser]);
 
   useEffect(() => {
     dispatch(setProfilingUser(appUser));

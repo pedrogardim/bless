@@ -10,6 +10,7 @@ import {
   LoadingIndicator
 } from 'components';
 import { Container, Logo, TextLink } from 'uikit';
+import { logEvent } from 'utils/analyticsUtils';
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -23,15 +24,12 @@ const LoginScreen = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
-  const onLoginHandler = () => router.replace('/');
+  const onLoginHandler = method => {
+    router.replace('/');
+    logEvent('login', { method });
+  };
 
-  if (isLoading) {
-    return (
-      <Container>
-        <LoadingIndicator showBackground={false} className="m-4" />
-      </Container>
-    );
-  }
+  if (isLoading) return <LoadingIndicator showBackground={false} />;
 
   return (
     <Container className="justify-between items-center">

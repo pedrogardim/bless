@@ -42,9 +42,9 @@ export default function Matches() {
             {t('connections.match')}
           </Text>
           <View className="flex-row flex-wrap">
-            {matches.map(({ userData, _id }) => (
+            {matches.map(({ userData, _id, isInstant }) => (
               <UserPhoto
-                instantConnect={userData.connectionType === 'superlike'}
+                instantConnect={isInstant}
                 isOnline={userData.isOnline}
                 key={userData._id}
                 source={{ uri: userData.profileImage }}

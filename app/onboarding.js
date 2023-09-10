@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux';
 import { useRouter } from 'expo-router';
 import { setAppStatusVar } from 'store/appStatusSlice';
 import { Container, Text, Button, TextLink, Image } from 'uikit';
+import { logEvent } from 'utils/analyticsUtils';
 import Swiper from 'react-native-swiper';
 
 const Onboarding = () => {
@@ -19,6 +20,7 @@ const Onboarding = () => {
         value: true
       })
     );
+    logEvent('onboarding_completed');
     router.push('/login');
   };
 

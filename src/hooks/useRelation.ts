@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import useEnergy from './useEnergy';
 
 import { RootState } from 'types/store';
+
+import { removeRecommendation } from 'store/recommendationsSlice';
 
 import {
   saveRelation,
@@ -16,6 +18,7 @@ import {
 import { sendPushNotification } from 'utils/notificationsUtils';
 
 const useRelation = () => {
+  const dispatch = useDispatch();
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -36,12 +39,14 @@ const useRelation = () => {
     // verifica se targetUser deu like back
     const relationBack = await getRelationBack(targetUserId, appUser._id);
 
+    dispatch(removeRecommendation(targetUserId));
+
     setIsSaving(false);
 
     if (relationBack === 'like') {
       const matchId = await saveMatch(appUser, targetUserId);
 
-      router.push({
+      router.replace({
         pathname: '/modal/match',
         params: { userProfileId: targetUserId, matchId }
       });
@@ -61,40 +66,43 @@ const useRelation = () => {
       });
     }
 
-    return null;
+    return true;
   };
 
   const onDislike = async (targetUserId: string) => {
     const energyLeft = updateEnergy('dislike');
     if (energyLeft < 0) return;
     await saveRelation(appUser._id, targetUserId, 'dislike');
+    dispatch(removeRecommendation(targetUserId));
+    return true;
   };
 
   const onInstantConnect = async (targetUserId: string) => {
     setIsSaving(true);
 
     await saveRelation(appUser._id, targetUserId, 'superlike');
-    await saveRelation(targetUserId, appUser._id, 'superlike');
+    await saveRelation(targetUserId, appUser._id, 'superlikeReceived');
 
-    const matchId = await saveMatch(appUser, targetUserId);
+    const matchId = await saveMatch(appUser, targetUserId, true);
 
     setIsSaving(false);
 
-    router.push({
+    router.replace({
       pathname: '/modal/match',
       params: { userProfileId: targetUserId, matchId }
     });
 
-    return matchId;
+    return true;
   };
 
   const onUndo = async (targetUserId: string) => {
     await undoRelation(appUser._id, targetUserId, '');
+    return true;
   };
 
-  const onMatchRemove = async (matchId: string) => {
-    await removeMatch(matchId);
-    // refetchMatches();
+  const onMatchRemove = async (matchId: string, targetUser: string) => {
+    await removeMatch(matchId, appUser._id, targetUser);
+    return true;
   };
 
   const onBlock = () => {};

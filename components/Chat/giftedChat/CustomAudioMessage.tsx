@@ -36,7 +36,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
       {
         uri: currentMessage?.audio
       },
-      { progressUpdateIntervalMillis: 20 },
+      { progressUpdateIntervalMillis: 150 },
       playback => {
         setAudioDuration(playback.durationMillis);
         if (playback.didJustFinish) {
@@ -82,6 +82,16 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
   useEffect(() => {
     loadSound();
   }, [loadSound]);
+
+  useEffect(() => {
+    return () => {
+      if (sound?._loaded) {
+        sound.stopAsync();
+        setIsPlaying(false);
+        setProgress(0);
+      }
+    };
+  }, [sound]);
 
   useEffect(() => {
     //reset

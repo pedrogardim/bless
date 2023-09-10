@@ -49,7 +49,7 @@ export default function Discover() {
     if (selectedMode !== sortMode) {
       const energyLeft = updateEnergy('changeSortMode');
       if (energyLeft < 0) return;
-      dispatch(fetchRecommendations());
+      dispatch(fetchRecommendations(selectedMode));
     }
     dispatch(setSortMode(selectedMode));
   };
@@ -70,7 +70,7 @@ export default function Discover() {
         <NavBar
           options={topNavbarOptions}
           onChange={mode => handleChangeMode(mode as SortMode)}
-          className="flex-1 mr-2"
+          className="flex-1 mr-2 z-10"
           value={sortMode}
         />
         <ButtonIcon icon="tune" onPress={() => router.push('/modal/filters')} />
@@ -82,6 +82,7 @@ export default function Discover() {
             data={recommendations}
             onItemPress={handleBubblePress}
             key={recommendations.length}
+            className="-z-10"
           />
           <ButtonIcon
             icon="refresh"
