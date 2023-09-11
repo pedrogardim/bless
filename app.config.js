@@ -61,7 +61,7 @@ module.exports = () => {
       ios: {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
-        bundleIdentifier: 'com.agape.app',
+        bundleIdentifier: 'com.agape-app.app',
         buildNumber: '2',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
