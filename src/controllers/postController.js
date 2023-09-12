@@ -52,8 +52,20 @@ export const getPostsFeed = async (req, reply) => {
 
 export const getUserPosts = async (req, reply) => {
   try {
-    const userId = req.params.userId;
-    const posts = await Post.find({ userId });
+    let { userId } = req.params;
+    let { page = 0, limit = 15 } = req.query;
+
+    userId = mongoose.Types.ObjectId(userId);
+    page = parseInt(page);
+    limit = parseInt(limit);
+
+    const pipeline = [
+      { $match: { userId: userId } },
+      { $skip: page * limit },
+      { $limit: limit },
+    ];
+
+    const posts = await Post.aggregate(pipeline);
     return posts;
   } catch (err) {
     throw boom.boomify(err);
@@ -63,7 +75,6 @@ export const getUserPosts = async (req, reply) => {
 export const addPost = async (req, reply) => {
   try {
     const { postData } = req.body;
-    console.log(postData);
     postData.createdAt = new Date();
     const post = await Post.create(postData);
     return post;
