@@ -1,0 +1,94 @@
+import boom from 'boom';
+import mongoose from 'mongoose';
+
+import Post from '../models/postModel.js';
+import Match from '../models/matchModel.js';
+
+export const getPostById = async (req, reply) => {
+  try {
+    const post = await Post.findById(req.params._id);
+    return post;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getPostsFeed = async (req, reply) => {
+  try {
+    let { userId } = req.params;
+    let { page = 0, limit = 15 } = req.query;
+
+    userId = mongoose.Types.ObjectId(userId);
+    page = parseInt(page);
+    limit = parseInt(limit);
+
+    const matchesPipeline = [
+      { $match: { match: userId } },
+      { $unwind: '$match' },
+      { $match: { match: { $ne: userId } } },
+      {
+        $group: {
+          _id: null,
+          matches: { $push: '$match' },
+        },
+      },
+    ];
+
+    const matches = (await Match.aggregate(matchesPipeline))[0].matches;
+
+    const postPipeline = [
+      { $match: { userId: { $in: matches } } },
+      { $skip: page * limit },
+      { $limit: limit },
+    ];
+
+    const posts = await Post.aggregate(postPipeline);
+
+    return posts;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getUserPosts = async (req, reply) => {
+  try {
+    const userId = req.params.userId;
+    const posts = await Post.find({ userId });
+    return posts;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const addPost = async (req, reply) => {
+  try {
+    const { postData } = req.body;
+    console.log(postData);
+    postData.createdAt = new Date();
+    const post = await Post.create(postData);
+    return post;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const updatePost = async (req, reply) => {
+  try {
+    const _id = req.params._id;
+    const postData = req.body.postData;
+    const post = await Post.updateOne({ _id }, { $set: postData });
+    return post;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const deletePost = async (req, reply) => {
+  try {
+    const postId = mongoose.Types.ObjectId(req.params._id);
+    const removedPost = await Post.findOneAndDelete({ _id: postId });
+    return removedPost;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
