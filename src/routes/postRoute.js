@@ -1,7 +1,7 @@
 import {
   getPostById,
-  getPostsFeed,
-  getUserPosts,
+  getPostsMyFeed,
+  getMyPosts,
   addPost,
   updatePost,
   deletePost,
@@ -11,8 +11,8 @@ export const post = (fastify, _, done) => {
   fastify.addHook('onRequest', request => request.jwtVerify());
 
   fastify.get('/:_id', getPostById);
-  fastify.get('/feed/:userId', getPostsFeed);
-  fastify.get('/userPosts/:userId', getUserPosts);
+  fastify.get('/my_feed/:userId', getPostsMyFeed);
+  fastify.get('/my_posts/:userId', getMyPosts);
   fastify.post('/', addPost);
   fastify.put('/:_id', updatePost);
   fastify.delete('/:_id', deletePost);
