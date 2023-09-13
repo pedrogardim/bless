@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import Constants from 'expo-constants';
-import { useRouter } from 'expo-router';
 import { useDispatch } from 'react-redux';
 import { loginSignup } from 'store/appUserSlice';
 import * as WebBrowser from 'expo-web-browser';
@@ -13,7 +12,6 @@ import { makeRedirectUri } from 'expo-auth-session';
 WebBrowser.maybeCompleteAuthSession();
 
 const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
-  const router = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getAffiliateId } = useBranchDeepLink();
@@ -25,7 +23,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
     androidClientId,
     iosClientId,
     redirectUri: makeRedirectUri({
-      scheme: 'com.agape.app'
+      scheme: 'com.agape-app.app'
     })
   });
 

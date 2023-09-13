@@ -61,7 +61,7 @@ module.exports = () => {
       ios: {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
-        bundleIdentifier: 'com.agape-app.app',
+        bundleIdentifier: 'com.agapeapp.app',
         buildNumber: '2',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
@@ -88,7 +88,7 @@ module.exports = () => {
           backgroundColor: '#343434'
         },
         googleServicesFile: './config/google-services.json',
-        package: 'com.agape.app',
+        package: 'com.agapeapp.app',
         versionCode: 2,
         intentFilters: [
           {
@@ -97,7 +97,7 @@ module.exports = () => {
             data: [
               {
                 scheme: 'https',
-                host: 'blessapp.io',
+                host: 'agape-app.com',
                 pathPrefix: '/'
               }
             ],
@@ -117,8 +117,8 @@ module.exports = () => {
         [
           '@config-plugins/react-native-branch',
           {
-            apiKey: 'key_live_ardhxhebaRAM8OEeF9qUobemsAmwl05x',
-            iosAppDomain: 'blessvc.test-app.link'
+            apiKey: 'key_live_asnirZ3rqg27asWwblx0emcoqsmohTID',
+            iosAppDomain: 'aga-p.app.link'
           }
         ],
         [
