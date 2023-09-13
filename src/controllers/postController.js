@@ -13,10 +13,10 @@ export const getPostById = async (req, reply) => {
   }
 };
 
-export const getPostsFeed = async (req, reply) => {
+export const getPostsMyFeed = async (req, reply) => {
   try {
     let { userId } = req.params;
-    let { page = 0, limit = 15 } = req.query;
+    let { page = 1, limit = 15 } = req.query;
 
     userId = mongoose.Types.ObjectId(userId);
     page = parseInt(page);
@@ -38,7 +38,7 @@ export const getPostsFeed = async (req, reply) => {
 
     const postPipeline = [
       { $match: { userId: { $in: matches } } },
-      { $skip: page * limit },
+      { $skip: (page - 1) * limit },
       { $limit: limit },
     ];
 
@@ -50,10 +50,10 @@ export const getPostsFeed = async (req, reply) => {
   }
 };
 
-export const getUserPosts = async (req, reply) => {
+export const getMyPosts = async (req, reply) => {
   try {
     let { userId } = req.params;
-    let { page = 0, limit = 15 } = req.query;
+    let { page = 1, limit = 15 } = req.query;
 
     userId = mongoose.Types.ObjectId(userId);
     page = parseInt(page);
@@ -61,7 +61,7 @@ export const getUserPosts = async (req, reply) => {
 
     const pipeline = [
       { $match: { userId: userId } },
-      { $skip: page * limit },
+      { $skip: (page - 1) * limit },
       { $limit: limit },
     ];
 
