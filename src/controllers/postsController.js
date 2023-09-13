@@ -103,3 +103,36 @@ export const deletePost = async (req, reply) => {
     throw boom.boomify(err);
   }
 };
+
+export const toggleReaction = async (req, reply) => {
+  try {
+    let { reaction, userId, postId } = req.body;
+    postId = mongoose.Types.ObjectId(postId);
+
+    const pipeline = [
+      { $match: { _id: postId } },
+      {
+        $project: {
+          currentReaction: `$reactions.${userId}`,
+        },
+      },
+    ];
+
+    const { currentReaction } = (await Post.aggregate(pipeline))[0];
+
+    const newReaction = currentReaction !== reaction ? reaction : undefined;
+
+    await Post.findOneAndUpdate(
+      { _id: postId },
+      {
+        $set: {
+          [`reactions.${userId}`]: newReaction,
+        },
+      },
+    );
+
+    return { newReaction };
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
