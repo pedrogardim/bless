@@ -23,6 +23,7 @@ import { storage } from './routes/storageRoute.js';
 import { user } from './routes/userRoute.js';
 import { rewards } from './routes/rewardsRoute.js';
 import { test } from './routes/testRoute.js';
+import { posts } from './routes/postsRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
 import { getSettings } from './controllers/settingsController.js';
@@ -61,6 +62,7 @@ export const build = async (opts = {}) => {
   app.register(user, { prefix: '/api/v1/users' });
   app.register(rewards, { prefix: '/api/v1/rewards' });
   app.register(test, { prefix: '/api/v1/test' });
+  app.register(posts, { prefix: '/api/v1/posts' });
 
   await app.ready();
   app.io.on('connect', socketHandler);
