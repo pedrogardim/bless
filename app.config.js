@@ -89,7 +89,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 2,
+        versionCode: 3,
         intentFilters: [
           {
             action: 'VIEW',
