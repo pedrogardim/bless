@@ -5,9 +5,9 @@ import {
   addPost,
   updatePost,
   deletePost,
-} from '../controllers/postController.js';
+} from '../controllers/postsController.js';
 
-export const post = (fastify, _, done) => {
+export const posts = (fastify, _, done) => {
   fastify.addHook('onRequest', request => request.jwtVerify());
 
   fastify.get('/:_id', getPostById);

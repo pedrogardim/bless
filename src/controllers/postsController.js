@@ -1,7 +1,7 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 
-import Post from '../models/postModel.js';
+import Post from '../models/postsModel.js';
 import Match from '../models/matchModel.js';
 
 export const getPostById = async (req, reply) => {
