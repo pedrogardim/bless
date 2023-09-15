@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "967484767326-4fj6a11hcb3pvi0q8f2bcot9es5025o9.apps.googleusercontent.com",
+          "client_id": "967484767326-ain4phjird8k4je51gh6ut3hado0i5p1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.agapeapp.app",
-            "certificate_hash": "26477fe2eb2d050ca517e97ad9a35e8b7ee7346f"
+            "certificate_hash": "6ed6b3c15fc4d27ca67e12bdf4286825c8895030"
           }
         },
         {
