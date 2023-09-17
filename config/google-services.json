@@ -7,18 +7,18 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:967484767326:android:65e3ec1fde97fd485e48cf",
+        "mobilesdk_app_id": "1:967484767326:android:de337d00a0789cb15e48cf",
         "android_client_info": {
           "package_name": "com.agapeapp.app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "967484767326-959jci713ov8o32mg1au79o8pqis87e9.apps.googleusercontent.com",
+          "client_id": "967484767326-e9gveqif5aof7r45f5fif0sqcsd6ko6a.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.agapeapp.app",
-            "certificate_hash": "3f94ecf0d7729232a2e4ec9b2fb16d5dfe67c37d"
+            "certificate_hash": "cd6e6d2588c6d0112808e24c724b17dc59a8c260"
           }
         },
         {
@@ -28,7 +28,7 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDFwgoYFx9R-rEtKMXtgw5OvLI2x5XRvYw"
+          "current_key": "AIzaSyCa2h9GfGUsoB8xL86f3u0HSgNOFnol0Ws"
         }
       ],
       "services": {
@@ -39,11 +39,11 @@
               "client_type": 3
             },
             {
-              "client_id": "967484767326-7jce42u0rg976l68dvj1e22vtvkhgsis.apps.googleusercontent.com",
+              "client_id": "967484767326-7d7pljdgn95gt7qkoh9gk46i9hfqbeb2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.agape-app.app",
-                "app_store_id": "6466037923"
+                "bundle_id": "com.agapeapp.app",
+                "app_store_id": "6466262448"
               }
             }
           ]
