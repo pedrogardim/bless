@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   TextInput,
   KeyboardTypeOptions,
-  InputModeOptions
+  InputModeOptions,
+  Platform
 } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
@@ -45,6 +46,7 @@ const Input: React.FC<InputProps> = ({
   onLayout,
   style
 }) => {
+  const [textInputHeight, setTextInputHeight] = useState(0);
   return (
     <View style={style}>
       {label && (
@@ -88,7 +90,20 @@ const Input: React.FC<InputProps> = ({
           inputMode={inputMode}
           keyboardType={keyboardType}
           editable={!disabled}
-          onLayout={onLayout}
+          onLayout={event => {
+            if (textInputHeight === 0) {
+              setTextInputHeight(event.nativeEvent.layout.height);
+            }
+            onLayout && onLayout(event);
+          }}
+          onContentSizeChange={event => {
+            setTextInputHeight(event.nativeEvent.contentSize.height);
+          }}
+          style={
+            //Android textarea height workaround
+            Platform.OS === 'android' &&
+            type === 'textarea' && { height: textInputHeight }
+          }
         />
       </View>
 
