@@ -61,8 +61,8 @@ module.exports = () => {
       ios: {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
-        bundleIdentifier: 'com.agape-app.app',
-        buildNumber: '2',
+        bundleIdentifier: 'com.agapeapp.app',
+        buildNumber: '4',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -88,8 +88,8 @@ module.exports = () => {
           backgroundColor: '#343434'
         },
         googleServicesFile: './config/google-services.json',
-        package: 'com.agape.app',
-        versionCode: 2,
+        package: 'com.agapeapp.app',
+        versionCode: 4,
         intentFilters: [
           {
             action: 'VIEW',
@@ -97,7 +97,7 @@ module.exports = () => {
             data: [
               {
                 scheme: 'https',
-                host: '*.agape-app.com',
+                host: 'agape-app.com',
                 pathPrefix: '/'
               }
             ],
