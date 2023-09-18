@@ -34,7 +34,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   }, [imageUrl]);
 
   return (
-    <View className="flex-1 overflow-visible mb-4">
+    <View className="flex-1 overflow-visible mb-6">
       <View className="h-8 z-10 flex-row items-center px-2">
         <UserPhoto
           className="h-12 w-12 border-background border-8 rounded-full"
