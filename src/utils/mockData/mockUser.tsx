@@ -2,6 +2,8 @@ export const mockUser = {
   _id: '6444d1471a7adf2066113a53',
   name: 'Liliany',
   profile: {
+    firstName: 'Liliany',
+    lastName: 'Megan',
     moreAboutMe: {
       church: ['evangelical'],
       education: [],
