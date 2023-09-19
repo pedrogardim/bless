@@ -15,10 +15,10 @@ import { logEvent } from 'utils/analyticsUtils';
 const LoginScreen = () => {
   const router = useRouter();
 
-  const params = useLocalSearchParams();
-  const path = usePathname();
-  console.log('params >>>', params);
-  console.log('path >>>', path);
+  // const params = useLocalSearchParams();
+  // const path = usePathname();
+  // console.log('params >>>', params);
+  // console.log('path >>>', path);
 
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);

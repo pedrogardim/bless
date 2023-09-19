@@ -3,7 +3,7 @@ import branch from 'react-native-branch';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
 // import queryString from 'query-string';
 
-const useBranchDeepLink = () => {
+const useBranchDeepLink = userId => {
   // const linkParse = uri => {
   //   const parsed = queryString.parseUrl(uri);
   //   //URI contem deeplink que não passa por branch.io
@@ -77,26 +77,18 @@ const useBranchDeepLink = () => {
 
   const getAffiliateUrl = async () => {
     const branchUniversalObject = await branch.createBranchUniversalObject(
-      'canonicalIdentifier223',
-      {
-        title: 'Your Content Title',
-        contentDescription: 'Your Content Description',
-        contentMetadata: {
-          customMetadata: {
-            name: 'John'
-          }
-        }
-      }
+      'refererId ' + userId
     );
 
     const linkProperties = {
-      feature: 'sharing',
-      channel: 'facebook',
-      campaign: 'content 123 launch'
+      feature: 'refer a friend',
+      channel: 'applink',
+      campaign: userId
     };
 
     let controlParams = {
-      $deeplink_path: 'page'
+      $deeplink_path: '/login',
+      custom: userId
     };
 
     const { url } = await branchUniversalObject.generateShortUrl(
