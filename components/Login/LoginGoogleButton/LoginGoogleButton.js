@@ -21,11 +21,21 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId,
-    iosClientId,
-    redirectUri: makeRedirectUri({
-      scheme: 'com.agapeapp.app'
-    })
+    iosClientId
   });
+
+  useEffect(() => {
+    const getRefererId = async () => {
+      try {
+        const affiliateId = await getAffiliateId();
+        console.log('Google Login button getAffiliateId', affiliateId);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    getRefererId();
+  }, [getAffiliateId]);
 
   useEffect(() => {
     const getUserData = async accessToken => {
@@ -34,7 +44,9 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         const data = await resp.json();
+
         const affiliateId = await getAffiliateId();
+        console.log('Google Login button getAffiliateId', affiliateId);
 
         await dispatch(
           loginSignup({

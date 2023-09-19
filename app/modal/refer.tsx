@@ -16,24 +16,24 @@ import { LoadingIndicator } from 'components/LoadingIndicator';
 
 export default function Refer() {
   const { t } = useTranslation();
-  const { getAffiliateUrl } = useBranchDeepLink();
-
-  useEffect(() => {
-    const fetchAffiliateUrl = async () => {
-      try {
-        const url = await getAffiliateUrl();
-        console.log('getAffiliateUrl', url);
-      } catch (error) {
-        console.error('Error fetching affiliate URL:', error);
-      }
-    };
-
-    fetchAffiliateUrl();
-  }, []);
   const { appUser } = useSelector(state => state.appUser);
+  const { getAffiliateUrl } = useBranchDeepLink(appUser._id);
   const { data: referralItems, isLoading } = useGetReferralListQuery(
     appUser._id
   );
+
+  const fetchAffiliateUrl = async () => {
+    try {
+      const url = await getAffiliateUrl();
+      console.log('getAffiliateUrl', url);
+    } catch (error) {
+      console.error('Error fetching affiliate URL:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchAffiliateUrl();
+  }, []);
 
   return (
     <ScrollContainer>
@@ -44,7 +44,12 @@ export default function Refer() {
         <View className="w-full gap-y-4 mt-1">
           <Text className="text-center px-6">{t('referAFriend.linkText')}</Text>
 
-          <Button label={'Em breve!'} variant="primary" size="small" />
+          <Button
+            label={'Em breve!'}
+            variant="primary"
+            size="small"
+            onPress={fetchAffiliateUrl}
+          />
           {/* TODO: uncomment after branch.io implementaion */}
 
           {/* <View className="px-4 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
