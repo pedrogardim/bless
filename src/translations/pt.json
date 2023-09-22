@@ -240,6 +240,7 @@
       "title": "Use o Ágape\ngratuitamente!",
       "linkText": "Envie seu link EXCLUSIVO de convite aos amigos e use as funcionalidades GOLD gratuitamente*.",
       "buttonsText": "Use os botões abaixo, se preferir:",
+      "shareText": "Eu tenho um presente pra você!",
       "faq": {
         "title": "Perguntas frequentes",
         "howItWorks": {
@@ -258,7 +259,8 @@
       "friends": {
         "title": "Amigos",
         "day": "1 dia",
-        "week": "7 dias"
+        "week": "7 dias",
+        "noFriends": "Você ainda não tem nenhum amigo convidado 🙁"
       }
     },
 

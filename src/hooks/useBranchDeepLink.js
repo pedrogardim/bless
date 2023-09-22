@@ -1,9 +1,6 @@
 import branch from 'react-native-branch';
-// import { Alert } from 'react-native';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import queryString from 'query-string';
 
-const useBranchDeepLink = () => {
+const useBranchDeepLink = userId => {
   // const linkParse = uri => {
   //   const parsed = queryString.parseUrl(uri);
   //   //URI contem deeplink que não passa por branch.io
@@ -56,16 +53,16 @@ const useBranchDeepLink = () => {
   });
 */
 
-  const getAffiliateId = async () => {
-    // let latestParams = await branch.getLatestReferringParams(); // params from last open
-    // console.log('>>> latestParams', latestParams);
+  const getReferrerId = async () => {
+    let latestParams = await branch.getLatestReferringParams(); // params from last open
+    console.log('>>> latestParams', latestParams);
 
     let installParams = await branch.getFirstReferringParams(); // params from original install
-    // console.log('>>> installParams ', installParams);
-    // console.log(
-    //   '>>> installParams AffiliateId: ',
-    //   installParams?.['~campaign'],
-    // );
+    console.log('>>> installParams ', installParams);
+    console.log(
+      '>>> installParams AffiliateId: ',
+      installParams?.['~campaign']
+    );
 
     return installParams?.['~campaign'];
 
@@ -75,8 +72,33 @@ const useBranchDeepLink = () => {
     // }
   };
 
+  const getAffiliateUrl = async () => {
+    const branchUniversalObject = await branch.createBranchUniversalObject(
+      'refererId ' + userId
+    );
+
+    const linkProperties = {
+      feature: 'refer a friend',
+      channel: 'applink',
+      campaign: userId
+    };
+
+    let controlParams = {
+      $deeplink_path: '/login',
+      custom: userId
+    };
+
+    const { url } = await branchUniversalObject.generateShortUrl(
+      linkProperties,
+      controlParams
+    );
+
+    return url;
+  };
+
   return {
-    getAffiliateId
+    getReferrerId,
+    getAffiliateUrl
   };
 };
 
