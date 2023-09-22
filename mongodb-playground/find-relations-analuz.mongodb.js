@@ -6,6 +6,6 @@
 use('agape');
 
 // Search for documents in the current collection.
-db.getCollection('matches').find({
-  _id: ObjectId('64ed9333e8fae146e3091218'),
+db.getCollection('relations').find({
+  _id: ObjectId('64fd9d38fc9399a51566313f'),
 });
