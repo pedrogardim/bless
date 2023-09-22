@@ -1,5 +1,4 @@
 import React from 'react';
-import { useRouter } from 'expo-router';
 import { Buffer } from 'buffer';
 import { useDispatch } from 'react-redux';
 import { loginSignup } from 'store/appUserSlice';
@@ -9,10 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 
 const LoginAppleButton = ({ setIsLoading, onLogin }) => {
-  const router = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { getAffiliateId } = useBranchDeepLink();
+  const { getReferrerId } = useBranchDeepLink();
 
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
@@ -34,7 +32,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
         );
 
       const payload = JSON.parse(parts[1]);
-      const affiliateId = await getAffiliateId();
+      const referrerId = await getReferrerId();
 
       await dispatch(
         loginSignup({
@@ -44,7 +42,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
             name: `${credential?.fullName.givenName || ''} ${
               credential?.fullName.familyName || ''
             }`,
-            affiliateId
+            referrerId
           }
         })
       );
@@ -55,7 +53,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
       if (error.code === 'ERR_REQUEST_CANCELED') {
         console.log('login canceled');
       } else {
-        console.log(e);
+        console.log(error);
       }
     }
   };

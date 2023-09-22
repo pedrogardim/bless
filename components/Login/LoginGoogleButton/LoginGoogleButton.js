@@ -7,14 +7,13 @@ import * as Google from 'expo-auth-session/providers/google';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
-import { makeRedirectUri } from 'expo-auth-session';
 
 WebBrowser.maybeCompleteAuthSession();
 
 const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { getAffiliateId } = useBranchDeepLink();
+  const { getReferrerId } = useBranchDeepLink();
 
   const { androidClientId, iosClientId } =
     Constants.expoConfig.extra.googleCredentials;
@@ -25,17 +24,17 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
   });
 
   useEffect(() => {
-    const getRefererId = async () => {
+    const getReferrerId = async () => {
       try {
-        const affiliateId = await getAffiliateId();
-        console.log('Google Login button getAffiliateId', affiliateId);
+        const referrerId = await getReferrerId();
+        console.log('Google Login button getReferrerId', referrerId);
       } catch (error) {
         console.log(error);
       }
     };
 
-    getRefererId();
-  }, [getAffiliateId]);
+    getReferrerId();
+  }, [getReferrerId]);
 
   useEffect(() => {
     const getUserData = async accessToken => {
@@ -45,13 +44,13 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
         });
         const data = await resp.json();
 
-        const affiliateId = await getAffiliateId();
-        console.log('Google Login button getAffiliateId', affiliateId);
+        const referrerId = await getReferrerId();
+        console.log('Google Login button getReferrerId', referrerId);
 
         await dispatch(
           loginSignup({
             key: 'email',
-            userData: { email: data.email, name: data.name, affiliateId }
+            userData: { email: data.email, name: data.name, referrerId }
           })
         );
         onLogin('Google');
@@ -67,7 +66,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
       getUserData(response.authentication.accessToken);
       setIsLoading(false);
     }
-  }, [response, dispatch, setIsLoading, getAffiliateId]);
+  }, [response, dispatch, setIsLoading, getReferrerId]);
 
   return (
     <Button

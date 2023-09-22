@@ -1,22 +1,27 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { View, Share } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
+import { openURL } from 'expo-linking';
+import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { updateUser } from 'store/appUserSlice';
+import { useGetReferralListQuery } from 'store/referralListApi';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
-
-import { Container, Text, ScrollContainer, ButtonIcon, Button } from 'uikit';
-
+import { Container, Text, ScrollContainer, Button, ButtonIcon } from 'uikit';
 import {
   FAQAccordeon,
   FriendsTable,
   HeaderImage
 } from 'components/Refer/partials';
-import { useGetReferralListQuery } from 'store/referralListApi';
-import { useSelector } from 'react-redux';
 import { LoadingIndicator } from 'components/LoadingIndicator';
 
 export default function Refer() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+
   const { appUser } = useSelector(state => state.appUser);
+
+  const [affiliateUrl, setAffiliateUrl] = useState(appUser.affiliateUrl);
   const { getAffiliateUrl } = useBranchDeepLink(appUser._id);
   const { data: referralItems, isLoading } = useGetReferralListQuery(
     appUser._id
@@ -25,38 +30,51 @@ export default function Refer() {
   const fetchAffiliateUrl = async () => {
     try {
       const url = await getAffiliateUrl();
-      console.log('getAffiliateUrl', url);
+      if (url) {
+        setAffiliateUrl(url);
+        await dispatch(
+          updateUser(appUser._id, { ...appUser, affiliateUrl: url })
+        );
+      }
     } catch (error) {
       console.error('Error fetching affiliate URL:', error);
     }
   };
 
   useEffect(() => {
-    fetchAffiliateUrl();
+    if (!affiliateUrl) fetchAffiliateUrl();
   }, []);
+
+  const copyToClipboard = async () => {
+    await Clipboard.setStringAsync(affiliateUrl);
+  };
+
+  const shareUrl = () => {
+    Share.share({
+      message: affiliateUrl,
+      //TODO: translate
+      title: t('referAFriend.shareText')
+    });
+  };
+
+  const shareToWhatsApp = () => {
+    const message = encodeURIComponent(
+      //TODO: translate
+      `${t('referAFriend.shareText')}\n${affiliateUrl}`
+    );
+    openURL(`whatsapp://send?text=${message}`);
+  };
 
   return (
     <ScrollContainer>
-      {/* TODO: uncomment after branch.io implementaion */}
-      {/* {isLoading && <LoadingIndicator />} */}
+      {isLoading && <LoadingIndicator />}
       <Container className="p-0 pb-16">
         <HeaderImage />
         <View className="w-full gap-y-4 mt-1">
           <Text className="text-center px-6">{t('referAFriend.linkText')}</Text>
-
-          <Button
-            label={'Em breve!'}
-            variant="primary"
-            size="small"
-            onPress={fetchAffiliateUrl}
-          />
-          {/* TODO: uncomment after branch.io implementaion */}
-
-          {/* <View className="px-4 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
-            <Text className="text-center mr-2 underline">
-              {'https://agape-app.app.link/12345678'}
-            </Text>
-            <ButtonIcon icon="content-copy" />
+          <View className="pl-5 pr-3 py-1 bg-gray-1 self-center rounded-full flex-row items-center">
+            <Text className="text-center mr-2 underline">{affiliateUrl}</Text>
+            <ButtonIcon icon="content-copy" onPress={copyToClipboard} />
           </View>
           <Text className="text-center text-gray-3">
             {t('referAFriend.buttonsText')}
@@ -67,17 +85,18 @@ export default function Refer() {
               variant="primary"
               icon={'share-variant'}
               size="small"
+              onPress={shareUrl}
             />
             <Button
               label={'WhatsApp'}
               variant="success"
               icon={'whatsapp'}
               size="small"
+              onPress={shareToWhatsApp}
             />
-          </View> */}
+          </View>
           <FAQAccordeon />
-          {/* TODO: uncomment after branch.io implementaion */}
-          {/* !isLoading && <FriendsTable items={referralItems} /> */}
+          {!isLoading && <FriendsTable items={referralItems} />}
         </View>
       </Container>
     </ScrollContainer>
