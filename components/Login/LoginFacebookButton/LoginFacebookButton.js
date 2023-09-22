@@ -11,7 +11,7 @@ import useBranchDeepLink from 'hooks/useBranchDeepLink';
 const LoginFacebookButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { getAffiliateId } = useBranchDeepLink();
+  const { getReferrerId } = useBranchDeepLink();
 
   const { appId, clientSecret, redirectURI } =
     Constants.expoConfig.extra.facebookCredentials;
@@ -41,12 +41,12 @@ const LoginFacebookButton = () => {
       );
 
       const data = await userInfoResponse.json();
-      const affiliateId = await getAffiliateId();
+      const referrerId = await getReferrerId();
 
       dispatch(
         loginSignup({
           key: 'email',
-          userData: { email: data.email, name: data.name, affiliateId }
+          userData: { email: data.email, name: data.name, referrerId }
         })
       );
     };
@@ -61,7 +61,7 @@ const LoginFacebookButton = () => {
     appId,
     redirectURI,
     clientSecret,
-    getAffiliateId
+    getReferrerId
   ]);
 
   return (

@@ -14,6 +14,7 @@ import { logEvent } from 'utils/analyticsUtils';
 
 const LoginScreen = () => {
   const router = useRouter();
+
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
