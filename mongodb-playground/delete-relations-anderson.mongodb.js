@@ -7,9 +7,14 @@ use('agape');
 
 // Search for documents in the current collection.
 db.getCollection('relations').deleteMany({
-  _id: ObjectId('64eb507848eef2cbba77fa5c'),
+  _id: ObjectId('65040b5811dac3519036930d'),
+});
+
+// Search for documents in the current collection.
+db.getCollection('relations').deleteMany({
+  _id: ObjectId('64fff7103710cfb6536cbc8b'),
 });
 
 db.getCollection('relations').deleteMany({
-  _id: ObjectId('64ed9333e8fae146e3091218'),
+  _id: ObjectId('64fd9d38fc9399a51566313f'),
 });
