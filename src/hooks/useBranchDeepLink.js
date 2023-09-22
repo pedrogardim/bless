@@ -1,7 +1,4 @@
 import branch from 'react-native-branch';
-// import { Alert } from 'react-native';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import queryString from 'query-string';
 
 const useBranchDeepLink = userId => {
   // const linkParse = uri => {
@@ -56,7 +53,7 @@ const useBranchDeepLink = userId => {
   });
 */
 
-  const getAffiliateId = async () => {
+  const getReferrerId = async () => {
     let latestParams = await branch.getLatestReferringParams(); // params from last open
     console.log('>>> latestParams', latestParams);
 
@@ -95,11 +92,12 @@ const useBranchDeepLink = userId => {
       linkProperties,
       controlParams
     );
+
     return url;
   };
 
   return {
-    getAffiliateId,
+    getReferrerId,
     getAffiliateUrl
   };
 };
