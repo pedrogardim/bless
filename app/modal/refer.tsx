@@ -52,14 +52,12 @@ export default function Refer() {
   const shareUrl = () => {
     Share.share({
       message: affiliateUrl,
-      //TODO: translate
       title: t('referAFriend.shareText')
     });
   };
 
   const shareToWhatsApp = () => {
     const message = encodeURIComponent(
-      //TODO: translate
       `${t('referAFriend.shareText')}\n${affiliateUrl}`
     );
     openURL(`whatsapp://send?text=${message}`);
