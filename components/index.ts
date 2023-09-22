@@ -7,3 +7,4 @@ export * from './NoResults';
 export * from './PhotoSelector';
 export * from './UserProfile';
 export * from './LoadingIndicator';
+export * from './SocialPost';
