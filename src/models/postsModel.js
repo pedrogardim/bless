@@ -6,8 +6,8 @@ var postSchema = mongoose.Schema({
   imageUrl: String,
   caption: String,
   category: String,
-  createdAt: Object,
-  reactions: Array,
+  createdAt: Date,
+  reactions: Object,
   location: mongoose.Schema.Types.Mixed,
 });
 
