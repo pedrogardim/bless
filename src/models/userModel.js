@@ -46,6 +46,7 @@ export const userSchema = mongoose.Schema({
   fbId: String,
   socialAuthType: String,
   referrerId: ObjectId,
+  affiliateUrl: String,
   platform: String,
   createdAt: Date,
   lastLoginAt: Date,
