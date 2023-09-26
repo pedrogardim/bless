@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { isUserGold } from 'utils/planUtils';
 
 import AddReaction from './AddReaction';
+import ReactionsList from './ReactionsList';
 
 interface SocialPostProps {
   postData: SocialPostType;
@@ -24,7 +25,8 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   const [imageHeight, setImageHeight] = useState<number>(
     (Dimensions.get('window').width * 9) / 16
   );
-  const [isReactionsOpen, setIsReactionsOpen] = useState(false);
+  const [isAddReactionsOpen, setIsAddReactionsOpen] = useState(false);
+  const [isReactionsListOpen, setIsReactionsListOpen] = useState(false);
 
   const { imageUrl, userData, category, caption, createdAt, reactions } =
     postData;
@@ -38,7 +40,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   }, [imageUrl]);
 
   return (
-    <TouchableWithoutFeedback onPress={() => setIsReactionsOpen(false)}>
+    <TouchableWithoutFeedback onPress={() => setIsAddReactionsOpen(false)}>
       <View className="flex-1 overflow-visible mb-6">
         <View className="h-8 z-10 flex-row items-center px-2">
           <UserPhoto
@@ -60,15 +62,15 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
         />
         <View className="h-16 z-10 flex-row items-center px-4 overflow-visible -mt-6 -mb-2">
           <AddReaction
-            isOpen={isReactionsOpen}
-            onClose={() => setIsReactionsOpen(false)}
+            isOpen={isAddReactionsOpen}
+            onClose={() => setIsAddReactionsOpen(false)}
             onReaction={type => console.log('TODO: Add reaction', type)}
           />
           <ButtonIcon
             className="p-2 bg-background border-0 text-gray-2 font-h6"
             icon="emoticon-happy-outline"
             variant="secondary"
-            onPress={() => setIsReactionsOpen(p => !p)}
+            onPress={() => setIsAddReactionsOpen(p => !p)}
           />
           <ButtonIcon
             className="p-2 bg-background border-0 ml-2"
@@ -85,20 +87,17 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
           {caption}
         </Text>
         <View className="flex-row mt-2">
-          <Text className="text-gray-2">
-            {dateString.charAt(0).toUpperCase() + dateString.slice(1)}
-          </Text>
           {reactions && (
             <TouchableOpacity
-              className="ml-auto flex-row items-center"
-              onPress={() => console.log('Pressed, TODO: change')}
+              className="mr-auto flex-row items-center"
+              onPress={() => setIsReactionsListOpen(p => !p)}
             >
               {Object.keys(reactions)
                 .slice(0, 3)
                 .map(reaction => (
                   <UserPhoto
                     key={reaction}
-                    onPress={() => console.log('Pressed, TODO: change')}
+                    onPress={() => setIsReactionsListOpen(p => !p)}
                     className="h-5 w-5 ml-1"
                     source={{ uri: reactions[reaction].profileImage }}
                   />
@@ -108,7 +107,11 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
               }`}</Text>
             </TouchableOpacity>
           )}
+          <Text className="text-gray-2">
+            {dateString.charAt(0).toUpperCase() + dateString.slice(1)}
+          </Text>
         </View>
+        <ReactionsList isOpen={isReactionsListOpen} postReactions={reactions} />
       </View>
     </TouchableWithoutFeedback>
   );
