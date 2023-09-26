@@ -9,7 +9,7 @@ interface AddReactionProps {
   onReaction: (type: UserReaction['type']) => void;
 }
 
-const reactions: UserReaction[] = [
+export const reactionTypes: UserReaction[] = [
   { type: 'like', emoji: '👍' },
   { type: 'smile', emoji: '😊' },
   { type: 'love', emoji: '❤️' }
@@ -45,7 +45,7 @@ const AddReaction: React.FC<AddReactionProps> = ({
       className="absolute flex-row justify-between bg-gray-1 py-2 px-3 rounded-2xl z-10 top-14 left-4"
       style={{ width: widthInterpolation, opacity: animatedValue }}
     >
-      {reactions.map(reaction => (
+      {reactionTypes.map(reaction => (
         <TouchableOpacity
           key={reaction.type}
           onPress={() => handleReaction(reaction.type)}
