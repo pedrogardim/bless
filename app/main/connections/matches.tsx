@@ -1,10 +1,10 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
-import { RefreshControl, View } from 'react-native';
+import { View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useGetUserMatchesQuery } from 'store/matchApi';
-import { NoResults, LoadingIndicator } from 'components';
+import { NoResults, LoadingIndicator, CustomRefreshControl } from 'components';
 import { ScrollContainer, Text, UserPhoto } from 'uikit';
 
 export default function Matches() {
@@ -31,7 +31,7 @@ export default function Matches() {
   return (
     <ScrollContainer
       refreshControl={
-        <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+        <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
       className="flex-1"
     >
