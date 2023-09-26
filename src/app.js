@@ -26,15 +26,12 @@ import { test } from './routes/testRoute.js';
 import { posts } from './routes/postsRoute.js';
 import { socketHandler } from './controllers/socketController.js';
 
-import { getSettings } from './controllers/settingsController.js';
-
 import config from './config/index.js';
 
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('MongoDB connected...');
-    getSettings();
   })
   .catch(err => console.log(err));
 
