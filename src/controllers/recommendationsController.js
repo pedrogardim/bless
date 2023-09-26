@@ -5,9 +5,9 @@ import moment from 'moment';
 import User from '../models/userModel.js';
 import Relation from '../models/relationModel.js';
 
-import { allowedDailySwipes } from './settingsController.js';
 import { updateUserActivity } from './userController.js';
-import { calculateAffinity } from '../utils/affinityScore.js';
+
+const recommendationSize = +process.env.RECOMMENDATION_SIZE;
 
 export const getRecommendations = async (req, reply) => {
   try {
@@ -100,10 +100,10 @@ export const getRecommendations = async (req, reply) => {
           },
         },
       },
-      sortMode === 'affinity' && { $sample: { size: allowedDailySwipes } },
+      sortMode === 'affinity' && { $sample: { size: recommendationSize } },
       sortMode === 'distance' && { $sort: { distance_in_meters: 1 } },
       {
-        $limit: allowedDailySwipes,
+        $limit: recommendationSize,
       },
       {
         $project: {
