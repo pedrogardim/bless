@@ -24,13 +24,21 @@ export default function Feed() {
           createdAt: '2023-09-10T15:21:19Z',
           reactions: {
             abc: { type: 'like', profileImage: mockUser.profile.images[0] },
-            bcs: { type: 'dislike', profileImage: mockUser.profile.images[1] },
-            false: {
-              type: 'dislike',
+            abc1: { type: 'like', profileImage: mockUser.profile.images[1] },
+            abc2: { type: 'like', profileImage: mockUser.profile.images[2] },
+            abc3: { type: 'like', profileImage: mockUser.profile.images[3] },
+            abc4: { type: 'like', profileImage: mockUser.profile.images[4] },
+            abc6: { type: 'like', profileImage: mockUser.profile.images[5] },
+            abc7: { type: 'like', profileImage: mockUser.profile.images[3] },
+            abc8: { type: 'like', profileImage: mockUser.profile.images[0] },
+            abc9: { type: 'like', profileImage: mockUser.profile.images[2] },
+            bcs: { type: 'love', profileImage: mockUser.profile.images[1] },
+            mkl: {
+              type: 'like',
               profileImage: mockUser.profile.images[2]
             },
-            sadf: { type: 'dislike', profileImage: mockUser.profile.images[3] },
-            das: { type: 'dislike', profileImage: mockUser.profile.images[4] }
+            sadf: { type: 'smile', profileImage: mockUser.profile.images[3] },
+            das: { type: 'smile', profileImage: mockUser.profile.images[4] }
           }
         }}
       />
