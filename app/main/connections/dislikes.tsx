@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, RefreshControl } from 'react-native';
+import { View } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 import moment from 'moment';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollContainer, Text, UserPhoto } from 'uikit';
-import { NoResults, LoadingIndicator } from 'components';
+import { NoResults, LoadingIndicator, CustomRefreshControl } from 'components';
 import { undoRelation } from 'store/relationsSlice';
 import { useGetDislikesQuery } from 'store/relationApi';
 import { isUserGold } from 'utils/planUtils';
@@ -44,7 +44,7 @@ export default function Dislikes() {
   return (
     <ScrollContainer
       refreshControl={
-        <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+        <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
       className="flex-1"
     >
