@@ -12,7 +12,8 @@ import { ButtonIcon, UserBadge, Tag, Text, Image, UserPhoto } from 'uikit';
 import { SocialPost as SocialPostType } from 'types/posts';
 import { useTranslation } from 'react-i18next';
 import { isUserGold } from 'utils/planUtils';
-import Reactions from './Reactions';
+
+import AddReaction from './AddReaction';
 
 interface SocialPostProps {
   postData: SocialPostType;
@@ -58,7 +59,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
           style={{ height: imageHeight }}
         />
         <View className="h-16 z-10 flex-row items-center px-4 overflow-visible -mt-6 -mb-2">
-          <Reactions
+          <AddReaction
             isOpen={isReactionsOpen}
             onClose={() => setIsReactionsOpen(false)}
             onReaction={type => console.log('TODO: Add reaction', type)}
