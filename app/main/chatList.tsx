@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshControl } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { ScrollContainer, Container, Input, Banner } from 'uikit';
-import { ChatListItem, NoResults, LoadingIndicator } from 'components';
+import {
+  ChatListItem,
+  NoResults,
+  LoadingIndicator,
+  CustomRefreshControl
+} from 'components';
 import { useGetUserMatchesQuery } from 'store/matchApi';
 import { searchValidation } from 'utils/searchUtils';
 
@@ -47,7 +51,7 @@ export default function ChatList() {
       {!isLoading && (
         <ScrollContainer
           refreshControl={
-            <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+            <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
           }
           className="flex-1"
         >
