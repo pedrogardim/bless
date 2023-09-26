@@ -1,6 +1,6 @@
 type UserReaction = {
-  //TODO: update final types
-  type: 'like' | 'dislike';
+  type: 'like' | 'smile' | 'love';
+  emoji: '👍' | '😊' | '❤️';
   profileImage: string;
 };
 
