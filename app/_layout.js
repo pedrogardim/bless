@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { Platform, StatusBar } from 'react-native';
 import {
   SplashScreen,
   Stack,
@@ -93,6 +93,7 @@ export default function Layout() {
       <PortalProvider>
         <StoreProvider>
           <SocketProvider>
+            <StatusBar barStyle="light-content" />
             <Stack screenOptions={stackOptions}>
               <Stack.Screen name="settings/edit" options={screenOptions} />
               <Stack.Screen name="settings/interests" options={screenOptions} />
