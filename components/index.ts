@@ -1,5 +1,6 @@
 export * from './Banners';
 export * from './Chat';
+export * from './CustomRefreshControl';
 export * from './DatePicker';
 export * from './Login';
 export * from './Navbar';
