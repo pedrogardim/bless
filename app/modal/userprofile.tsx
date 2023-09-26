@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Dimensions, View } from 'react-native';
+import { Dimensions, FlatList, View } from 'react-native';
 
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSelector } from 'react-redux';
+
+import Swiper from 'react-native-swiper';
 
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
@@ -19,12 +21,15 @@ import {
   TextLink,
   ButtonIcon
 } from 'uikit';
+
 import {
   BlockUserModal,
   ConnectActionBarWrapper,
   ReportUserModal,
-  LoadingIndicator
+  LoadingIndicator,
+  PostsGrid
 } from 'components';
+
 import { useGetUserProfileQuery } from 'store/userApi';
 import { isUserGold } from 'utils/planUtils';
 
@@ -52,14 +57,23 @@ export default function UserProfile() {
     );
   }
 
+  console.log(userProfile.postsCount);
   return (
     <>
       <ConnectActionBarWrapper itemId={userProfileId as string}>
         <Container safeArea="none" className="p-0 h-full mb-8">
-          <Image
-            source={{ uri: userProfile.profile.images[0] }}
+          <Swiper
+            loop={false}
+            dot={<View className="h-2 w-2 mb-8 rounded-full bg-gray-4 mx-1" />}
+            activeDot={
+              <View className="h-2 w-2 r mb-8 rounded-full bg-primary mx-1" />
+            }
             style={[{ height: screenHeight / 2 }]}
-          />
+          >
+            {userProfile.profile.images.map((imageUrl: string) => (
+              <Image source={{ uri: imageUrl }} key={imageUrl} />
+            ))}
+          </Swiper>
           <ButtonIcon
             className="absolute top-6 right-4"
             icon="close"
@@ -76,9 +90,7 @@ export default function UserProfile() {
               'items-center'
             )}
           >
-            <View
-              className={classNames('flex-row justify-center gap-x-4', 'mb-2')}
-            >
+            <View className="flex-row justify-center gap-x-4">
               {/* TODO: Remover IFs */}
               {userProfile.affinity && (
                 <StatusTag
@@ -99,7 +111,7 @@ export default function UserProfile() {
               )} ${userProfile.connectedAt.toLocaleDateString('pt-BR')}`}
             </Text> */}
 
-            <View className="my-4 items-start w-full">
+            <View className="mt-4 items-start w-full">
               <UserStatus showLabel isOnline={userProfile.isOnline} />
               <View className="flex-row items-center">
                 <Text size="h2" bold>
@@ -110,19 +122,29 @@ export default function UserProfile() {
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
-              <View
-                className={classNames(
-                  'flex-row justify-center gap-x-4',
-                  'mb-2'
-                )}
-              ></View>
-              <Text
-                size="h6"
-                className="text-gray-3 font-sans-italic"
-                numberOfLines={3}
-              >
-                {userProfile.profile.bio}
-              </Text>
+              <View className="flex-row justify-center gap-x-4 mt-2">
+                <StatusTag
+                  variant="connections"
+                  label={t('userDetails.connections', {
+                    connections: userProfile.matchesCount
+                  })}
+                />
+                <StatusTag
+                  variant="posts"
+                  label={t('userDetails.posts', {
+                    posts: userProfile.postsCount
+                  })}
+                />
+              </View>
+              {userProfile.profile.bio && (
+                <Text
+                  size="h6"
+                  className="text-gray-3 font-sans-italic mt-3"
+                  numberOfLines={3}
+                >
+                  {userProfile.profile.bio}
+                </Text>
+              )}
             </View>
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({
@@ -130,6 +152,7 @@ export default function UserProfile() {
                 label: t(`MyInterests.${tag}`)
               }))}
               selection={appUser?.profile?.interests}
+              className="mt-3"
             />
             {userProfile.profile.interests.length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">
@@ -137,18 +160,7 @@ export default function UserProfile() {
               </Text>
             )}
             <View className="w-full">
-              <View className="flex-row flex-wrap gap-2">
-                {userProfile.profile.images
-                  .slice(1, userProfile.profile.images.length)
-                  .map((image: string) => (
-                    <Image
-                      key={image}
-                      source={{ uri: image }}
-                      className="flex-1 min-w-[26%]  aspect-square"
-                      // max-w-[32%]
-                    />
-                  ))}
-              </View>
+              <PostsGrid />
             </View>
             <View className="flex-row mt-4 w-full justify-between px-4">
               <TextLink
