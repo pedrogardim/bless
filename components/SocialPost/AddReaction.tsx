@@ -1,25 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, Animated } from 'react-native';
 import { Text } from 'uikit';
+import { UserReaction } from 'types/posts';
 
-type Reaction = {
-  type: 'like' | 'smile' | 'love';
-  emoji: '👍' | '😊' | '❤️';
-};
-
-interface ReactionsProps {
+interface AddReactionProps {
   isOpen: boolean;
   onClose: () => void;
-  onReaction: (type: Reaction['type']) => void;
+  onReaction: (type: UserReaction['type']) => void;
 }
 
-const reactions: Reaction[] = [
+const reactions: UserReaction[] = [
   { type: 'like', emoji: '👍' },
   { type: 'smile', emoji: '😊' },
   { type: 'love', emoji: '❤️' }
 ];
 
-const Reactions: React.FC<ReactionsProps> = ({
+const AddReaction: React.FC<AddReactionProps> = ({
   isOpen,
   onClose,
   onReaction
@@ -39,7 +35,7 @@ const Reactions: React.FC<ReactionsProps> = ({
     outputRange: [0, 128]
   });
 
-  const handleReaction = (reactionType: Reaction['type']) => {
+  const handleReaction = (reactionType: UserReaction['type']) => {
     onReaction(reactionType);
     onClose();
   };
@@ -61,4 +57,4 @@ const Reactions: React.FC<ReactionsProps> = ({
   );
 };
 
-export default Reactions;
+export default AddReaction;
