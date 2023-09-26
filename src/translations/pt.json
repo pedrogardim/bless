@@ -373,7 +373,10 @@
 
     "userDetails": {
       "connectedAt": "Conectados em",
-      "commonInterrests": "Em destaque, os interesses que vocês têm em comum."
+      "commonInterrests": "Em destaque, os interesses que vocês têm em comum.",
+      "recentPosts": "Post recentes",
+      "connections": "{{connections}} conexões",
+      "posts": "{{posts}} posts"
     },
 
     "profile": {
