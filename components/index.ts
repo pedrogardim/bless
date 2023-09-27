@@ -9,3 +9,4 @@ export * from './PhotoSelector';
 export * from './UserProfile';
 export * from './LoadingIndicator';
 export * from './SocialPost';
+export * from './PostsGrid';
