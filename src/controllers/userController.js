@@ -6,6 +6,7 @@ import User from '../models/userModel.js';
 import DeletedUser from '../models/deletedUserModel.js';
 import Relation from '../models/relationModel.js';
 import Match from '../models/matchModel.js';
+import Post from '../models/postsModel.js';
 
 import { onRemoveMatch } from './matchController.js';
 import { removeFolder } from './storageController.js';
@@ -80,6 +81,10 @@ export const getUserProfile = async (req, reply) => {
         targetUser.location.coordinates,
       );
     }
+
+    user.postsCount = await Post.count({ userId: req.params._id });
+    user.matchesCount = await Match.count({ match: req.params._id });
+
     return user;
   } catch (err) {
     throw boom.boomify(err);
