@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dimensions, FlatList, View } from 'react-native';
+import { Dimensions, View } from 'react-native';
 
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSelector } from 'react-redux';
@@ -57,7 +57,6 @@ export default function UserProfile() {
     );
   }
 
-  console.log(userProfile.postsCount);
   return (
     <>
       <ConnectActionBarWrapper itemId={userProfileId as string}>
@@ -159,9 +158,7 @@ export default function UserProfile() {
                 {t('userDetails.commonInterrests')}
               </Text>
             )}
-            <View className="w-full">
-              <PostsGrid />
-            </View>
+            <PostsGrid userId={userProfileId as string} />
             <View className="flex-row mt-4 w-full justify-between px-4">
               <TextLink
                 label="Bloquear usuário"
