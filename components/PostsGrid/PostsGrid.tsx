@@ -16,6 +16,7 @@ interface PostsGridProps {
 const PostsGrid: React.FC<PostsGridProps> = ({ userId }) => {
   const { t } = useTranslation();
 
+  //TODO: implement createApi
   const posts = [
     'https://source.unsplash.com/featured/?mountains',
     'https://source.unsplash.com/featured/?sunrise',
