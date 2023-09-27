@@ -54,6 +54,8 @@ export const userSchema = mongoose.Schema({
   energyLevel: Number,
   affinity: Number,
   distance: Number,
+  postsCount: Number,
+  matchesCount: Number,
 });
 
 // Export Contact model
