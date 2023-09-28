@@ -36,6 +36,7 @@ const PostsGrid: React.FC<PostsGridProps> = ({ userId }) => {
         {posts.slice(0, MAX_POSTS + 1).map((post, index) => (
           <TouchableOpacity
             onPress={() => console.log('TODO:implement press', post)}
+            key={index}
           >
             <Image
               key={post}
