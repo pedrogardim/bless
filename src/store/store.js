@@ -26,6 +26,7 @@ import { userApi } from './userApi';
 import { matchApi } from './matchApi';
 import { relationApi } from './relationApi';
 import { referralListApi } from './referralListApi';
+import { postsApi } from './postsApi';
 
 const persistConfig = {
   key: 'root',
@@ -46,7 +47,8 @@ const rootReducer = combineReducers({
   [userApi.reducerPath]: userApi.reducer,
   [matchApi.reducerPath]: matchApi.reducer,
   [relationApi.reducerPath]: relationApi.reducer,
-  [referralListApi.reducerPath]: referralListApi.reducer
+  [referralListApi.reducerPath]: referralListApi.reducer,
+  [postsApi.reducerPath]: postsApi.reducer
 });
 
 export const store = configureStore({
@@ -62,6 +64,7 @@ export const store = configureStore({
       .concat(matchApi.middleware)
       .concat(relationApi.middleware)
       .concat(referralListApi.middleware)
+      .concat(postsApi.middleware)
 });
 
 setupListeners(store.dispatch);
