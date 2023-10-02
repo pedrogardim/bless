@@ -230,7 +230,14 @@
         "text": "Aqui você verá publicações de pessoas conectadas com você."
       }
     },
-
+    "social": {
+      "createPost": "Criar post",
+      "publishSomething": "Publique algo interessante",
+      "category": "Tema",
+      "chooseAPicture": "Selecione uma foto",
+      "caption": "Descrição",
+      "publish": "Publicar"
+    },
     "referAFriend": {
       "bannerRefer": {
         "title": "Envie um presente para seus amigos!",

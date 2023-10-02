@@ -85,7 +85,8 @@ export default function Layout() {
     headerLeft: null,
     headerRight: renderCloseButton,
     presentation: 'modal',
-    headerShown: true
+    headerShown: true,
+    headerTitleStyle: { fontFamily: 'Nunito_700Bold', fontSize: 24 }
   };
 
   return (
@@ -106,6 +107,7 @@ export default function Layout() {
               <Stack.Screen name="modal/refer" options={modalOptions} />
               <Stack.Screen name="modal/paywall" options={modalOptions} />
               <Stack.Screen name="modal/myenergy" options={modalOptions} />
+              <Stack.Screen name="modal/newpost" options={modalOptions} />
               <Stack.Screen
                 name="modal/userprofile"
                 options={{ presentation: 'modal' }}
