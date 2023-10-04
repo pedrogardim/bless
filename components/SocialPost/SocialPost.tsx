@@ -92,19 +92,19 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
               className="mr-auto flex-row items-center"
               onPress={() => setIsReactionsListOpen(p => !p)}
             >
-              {Object.keys(reactions)
-                .slice(0, 3)
-                .map(reaction => (
-                  <UserPhoto
-                    key={reaction}
-                    onPress={() => setIsReactionsListOpen(p => !p)}
-                    className="h-5 w-5 ml-1"
-                    source={{ uri: reactions[reaction].profileImage }}
-                  />
-                ))}
-              <Text className="ml-1 text-gray-2">{`+${
-                Object.keys(reactions).length - 3
-              }`}</Text>
+              {reactions.slice(0, 3).map(reaction => (
+                <UserPhoto
+                  key={reaction.userId}
+                  onPress={() => setIsReactionsListOpen(p => !p)}
+                  className="h-5 w-5 ml-1"
+                  source={{ uri: reaction.profileImage }}
+                />
+              ))}
+              <Text className="ml-1 text-gray-2">
+                {reactions.length > 3
+                  ? `+${reactions.length - 3}`
+                  : reactions.length}
+              </Text>
             </TouchableOpacity>
           )}
           <Text className="text-gray-2">

@@ -7,7 +7,7 @@ import { reactionTypes } from './AddReaction';
 
 interface ReactionsListProps {
   isOpen: boolean;
-  postReactions: { [key: string]: UserReaction };
+  postReactions: UserReaction[];
 }
 
 const ReactionsList: React.FC<ReactionsListProps> = ({
@@ -69,14 +69,14 @@ const ReactionsList: React.FC<ReactionsListProps> = ({
               rowGap: 4
             }}
           >
-            {Object.entries(postReactions)
-              .filter(reaction => reaction[1].type === reactionType.type)
+            {postReactions
+              .filter(reaction => reaction.type === reactionType.type)
               .map(reaction => (
                 <UserPhoto
-                  key={reaction[0]}
+                  key={reaction.userId}
                   className="w-8 h-8"
-                  source={{ uri: reaction[1].profileImage }}
-                  onPress={() => handleUserPress(reaction[0])}
+                  source={{ uri: reaction.profileImage }}
+                  onPress={() => handleUserPress(reaction.userId)}
                 />
               ))}
           </ScrollView>
