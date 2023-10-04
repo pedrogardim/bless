@@ -108,30 +108,43 @@ export const toggleReaction = async (req, reply) => {
   try {
     let { reaction, userId, postId } = req.body;
     postId = mongoose.Types.ObjectId(postId);
+    userId = mongoose.Types.ObjectId(userId);
 
-    const pipeline = [
-      { $match: { _id: postId } },
+    let pullResult, updateResult, addResult;
+
+    pullResult = await Post.updateOne(
       {
-        $project: {
-          currentReaction: `$reactions.${userId}`,
+        _id: postId,
+        reactions: {
+          $elemMatch: { userId: userId, type: reaction },
         },
       },
-    ];
-
-    const { currentReaction } = (await Post.aggregate(pipeline))[0];
-
-    const newReaction = currentReaction !== reaction ? reaction : undefined;
-
-    await Post.findOneAndUpdate(
-      { _id: postId },
-      {
-        $set: {
-          [`reactions.${userId}`]: newReaction,
-        },
-      },
+      { $pull: { reactions: { userId: userId } } },
     );
 
-    return { newReaction };
+    if (pullResult.matchedCount === 0) {
+      updateResult = await Post.updateOne(
+        { _id: postId, 'reactions.userId': userId },
+        { $set: { 'reactions.$.type': reaction } },
+      );
+
+      if (updateResult.matchedCount === 0) {
+        addResult = await Post.updateOne(
+          { _id: postId, 'reactions.userId': { $ne: userId } },
+          {
+            $addToSet: {
+              reactions: { userId: userId, type: reaction },
+            },
+          },
+        );
+      }
+    }
+
+    return {
+      pullResult: pullResult?.modifiedCount,
+      updateResult: updateResult?.modifiedCount,
+      addResult: addResult?.modifiedCount,
+    };
   } catch (err) {
     throw boom.boomify(err);
   }
