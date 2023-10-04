@@ -7,7 +7,7 @@ var postSchema = mongoose.Schema({
   caption: String,
   category: String,
   createdAt: Date,
-  reactions: Object,
+  reactions: Array,
   location: mongoose.Schema.Types.Mixed,
 });
 
