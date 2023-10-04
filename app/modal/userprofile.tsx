@@ -49,6 +49,9 @@ export default function UserProfile() {
     targetId: appUser._id
   });
 
+  const isUserOnline =
+    +new Date() - +new Date(userProfile?.lastActivityAt) <= 3600 * 1000;
+
   if (isLoading || !userProfile) {
     return (
       <Container safeArea="none" className="h-full">
@@ -111,7 +114,7 @@ export default function UserProfile() {
             </Text> */}
 
             <View className="mt-4 items-start w-full">
-              <UserStatus showLabel isOnline={userProfile.isOnline} />
+              <UserStatus showLabel isOnline={isUserOnline} />
               <View className="flex-row items-center">
                 <Text size="h2" bold>
                   {userProfile.profile.firstName}
