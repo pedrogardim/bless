@@ -228,6 +228,10 @@
       "feed": {
         "title": "Em breve!",
         "text": "Aqui você verá publicações de pessoas conectadas com você."
+      },
+      "myPosts": {
+        "title": "Você ainda não publicou nada",
+        "text": "Aperte o botão abaixo para criar uma publicação"
       }
     },
     "social": {
@@ -236,7 +240,8 @@
       "category": "Tema",
       "chooseAPicture": "Selecione uma foto",
       "caption": "Descrição",
-      "publish": "Publicar"
+      "publish": "Publicar",
+      "myPosts": "Meus posts"
     },
     "referAFriend": {
       "bannerRefer": {
@@ -388,6 +393,9 @@
 
     "profile": {
       "title": "Editar perfil",
+      "profile": "Perfil",
+      "interests": "Interesses",
+      "posts": "Posts",
       "fields": {
         "email": "E-mail",
         "bio": "Bio",
