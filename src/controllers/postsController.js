@@ -3,10 +3,21 @@ import mongoose from 'mongoose';
 
 import Post from '../models/postsModel.js';
 import Match from '../models/matchModel.js';
+import {
+  addPostUserInfo,
+  addPostReactionsUserPicture,
+} from '../utils/pipelines.js';
 
 export const getPostById = async (req, reply) => {
   try {
-    const post = await Post.findById(req.params._id);
+    let postId = mongoose.Types.ObjectId(req.params._id);
+    const postPipeline = [
+      { $match: { _id: postId } },
+      ...addPostUserInfo,
+      ...addPostReactionsUserPicture,
+    ];
+
+    const post = (await Post.aggregate(postPipeline))[0];
     return post;
   } catch (err) {
     throw boom.boomify(err);
@@ -40,6 +51,8 @@ export const getPostsMyFeed = async (req, reply) => {
       { $match: { userId: { $in: matches } } },
       { $skip: (page - 1) * limit },
       { $limit: limit },
+      ...addPostUserInfo,
+      ...addPostReactionsUserPicture,
     ];
 
     const posts = await Post.aggregate(postPipeline);
@@ -63,6 +76,8 @@ export const getMyPosts = async (req, reply) => {
       { $match: { userId: userId } },
       { $skip: (page - 1) * limit },
       { $limit: limit },
+      ...addPostUserInfo,
+      ...addPostReactionsUserPicture,
     ];
 
     const posts = await Post.aggregate(pipeline);
