@@ -1,10 +1,14 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
+import { SocialPost } from 'types/posts';
 import { authBaseQuery } from 'utils/http';
 
 export const postsApi = createApi({
   reducerPath: 'postsApi',
   baseQuery: authBaseQuery,
   endpoints: builder => ({
+    getMyPosts: builder.query<SocialPost[], string>({
+      query: _id => `posts/my_posts/${_id}`
+    }),
     addPost: builder.mutation({
       query: postData => ({
         url: 'posts',
@@ -15,4 +19,4 @@ export const postsApi = createApi({
   })
 });
 
-export const { useAddPostMutation } = postsApi;
+export const { useAddPostMutation, useGetMyPostsQuery } = postsApi;

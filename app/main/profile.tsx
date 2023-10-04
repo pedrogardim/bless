@@ -62,7 +62,7 @@ export default function Profile() {
                   className="mb-1"
                 />
               </Link>
-              <Text>Perfil</Text>
+              <Text>{t('profile.profile')}</Text>
             </View>
             <View className="items-center">
               <Link href="/settings/interests" asChild>
@@ -73,7 +73,18 @@ export default function Profile() {
                   className="mb-1"
                 />
               </Link>
-              <Text>Interesses</Text>
+              <Text>{t('profile.interests')}</Text>
+            </View>
+            <View className="items-center">
+              <Link href="/settings/myposts" asChild>
+                <ButtonIcon
+                  icon="image-plus"
+                  size="medium"
+                  variant="primary"
+                  className="mb-1"
+                />
+              </Link>
+              <Text>{t('profile.posts')}</Text>
             </View>
           </View>
         </View>
