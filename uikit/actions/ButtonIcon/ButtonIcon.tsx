@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableHighlight } from 'react-native';
+import { TextStyle, TouchableHighlight } from 'react-native';
 import { theme } from '../../../tailwind.config';
 import Icon from '../../foundation/Icon/Icon';
 
@@ -18,7 +18,7 @@ export interface ButtonIconProps {
   disabled?: boolean;
   icon: string;
   onPress?: () => void;
-  style?: object[];
+  style?: any[];
   className?: string;
 }
 
@@ -97,6 +97,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
     >
       <Icon
         name={icon}
+        style={{ ...style?.find(e => e.color) }}
         className={classNames(
           disabled && 'text-background',
           size === 'medium' ? 'text-h1' : 'text-h3',
