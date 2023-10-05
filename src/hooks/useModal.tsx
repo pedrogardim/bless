@@ -21,18 +21,19 @@ const useModal = () => {
 
   const hideModal = useCallback(() => {
     setModalProps(prev => ({ ...prev, show: false }));
-    unmount();
+    unmount('modal');
   }, []);
 
   useEffect(() => {
     if (modalProps.show) {
-      mount(ModalComponent);
+      mount('modal', ModalComponent);
     }
   }, [modalProps]);
 
   const ModalComponent = useMemo(
     () => (
       <Modal
+        key="modal"
         className="mx-4"
         show={modalProps.show}
         title={modalProps.title}
