@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { ButtonIcon, UserBadge, Tag, Text, Image, UserPhoto } from 'uikit';
 
-import { SocialPost as SocialPostType } from 'types/posts';
+import { SocialPost as SocialPostType, UserReaction } from 'types/posts';
 import { useTranslation } from 'react-i18next';
 import { isUserGold } from 'utils/planUtils';
 
@@ -17,6 +17,7 @@ import AddReaction from './AddReaction';
 import ReactionsList from './ReactionsList';
 import { useSelector } from 'react-redux';
 import classNames from 'classnames';
+import { useToggleReactionMutation } from 'store/postsApi';
 
 interface SocialPostProps {
   postData: SocialPostType;
@@ -25,25 +26,56 @@ interface SocialPostProps {
 const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
+
+  const [toggleReaction] = useToggleReactionMutation();
+
   const [imageHeight, setImageHeight] = useState<number>(
     (Dimensions.get('window').width * 9) / 16
   );
   const [isAddReactionsOpen, setIsAddReactionsOpen] = useState(false);
   const [isReactionsListOpen, setIsReactionsListOpen] = useState(false);
 
-  const {
-    imageUrl,
-    userData,
-    category,
-    caption,
-    createdAt,
-    reactions,
-    userId
-  } = postData;
+  const [reactions, setReactions] = useState(postData.reactions);
+
+  const { imageUrl, userData, category, caption, createdAt, userId } = postData;
 
   const dateString = moment(createdAt).fromNow();
 
   const isFromUser = appUser._id === userId;
+
+  const addReaction = async (type: UserReaction['type']) => {
+    
+    //update locally
+    setReactions(p => {
+      let newReactions = [...p];
+      const userReactionIndex = newReactions.findIndex(
+        r => r.userId === appUser._id
+      );
+      if (userReactionIndex === -1) {
+        newReactions.push({
+          userId: appUser._id,
+          profileImage: appUser.profile.images[0],
+          type
+        });
+      } else if (newReactions[userReactionIndex].type === type) {
+        newReactions = newReactions.filter(r => r.userId !== appUser._id);
+      } else {
+        newReactions[userReactionIndex].type = type;
+      }
+      return newReactions;
+    });
+
+    //update request
+    await toggleReaction({
+      reaction: type,
+      postId: postData._id,
+      userId: appUser._id
+    });
+  };
+
+  useEffect(() => {
+    setReactions(postData.reactions);
+  }, [postData]);
 
   useEffect(() => {
     RNImage.getSize(imageUrl, (width: number, height: number) => {
@@ -53,7 +85,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
 
   return (
     <TouchableWithoutFeedback onPress={() => setIsAddReactionsOpen(false)}>
-      <View className="flex-1 overflow-visible mb-6">
+      <View className="flex-1 overflow-visible mb-4">
         <View className="h-8 z-10 flex-row items-center px-2">
           <UserPhoto
             className="h-12 w-12 border-background border-8 rounded-full"
@@ -76,7 +108,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
           <AddReaction
             isOpen={isAddReactionsOpen}
             onClose={() => setIsAddReactionsOpen(false)}
-            onReaction={type => console.log('TODO: Add reaction', type)}
+            onReaction={addReaction}
           />
           <ButtonIcon
             className="p-2 bg-background border-0 text-gray-3 font-h6"
@@ -111,7 +143,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
           {caption}
         </Text>
         <View className="flex-row mt-2">
-          {reactions && (
+          {reactions?.length > 0 && (
             <TouchableOpacity
               className="mr-auto flex-row items-center"
               onPress={() => setIsReactionsListOpen(p => !p)}
