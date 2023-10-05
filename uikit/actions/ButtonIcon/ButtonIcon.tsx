@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableHighlight } from 'react-native';
 import { theme } from '../../../tailwind.config';
-import Icon from '../../foundation/Icon/Icon';
+import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 
 import classNames from 'classnames';
 
@@ -16,7 +16,7 @@ export interface ButtonIconProps {
     | 'transparent';
   size?: 'medium' | 'small';
   disabled?: boolean;
-  icon: string;
+  icon: MaterialIconType;
   onPress?: () => void;
   style?: object[];
   className?: string;
