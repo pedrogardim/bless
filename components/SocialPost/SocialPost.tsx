@@ -93,7 +93,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
               'p-2 bg-background border-0 ml-2',
               isFromUser ? 'text-danger' : 'text-gray-3'
             )}
-            icon={isFromUser ? 'delete' : 'lighting-bolt'}
+            icon={isFromUser ? 'delete' : 'lightning-bolt'}
             variant={isFromUser ? 'danger' : 'secondary'}
             onPress={() =>
               isFromUser
