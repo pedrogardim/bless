@@ -91,6 +91,7 @@ export const addPost = async (req, reply) => {
   try {
     const { postData } = req.body;
     postData.createdAt = new Date();
+    postData.reactions = [];
     const post = await Post.create(postData);
     return post;
   } catch (err) {
