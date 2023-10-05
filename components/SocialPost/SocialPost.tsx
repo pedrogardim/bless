@@ -44,20 +44,18 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   const isFromUser = appUser._id === userId;
 
   const addReaction = async (type: UserReaction['type']) => {
-    
     //update locally
-    setReactions(p => {
-      let newReactions = [...p];
-      const userReactionIndex = newReactions.findIndex(
-        r => r.userId === appUser._id
-      );
-      if (userReactionIndex === -1) {
+    setReactions(prev => {
+      let newReactions = [...prev];
+      const userReactionIndex = prev.findIndex(r => r.userId === appUser._id);
+      const userReaction = prev[userReactionIndex];
+      if (!userReaction) {
         newReactions.push({
           userId: appUser._id,
           profileImage: appUser.profile.images[0],
           type
         });
-      } else if (newReactions[userReactionIndex].type === type) {
+      } else if (userReaction.type === type) {
         newReactions = newReactions.filter(r => r.userId !== appUser._id);
       } else {
         newReactions[userReactionIndex].type = type;
