@@ -73,4 +73,17 @@ export const addPostReactionsUserPicture = [
       reactions: { $push: '$reaction' },
     },
   },
+  {
+    $addFields: {
+      reactions: {
+        $filter: {
+          input: '$reactions',
+          as: 'item',
+          cond: {
+            $gt: [{ $ifNull: ['$$item.type', 0] }, 0],
+          },
+        },
+      },
+    },
+  },
 ];
