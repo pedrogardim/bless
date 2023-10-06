@@ -1,7 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
 import Text from '../../foundation/Text/Text';
-import Icon from '../../foundation/Icon/Icon';
 import classNames from 'classnames';
 
 export interface BadgeCounterProps {

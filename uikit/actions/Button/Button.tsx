@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableHighlight } from 'react-native';
 import { theme } from '../../../tailwind.config';
 import Text from '../../foundation/Text/Text';
-import Icon from '../../foundation/Icon/Icon';
+import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 
 import classNames from 'classnames';
 
@@ -10,7 +10,7 @@ export interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
   size?: 'medium' | 'small';
   disabled?: boolean;
-  icon?: string | null;
+  icon?: MaterialIconType | null;
   label: string | null;
   block?: boolean;
   onPress?: () => void;

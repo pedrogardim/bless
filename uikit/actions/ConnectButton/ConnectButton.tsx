@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import Icon from '../../foundation/Icon/Icon';
+import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 
 import classNames from 'classnames';
 
@@ -50,10 +50,10 @@ const ConnectButton: React.FC<ConnectButtonProps> = ({
     }
   }[type];
 
-  const icon = {
-    like: 'heart',
-    dislike: 'close-thick',
-    instant: 'lightning-bolt'
+  const icon: MaterialIconType = {
+    like: 'heart' as MaterialIconType,
+    dislike: 'close-thick' as MaterialIconType,
+    instant: 'lightning-bolt' as MaterialIconType
   }[type];
 
   return (

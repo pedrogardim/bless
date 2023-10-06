@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import Text from '../../foundation/Text/Text';
-import Icon from '../../foundation/Icon/Icon';
+import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 import classNames from 'classnames';
 
 type Status = 'success' | 'warning' | 'danger';
 type Colors = { [key in Status]: string };
-type Icons = { [key in Status]: string };
+type Icons = { [key in Status]: MaterialIconType };
 
 export interface BannerProps {
   variant: Status;
