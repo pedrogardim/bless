@@ -111,13 +111,8 @@ export default function NewPost() {
         />
         <Text className="text-gray-4">{t('social.category')}</Text>
         <TagCloud
-          options={appUser.profile.interests.map((tag: string) => ({
-            value: tag,
-            label: t(`MyInterests.${tag}`)
-          }))}
           className="mb-4"
           selection={[category]}
-          onSelect={setCategory}
         />
         <Button
           disabled={!isComplete}
