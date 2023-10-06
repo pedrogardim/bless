@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { createSlice } from '@reduxjs/toolkit';
+import * as Notifications from 'expo-notifications';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { httpRequest, authRequest } from 'utils/http';
 import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
@@ -76,9 +77,9 @@ export const logoutUser = userData => async dispatch => {
     };
 
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
-    dispatch(resetRecommendationsSlice());
-
     await AsyncStorage.removeItem('jwtToken');
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    dispatch(resetRecommendationsSlice());
   } catch (err) {
     throw new Error(err);
   }
@@ -90,6 +91,7 @@ export const deleteUser = userId => async dispatch => {
     await dispatch(setUser({}));
     const response = await authRequest(`users/${userId}`, null, 'DELETE');
     await AsyncStorage.removeItem('jwtToken');
+    await Notifications.cancelAllScheduledNotificationsAsync();
     dispatch(clearAppStatus());
     dispatch(resetRecommendationsSlice());
     return response.data;
