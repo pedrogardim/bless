@@ -15,6 +15,8 @@ import { isUserGold } from 'utils/planUtils';
 
 import AddReaction from './AddReaction';
 import ReactionsList from './ReactionsList';
+import { useSelector } from 'react-redux';
+import classNames from 'classnames';
 
 interface SocialPostProps {
   postData: SocialPostType;
@@ -22,16 +24,26 @@ interface SocialPostProps {
 
 const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
   const [imageHeight, setImageHeight] = useState<number>(
     (Dimensions.get('window').width * 9) / 16
   );
   const [isAddReactionsOpen, setIsAddReactionsOpen] = useState(false);
   const [isReactionsListOpen, setIsReactionsListOpen] = useState(false);
 
-  const { imageUrl, userData, category, caption, createdAt, reactions } =
-    postData;
+  const {
+    imageUrl,
+    userData,
+    category,
+    caption,
+    createdAt,
+    reactions,
+    userId
+  } = postData;
 
   const dateString = moment(createdAt).fromNow();
+
+  const isFromUser = appUser._id === userId;
 
   useEffect(() => {
     RNImage.getSize(imageUrl, (width: number, height: number) => {
@@ -67,18 +79,30 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
             onReaction={type => console.log('TODO: Add reaction', type)}
           />
           <ButtonIcon
-            className="p-2 bg-background border-0 text-gray-2 font-h6"
-            icon="emoticon-happy-outline"
+            className="p-2 bg-background border-0 text-gray-3 font-h6"
+            icon={isFromUser ? 'pencil' : 'emoticon-happy-outline'}
             variant="secondary"
-            onPress={() => setIsAddReactionsOpen(p => !p)}
+            onPress={() =>
+              isFromUser
+                ? console.log('TODO: edit post')
+                : setIsAddReactionsOpen(p => !p)
+            }
           />
           <ButtonIcon
-            className="p-2 bg-background border-0 ml-2"
-            icon="lightning-bolt"
-            variant="secondary"
+            className={classNames(
+              'p-2 bg-background border-0 ml-2',
+              isFromUser ? 'text-danger' : 'text-gray-3'
+            )}
+            icon={isFromUser ? 'delete' : 'lighting-bolt'}
+            variant={isFromUser ? 'danger' : 'secondary'}
+            onPress={() =>
+              isFromUser
+                ? console.log('TODO: delete')
+                : console.log('TODO: instant connect')
+            }
           />
           <ButtonIcon
-            className="ml-auto p-2 bg-background border-0"
+            className="ml-auto p-2 bg-background border-0 text-gray-3"
             icon="share-variant"
             variant="secondary"
           />
