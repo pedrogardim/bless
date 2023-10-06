@@ -22,12 +22,16 @@ const Tag: React.FC<TagProps> = ({ label, selected, onPress, style }) => {
         selected ? 'border-gray-2 bg-gray-2' : 'border-gray-3',
         'rounded-full',
         'self-start',
-        'py-1 px-2'
+        'py-1 px-2',
+        label === '+' && 'bg-warning border-warning px-6'
       )}
     >
       <Text
         size="h7"
-        className={classNames(selected ? 'text-white' : 'text-gray-3')}
+        className={classNames(
+          selected ? 'text-white' : 'text-gray-3',
+          label === '+' && 'text-background'
+        )}
       >
         {label}
       </Text>
