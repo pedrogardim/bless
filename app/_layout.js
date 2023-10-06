@@ -100,6 +100,7 @@ export default function Layout() {
               <Stack.Screen name="settings/interests" options={screenOptions} />
               <Stack.Screen name="settings/myphotos" options={screenOptions} />
               <Stack.Screen name="settings/myposts" options={screenOptions} />
+              <Stack.Screen name="settings/newpost" options={screenOptions} />
               <Stack.Screen
                 name="settings/preferences"
                 options={screenOptions}
@@ -108,7 +109,6 @@ export default function Layout() {
               <Stack.Screen name="modal/refer" options={modalOptions} />
               <Stack.Screen name="modal/paywall" options={modalOptions} />
               <Stack.Screen name="modal/myenergy" options={modalOptions} />
-              <Stack.Screen name="modal/newpost" options={modalOptions} />
               <Stack.Screen
                 name="modal/userprofile"
                 options={{ presentation: 'modal' }}
