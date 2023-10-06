@@ -121,20 +121,26 @@ export default function UserProfile() {
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
-              <View className="flex-row justify-center gap-x-4 mt-2">
-                <StatusTag
-                  variant="connections"
-                  label={t('userDetails.connections', {
-                    connections: userProfile.matchesCount
-                  })}
-                />
-                <StatusTag
-                  variant="posts"
-                  label={t('userDetails.posts', {
-                    posts: userProfile.postsCount
-                  })}
-                />
-              </View>
+              {(!!userProfile.postsCount || !!userProfile.matchesCount) && (
+                <View className="flex-row justify-center gap-x-4 mt-2">
+                  {!!userProfile.matchesCount && (
+                    <StatusTag
+                      variant="connections"
+                      label={t('userDetails.connections', {
+                        connections: userProfile.matchesCount
+                      })}
+                    />
+                  )}
+                  {!!userProfile.postsCount && (
+                    <StatusTag
+                      variant="posts"
+                      label={t('userDetails.posts', {
+                        posts: userProfile.postsCount
+                      })}
+                    />
+                  )}
+                </View>
+              )}
               {userProfile.profile.bio && (
                 <Text
                   size="h6"
