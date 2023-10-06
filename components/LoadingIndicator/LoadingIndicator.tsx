@@ -8,8 +8,8 @@ const LoadingIndicator = (props: SpinnerProps) => {
   const { mount, unmount } = usePortal();
 
   useEffect(() => {
-    mount(<Spinner {...props} />);
-    return unmount;
+    mount('loadingIndicator', <Spinner key="loadingIndicator" {...props} />);
+    return () => unmount('loadingIndicator');
   }, []);
 
   return null;
