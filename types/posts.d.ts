@@ -1,7 +1,7 @@
 type UserReaction = {
   type: 'like' | 'smile' | 'love';
-  emoji: '👍' | '😊' | '❤️';
-  profileImage: string;
+  emoji?: '👍' | '😊' | '❤️';
+  profileImage?: string;
   userId: string;
 };
 

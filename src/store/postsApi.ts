@@ -9,14 +9,29 @@ export const postsApi = createApi({
     getMyPosts: builder.query<SocialPost[], string>({
       query: _id => `posts/my_posts/${_id}`
     }),
+    getMyFeed: builder.query<SocialPost[], string>({
+      query: _id => `posts/my_feed/${_id}`
+    }),
     addPost: builder.mutation({
       query: postData => ({
         url: 'posts',
         method: 'POST',
         body: { postData }
       })
+    }),
+    toggleReaction: builder.mutation({
+      query: reaction => ({
+        url: 'posts/toggleReaction',
+        method: 'PATCH',
+        body: reaction
+      })
     })
   })
 });
 
-export const { useAddPostMutation, useGetMyPostsQuery } = postsApi;
+export const {
+  useAddPostMutation,
+  useGetMyPostsQuery,
+  useGetMyFeedQuery,
+  useToggleReactionMutation
+} = postsApi;

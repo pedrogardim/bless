@@ -97,7 +97,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
     >
       <Icon
         name={icon}
-        style={{ ...style?.find(e => e.color) }}
+        style={style?.find(e => e.color)}
         className={classNames(
           disabled && 'text-background',
           size === 'medium' ? 'text-h1' : 'text-h3',
