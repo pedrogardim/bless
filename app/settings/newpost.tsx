@@ -66,6 +66,14 @@ export default function NewPost() {
     router.back();
   };
 
+  const onInterestSelect = (interest: string) => {
+    if (interest === 'addInterest') {
+      router.push('/settings/interests');
+      return;
+    }
+    setCategory(interest);
+  };
+
   return (
     <ScrollContainer className="flex-1">
       <Container avoidKeyboard={true}>
@@ -111,13 +119,17 @@ export default function NewPost() {
         />
         <Text className="text-gray-4">{t('social.category')}</Text>
         <TagCloud
-          options={appUser.profile.interests.map((tag: string) => ({
-            value: tag,
-            label: t(`MyInterests.${tag}`)
-          }))}
+          newInterestTag
+          options={[
+            ...appUser.profile.interests.map((tag: string) => ({
+              value: tag,
+              label: t(`MyInterests.${tag}`)
+            })),
+            { value: 'addInterest', label: '+' }
+          ]}
           className="mb-4"
           selection={[category]}
-          onSelect={setCategory}
+          onSelect={onInterestSelect}
         />
         <Button
           disabled={!isComplete}
