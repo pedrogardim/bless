@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
 import {
   ScrollContainer,
   Container,
@@ -22,20 +22,45 @@ import {
   pickOrTakePictureAsync,
   removeFileFromStorage
 } from 'utils/mediaUtils';
-import { useAddPostMutation } from 'store/postsApi';
+import {
+  useGetPostQuery,
+  useAddPostMutation,
+  useUpdatePostMutation,
+  useLazyGetMyPostsQuery
+} from 'store/postsApi';
 
 export default function NewPost() {
   const { t } = useTranslation();
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
-  const [caption, setCaption] = useState('');
-  const [category, setCategory] = useState('');
-  const [imageUrl, setImageUrl] = useState<string>('');
+  const params = useLocalSearchParams();
+  const { postId } = params;
+
+  const [caption, setCaption] = useState((params?.caption as string) || '');
+  const [category, setCategory] = useState((params?.category as string) || '');
+  const [imageUrl, setImageUrl] = useState((params?.imageUrl as string) || '');
   const [isLoading, setIsLoading] = useState(false);
+
+  const isEditing = !!postId;
 
   const isComplete = caption && category && imageUrl;
 
-  const [addPost, status] = useAddPostMutation();
+  const [addPost] = useAddPostMutation();
+  const [updatePost] = useUpdatePostMutation();
+
+  const { data: postData, isLoading: isLoadingPostData } = useGetPostQuery(
+    postId as string
+  );
+
+  const [refetchMyPosts] = useLazyGetMyPostsQuery();
+
+  useEffect(() => {
+    if (postData) {
+      setCaption(postData.caption);
+      setCategory(postData.category);
+      setImageUrl(postData.imageUrl);
+    }
+  }, [postData]);
 
   const uploadPicture = () => {
     pickOrTakePictureAsync(
@@ -62,6 +87,22 @@ export default function NewPost() {
       category,
       location: appUser.location
     });
+    await refetchMyPosts(appUser._id);
+    setIsLoading(false);
+    router.back();
+  };
+
+  const modifyPost = async () => {
+    setIsLoading(true);
+    await updatePost({
+      _id: postId,
+      postData: {
+        imageUrl,
+        caption,
+        category
+      }
+    });
+    await refetchMyPosts(appUser._id);
     setIsLoading(false);
     router.back();
   };
@@ -69,7 +110,11 @@ export default function NewPost() {
   return (
     <ScrollContainer className="flex-1">
       <Container avoidKeyboard={true}>
-        <Stack.Screen options={{ title: t('social.createPost') }} />
+        <Stack.Screen
+          options={{
+            title: t(isEditing ? 'social.editPost' : 'social.createPost')
+          }}
+        />
         <Text bold className="text-white text-h5 mb-2">
           {t('social.publishSomething')}
         </Text>
@@ -121,14 +166,14 @@ export default function NewPost() {
         />
         <Button
           disabled={!isComplete}
-          label={t('social.publish')}
+          label={t(isEditing ? 'ui.save' : 'social.publish')}
           block
           variant="primary"
-          onPress={publishPost}
+          onPress={isEditing ? modifyPost : publishPost}
           className="mt-auto"
         />
       </Container>
-      {isLoading && <Spinner />}
+      {(isLoading || isLoadingPostData) && <Spinner />}
     </ScrollContainer>
   );
 }

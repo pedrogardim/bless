@@ -1,4 +1,3 @@
-import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -7,6 +6,8 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback
 } from 'react-native';
+import { useRouter } from 'expo-router';
+import moment from 'moment';
 import { ButtonIcon, UserBadge, Tag, Text, Image, UserPhoto } from 'uikit';
 
 import { SocialPost as SocialPostType, UserReaction } from 'types/posts';
@@ -17,16 +18,21 @@ import AddReaction from './AddReaction';
 import ReactionsList from './ReactionsList';
 import { useSelector } from 'react-redux';
 import classNames from 'classnames';
-import { useToggleReactionMutation } from 'store/postsApi';
+import {
+  useDeletePostMutation,
+  useLazyGetMyPostsQuery,
+  useToggleReactionMutation
+} from 'store/postsApi';
+import useModal from 'hooks/useModal';
 
 interface SocialPostProps {
   postData: SocialPostType;
 }
 
 const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
+  const router = useRouter();
   const { t } = useTranslation();
   const { appUser } = useSelector(state => state.appUser);
-
   const [toggleReaction] = useToggleReactionMutation();
 
   const [imageHeight, setImageHeight] = useState<number>(
@@ -34,8 +40,12 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   );
   const [isAddReactionsOpen, setIsAddReactionsOpen] = useState(false);
   const [isReactionsListOpen, setIsReactionsListOpen] = useState(false);
-
   const [reactions, setReactions] = useState(postData.reactions);
+
+  const [deletePost] = useDeletePostMutation();
+  const [refetchMyPosts] = useLazyGetMyPostsQuery();
+
+  const { showModal } = useModal();
 
   const { imageUrl, userData, category, caption, createdAt, userId } = postData;
 
@@ -68,6 +78,27 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
       reaction: type,
       postId: postData._id,
       userId: appUser._id
+    });
+  };
+
+  const removePost = async () => {
+    await deletePost(postData._id);
+    await refetchMyPosts(appUser._id);
+  };
+
+  const showDeletePostModal = () => {
+    showModal({
+      show: true,
+      title: t('social.deletePostModal.title'),
+      text: t('social.deletePostModal.text'),
+      variant: 'danger',
+      ctaPrimary: {
+        label: t('ui.delete'),
+        onPress: removePost
+      },
+      ctaSecondary: {
+        label: t('ui.cancel')
+      }
     });
   };
 
@@ -114,27 +145,31 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
             variant="secondary"
             onPress={() =>
               isFromUser
-                ? console.log('TODO: edit post')
+                ? router.push({
+                    pathname: '/modal/newpost',
+                    params: {
+                      postId: postData._id
+                    }
+                  })
                 : setIsAddReactionsOpen(p => !p)
             }
           />
-          <ButtonIcon
-            className={classNames(
-              'p-2 bg-background border-0 ml-2',
-              isFromUser ? 'text-danger' : 'text-gray-3'
-            )}
-            icon={isFromUser ? 'delete' : 'lightning-bolt'}
-            variant={isFromUser ? 'danger' : 'secondary'}
-            onPress={() =>
-              isFromUser
-                ? console.log('TODO: delete')
-                : console.log('TODO: instant connect')
-            }
-          />
+          {isFromUser && (
+            <ButtonIcon
+              className={classNames(
+                'p-2 bg-background border-0 ml-2',
+                isFromUser ? 'text-danger' : 'text-gray-3'
+              )}
+              icon={isFromUser ? 'delete' : 'lightning-bolt'}
+              variant={isFromUser ? 'danger' : 'secondary'}
+              onPress={showDeletePostModal}
+            />
+          )}
           <ButtonIcon
             className="ml-auto p-2 bg-background border-0 text-gray-3"
             icon="share-variant"
             variant="secondary"
+            onPress={() => router.push('/modal/refer')}
           />
         </View>
         <Text size="h6" numberOfLines={4}>
