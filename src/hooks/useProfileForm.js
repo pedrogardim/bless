@@ -25,7 +25,7 @@ const useProfileForm = () => {
       updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy })
     );
     isModified.current = false;
-    router.push('main/profile');
+    router.back();
   };
 
   const onChange = (key, value) => {
