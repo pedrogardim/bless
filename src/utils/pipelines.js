@@ -31,7 +31,7 @@ export const addPostUserInfo = [
 
 export const addPostReactionsUserPicture = [
   {
-    $unwind: '$reactions',
+    $unwind: { path: '$reactions', preserveNullAndEmptyArrays: true },
   },
   {
     $lookup: {
