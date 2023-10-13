@@ -58,9 +58,14 @@ const useRewards = () => {
       });
     }
 
+    let newEnergyLevel = energyLevel + eneryEarned;
+    if (newEnergyLevel > 100) {
+      newEnergyLevel = 100;
+    }
+
     return {
       rewards: newRewards,
-      energyLevel: energyLevel + eneryEarned
+      energyLevel: newEnergyLevel
     };
   };
 
