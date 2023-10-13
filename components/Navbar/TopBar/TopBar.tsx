@@ -17,7 +17,7 @@ const TopBar = () => {
     {
       label: t('topTabs.feed'),
       value: '/main/connections/feed',
-      icon: 'view-list'
+      icon: 'format-list-checkbox'
     },
     {
       label: t('topTabs.matches'),
