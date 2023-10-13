@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Share } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 import { openURL } from 'expo-linking';
-// import * as Clipboard from 'expo-clipboard';
+import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import { updateUser } from 'store/appUserSlice';
 import { useGetReferralListQuery } from 'store/referralListApi';
@@ -46,7 +46,7 @@ export default function Refer() {
   }, []);
 
   const copyToClipboard = async () => {
-    // await Clipboard.setStringAsync(affiliateUrl);
+    await Clipboard.setStringAsync(affiliateUrl);
   };
 
   const shareUrl = () => {
