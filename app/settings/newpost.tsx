@@ -116,8 +116,8 @@ export default function NewPost() {
   };
 
   return (
-    <ScrollContainer className="flex-1">
-      <Container avoidKeyboard={true}>
+    <ScrollContainer>
+      <Container safeArea="none" avoidKeyboard={true}>
         <Stack.Screen
           options={{
             title: t(isEditing ? 'social.editPost' : 'social.createPost')

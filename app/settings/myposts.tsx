@@ -34,7 +34,7 @@ export default function MyPosts() {
         </ScrollContainer>
         <ButtonIcon
           onPress={() => router.push('settings/newpost')}
-          className="absolute bottom-4 right-4"
+          className="absolute bottom-0 right-4"
           icon="image-plus"
           variant="primary"
           size="medium"
