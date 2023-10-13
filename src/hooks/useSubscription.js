@@ -56,6 +56,7 @@ const useSubscription = () => {
       }
 
       const customerInfo = await Purchases.getCustomerInfo();
+      // console.log(customerInfo);
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
     } catch (error) {
@@ -70,6 +71,8 @@ const useSubscription = () => {
     try {
       const offerings = await Purchases.getOfferings();
       setIsLoading(false);
+      console.log(JSON.stringify(offerings.current, null, 4));
+
       return offerings.current;
     } catch (error) {
       showErrorMessage();

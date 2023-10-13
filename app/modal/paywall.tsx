@@ -1,5 +1,6 @@
 import { BannerReferAFriend } from 'components/Banners';
-import React from 'react';
+import useSubscription from 'hooks/useSubscription';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, View } from 'react-native';
 import { Icon, Text } from 'uikit';
@@ -14,7 +15,22 @@ const Feature: React.FC<{ label: string }> = ({ label }) => {
 };
 
 export default function Refer() {
+  // const [currentOffering, setCurrentOffering] = useState();
   const { t } = useTranslation();
+  const { isLoading, fetchOfferings, buyPackage } = useSubscription();
+
+  useEffect(() => {
+    const getOffers = async () => {
+      const offerings = await fetchOfferings();
+      console.log('offerings', offerings);
+      // const composedOfferings = offerings?.availablePackages?.map(pack => {
+      //   return { ...pack, info: billingPlans[pack.identifier] };
+      // });
+      // setCurrentOffering(composedOfferings);
+    };
+    getOffers();
+  }, []);
+
   return (
     <ImageBackground
       source={require('assets/images/paywall-background.jpg')}
