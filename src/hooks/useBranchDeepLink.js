@@ -55,14 +55,14 @@ const useBranchDeepLink = userId => {
 
   const getReferrerId = async () => {
     let latestParams = await branch.getLatestReferringParams(); // params from last open
-    console.log('>>> latestParams', latestParams);
+    // console.log('>>> latestParams', latestParams);
 
     let installParams = await branch.getFirstReferringParams(); // params from original install
-    console.log('>>> installParams ', installParams);
-    console.log(
-      '>>> installParams AffiliateId: ',
-      installParams?.['~campaign']
-    );
+    // console.log('>>> installParams ', installParams);
+    // console.log(
+    //   '>>> installParams AffiliateId: ',
+    //   installParams?.['~campaign']
+    // );
 
     return installParams?.['~campaign'];
 

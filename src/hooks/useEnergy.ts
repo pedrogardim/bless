@@ -45,6 +45,9 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     switch (operation) {
       case 'add':
         energyLeft = energyLevel + value;
+        if (energyLeft > 100) {
+          energyLeft = 100;
+        }
         if (energyLeft < 0) {
           let { shouldBlock, preventUpdate } = handleLowEnergy(action);
           shouldUpdate = !preventUpdate;

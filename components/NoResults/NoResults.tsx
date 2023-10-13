@@ -32,8 +32,8 @@ const imagesVariants = {
   likes: require('assets/images/noresults-likes.jpg'),
   dislikes: require('assets/images/noresults-dislikes.jpg'),
   chats: require('assets/images/noresults-chats.jpg'),
-  feed: require('assets/images/noresults-feed.jpg'),
-  myPosts: require('assets/images/noresults-feed.jpg')
+  feed: require('assets/images/onboarding-image3.jpg'),
+  myPosts: require('assets/images/noresults-myposts.jpg')
 };
 
 const bottomComponent: BottomComponentType = {
