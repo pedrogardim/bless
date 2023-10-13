@@ -1,15 +1,9 @@
 import React from 'react';
-import { View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollContainer, Container, ButtonIcon } from 'uikit';
-import {
-  NoResults,
-  CustomRefreshControl,
-  SocialPost,
-  LoadingIndicator
-} from 'components';
+import { NoResults, CustomRefreshControl, SocialPost } from 'components';
 import { useGetMyPostsQuery } from 'store/postsApi';
 import { SocialPost as SocialPostType } from 'types/posts';
 
@@ -29,7 +23,6 @@ export default function MyPosts() {
           }
         >
           <Stack.Screen options={{ title: t('social.myPosts') }} />
-
           {!posts?.length && !isLoading && (
             <NoResults variant="myPosts" className="my-auto" />
           )}

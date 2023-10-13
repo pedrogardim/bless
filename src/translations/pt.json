@@ -241,7 +241,12 @@
       "chooseAPicture": "Selecione uma foto",
       "caption": "Descrição",
       "publish": "Publicar",
-      "myPosts": "Meus posts"
+      "myPosts": "Meus posts",
+      "editPost": "Editar Post",
+      "deletePostModal": {
+        "title": "Excluir post",
+        "text": "Você tem certeza que deseja excluir este post?"
+      }
     },
     "referAFriend": {
       "bannerRefer": {
