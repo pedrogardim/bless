@@ -21,6 +21,7 @@ export default function MyPosts() {
           refreshControl={
             <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
           }
+          className="flex-1"
         >
           <Stack.Screen options={{ title: t('social.myPosts') }} />
           {!posts?.length && !isLoading && (

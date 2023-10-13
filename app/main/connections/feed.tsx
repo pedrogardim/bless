@@ -18,7 +18,7 @@ export default function Feed() {
         refreshControl={
           <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
         }
-        className="pb-10"
+        className="pb-10 flex-1"
       >
         {!posts?.length && !isLoading && (
           <NoResults variant="feed" className="my-auto" />
