@@ -1,7 +1,10 @@
 import { BannerReferAFriend } from 'components/Banners';
-import React from 'react';
+import { LoadingIndicator } from 'components/LoadingIndicator';
+import { useRouter } from 'expo-router';
+import useSubscription from 'hooks/useSubscription';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, View } from 'react-native';
+import { ImageBackground, TouchableOpacity, View } from 'react-native';
 import { Icon, Text } from 'uikit';
 
 const Feature: React.FC<{ label: string }> = ({ label }) => {
@@ -13,8 +16,28 @@ const Feature: React.FC<{ label: string }> = ({ label }) => {
   );
 };
 
-export default function Refer() {
+export default function Paywall() {
+  const [currentOffering, setCurrentOffering] = useState(undefined);
   const { t } = useTranslation();
+  const router = useRouter();
+  const { isLoading, fetchOfferings, buyPackage } = useSubscription();
+
+  useEffect(() => {
+    const getOffers = async () => {
+      const offerings = await fetchOfferings();
+      setCurrentOffering(offerings?.availablePackages);
+    };
+    getOffers();
+  }, []);
+
+  const handleBuyPackage = async identifier => {
+    const packageToBuy = currentOffering?.find(
+      pack => pack.identifier === identifier
+    );
+    await buyPackage(packageToBuy);
+    router.back();
+  };
+
   return (
     <ImageBackground
       source={require('assets/images/paywall-background.jpg')}
@@ -32,7 +55,10 @@ export default function Refer() {
         <Feature label={t('paywall.feature5')} />
 
         <View className="flex flex-row gap-2 items-center mt-3 mb-4">
-          <View className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]">
+          <TouchableOpacity
+            className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]"
+            onPress={() => handleBuyPackage('24horas')}
+          >
             <Text size="h2" bold>
               24
             </Text>
@@ -42,14 +68,17 @@ export default function Refer() {
             <Text size="h3" bold className="text-gray-4 mt-2">
               R$ 9
             </Text>
-          </View>
+          </TouchableOpacity>
           <View className="flex-1 rounded-3xl bg-gray-3 border-4 border-warning items-center h-[167]">
             <View className="-mt-4 bg-warning py-1 px-2 rounded-full">
               <Text size="h7" bold className="text-background">
                 {t('paywall.popular')}
               </Text>
             </View>
-            <View className="items-center justify-center h-full -mt-3">
+            <TouchableOpacity
+              className="items-center justify-center h-full -mt-3"
+              onPress={() => handleBuyPackage('$rc_monthly')}
+            >
               <Text size="h2" bold>
                 1
               </Text>
@@ -59,13 +88,16 @@ export default function Refer() {
               <Text size="h3" bold className="text-background mt-2">
                 R$ 29*
               </Text>
-            </View>
+            </TouchableOpacity>
             <Icon
               name="gesture-tap-hold"
               className="absolute bottom-3 right-2 text-background"
             />
           </View>
-          <View className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]">
+          <TouchableOpacity
+            className="flex-1 rounded-3xl bg-gray-2-60 justify-center items-center h-[147]"
+            onPress={() => handleBuyPackage('$rc_six_month')}
+          >
             <Text size="h2" bold>
               6
             </Text>
@@ -75,13 +107,14 @@ export default function Refer() {
             <Text size="h3" bold className="text-gray-4 mt-2">
               R$ 149*
             </Text>
-          </View>
+          </TouchableOpacity>
         </View>
         <Text size="h6" className="mb-4 text-center ">
           {t('paywall.disclaimer')}
         </Text>
         <BannerReferAFriend className="mb-2 bg-gray-2-60" />
       </View>
+      {isLoading && <LoadingIndicator />}
     </ImageBackground>
   );
 }

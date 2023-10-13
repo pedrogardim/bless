@@ -13,7 +13,7 @@ export default function Index() {
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const { appStatus } = useSelector(state => state.appStatus);
-  const { isLoading, setIsLoading, purchaseLogin } = useSubscription();
+  const { purchaseLogin } = useSubscription();
 
   const isUserComplete = !!(
     appUser.profile &&
@@ -49,13 +49,11 @@ export default function Index() {
         }
       }
       if (appUser?._id && !isUserComplete) {
-        // TODO: fix purchaseLogin loading
-        // purchaseLogin();
+        purchaseLogin();
         router.replace('/profiling');
       } else if (appUser?._id && !!jwtToken) {
         // console.log('>>> redirect discover');
-        // TODO: fix purchaseLogin loading
-        // purchaseLogin();
+        purchaseLogin();
         router.replace('/main/discover');
       } else if (!appStatus.onboardingCompleted) {
         //TODO
