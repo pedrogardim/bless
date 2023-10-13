@@ -14,6 +14,7 @@ import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 import { updateUserId } from 'utils/analyticsUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
+import useBadgeCounter from './useBadgeCounter';
 
 const useAppInit = () => {
   const dispatch = useDispatch();
@@ -23,6 +24,7 @@ const useAppInit = () => {
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
   useNotificationsListeners();
+  useBadgeCounter();
 
   useEffect(() => {
     updateUserId(appUser._id);
