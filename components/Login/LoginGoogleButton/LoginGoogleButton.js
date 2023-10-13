@@ -31,7 +31,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
     const getReferrerId = async () => {
       try {
         const referrerId = await getReferrerId();
-        console.log('Google Login button getReferrerId', referrerId);
       } catch (error) {
         console.log(error);
       }
@@ -49,7 +48,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
         const data = await resp.json();
 
         const referrerId = await getReferrerId();
-        console.log('Google Login button getReferrerId', referrerId);
 
         await dispatch(
           loginSignup({

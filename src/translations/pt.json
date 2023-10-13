@@ -226,12 +226,12 @@
         "text": "Aqui estarão as mensagens entre você e as pessoas conectadas contigo."
       },
       "feed": {
-        "title": "Nada por aqui!",
-        "text": "Aqui você verá publicações de pessoas conectadas com você."
+        "title": "Convide a sua galera!",
+        "text": "Aqui você verá as publicações das pessoas conectadas com você.\n\nA melhor forma desse mural ficar cheio de dicas interessantes de coisas pra você fazer e lugares pra você conhecer é chamando seus amigos para se juntar a você no Agape."
       },
       "myPosts": {
-        "title": "Você ainda não publicou nada",
-        "text": "Aperte o botão abaixo para criar uma publicação"
+        "title": "Que tal falar um pouco sobre você?",
+        "text": "Que tal escolher uma foto que conte uma história importante pra você.\n\nDaquele momento especial que mostra porque você é apaixonada por vinho, ama maratonar serie debaixo das cobertas ou adora o vento batendo no rosto quando você desce a ladeira de bike.\n\nAssim você ajuda a outra pessoa a quebrar o gelo com um tema interessante quando a outra pessoa vier puxar assunto contigo, que tal?"
       }
     },
     "social": {
