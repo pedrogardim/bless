@@ -13,23 +13,41 @@ const { iosRevCatKey, androidRevCatKey } =
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { appUser } = useSelector(state => state.appUser);
-  const { affiliateId } = useSelector(state => state.appStatus.appStatus);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
   const checkUpdateUserPlan = async customerInfo => {
-    const targetPlan = customerInfo.entitlements.active.gold ? 'gold' : 'free';
+    let planChanged = false;
+    const userData = { ...appUser };
 
-    // console.log('>>> Subscription | targetPlan ', targetPlan);
-    // console.log('>>> Subscription | appUser.plan ', appUser.plan);
+    const today = new Date();
 
-    if (appUser.plan !== targetPlan) {
-      const userData = { ...appUser };
-      userData.plan = targetPlan;
+    const isGold24hPurchaseActive =
+      customerInfo.entitlements.active['Gold24h']?.latestPurchaseDateMillis >
+      today - 24 * 60 * 60 * 1000;
+
+    if (isGold24hPurchaseActive) {
+      const goldUntil = new Date(
+        parseInt(
+          customerInfo.entitlements.active['Gold24h']?.latestPurchaseDateMillis
+        ) +
+          24 * 60 * 60 * 1000
+      );
+
+      if (goldUntil > new Date(userData.goldUntil)) {
+        userData.goldUntil = goldUntil.toISOString();
+        planChanged = true;
+      }
+    }
+
+    if (customerInfo.entitlements.active['Gold']) {
       userData.planExpirationDate =
-        customerInfo.entitlements.active.gold?.expirationDate;
-      // console.log('>>> Subscription | Updating appUser.plan ', targetPlan);
+        customerInfo.entitlements.active['Gold'].expirationDate;
+      userData.plan = 'gold';
+      planChanged = true;
+    }
 
+    if (planChanged) {
       await dispatch(updateUser(userData._id, userData));
     }
   };
