@@ -5,8 +5,8 @@ let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
   // socketUrl: process.env.SOCKET_SERVER_URL,
   socketUrl: process.env.API_SERVER_URL,
-  termsUrl: 'https://virtualcase.io/termsandconditions',
-  privacyUrl: 'https://virtualcase.io/privacy',
+  termsUrl: 'https://agape-app.com/privacy',
+  privacyUrl: 'https://agape-app.com/privacy',
   deepLinkingDomain: 'https://agape-app.com',
   revenuecatCredentials: {
     iosRevCatKey: process.env.REVENUE_CAT_IOS_KEY,
@@ -62,7 +62,7 @@ module.exports = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '4',
+        buildNumber: '5',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -89,7 +89,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 4,
+        versionCode: 5,
         intentFilters: [
           {
             action: 'VIEW',
