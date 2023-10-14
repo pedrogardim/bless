@@ -45,6 +45,12 @@ const useSubscription = () => {
         customerInfo.entitlements.active['Gold'].expirationDate;
       userData.plan = 'gold';
       planChanged = true;
+    } else {
+      if (userData.plan === 'gold') {
+        // plan expired
+        userData.plan = 'free';
+        planChanged = true;
+      }
     }
 
     if (planChanged) {

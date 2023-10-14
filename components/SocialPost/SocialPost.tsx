@@ -146,7 +146,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
             onPress={() =>
               isFromUser
                 ? router.push({
-                    pathname: '/modal/newpost',
+                    pathname: '/settings/newpost',
                     params: {
                       postId: postData._id
                     }
