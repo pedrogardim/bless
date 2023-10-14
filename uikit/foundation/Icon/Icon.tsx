@@ -24,7 +24,8 @@ const Icon: React.FC<IconProps> = ({ style, name, onPress }) => {
   };
   const parsedStyle = {
     ...defaultStyles,
-    ...(style && (style as object[]).reduce((a, b) => ({ ...a, ...b })))
+    ...(style &&
+      (style.flat(Infinity) as object[]).reduce((a, b) => ({ ...a, ...b })))
   };
 
   return <IconComponent onPress={onPress} name={name} style={parsedStyle} />;
