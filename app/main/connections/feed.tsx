@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import { useGetMyFeedQuery } from 'store/postsApi';
 import { useSelector } from 'react-redux';
 import { SocialPost as SocialPostType } from 'types/posts';
+import classNames from 'classnames';
 
 export default function Feed() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function Feed() {
         refreshControl={
           <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
         }
-        className="pb-10 flex-1"
+        className={classNames('pb-10', !posts?.length && 'flex-1')}
       >
         {!posts?.length && !isLoading && (
           <NoResults variant="feed" className="my-auto" />
