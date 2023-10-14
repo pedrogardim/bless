@@ -4,12 +4,15 @@ import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
 import Icon from '../../foundation/Icon/Icon';
 import { Logo } from 'uikit/foundation';
+import { Badge } from 'react-native-paper';
+import { BadgeCounter } from 'uikit/feedback';
 
 type Option = {
   value: string;
   label: string;
   icon?: string;
   logo?: boolean;
+  badgeCount?: number;
 };
 
 export interface NavBarProps {
@@ -54,6 +57,16 @@ const NavBar: React.FC<NavBarProps> = ({
               selected && 'bg-primary'
             )}
           >
+            {!!opt.badgeCount && (
+              <BadgeCounter
+                label={opt.badgeCount.toString()}
+                variant="danger"
+                className={classNames(
+                  'absolute',
+                  selected ? '-top-1 -right-1' : 'top-0 right-1'
+                )}
+              />
+            )}
             {opt.icon && (
               <Icon
                 name={opt.icon as string}
