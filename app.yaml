@@ -1,15 +1,21 @@
 # [START appengine_websockets_yaml]
-runtime: nodejs
-env: flex
+service: default
+# service: api-staging
+runtime: nodejs18
+# env: flex
 instance_class: F1
 
 env_variables:
-  MONGODB_URI: mongodb+srv://andersonmiranda:6jxHNO7KHO3FeRXE@serverlessgcpbless.dx3cd.mongodb.net/bless
-  GCP_PROJECT_ID: 'bless-app-servers'
-  GCP_BUCKET_NAME: 'bless-app-storage'
-  JWT_SECRET: 'VC2000BLESS2023'
-  DAILY_SWIPES: 10
-  INSERT_CARD_INTERVAL: 3
+  MONGODB_URI: mongodb+srv://andersonmiranda:6jxHNO7KHO3FeRXE@agape-staging.wkmoghn.mongodb.net/agape
+
+  # conta GCP: agapeapp.3@gmail.com
+  # server URL: 'https://agape-servers-dev.uc.r.appspot.com'
+  GCP_PROJECT_ID: 'agape-servers-dev' 
+
+  # Conta CGP: admin@agape-app.com
+  GCP_BUCKET_NAME: 'agape-app-storage'
+
+  JWT_SECRET: 'AGAPE-APP-2023'
   TWILIO_ACCOUNT_SID: 'AC9fcee037e23348ae38b747c82fea0a0b'
   TWILIO_AUTH_TOKEN: '73d2b9476410a684793fd74343d0814d'
   TWILIO_API_KEY_SID: 'SK4fa2065fc214f18d682473e6d3114b42'
@@ -22,13 +28,13 @@ env_variables:
 # manual_scaling:
 #   instances: 1
 
-automatic_scaling:
-  min_num_instances: 1
-  max_num_instances: 5
-  cool_down_period_sec: 180
-  cpu_utilization:
-    target_utilization: 0.6
-  target_concurrent_requests: 100
+# automatic_scaling:
+#   min_num_instances: 1
+#   max_num_instances: 5
+#   cool_down_period_sec: 180
+#   cpu_utilization:
+#     target_utilization: 0.6
+#   target_concurrent_requests: 100
 
 # inbound_services:
 #   - warmup

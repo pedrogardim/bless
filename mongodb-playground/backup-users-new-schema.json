@@ -1,0 +1,1041 @@
+[
+  {
+    "_id": {
+      "$oid": "6409a06e72232090c3cc232f"
+    },
+    "email": "pedrogardim4@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.0178594"],
+      "interests": [],
+      "birthday": {
+        "$date": "2000-03-09T09:11:29Z"
+      },
+      "gender": "male",
+      "firstName": "Pedro Gardim 4 4",
+      "smoke": false,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 41],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [],
+    "createdAt": {
+      "$date": "2023-03-09T09:01:34.579Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-03-27T16:43:35.306Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-03-27T16:43:55.378Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-0.6150815, 39.5510192]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [18, 41]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63ee24565048c2b84023fc13"
+    },
+    "email": "pedrogardim7@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.778541"],
+      "interests": [],
+      "birthday": {
+        "$date": "2001-02-16T12:41:03Z"
+      },
+      "gender": "female",
+      "firstName": "Ana Belén",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 31],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [
+      "ExponentPushToken[3kzjHhDjTC58iUyVQrekUp]",
+      "ExponentPushToken[49mQKAA4HFkPBBNMKAQSnU]",
+      "ExponentPushToken[TxwNwFMLp8lJzHjeIGWwdy]",
+      "ExponentPushToken[rMHt-KOxq_FWcQIzK9-i7N]",
+      "ExponentPushToken[4LuPKqPeBKSb1Vxo3R76Uq]",
+      "ExponentPushToken[8TzsAhKMWAN82Mgj8QzXTK]"
+    ],
+    "createdAt": {
+      "$date": "2023-02-16T12:40:54.489Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-21T07:20:29.302Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-05-04T09:53:45.439Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-122.406417, 37.785834]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [18, 31]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63feac4062ee51c1c0cc30b9"
+    },
+    "email": "liviavitoriadasilva9@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.572005"],
+      "interests": [],
+      "birthday": {
+        "$date": "2004-07-29T01:37:17Z"
+      },
+      "gender": "female",
+      "firstName": "Lívia Vitória ",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 70],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[8srBoXENJ_8p7Ytq37wGyi]"],
+    "createdAt": {
+      "$date": "2023-03-01T01:37:04.187Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-03-01T01:37:04.187Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-03-01T01:52:47.416Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-46.7499863, -22.1875791]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [18, 70]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63fea50562ee51c1c0cc2fac"
+    },
+    "email": "gabriellysilva3535@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.207084"],
+      "interests": [],
+      "birthday": {
+        "$date": "2005-02-28T01:06:37Z"
+      },
+      "gender": "female",
+      "firstName": "Gabrielly Fernanda",
+      "smoke": false,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [50, 60],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[wYgtfMBz80ZbYAyEHm2Sqi]"],
+    "createdAt": {
+      "$date": "2023-03-01T01:06:13.659Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-03-01T09:19:19.958Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-03-01T09:32:52.863Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-46.7499822, -22.1875756]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [50, 60]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63fa78c474cd403cce7277b3"
+    },
+    "email": "rosangelabscarmo@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.142268"],
+      "interests": [
+        "worship",
+        "makeup",
+        "pets",
+        "social_networks",
+        "gym",
+        "kitchen"
+      ],
+      "birthday": {
+        "$date": "1979-09-18T00:15:58Z"
+      },
+      "gender": "female",
+      "bio": "𝙍𝙚𝙣𝙙𝙞𝙙𝙖 𝙖𝙤𝙨 𝙥𝙚́𝙨 𝙙𝙚 𝙅𝙚𝙨𝙪𝙨❣  ✝️🛐",
+      "firstName": "Rosangela Batista",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 70],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [
+      "ExponentPushToken[21o33_G5IrDNUOYZnsuP00]",
+      "ExponentPushToken[DfDTc1PO-o_4H-URCZeCAH]",
+      "ExponentPushToken[ax8m3jN3tdt_1Ek82yFm-e]",
+      "ExponentPushToken[jdplt2NNx67soptooss3KN]",
+      "ExponentPushToken[TvTKMEF8E43CavFbxIC8Sw]"
+    ],
+    "createdAt": {
+      "$date": "2023-02-25T21:08:20.434Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-03-22T20:24:24.205Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-05-08T00:44:00.453Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-46.7499824, -22.1875685]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [18, 70]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6408721472232090c3cc20ae"
+    },
+    "email": "ambientalinfiniti@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.471688"],
+      "interests": [],
+      "birthday": {
+        "$date": "1975-06-14T11:31:46Z"
+      },
+      "gender": "male",
+      "firstName": "Adriano",
+      "smoke": false,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 70],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[ygIV5FPyJchxsKQ1MHyWCh]"],
+    "createdAt": {
+      "$date": "2023-03-08T11:31:32.049Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-03-09T13:00:41.219Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-05-09T22:09:53.659Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-46.77770595776451, -21.97371381953947]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [18, 70]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63f4fff81f808912c4726945"
+    },
+    "email": "me@pedrogardim.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.67196"],
+      "interests": [],
+      "birthday": {
+        "$date": "2001-06-26T16:31:00Z"
+      },
+      "gender": "male",
+      "firstName": "Pedro Henrique",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 70],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [
+      "ExponentPushToken[N3P4ZxMWNmRFTpgfEEj4YX]",
+      "ExponentPushToken[f9qc8RE1Ql9RsBj7tUw3bb]"
+    ],
+    "createdAt": {
+      "$date": "2023-02-21T17:31:36.049Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-05-02T18:01:39.561Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-05-02T18:01:39.561Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-0.6150121285009976, 39.551075856256936]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [18, 70]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "63f617701f808912c472704f"
+    },
+    "email": "elissandrobatistapinhal@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.206619"],
+      "interests": [],
+      "birthday": {
+        "$date": "1999-02-22T13:24:44Z"
+      },
+      "gender": "male",
+      "firstName": "Elissandro",
+      "smoke": false,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [32, 69],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [
+      "ExponentPushToken[7HH4gMC-07f0R_u52VzzDS]",
+      "ExponentPushToken[8vtQ3pLdWzgdtbZHd9ZF6p]",
+      "ExponentPushToken[HO3YT2GcJ8_-dM5kOfOpH9]"
+    ],
+    "createdAt": {
+      "$date": "2023-02-22T13:24:00.442Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-07T23:13:56.513Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-07T23:14:08.808Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-46.7516509, -22.1943197]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [32, 69]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "643760654704d30e67bca0b6"
+    },
+    "email": "laurenlazarini2022@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.509103"],
+      "interests": [],
+      "birthday": {
+        "$date": "1999-10-10T00:52:41Z"
+      },
+      "gender": "female",
+      "firstName": "Lauren Lanzarini",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 35],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[sVxRz3LBGr3fNUD3uym-Af]"],
+    "createdAt": {
+      "$date": "2023-04-13T01:52:37.396Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-13T01:52:37.396Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-13T01:58:30.288Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-52.300088994300616, -27.6684224879364]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [18, 35]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6437228d4704d30e67bca008"
+    },
+    "email": "maiaraassis150@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.455056"],
+      "interests": [],
+      "birthday": {
+        "$date": "1998-05-14T21:28:55Z"
+      },
+      "gender": "female",
+      "firstName": "Maiara Assis",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [19, 29],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[gjZRXkKh9sTZ-UsWaNlJgG]"],
+    "createdAt": {
+      "$date": "2023-04-12T21:28:45.384Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-12T21:28:45.384Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-12T21:38:36.296Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-42.6686527, -19.5347768]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [19, 29]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6436d9b84704d30e67bc9f3e"
+    },
+    "email": "vanekoxd@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.133725"],
+      "interests": [],
+      "birthday": {
+        "$date": "2001-07-18T16:18:06Z"
+      },
+      "gender": "female",
+      "firstName": "vane",
+      "smoke": false,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 26],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[rCxKfEC6sUxVMBdOkpYzEK]"],
+    "createdAt": {
+      "$date": "2023-04-12T16:18:00.777Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-12T16:18:00.777Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-05-01T00:19:11.711Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-0.3338802, 39.4718241]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [18, 26]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "643551484704d30e67bc9cf8"
+    },
+    "email": "dusouzaguimaraes@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.395775"],
+      "interests": [
+        "instagram",
+        "travel",
+        "chess",
+        "youtube",
+        "cinema",
+        "card_games"
+      ],
+      "birthday": {
+        "$date": "2002-03-14T13:24:32Z"
+      },
+      "gender": "male",
+      "bio": "Sou cristão,Tenho a síndrome de Asperger que é um TEA transtorno do espectro autista uma forma de autismo leve  e Sou irmão mais velho.",
+      "firstName": "Eduardo Guimarães ",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 10,
+      "ageRange": [19, 21],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[XqXFAOAGQi5w3FcEEjwySs]"],
+    "createdAt": {
+      "$date": "2023-04-11T12:23:36.027Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-11T12:23:36.027Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-11T18:23:25.288Z"
+    },
+    "__v": 0,
+    "location": {
+      "type": "Point",
+      "coordinates": [-8.6363761, 41.0080144]
+    },
+    "plan": "free",
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 10,
+      "ageRange": [19, 21]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6437f2af4704d30e67bca179"
+    },
+    "email": "yuvinkavillarroel@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.882647"],
+      "interests": ["sing", "camping"],
+      "birthday": {
+        "$date": "1973-02-02T13:16:59Z"
+      },
+      "gender": "female",
+      "bio": "Hola",
+      "firstName": "Yuvinka Villarroel",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [45, 55],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[ZAg2LjMJdcooZWSTRgCBGS]"],
+    "createdAt": {
+      "$date": "2023-04-13T12:16:47.429Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-13T12:16:47.429Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-13T12:20:32.662Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-0.3636713, 39.463578]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [45, 55]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "64382afb4704d30e67bca21c"
+    },
+    "email": "krnggnmtp9@privaterelay.appleid.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.657838"],
+      "interests": [],
+      "birthday": {
+        "$date": {
+          "$numberLong": "-24046973000"
+        }
+      },
+      "gender": "female",
+      "firstName": "Benizia Dias",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 50,
+      "ageRange": [49, 59],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [],
+    "createdAt": {
+      "$date": "2023-04-13T16:16:59.909Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-13T17:08:29.840Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-13T20:22:07.196Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-44.022599423986904, -19.88671383388931]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 50,
+      "ageRange": [49, 59]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6435f2a14704d30e67bc9de5"
+    },
+    "email": "rafaelmendespeixotomendes6@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.287806"],
+      "interests": [],
+      "birthday": {
+        "$date": "1991-07-02T23:52:18Z"
+      },
+      "gender": "male",
+      "firstName": "Rafael",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [26, 31],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[cAEYGWJT2R_Ilh3f8Jnsvi]"],
+    "createdAt": {
+      "$date": "2023-04-11T23:52:01.150Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-12T22:04:00.549Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-15T11:39:07.821Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-42.6362461, -16.8239649]
+    },
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [26, 31]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "643910e6cba99611ec6c5d03"
+    },
+    "email": "pedrogardim3@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?man&0.0643093"],
+      "interests": [],
+      "birthday": {
+        "$date": "2000-04-14T08:38:09Z"
+      },
+      "gender": "male",
+      "firstName": "Pedro Gardim",
+      "smoke": true,
+      "children": false
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [18, 27],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [],
+    "createdAt": {
+      "$date": "2023-04-14T08:37:58.840Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-27T10:18:06.777Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-27T10:22:20.630Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-122.406417, 37.785834]
+    },
+    "filter": {
+      "showMen": false,
+      "showMe": true,
+      "showWomen": true,
+      "distance": 99999,
+      "ageRange": [18, 27]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6437a44e4704d30e67bca143"
+    },
+    "email": "matildeandre31@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.516711"],
+      "interests": [],
+      "birthday": {
+        "$date": "1987-08-13T06:43:27Z"
+      },
+      "gender": "female",
+      "firstName": "Matilde Andre",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [30, 40],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[4SNSkqKCQT-INmRnOqQVjx]"],
+    "createdAt": {
+      "$date": "2023-04-13T06:42:22.985Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-13T07:01:01.826Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-13T07:03:27.131Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [13.273743, -8.9030597]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [30, 40]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "64395e2c46b85b0b8bad3f2e"
+    },
+    "email": "vivianemattosdeazevedo@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.044196"],
+      "interests": [],
+      "birthday": {
+        "$date": "1990-10-11T14:08:07Z"
+      },
+      "gender": "female",
+      "firstName": "Vitoria Azevedo ",
+      "smoke": false,
+      "children": true
+    },
+    "preferences": {
+      "distance": 99999,
+      "ageRange": [31, 62],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[F3jiBLPP1APkDyQ1l7hvN2]"],
+    "createdAt": {
+      "$date": "2023-04-14T14:07:40.321Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-14T14:07:40.321Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-14T14:20:12.521Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-43.616195647086585, -22.916079936564934]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 99999,
+      "ageRange": [31, 62]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "643998b946b85b0b8bad3fee"
+    },
+    "email": "silvadalbiancomarcelle@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.343658"],
+      "interests": [],
+      "birthday": {
+        "$date": "1999-08-21T18:17:46Z"
+      },
+      "gender": "female",
+      "firstName": "Marcelle ",
+      "smoke": false,
+      "children": true
+    },
+    "preferences": {
+      "distance": 500,
+      "ageRange": [23, 34],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": ["ExponentPushToken[5KMzepJLYnS_srinA_kKWL]"],
+    "createdAt": {
+      "$date": "2023-04-14T18:17:29.728Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-14T18:17:29.728Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-14T18:21:09.190Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-42.0038882, -22.6641828]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 500,
+      "ageRange": [23, 34]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6439b34e46b85b0b8bad423f"
+    },
+    "email": "eldasilva039@gmail.com",
+    "profile": {
+      "images": ["https://source.unsplash.com/featured/?woman&0.822379"],
+      "interests": [],
+      "birthday": {
+        "$date": "1979-09-17T20:11:15Z"
+      },
+      "gender": "female",
+      "firstName": "Elda Silva",
+      "smoke": true,
+      "children": true
+    },
+    "preferences": {
+      "distance": 200,
+      "ageRange": [38, 59],
+      "invisibleMode": false,
+      "blockSuggestion": false,
+      "blockInstant": false,
+      "pushOnMessage": false,
+      "pushOnLike": false,
+      "pushOnConnect": false
+    },
+    "expoPushTokens": [],
+    "createdAt": {
+      "$date": "2023-04-14T20:10:54.988Z"
+    },
+    "lastLoginAt": {
+      "$date": "2023-04-14T20:10:54.988Z"
+    },
+    "lastActivityAt": {
+      "$date": "2023-04-14T20:25:23.051Z"
+    },
+    "__v": 0,
+    "plan": "free",
+    "location": {
+      "type": "Point",
+      "coordinates": [-42.7835142, -5.1883291]
+    },
+    "filter": {
+      "showMen": true,
+      "showMe": true,
+      "showWomen": false,
+      "distance": 200,
+      "ageRange": [38, 59]
+    }
+  }
+]

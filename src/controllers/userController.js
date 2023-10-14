@@ -1,13 +1,19 @@
 import boom from 'boom';
+import util from 'util';
 import mongoose from 'mongoose';
 
 import User from '../models/userModel.js';
 import DeletedUser from '../models/deletedUserModel.js';
 import Relation from '../models/relationModel.js';
 import Match from '../models/matchModel.js';
+import Post from '../models/postsModel.js';
 
 import { onRemoveMatch } from './matchController.js';
 import { removeFolder } from './storageController.js';
+import {
+  calculateAffinity,
+  calculateDistance,
+} from '../utils/affinityScore.js';
 
 // Get all users
 export const getUsers = async (req, reply) => {
@@ -58,7 +64,27 @@ export const getUsers = async (req, reply) => {
 export const getUserById = async (req, reply) => {
   try {
     const user = await User.findById(req.params._id);
-    // console.log('user', user);
+    return user;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getUserProfile = async (req, reply) => {
+  try {
+    const user = await User.findById(req.params._id);
+    const targetUser = await User.findById(req.params.targetId);
+    user.affinity = calculateAffinity(targetUser, user);
+    if (user.location?.coordinates && targetUser.location?.coordinates) {
+      user.distance = calculateDistance(
+        user.location.coordinates,
+        targetUser.location.coordinates,
+      );
+    }
+
+    user.postsCount = await Post.count({ userId: req.params._id });
+    user.matchesCount = await Match.count({ match: req.params._id });
+
     return user;
   } catch (err) {
     throw boom.boomify(err);
@@ -101,6 +127,23 @@ export const updateUser = async (req, reply) => {
     const user = await User.updateOne(
       { _id: _id.toString() },
       { $set: userData },
+      { upsert },
+    );
+    return user;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const updateUserEnergy = async (req, reply) => {
+  try {
+    const _id = req.params._id;
+    const energyLevel = req.body.energyLevel;
+    const lastActivityAt = new Date();
+    const upsert = req.body.upsert || false;
+    const user = await User.updateOne(
+      { _id: _id.toString() },
+      { $set: { energyLevel, lastActivityAt } },
       { upsert },
     );
     return user;
