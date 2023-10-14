@@ -1,15 +1,21 @@
 # [START appengine_websockets_yaml]
-runtime: nodejs
-env: flex
+service: default
+# service: api-staging
+runtime: nodejs18
+# env: flex
 instance_class: F1
 
 env_variables:
   MONGODB_URI: REDACTED
-  GCP_PROJECT_ID: 'bless-app-servers'
-  GCP_BUCKET_NAME: 'bless-app-storage'
+
+  # conta GCP: redacted@example.com
+  # server URL: 'https://agape-servers-dev.uc.r.appspot.com'
+  GCP_PROJECT_ID: 'agape-servers-dev' 
+
+  # Conta CGP: redacted@example.com
+  GCP_BUCKET_NAME: 'agape-app-storage'
+
   JWT_SECRET: 'REDACTED'
-  DAILY_SWIPES: 10
-  INSERT_CARD_INTERVAL: 3
   TWILIO_ACCOUNT_SID: 'REDACTED'
   TWILIO_AUTH_TOKEN: 'REDACTED'
   TWILIO_API_KEY_SID: 'REDACTED'
@@ -22,13 +28,13 @@ env_variables:
 # manual_scaling:
 #   instances: 1
 
-automatic_scaling:
-  min_num_instances: 1
-  max_num_instances: 5
-  cool_down_period_sec: 180
-  cpu_utilization:
-    target_utilization: 0.6
-  target_concurrent_requests: 100
+# automatic_scaling:
+#   min_num_instances: 1
+#   max_num_instances: 5
+#   cool_down_period_sec: 180
+#   cpu_utilization:
+#     target_utilization: 0.6
+#   target_concurrent_requests: 100
 
 # inbound_services:
 #   - warmup

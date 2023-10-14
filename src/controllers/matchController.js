@@ -1,12 +1,16 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 import Match from '../models/matchModel.js';
+import User from '../models/userModel.js';
 import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
+import { checkAndRewardAffiliate } from './rewardController.js';
+import { energyActions } from '../utils/energyActions.js';
+import { onSwitchRelationType } from './relationController.js';
 
 export const addMatch = async (req, reply) => {
   try {
-    let { userId, itemId } = req.body;
+    let { userId, itemId, isInstant } = req.body;
     userId = mongoose.Types.ObjectId(userId);
     itemId = mongoose.Types.ObjectId(itemId);
 
@@ -19,7 +23,17 @@ export const addMatch = async (req, reply) => {
         text: '',
         createdAt: new Date(),
       },
+      ...(isInstant && { isInstant: true }),
     });
+
+    await User.updateMany(
+      { _id: { $in: [userId, itemId] } },
+      { $inc: { energyLevel: energyActions.newConnection } },
+    );
+
+    checkAndRewardAffiliate('firstConnection', userId);
+    checkAndRewardAffiliate('firstConnection', itemId);
+
     // console.log('match', match);
     return match;
   } catch (err) {
@@ -30,7 +44,8 @@ export const addMatch = async (req, reply) => {
 export const removeMatch = async (req, reply) => {
   try {
     const _id = mongoose.Types.ObjectId(req.params._id);
-    const deletedMatch = await onRemoveMatch(_id);
+    const { sourceUser, targetUser } = req.body;
+    const deletedMatch = await onRemoveMatch(_id, sourceUser, targetUser);
     return deletedMatch;
   } catch (err) {
     throw boom.boomify(err);
@@ -63,7 +78,7 @@ export const resetUserMatches = async (req, reply) => {
   }
 };
 
-export const onRemoveMatch = async matchId => {
+export const onRemoveMatch = async (matchId, sourceUserId, targetUserId) => {
   try {
     const deletedMessages = await Message.find({
       conversationId: matchId,
@@ -73,6 +88,11 @@ export const onRemoveMatch = async matchId => {
     });
     const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
     const removeFiles = await removeFolder(`chat/${matchId}/`);
+    await onSwitchRelationType({
+      relationId: sourceUserId,
+      userId: targetUserId,
+      newType: 'dislike',
+    });
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
     throw boom.boomify(err);
@@ -106,8 +126,9 @@ export const getByUserId = async (req, reply) => {
       {
         $project: {
           lastMessage: 1,
+          isInstant: 1,
           'userData._id': 1,
-          'userData.name': 1,
+          'userData.name': '$userData.profile.firstName',
           'userData.profileImage': { $first: '$userData.profile.images' },
         },
       },

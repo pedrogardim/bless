@@ -1,5 +1,4 @@
-import { onAddMessage } from './messageController.js';
-import { completeRoom } from './authController.js';
+import { completeRoom } from '../utils/twilio.js';
 
 const sockets = {};
 export const socketMiddleware = (socket, next) => {
@@ -25,8 +24,8 @@ export const socketHandler = async socket => {
 
     socket.on('message', message => {
       socket.to(message.roomId).emit('newMessage', message);
-      // console.log(" ('>>>>>>>> message received", message);
-      onAddMessage(message);
+      console.log(" ('>>>>>>>> message received", message);
+      // onAddMessage(message);
     });
 
     // VideoChat
@@ -51,7 +50,7 @@ export const socketHandler = async socket => {
     });
 
     socket.on('close', ({ roomId }) => {
-      // console.log('>>>>>>>> socket leave', roomId);
+      console.log('>>>>>>>> socket leave', roomId);
       socket.leave(roomId);
     });
   } catch (err) {
