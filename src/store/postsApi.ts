@@ -49,6 +49,7 @@ export const {
   useAddPostMutation,
   useGetMyPostsQuery,
   useLazyGetMyPostsQuery,
+  useLazyGetMyFeedQuery,
   useGetPostQuery,
   useGetMyFeedQuery,
   useUpdatePostMutation,

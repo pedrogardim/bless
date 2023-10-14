@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { NavBar, EnergyBar } from 'uikit';
 import useEnergy from 'hooks/useEnergy';
+import { useSelector } from 'react-redux';
 
 const BottomBar = () => {
   const { t } = useTranslation();
@@ -11,6 +12,7 @@ const BottomBar = () => {
   const pathName = usePathname();
   const { energyLevel, canBeClaimed } = useEnergy({ claimCheckInterval: true });
   const [currentRoute, setCurrentRoute] = useState(pathName);
+  const { badgeCounters } = useSelector(state => state.appStatus.appStatus);
 
   useEffect(() => {
     let path = pathName;
@@ -29,7 +31,11 @@ const BottomBar = () => {
     {
       label: t('bottomTabs.connections'),
       value: '/main/connections/matches',
-      icon: 'link'
+      icon: 'link',
+      badgeCount:
+        +badgeCounters.matches +
+        +badgeCounters.likesReceived +
+        +badgeCounters.feed
     },
     { label: t('bottomTabs.chat'), value: '/main/chatList', icon: 'message' },
     { label: t('bottomTabs.profile'), value: '/main/profile', icon: 'account' }
