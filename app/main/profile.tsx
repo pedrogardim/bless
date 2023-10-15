@@ -76,7 +76,7 @@ export default function Profile() {
               <Text>{t('profile.interests')}</Text>
             </View>
             <View className="items-center">
-              <Link href="/settings/myposts" asChild>
+              <Link href="/settings/userposts" asChild>
                 <ButtonIcon
                   icon="image-plus"
                   size="medium"

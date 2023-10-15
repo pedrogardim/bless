@@ -1,8 +1,11 @@
 import { View, StyleSheet, Dimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Image, Text } from 'uikit';
+import { Image, Spinner, Text } from 'uikit';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+
+import { useGetMyPostsQuery } from 'store/postsApi';
+import { useRouter } from 'expo-router';
 
 const GAP_SIZE = 8;
 const IMAGE_SIZE =
@@ -15,17 +18,13 @@ interface PostsGridProps {
 
 const PostsGrid: React.FC<PostsGridProps> = ({ userId }) => {
   const { t } = useTranslation();
+  const router = useRouter();
 
-  //TODO: implement createApi
-  const posts = [
-    'https://source.unsplash.com/featured/?mountains',
-    'https://source.unsplash.com/featured/?sunrise',
-    'https://source.unsplash.com/featured/?sea',
-    'https://source.unsplash.com/featured/?sky',
-    'https://source.unsplash.com/featured/?dirt'
-  ];
+  const { data: userPosts, isLoading } = useGetMyPostsQuery(userId);
 
-  if (posts.length === 0) return null;
+  if (userPosts?.length === 0) return null;
+
+  if (isLoading) return <Spinner />;
 
   return (
     <View className="w-full">
@@ -33,14 +32,20 @@ const PostsGrid: React.FC<PostsGridProps> = ({ userId }) => {
         {t('userDetails.recentPosts')}
       </Text>
       <View className="flex-row flex-wrap">
-        {posts.slice(0, MAX_POSTS + 1).map((post, index) => (
+        {userPosts?.slice(0, MAX_POSTS + 1).map((post, index) => (
           <TouchableOpacity
-            onPress={() => console.log('TODO:implement press', post)}
+            onPress={() => {
+              router.back();
+              router.push({
+                pathname: 'settings/userposts',
+                params: { userId: post.userId, userName: post.userData.name }
+              });
+            }}
             key={index}
           >
             <Image
-              key={post}
-              source={{ uri: post }}
+              key={post._id}
+              source={{ uri: post.imageUrl }}
               className="rounded-2xl"
               style={{
                 ...styles.image,
