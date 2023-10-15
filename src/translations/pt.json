@@ -242,6 +242,7 @@
       "caption": "Descrição",
       "publish": "Publicar",
       "myPosts": "Meus posts",
+      "postsOf": "Posts de {{user}}",
       "editPost": "Editar Post",
       "deletePostModal": {
         "title": "Excluir post",
