@@ -33,9 +33,9 @@ const BottomBar = () => {
       value: '/main/connections/matches',
       icon: 'link',
       badgeCount:
-        +badgeCounters.matches +
-        +badgeCounters.likesReceived +
-        +badgeCounters.feed
+        (+badgeCounters?.matches ?? 0) +
+        (+badgeCounters?.likesReceived ?? 0) +
+        (+badgeCounters?.feed ?? 0)
     },
     { label: t('bottomTabs.chat'), value: '/main/chatList', icon: 'message' },
     { label: t('bottomTabs.profile'), value: '/main/profile', icon: 'account' }
