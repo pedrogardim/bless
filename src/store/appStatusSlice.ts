@@ -56,7 +56,8 @@ const appStatusSlice = createSlice({
         nextClaim: 0,
         lowEnergyFreeModalShown: false,
         lowEnergyGoldModalShown: false,
-        lastSeenTimestamps: {}
+        lastSeenTimestamps: {},
+        badgeCounters: {}
       };
     }
   }
