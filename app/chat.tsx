@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { View, Platform } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
@@ -49,8 +49,20 @@ export default function Chat() {
     userId
   });
 
+  const [isInputFocused, setIsInputFocused] = useState(false);
+
   return (
-    <Container>
+    <Container
+      style={[
+        {
+          paddingBottom:
+            16 +
+            (isInputFocused && Platform.OS === 'ios'
+              ? inputToolbarHeight - 32 - insets.bottom
+              : 0)
+        }
+      ]}
+    >
       <ChatHeader userId={userId as string} targetId={appUser._id} />
       {(isUploading || isLoading) && <LoadingIndicator />}
       <GiftedChat
@@ -58,7 +70,6 @@ export default function Chat() {
         onSend={sendMessage}
         locale="pt"
         user={{ _id: appUser._id }}
-        wrapInSafeArea={false}
         renderSend={CustomSend}
         renderComposer={props => (
           <CustomComposer
@@ -67,6 +78,8 @@ export default function Chat() {
             isRecording={isRecording}
             setIsRecording={setIsRecording}
             setInputToolbarHeight={setInputToolbarHeight}
+            onFocus={() => setIsInputFocused(true)}
+            onBlur={() => setIsInputFocused(false)}
           />
         )}
         renderInputToolbar={props => <CustomInputToolbox {...props} />}
@@ -79,7 +92,6 @@ export default function Chat() {
         renderMessageAudio={props => <CustomAudioMessage {...props} />}
         onLoadEarlier={onLoadEarlier}
         loadEarlier={messages?.length < messageCount}
-        bottomOffset={insets.bottom + 8}
         placeholder={t('chat.inputPlaceholder') as string}
         renderAvatar={null}
         renderFooter={() => (
