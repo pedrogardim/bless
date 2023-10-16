@@ -26,6 +26,8 @@ export interface InputProps {
   error?: boolean | null;
   icon?: string;
   onLayout?: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
   className?: string;
   style?: object[];
 }
@@ -44,6 +46,8 @@ const Input: React.FC<InputProps> = ({
   error,
   icon,
   onLayout,
+  onFocus,
+  onBlur,
   style
 }) => {
   const [textInputHeight, setTextInputHeight] = useState(0);
@@ -104,6 +108,8 @@ const Input: React.FC<InputProps> = ({
             Platform.OS === 'android' &&
             type === 'textarea' && { height: textInputHeight }
           }
+          onFocus={onFocus}
+          onBlur={onBlur}
         />
       </View>
 
