@@ -99,7 +99,7 @@ export default function Layout() {
               <Stack.Screen name="settings/edit" options={screenOptions} />
               <Stack.Screen name="settings/interests" options={screenOptions} />
               <Stack.Screen name="settings/myphotos" options={screenOptions} />
-              <Stack.Screen name="settings/myposts" options={screenOptions} />
+              <Stack.Screen name="settings/userposts" options={screenOptions} />
               <Stack.Screen name="settings/newpost" options={screenOptions} />
               <Stack.Screen
                 name="settings/preferences"
