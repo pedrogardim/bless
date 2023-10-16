@@ -11,7 +11,7 @@ const screensToCheck = ['matches', 'likesReceived', 'feed'];
 const useBadgeCounter = () => {
   const dispatch = useDispatch();
   const pathname = usePathname();
-  const { lastSeenTimestamps, badgeCounters } = useSelector(
+  const { lastSeenTimestamps } = useSelector(
     (state: any) => state.appStatus.appStatus
   );
   const { appUser } = useSelector(state => state.appUser);
@@ -22,9 +22,10 @@ const useBadgeCounter = () => {
 
   const checkNew = useCallback(
     (arr: any[], type: string) => {
+      const lastSeen = lastSeenTimestamps || {};
       if (!arr) return;
       const count = arr.filter(
-        item => +new Date(item.createdAt) > lastSeenTimestamps[type]
+        item => +new Date(item.createdAt) > lastSeen[type]
       ).length;
       dispatch(updateBadgeCounter({ badge: type, count }));
     },
