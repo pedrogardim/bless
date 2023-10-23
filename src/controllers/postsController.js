@@ -53,6 +53,7 @@ export const getPostsMyFeed = async (req, reply) => {
       { $limit: limit },
       ...addPostUserInfo,
       ...addPostReactionsUserPicture,
+      { $sort: { createdAt: -1 } },
     ];
 
     const posts = await Post.aggregate(postPipeline);
@@ -78,6 +79,7 @@ export const getMyPosts = async (req, reply) => {
       { $limit: limit },
       ...addPostUserInfo,
       ...addPostReactionsUserPicture,
+      { $sort: { createdAt: -1 } },
     ];
 
     const posts = await Post.aggregate(pipeline);
