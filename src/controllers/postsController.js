@@ -48,7 +48,7 @@ export const getPostsMyFeed = async (req, reply) => {
     const matches = (await Match.aggregate(matchesPipeline))[0].matches;
 
     const postPipeline = [
-      { $match: { userId: { $in: matches } } },
+      { $match: { userId: { $in: [...matches, userId] } } },
       { $skip: (page - 1) * limit },
       { $limit: limit },
       ...addPostUserInfo,
