@@ -116,8 +116,12 @@ const useSubscription = () => {
       setIsLoading(false);
       return;
     } catch (error) {
-      showErrorMessage();
-      console.log(error);
+      if (error.message.includes('Purchase was cancelled')) {
+        console.log('Compra cancelada');
+      } else {
+        showErrorMessage();
+        console.log(error);
+      }
       setIsLoading(false);
     }
   };

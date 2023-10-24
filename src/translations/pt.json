@@ -477,7 +477,9 @@
       "hours": "horas",
       "month": "mês",
       "months": "meses",
-      "disclaimer": "* Cobrança recorrente, sem fidelidade.\nVocê pode cancelar a qualquer momento."
+      "disclaimer": "* Cobrança recorrente, sem fidelidade.\nVocê pode cancelar a qualquer momento.",
+      "processingPayment": "Processando pagamento",
+      "generalError": "Erro ao processar o serviço de assinatura"
     },
 
     "energy": {
