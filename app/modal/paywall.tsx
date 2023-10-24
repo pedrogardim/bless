@@ -67,7 +67,13 @@ export default function Paywall() {
               {t('paywall.hours')}
             </Text>
             <Text size="h3" bold className="text-gray-4 mt-2">
-              R$ 9
+              <Text size="h7" bold className="text-gray-4 mt-2">
+                R$&nbsp;
+              </Text>
+              9
+              <Text size="h7" bold className="text-gray-4 mt-2">
+                ,99
+              </Text>
             </Text>
           </TouchableOpacity>
           <View className="flex-1 rounded-3xl bg-gray-3 border-4 border-warning items-center h-[167]">
@@ -84,10 +90,16 @@ export default function Paywall() {
                 1
               </Text>
               <Text size="h5" bold>
-                {t('paywall.month')}
+                {t('paywall.month')}*
               </Text>
-              <Text size="h3" bold className="text-background mt-2">
-                R$ 29*
+              <Text size="h2" bold className="text-background mt-2">
+                <Text size="h7" bold className="text-background mt-2">
+                  R$&nbsp;
+                </Text>
+                29
+                <Text size="h7" bold className="text-background mt-2">
+                  ,99
+                </Text>
               </Text>
             </TouchableOpacity>
             <Icon
@@ -103,10 +115,16 @@ export default function Paywall() {
               6
             </Text>
             <Text size="h5" bold>
-              {t('paywall.months')}
+              {t('paywall.months')}*
             </Text>
             <Text size="h3" bold className="text-gray-4 mt-2">
-              R$ 149*
+              <Text size="h7" bold className="text-gray-4 mt-2">
+                R$&nbsp;
+              </Text>
+              149
+              <Text size="h7" bold className="text-gray-4 mt-2">
+                ,99
+              </Text>
             </Text>
           </TouchableOpacity>
         </View>
