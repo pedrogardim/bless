@@ -1,8 +1,10 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useSelector } from 'react-redux';
 import { useRouter, usePathname } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from 'uikit';
+import { isUserGold } from 'utils/planUtils';
 
 interface BannerReferAFriendProps {
   style?: object[];
@@ -13,6 +15,7 @@ const BannerReferAFriend: React.FC<BannerReferAFriendProps> = ({ style }) => {
   const router = useRouter();
   const pathName = usePathname();
   const { t } = useTranslation();
+  const { appUser } = useSelector(state => state.appUser);
 
   return (
     <View
@@ -22,7 +25,13 @@ const BannerReferAFriend: React.FC<BannerReferAFriendProps> = ({ style }) => {
       <Text size="h5" bold>
         {t('referAFriend.bannerRefer.title')}
       </Text>
-      <Text size="h6">{t('referAFriend.bannerRefer.text')}</Text>
+      <Text size="h6">
+        {t(
+          `referAFriend.bannerRefer.${
+            appUser.plan === 'gold' ? 'goldText' : 'text'
+          }`
+        )}
+      </Text>
       <Button
         variant="success"
         size="small"
