@@ -26,7 +26,8 @@ import {
   useGetPostQuery,
   useAddPostMutation,
   useUpdatePostMutation,
-  useLazyGetMyPostsQuery
+  useLazyGetMyPostsQuery,
+  useLazyGetMyFeedQuery
 } from 'store/postsApi';
 
 export default function NewPost() {
@@ -53,6 +54,7 @@ export default function NewPost() {
   );
 
   const [refetchMyPosts] = useLazyGetMyPostsQuery();
+  const [refetchFeed] = useLazyGetMyFeedQuery();
 
   useEffect(() => {
     if (postData) {
@@ -88,6 +90,7 @@ export default function NewPost() {
       location: appUser.location
     });
     await refetchMyPosts(appUser._id);
+    await refetchFeed(appUser._id);
     setIsLoading(false);
     router.back();
   };
