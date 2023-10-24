@@ -1,4 +1,4 @@
-export const searchValidation = (el1: string, el2: string) => {
+export const searchValidation = (el1 = '', el2 = '') => {
   return normalize(el1).includes(normalize(el2));
 };
 
