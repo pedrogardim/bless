@@ -505,16 +505,16 @@
       },
       "notifications": {
         "dailyClaim": {
-          "title": "Você verificou sua energia hoje?",
-          "body": "Temos um presente para você"
+          "title": "Já verificou sua energia hoje?",
+          "body": "Todos os dias o Ágape recompensa seus usuários com um “reabastecimento” de energia."
         },
         "2dayRemember": {
-          "title": "[TODO] 2dayRemember title",
-          "body": "[TODO] 2dayRemember body"
+          "title": "Fique de Olho!",
+          "body": "Você perdeu o nosso presente de ontem! Acesse o Ágape e confira sua reserva de energia agora mesmo!"
         },
         "3dayRemember": {
-          "title": "[TODO] 3dayRemember title",
-          "body": "[TODO] 3dayRemember body"
+          "title": "Tem uma galera no Ágape esperando você!",
+          "body": "Que tal reabastecer sua reserva de Energia e se conectar com gente nova, interessante?"
         }
       },
       "tipsModals": {

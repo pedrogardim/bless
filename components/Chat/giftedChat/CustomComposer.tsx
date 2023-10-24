@@ -5,11 +5,20 @@ import AudioRecorder, { AudioRecorderProps } from './AudioRecorder';
 
 interface CustomComoserProps extends ComposerProps, AudioRecorderProps {
   setInputToolbarHeight: React.Dispatch<React.SetStateAction<number>>;
+  onFocus: () => void;
+  onBlur: () => void;
 }
 
 const CustomComposer = (props: CustomComoserProps) => {
-  const { text, onTextChanged, onRecorded, isRecording, setIsRecording } =
-    props;
+  const {
+    text,
+    onTextChanged,
+    onRecorded,
+    isRecording,
+    setIsRecording,
+    onFocus,
+    onBlur
+  } = props;
   return (
     <View className="flex-row items-end flex-1">
       <Input
@@ -21,6 +30,8 @@ const CustomComposer = (props: CustomComoserProps) => {
           const height = event.nativeEvent.layout.height;
           props.setInputToolbarHeight(height);
         }}
+        onFocus={onFocus}
+        onBlur={onBlur}
       />
       {(props.text as string).trim().length === 0 && (
         <AudioRecorder
