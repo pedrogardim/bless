@@ -34,13 +34,25 @@ const Spinner = ({
         style={style}
         className="absolute justify-center items-center w-full h-full z-20 top-0 left-0"
       >
-        <Circle
-          indeterminate
-          size={size}
-          color={color}
-          borderWidth={thickness}
-        />
-        {label && <Text className="mt-4">{label}</Text>}
+        {label && (
+          <View className="w-36 h-36 bg-gray-2-60 justify-center items-center  rounded-2xl">
+            <Circle
+              indeterminate
+              size={size}
+              color={color}
+              borderWidth={thickness}
+            />
+            {label && <Text className="mt-4 text-center">{label}</Text>}
+          </View>
+        )}
+        {!label && (
+          <Circle
+            indeterminate
+            size={size}
+            color={color}
+            borderWidth={thickness}
+          />
+        )}
       </View>
     </>
   );

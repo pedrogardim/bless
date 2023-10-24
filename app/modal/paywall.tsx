@@ -1,11 +1,10 @@
 import { BannerReferAFriend } from 'components/Banners';
-import { LoadingIndicator } from 'components/LoadingIndicator';
 import { useRouter } from 'expo-router';
 import useSubscription from 'hooks/useSubscription';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, TouchableOpacity, View } from 'react-native';
-import { Icon, Text } from 'uikit';
+import { Icon, Spinner, Text } from 'uikit';
 
 const Feature: React.FC<{ label: string }> = ({ label }) => {
   return (
@@ -43,6 +42,8 @@ export default function Paywall() {
       source={require('assets/images/paywall-background.jpg')}
       resizeMode="cover"
     >
+      {isLoading && <Spinner label={t('paywall.processingPayment')} />}
+
       <View className="absolute w-full h-full bg-background opacity-80 top-0 left-0 p-4" />
       <View className="flex h-full justify-end p-4">
         <Text size="h1" bold className="text-warning mb-4">
@@ -114,7 +115,6 @@ export default function Paywall() {
         </Text>
         <BannerReferAFriend className="mb-2 bg-gray-2-60" />
       </View>
-      {isLoading && <LoadingIndicator />}
     </ImageBackground>
   );
 }
