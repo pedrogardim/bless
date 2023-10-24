@@ -73,12 +73,14 @@ export const incrementDaysOfGold = async (userId, numberOfDays) => {
         },
       },
     },
-    { $project: { goldUntil: 1 } },
+    { $project: { goldUntil: 1, plan: 1 } },
   ]);
 
   const newGoldUntil = aggregatedResults[0].goldUntil;
 
   await User.updateOne({ _id: userId }, { $set: { goldUntil: newGoldUntil } });
+
+  if (aggregatedResults[0].plan === 'gold') return;
 
   await sendExpoPushNotification({
     receiverId: userId,
