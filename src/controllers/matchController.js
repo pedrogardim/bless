@@ -127,6 +127,7 @@ export const getByUserId = async (req, reply) => {
         $project: {
           lastMessage: 1,
           isInstant: 1,
+          createdAt: 1,
           'userData._id': 1,
           'userData.name': '$userData.profile.firstName',
           'userData.profileImage': { $first: '$userData.profile.images' },
