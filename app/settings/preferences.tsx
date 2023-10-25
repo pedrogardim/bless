@@ -29,7 +29,13 @@ export default function Preferences() {
   const onToggle = (key: string, isGold?: boolean) => {
     setIsModified(true);
     if (isGold && !isUserGold(appUser)) {
-      router.push('/modal/paywall');
+      router.push({
+        pathname: '/modal/paywall',
+        params: {
+          title: t('preferences.setFreeModal.title'),
+          text: t('preferences.setFreeModal.text')
+        }
+      });
       return;
     }
     setPreferences(prev => ({ ...prev, [key]: !prev[key] }));
