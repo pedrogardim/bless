@@ -9,6 +9,7 @@ import { ButtonIcon, Text } from 'uikit';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import classNames from 'classnames';
 import { isUserGold } from 'utils/planUtils';
+import { useTranslation } from 'react-i18next';
 
 export interface AudioRecorderProps {
   onRecorded: (uri: string | null) => void;
@@ -22,6 +23,8 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
   onRecorded
 }) => {
   const router = useRouter();
+  const { t } = useTranslation();
+
   const { appUser } = useSelector(state => state.appUser);
   const [recording, setRecording] = useState<Audio.Recording | null>(null);
   const [duration, setDuration] = useState<string>('00:00');
@@ -52,7 +55,12 @@ const AudioRecorder: React.FC<AudioRecorderProps> = ({
 
   const startRecording = async () => {
     if (!isUserGold(appUser)) {
-      router.push('/modal/paywall');
+      router.push({
+        pathname: '/modal/paywall',
+        params: {
+          title: t('chat.sendAudioFreeModal.title')
+        }
+      });
       return;
     }
     try {

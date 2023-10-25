@@ -27,7 +27,13 @@ export default function Likes() {
 
   const onUndoPress = async (userId: string) => {
     if (!isUserGold(appUser)) {
-      router.push('/modal/paywall');
+      router.push({
+        pathname: '/modal/paywall',
+        params: {
+          title: t('connections.undoFreeModal.title'),
+          text: t('connections.undoFreeModal.text')
+        }
+      });
       return;
     }
     await dispatch(undoRelation(appUser._id, userId, 'likes'));
