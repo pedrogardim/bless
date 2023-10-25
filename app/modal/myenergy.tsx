@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
 
@@ -7,6 +7,7 @@ import useEnergy from 'hooks/useEnergy';
 
 export default function MyEnergy() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { energyLevel, recharge, canBeClaimed } = useEnergy({
     claimCheckInterval: true
   });
@@ -43,13 +44,12 @@ export default function MyEnergy() {
         <Text size="h6" className="text-gray-3 text-center mx-8">
           {t(`energy.${textType}.text`)}
         </Text>
-        <Link href="/modal/paywall" asChild>
-          <Button
-            block
-            label={t('energy.unlimitedRecharges')}
-            icon="chevron-right"
-          />
-        </Link>
+        <Button
+          block
+          label={t('energy.unlimitedRecharges')}
+          icon="chevron-right"
+          onPress={() => router.push('/modal/paywall')}
+        />
       </ScrollContainer>
     </Container>
   );

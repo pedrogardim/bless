@@ -117,7 +117,13 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
   const handleInstantLikePress = async () => {
     if (!isUserGold(appUser)) {
-      router.push('/modal/paywall');
+      router.push({
+        pathname: '/modal/paywall',
+        params: {
+          title: t('connectActionBar.instantConnectFreeModal.title'),
+          text: t('connectActionBar.instantConnectFreeModal.text')
+        }
+      });
       return;
     }
 
