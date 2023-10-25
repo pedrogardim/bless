@@ -359,6 +359,10 @@
       },
       "pushOnConnect": {
         "label": "Quando acontece uma conexão"
+      },
+      "setFreeModal": {
+        "title": "Preferencias",
+        "text": "Usuários GOLD tem acesso a ajustes especiais de Preferências"
       }
     },
 
@@ -379,6 +383,12 @@
         "text": "Esta ação consome energia.\nDeseja continuar?",
         "cancel": "Cancelar",
         "ok": "Ok"
+      },
+      "undoFreeModal": {
+        "title": "Se arrependeu%3F",
+        "text": "Membros GOLD podem mudar de idéia a qualquer momento",
+        "cancel": "Voltar",
+        "ok": "Quero ser Gold"
       }
     },
 
@@ -387,7 +397,10 @@
       "chatlistBannerTitle": "Cuidado! Pelo menos por 9 dias",
       "chatlistNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
       "inputPlaceholder": "Comece a escrever...",
-      "loadMoreMessages": "Carregar mais mensagens"
+      "loadMoreMessages": "Carregar mais mensagens",
+      "sendAudioFreeModal": {
+        "title": "Envio de áudio"
+      }
     },
 
     "userDetails": {
@@ -423,7 +436,7 @@
         "text": "Esta ação não poderá ser desfeita.\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
       "deletedAccountModal": {
-        "title": "Detectamos que seu usuario foi removido do Agape em outro dispositivo.",
+        "title": "Detectamos que seu usuário foi removido do Agape em outro dispositivo.",
         "ctaLabel": "Criar nova conta"
       },
       "discardChangesModal": {
@@ -480,7 +493,28 @@
       "months": "meses",
       "disclaimer": "* Cobrança recorrente, sem fidelidade.\nVocê pode cancelar a qualquer momento.",
       "processingPayment": "Processando pagamento",
-      "generalError": "Erro ao processar o serviço de assinatura"
+      "generalError": "Erro ao processar o serviço de assinatura",
+      "defaultModal": {
+        "title": "Ops...",
+        "text": "Esta funcionalidade está disponível\napenas para usuários Gold.\nAntes de continuar, você precisa fazer upgrade.",
+        "ctaPrimaryLabel": "Quero ser Gold",
+        "ctaSecondaryLabel": "Voltar"
+      },
+      "successPaymentModal": {
+        "title": "Parabéns!",
+        "text": "Os recursos GOLD foram desbloqueados",
+        "ctaPrimaryLabel": "Continuar"
+      },
+      "cancelPaymentModal": {
+        "title": "Compra cancelada",
+        "text": "Parece que o processo de compra foi interrompido",
+        "ctaPrimaryLabel": "Tentar mais tarde"
+      },
+      "errorPaymentModal": {
+        "title": "Ops...",
+        "text": "Ocorreu um erro no processamento do seu upgrade",
+        "ctaPrimaryLabel": "Tentar mais tarde"
+      }
     },
 
     "energy": {
@@ -548,6 +582,13 @@
     "instantBlockModal": {
       "title": "Oops!",
       "text": "Este membro GOLD optou por não receber Conexões Instantâneas"
+    },
+
+    "connectActionBar": {
+      "instantConnectFreeModal": {
+        "title": "Conexão Instantânea",
+        "text": "Usuários GOLD podem conectar-se instantaneamente com outros usuários"
+      }
     },
 
     "old": "------------------------------------------------------------------------",

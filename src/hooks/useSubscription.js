@@ -105,25 +105,15 @@ const useSubscription = () => {
   const buyPackage = async pack => {
     setIsLoading(true);
 
-    try {
-      const { customerInfo } = await Purchases.purchasePackage(pack);
-      await Purchases.setAttributes({
-        $displayName: appUser.name,
-        $email: appUser.email,
-        $campaign: appUser.affiliateId || null
-      });
-      await checkUpdateUserPlan(customerInfo);
-      setIsLoading(false);
-      return;
-    } catch (error) {
-      if (error.message.includes('Purchase was cancelled')) {
-        console.log('Compra cancelada');
-      } else {
-        showErrorMessage();
-        console.log(error);
-      }
-      setIsLoading(false);
-    }
+    const { customerInfo } = await Purchases.purchasePackage(pack);
+    await Purchases.setAttributes({
+      $displayName: appUser.name,
+      $email: appUser.email,
+      $campaign: appUser.affiliateId || null
+    });
+    await checkUpdateUserPlan(customerInfo);
+    setIsLoading(false);
+    return;
   };
 
   return {
