@@ -10,7 +10,7 @@ env_variables:
 
   # conta GCP: agapeapp.3@gmail.com
   # server URL: 'https://agape-servers-dev.uc.r.appspot.com'
-  GCP_PROJECT_ID: 'agape-servers-dev' 
+  GCP_PROJECT_ID: 'agape-servers-dev'
 
   # Conta CGP: admin@agape-app.com
   GCP_BUCKET_NAME: 'agape-app-storage'
@@ -20,6 +20,8 @@ env_variables:
   TWILIO_AUTH_TOKEN: '73d2b9476410a684793fd74343d0814d'
   TWILIO_API_KEY_SID: 'SK4fa2065fc214f18d682473e6d3114b42'
   TWILIO_API_KEY_SECRET: 'KW8VjXCck9Z6wT1gEvHL2OjDql0a9S9o'
+  BRANCHIO_KEY: 'key_live_asnirZ3rqg27asWwblx0emcoqsmohTID'
+  BRANCHIO_SECRET: 'secret_live_iSTnVKW2KXXKjvjXuVsKBAyCZzP16nxX'
 
 # Use only a single instance, so that this local-memory-only chat app will work
 # consistently with multiple users. To work across multiple instances, an
