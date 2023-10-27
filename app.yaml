@@ -10,7 +10,7 @@ env_variables:
 
   # conta GCP: redacted@example.com
   # server URL: 'https://agape-servers-dev.uc.r.appspot.com'
-  GCP_PROJECT_ID: 'agape-servers-dev' 
+  GCP_PROJECT_ID: 'agape-servers-dev'
 
   # Conta CGP: redacted@example.com
   GCP_BUCKET_NAME: 'agape-app-storage'
@@ -20,6 +20,8 @@ env_variables:
   TWILIO_AUTH_TOKEN: 'REDACTED'
   TWILIO_API_KEY_SID: 'REDACTED'
   TWILIO_API_KEY_SECRET: 'REDACTED'
+  BRANCHIO_KEY: 'REDACTED'
+  BRANCHIO_SECRET: 'REDACTED'
 
 # Use only a single instance, so that this local-memory-only chat app will work
 # consistently with multiple users. To work across multiple instances, an
