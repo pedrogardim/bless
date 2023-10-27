@@ -7,6 +7,7 @@ import {
   updateUserEnergy,
   getUserBy,
   deleteUser,
+  getRefererLink,
 } from '../controllers/userController.js';
 
 export const user = (fastify, _, done) => {
@@ -20,6 +21,7 @@ export const user = (fastify, _, done) => {
   fastify.put('/energy/:_id', updateUserEnergy);
   fastify.delete('/:_id', deleteUser);
   fastify.get('/getBy/:key/:value', getUserBy);
+  fastify.get('/getReferrerLink/:_id', getRefererLink);
 
   done();
 };
