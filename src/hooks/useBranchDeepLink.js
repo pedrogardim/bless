@@ -1,4 +1,5 @@
 import branch from 'react-native-branch';
+import { authRequest } from 'utils/http';
 
 const useBranchDeepLink = userId => {
   // const linkParse = uri => {
@@ -73,27 +74,8 @@ const useBranchDeepLink = userId => {
   };
 
   const getAffiliateUrl = async () => {
-    const branchUniversalObject = await branch.createBranchUniversalObject(
-      'refererId ' + userId
-    );
-
-    const linkProperties = {
-      feature: 'refer a friend',
-      channel: 'applink',
-      campaign: userId
-    };
-
-    let controlParams = {
-      $deeplink_path: '/login',
-      custom: userId
-    };
-
-    const { url } = await branchUniversalObject.generateShortUrl(
-      linkProperties,
-      controlParams
-    );
-
-    return url;
+    const response = await authRequest(`users/getReferrerLink/${userId}`);
+    return response.data;
   };
 
   return {
