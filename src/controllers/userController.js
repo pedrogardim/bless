@@ -15,6 +15,13 @@ import {
   calculateDistance,
 } from '../utils/affinityScore.js';
 
+import branchio from 'branchio-sdk';
+
+const client = branchio({
+  key: process.env.BRANCHIO_KEY,
+  secret: process.env.BRANCHIO_SECRET,
+});
+
 // Get all users
 export const getUsers = async (req, reply) => {
   try {
@@ -219,6 +226,23 @@ export const checkUserPlan = async userId => {
   try {
     const result = await User.findOne({ _id: userId }).select('plan');
     return result.plan;
+  } catch (err) {
+    throw boom.boomify(err);
+  }
+};
+
+export const getRefererLink = async (req, reply) => {
+  try {
+    const _id = req.params._id;
+
+    const { url } = await client.link({
+      channel: 'applink',
+      feature: 'refer a friend',
+      campaign: _id,
+      $deeplink_path: '/login',
+      custom: _id,
+    });
+    return url;
   } catch (err) {
     throw boom.boomify(err);
   }
