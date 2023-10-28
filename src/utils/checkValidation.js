@@ -9,7 +9,7 @@ const checkValidation = (field, value) => {
       break;
 
     case 'firstName':
-      if (value?.trim().length < 3) {
+      if (value?.trim().length < 3 || !value) {
         error = 'firstNameTooShort';
       }
       if (value?.trim().length >= 25) {
@@ -17,7 +17,7 @@ const checkValidation = (field, value) => {
       }
       break;
     case 'lastName':
-      if (value?.trim().length < 3) {
+      if (value?.trim().length < 3 || !value) {
         error = 'lastNameTooShort';
       }
       if (value?.trim().length >= 25) {
