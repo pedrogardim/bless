@@ -20,6 +20,7 @@ import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 import {
   useDeletePostMutation,
+  useLazyGetMyFeedQuery,
   useLazyGetMyPostsQuery,
   useToggleReactionMutation
 } from 'store/postsApi';
@@ -44,6 +45,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
 
   const [deletePost] = useDeletePostMutation();
   const [refetchMyPosts] = useLazyGetMyPostsQuery();
+  const [refetchFeed] = useLazyGetMyFeedQuery();
 
   const { showModal } = useModal();
 
@@ -84,6 +86,7 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
   const removePost = async () => {
     await deletePost(postData._id);
     await refetchMyPosts(appUser._id);
+    await refetchFeed(appUser._id);
   };
 
   const showDeletePostModal = () => {
