@@ -178,14 +178,14 @@ const SocialPost: React.FC<SocialPostProps> = ({ postData }) => {
         <View className="flex-row mt-2">
           {reactions?.length > 0 && (
             <TouchableOpacity
-              className="mr-auto flex-row items-center"
+              className="mr-auto flex-row items-center  pr-3 py-2"
               onPress={() => setIsReactionsListOpen(p => !p)}
             >
               {reactions.slice(0, 3).map(reaction => (
                 <UserPhoto
                   key={reaction.userId}
                   onPress={() => setIsReactionsListOpen(p => !p)}
-                  className="h-5 w-5 ml-1"
+                  className="h-6 w-6 ml-1"
                   source={{ uri: reaction.profileImage }}
                 />
               ))}

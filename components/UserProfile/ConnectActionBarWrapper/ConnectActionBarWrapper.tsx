@@ -156,29 +156,32 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       >
         {children}
       </Animated.ScrollView>
-      <Animated.View
-        className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
-        style={actionBarStyle}
-      >
-        <View className="flex-row items-center justify-center gap-x-6">
-          <ConnectButton
-            type="dislike"
-            disabled={dislikeDisabled}
-            onPress={handleDislikePress}
-          />
-          <ConnectButton
-            type="like"
-            size="large"
-            disabled={likeDisabled}
-            onPress={handleLikePress}
-          />
-          <ConnectButton
-            type="instant"
-            disabled={instantLikeDisabled}
-            onPress={handleInstantLikePress}
-          />
-        </View>
-      </Animated.View>
+      {itemId !== appUser._id && (
+        <Animated.View
+          className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
+          style={actionBarStyle}
+        >
+          <View className="flex-row items-center justify-center gap-x-6">
+            <ConnectButton
+              type="dislike"
+              disabled={dislikeDisabled}
+              onPress={handleDislikePress}
+            />
+            <ConnectButton
+              type="like"
+              size="large"
+              disabled={likeDisabled}
+              onPress={handleLikePress}
+            />
+            <ConnectButton
+              type="instant"
+              disabled={instantLikeDisabled}
+              onPress={handleInstantLikePress}
+            />
+          </View>
+        </Animated.View>
+      )}
+
       <Modal
         show={instantBlockModal}
         title={t('instantBlockModal.title')}
