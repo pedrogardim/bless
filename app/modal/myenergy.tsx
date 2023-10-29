@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
-
 import useEnergy from 'hooks/useEnergy';
+import { isUserGold } from 'utils/planUtils';
 
 export default function MyEnergy() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { appUser } = useSelector(state => state.appUser);
   const { energyLevel, recharge, canBeClaimed } = useEnergy({
     claimCheckInterval: true
   });
@@ -44,12 +46,23 @@ export default function MyEnergy() {
         <Text size="h6" className="text-gray-3 text-center mx-8">
           {t(`energy.${textType}.text`)}
         </Text>
-        <Button
-          block
-          label={t('energy.unlimitedRecharges')}
-          icon="chevron-right"
-          onPress={() => router.push('/modal/paywall')}
-        />
+        {}
+        {!isUserGold(appUser) && (
+          <Button
+            block
+            label={t('energy.unlimitedRecharges')}
+            icon="chevron-right"
+            onPress={() =>
+              router.push({
+                pathname: '/modal/paywall',
+                params: {
+                  title: t('energy.rechargeFreeModal.title'),
+                  text: t('energy.rechargeFreeModal.text')
+                }
+              })
+            }
+          />
+        )}
       </ScrollContainer>
     </Container>
   );

@@ -561,6 +561,10 @@
           "title": "Ops..",
           "text": "Parece que você esgotou toda a sua energia. Como usuário padrão do Ágape, você tem direito a uma recarga diária gratuita."
         }
+      },
+      "rechargeFreeModal": {
+        "title": "Recargas Ilimitadas",
+        "text": "Usuários GOLD tem recargas automáticas ilimitadas"
       }
     },
     "blockModal": {
