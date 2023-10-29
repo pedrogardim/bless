@@ -11,6 +11,7 @@ export interface SliderProps {
   max?: number;
   step?: number;
   value: number | number[];
+  disabled?: boolean;
   valuesMap?: number[];
   labelFormat?: (x: number | number[]) => string;
   setIsScrollBlocked?: React.Dispatch<React.SetStateAction<boolean>>;
@@ -29,6 +30,7 @@ const Slider = ({
   max = 1,
   step,
   value,
+  disabled = false,
   valuesMap,
   labelFormat,
   setIsScrollBlocked = () => {},
@@ -40,7 +42,9 @@ const Slider = ({
   const rangeThumbDistance = 2;
 
   const colors = {
-    primary: theme?.colors?.primary?.DEFAULT,
+    primary: disabled
+      ? theme?.colors?.primary?.['dark-1']
+      : theme?.colors?.primary?.DEFAULT,
     gray: theme?.colors?.gray[2]
   };
 
@@ -103,6 +107,7 @@ const Slider = ({
         onSlidingStart={() => setIsScrollBlocked(true)}
         onSlidingComplete={handleSlideComplete}
         onValueChange={handleChange}
+        disabled={disabled}
         value={
           valuesMap
             ? valuesMap.indexOf(value as number)
