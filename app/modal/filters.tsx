@@ -105,8 +105,11 @@ export default function Filter() {
             min={0}
             max={6}
             step={1}
-            value={distance}
             onChange={v => onChange('distance', v)}
+            // TODO: To be removed
+            // value={distance}
+            value={99999}
+            disabled={true}
           />
 
           <ButtonBar
