@@ -239,8 +239,13 @@ export const getRefererLink = async (req, reply) => {
       channel: 'applink',
       feature: 'refer a friend',
       campaign: _id,
-      $deeplink_path: '/login',
       custom: _id,
+      data: {
+        $desktop_deepviewinfo_outline: 'agape_deepview_upzc',
+        $ios_deepview: 'agape_deepview_upzc',
+        $android_deepview: 'agape_deepview_upzc',
+        $deeplink_path: '/login',
+      },
     });
     return url;
   } catch (err) {
