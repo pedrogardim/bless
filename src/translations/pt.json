@@ -264,7 +264,7 @@
         "title": "Perguntas frequentes",
         "howItWorks": {
           "title": "Como funciona?",
-          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+          "text": "Ao compartilhar o seu link exclusivo, nós conseguimos detectar se a pessoa que você convidou criou uma conta e se tornou um usuário ativo no AGAPE."
         },
         "rewards": {
           "title": "Quais as recompensas*?",
@@ -272,7 +272,7 @@
         },
         "rewardTime": {
           "title": "Em quanto tempo liberam as recompensas?",
-          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+          "text": "As recompensas são liberadas automaticamente em até 72h após a ativação da conta convidada e você é avisado através de uma notificação no App."
         }
       },
       "friends": {
