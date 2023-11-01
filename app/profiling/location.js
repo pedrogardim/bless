@@ -33,7 +33,6 @@ const Location = () => {
 
   return (
     <>
-      <Stack.Screen options={{ headerRight: () => renderNextButton() }} />
       <Container className="flex gap-y-8 justify-between">
         {isLoading && <LoadingIndicator />}
         <View>
@@ -57,7 +56,7 @@ const Location = () => {
         <Button
           onPress={onSubmitHandle}
           block
-          label={t('profiling.activateLocation')}
+          label={t('profiling.next')}
           icon="chevron-right"
         />
       </Container>
