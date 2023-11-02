@@ -15,12 +15,18 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
     try {
+      const credential2 = await AppleAuthentication.signOutAsync();
+
+      console.log('>>>> Credential2', credential2);
+
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL
         ]
       });
+
+      console.log('>>>> Credential', credential);
 
       const parts = credential?.identityToken
         .split('.')
@@ -31,6 +37,8 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
           ).toString()
         );
 
+      console.log('>>>> parts', parts);
+
       const payload = JSON.parse(parts[1]);
       const referrerId = await getReferrerId();
 
@@ -39,9 +47,10 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
           key: 'email',
           userData: {
             email: credential?.email || payload.email,
-            name: `${credential?.fullName.givenName || ''} ${
-              credential?.fullName.familyName || ''
-            }`,
+            profile: {
+              firstName: credential?.fullName.givenName || '',
+              lastName: credential?.fullName.familyName || ''
+            },
             referrerId
           }
         })
