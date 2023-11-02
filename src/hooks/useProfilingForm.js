@@ -19,9 +19,6 @@ const useProfilingForm = (...fields) => {
   const { t } = useTranslation();
   const { rescheduleClaim } = useEnergy();
 
-  console.log('\n>>> appUser', appUser);
-  console.log('\n>>> profilingUser', profilingUser);
-
   useEffect(() => {
     fields.forEach(field => validate(field, profilingUser.profile[field]));
   }, [appUser]);

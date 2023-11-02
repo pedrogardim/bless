@@ -72,9 +72,9 @@ export const scheduleDailyClaimNotifications = async scheduleDateTimestamp => {
         trigger
       });
 
-      console.log(
-        `New ${notification} notification scheduled!!! On: ${trigger.date.toLocaleString()}`
-      );
+      // console.log(
+      //   `New ${notification} notification scheduled!!! On: ${trigger.date.toLocaleString()}`
+      // );
     }
   );
 };

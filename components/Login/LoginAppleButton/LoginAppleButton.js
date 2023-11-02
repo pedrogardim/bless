@@ -7,7 +7,7 @@ import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 
-const LoginAppleButton = ({ setIsLoading, onLogin }) => {
+const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
@@ -15,18 +15,12 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
     try {
-      const credential2 = await AppleAuthentication.signOutAsync();
-
-      console.log('>>>> Credential2', credential2);
-
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL
         ]
       });
-
-      console.log('>>>> Credential', credential);
 
       const parts = credential?.identityToken
         .split('.')
@@ -36,8 +30,6 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
             'base64'
           ).toString()
         );
-
-      console.log('>>>> parts', parts);
 
       const payload = JSON.parse(parts[1]);
       const referrerId = await getReferrerId();
@@ -69,7 +61,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
 
   return (
     <Button
-      variant="secondary"
+      variant={variant}
       block
       label={t('LoginScreen.appleButton')}
       onPress={() => onAppleLoginSubmit()}

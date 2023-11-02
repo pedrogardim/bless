@@ -37,16 +37,18 @@ const LoginScreen = () => {
           height={115}
           className="mb-16"
         />
-        <LoginGoogleButton
-          setIsLoading={setIsLoading}
-          onLogin={onLoginHandler}
-        />
         {Platform.OS === 'ios' && (
           <LoginAppleButton
             setIsLoading={setIsLoading}
             onLogin={onLoginHandler}
+            variant="primary"
           />
         )}
+        <LoginGoogleButton
+          setIsLoading={setIsLoading}
+          onLogin={onLoginHandler}
+          variant={Platform.OS === 'ios' ? 'secondary' : 'primary'}
+        />
       </View>
       <View className="flex flex-row justify-between mb-6 w-full">
         <TextLink

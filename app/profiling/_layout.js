@@ -22,8 +22,8 @@ const OnboardingStack = () => {
       setProfilingUser({
         ...appUser,
         profile: {
-          firstName: appUser.profile?.firstName,
-          lastName: appUser.profile?.lastName,
+          firstName: appUser.profile?.firstName || '',
+          lastName: appUser.profile?.lastName || '',
           birthday: new Date().toJSON(),
           interests: [],
           images: []
@@ -35,7 +35,7 @@ const OnboardingStack = () => {
 
   useEffect(() => {
     loadAppUserData();
-  }, [loadAppUserData]);
+  }, []);
 
   useEffect(() => {
     logEvent('profiling_started');
@@ -71,7 +71,7 @@ const OnboardingStack = () => {
 
   return (
     <Stack
-      initialRouteName="name"
+      initialRouteName="terms"
       screenOptions={{
         title: null,
         headerBackTitleVisible: false,
