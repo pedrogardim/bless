@@ -27,14 +27,8 @@ export default function Index() {
   );
 
   useEffect(() => {
-    // setTimeout(() => {
-    // router.replace('/main/discover');
     const checkUserStatus = async () => {
       const jwtToken = await AsyncStorage.getItem('jwtToken');
-      // console.log('>>> Index | jwtToken', jwtToken);
-      // console.log('>>> Index | appStatus', appStatus);
-      // console.log('>>> Index | appUser', appUser);
-      // console.log('>>> Index | isUserComplete', isUserComplete);
       if (jwtToken) {
         //TEST jwtToken (expired, etc)
         try {
@@ -52,7 +46,6 @@ export default function Index() {
         purchaseLogin();
         router.replace('/profiling');
       } else if (appUser?._id && !!jwtToken) {
-        // console.log('>>> redirect discover');
         purchaseLogin();
         router.replace('/main/discover');
       } else if (!appStatus.onboardingCompleted) {
@@ -66,7 +59,6 @@ export default function Index() {
       }
     };
     checkUserStatus();
-    // }, 200);
   }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router]);
 
   return <Container />;
