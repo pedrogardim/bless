@@ -26,8 +26,6 @@ export default function Index() {
     !isNaN(appUser.filter.distance)
   );
 
-  console.log('isUserComplete', isUserComplete);
-
   useEffect(() => {
     const checkUserStatus = async () => {
       const jwtToken = await AsyncStorage.getItem('jwtToken');

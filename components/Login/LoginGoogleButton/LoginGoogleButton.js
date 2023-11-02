@@ -11,7 +11,7 @@ import { makeRedirectUri } from 'expo-auth-session';
 
 WebBrowser.maybeCompleteAuthSession();
 
-const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
+const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
@@ -86,7 +86,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   return (
     <Button
-      variant="primary"
+      variant={variant}
       block
       label={t('LoginScreen.googleButton')}
       disabled={!request}
