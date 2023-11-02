@@ -22,6 +22,8 @@ const OnboardingStack = () => {
       setProfilingUser({
         ...appUser,
         profile: {
+          firstName: appUser.profile?.firstName,
+          lastName: appUser.profile?.lastName,
           birthday: new Date().toJSON(),
           interests: [],
           images: []
@@ -69,7 +71,7 @@ const OnboardingStack = () => {
 
   return (
     <Stack
-      initialRouteName="terms"
+      initialRouteName="name"
       screenOptions={{
         title: null,
         headerBackTitleVisible: false,

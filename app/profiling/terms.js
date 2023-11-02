@@ -6,7 +6,7 @@ import { Button, Container, Text } from 'uikit';
 import terms from './terms.json';
 
 const Terms = () => {
-  const [isAccepted, setIsAccept] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -41,7 +41,7 @@ const Terms = () => {
             scrollEventThrottle={16}
             onScroll={({ nativeEvent }) => {
               if (isCloseToBottom(nativeEvent)) {
-                setIsAccept(true);
+                setIsScrolled(true);
               }
             }}
           >
@@ -51,7 +51,7 @@ const Terms = () => {
       </View>
 
       <Button
-        disabled={!isAccepted}
+        disabled={!isScrolled}
         onPress={handleSubmit}
         block
         label={t('profiling.accept')}
