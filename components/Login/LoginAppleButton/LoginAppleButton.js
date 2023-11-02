@@ -7,7 +7,7 @@ import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 
-const LoginAppleButton = ({ setIsLoading, onLogin }) => {
+const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
@@ -39,9 +39,10 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
           key: 'email',
           userData: {
             email: credential?.email || payload.email,
-            name: `${credential?.fullName.givenName || ''} ${
-              credential?.fullName.familyName || ''
-            }`,
+            profile: {
+              firstName: credential?.fullName.givenName || '',
+              lastName: credential?.fullName.familyName || ''
+            },
             referrerId
           }
         })
@@ -60,7 +61,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin }) => {
 
   return (
     <Button
-      variant="secondary"
+      variant={variant}
       block
       label={t('LoginScreen.appleButton')}
       onPress={() => onAppleLoginSubmit()}

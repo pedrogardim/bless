@@ -11,7 +11,7 @@ import { makeRedirectUri } from 'expo-auth-session';
 
 WebBrowser.maybeCompleteAuthSession();
 
-const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
+const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
@@ -27,34 +27,48 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
     })
   });
 
-  useEffect(() => {
-    const getReferrerId = async () => {
-      try {
-        const referrerId = await getReferrerId();
-      } catch (error) {
-        console.log(error);
-      }
-    };
+  // useEffect(() => {
+  //   const getReferrerId = async () => {
+  //     try {
+  //       const referrerId = await getReferrerId();
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   };
 
-    getReferrerId();
-  }, [getReferrerId]);
+  //   getReferrerId();
+  // }, [getReferrerId]);
 
   useEffect(() => {
     const getUserData = async accessToken => {
+      setIsLoading(true);
+
       try {
         const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         const data = await resp.json();
 
+        console.log('data', data);
+
         const referrerId = await getReferrerId();
+
+        console.log('referrerId', referrerId);
 
         await dispatch(
           loginSignup({
             key: 'email',
-            userData: { email: data.email, name: data.name, referrerId }
+            userData: {
+              email: data.email,
+              profile: {
+                firstName: data.given_name,
+                lastName: data.family_name
+              },
+              referrerId
+            }
           })
         );
+        setIsLoading(false);
         onLogin('Google');
         return;
       } catch (error) {
@@ -72,7 +86,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin }) => {
 
   return (
     <Button
-      variant="primary"
+      variant={variant}
       block
       label={t('LoginScreen.googleButton')}
       disabled={!request}
