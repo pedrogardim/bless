@@ -9,6 +9,7 @@ const VideoGrant = AccessToken.VideoGrant;
 export const loginSignup = async (fastify, req, reply) => {
   try {
     const { key, userData } = req.body;
+
     // console.log('loginSignup key, userData', key, userData);
     const user = await User.findOne({ [key]: userData[key] });
     if (user === null) {
@@ -19,7 +20,6 @@ export const loginSignup = async (fastify, req, reply) => {
       const createdUser = await User.create(userData);
       const tokenPayload = {
         userId: createdUser._id,
-        name: createdUser.name,
         email: createdUser.email,
       };
       const jwtToken = fastify.jwt.sign(tokenPayload, {
@@ -32,7 +32,6 @@ export const loginSignup = async (fastify, req, reply) => {
       await User.updateOne({ _id: user._id }, { $set: user });
       const tokenPayload = {
         userId: user._id,
-        name: user.name,
         email: user.email,
       };
       const jwtToken = fastify.jwt.sign(tokenPayload, {
