@@ -1,6 +1,5 @@
 import * as React from 'react';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
-import { theme } from '../../../../stailwind.config';
 
 export interface UserBadgeProps {
   variant?: 'gold';
