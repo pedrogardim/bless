@@ -2,6 +2,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { t } from 'i18next';
 import { authRequest } from './http';
+import Constants from 'expo-constants';
 
 export const getExpoPushToken = async () => {
   let token;
@@ -17,7 +18,12 @@ export const getExpoPushToken = async () => {
       // Alert.alert('Por favor ative as Notificações');
       return;
     }
-    token = (await Notifications.getExpoPushTokenAsync()).data;
+
+    token = (
+      await Notifications.getExpoPushTokenAsync({
+        projectId: Constants.expoConfig.extra.eas.projectId
+      })
+    ).data;
   } else {
     console.log('Must use physical device for Push Notifications');
   }
