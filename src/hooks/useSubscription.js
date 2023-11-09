@@ -80,12 +80,13 @@ const useSubscription = () => {
       }
 
       const customerInfo = await Purchases.getCustomerInfo();
+
       await checkUpdateUserPlan(customerInfo);
       setIsLoading(false);
     } catch (error) {
       showErrorMessage();
       setIsLoading(false);
-      console.log(error);
+      console.log('Error on Purchase Login', error);
     }
   };
 
