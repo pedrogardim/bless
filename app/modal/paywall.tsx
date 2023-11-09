@@ -1,10 +1,12 @@
 import { BannerReferAFriend } from 'components/Banners';
 import { useRouter, useSearchParams } from 'expo-router';
+import { openURL } from 'expo-linking';
+import Constants from 'expo-constants';
 import useSubscription from 'hooks/useSubscription';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, TouchableOpacity, View } from 'react-native';
-import { Icon, Modal, Spinner, Text } from 'uikit';
+import { Icon, Modal, Spinner, Text, TextLink } from 'uikit';
 
 const Feature: React.FC<{ label: string }> = ({ label }) => {
   return (
@@ -24,6 +26,7 @@ export default function Paywall() {
   const [modalParams, setModalParams] = useState(params);
   const { isLoading, setIsLoading, fetchOfferings, buyPackage } =
     useSubscription();
+  const { termsUrl, privacyUrl } = Constants.expoConfig.extra;
 
   useEffect(() => {
     const getOffers = async () => {
@@ -169,6 +172,19 @@ export default function Paywall() {
             {t('paywall.disclaimer')}
           </Text>
           <BannerReferAFriend className="mb-2 bg-gray-2-60" />
+          <View className="flex flex-row justify-between mt-4 mb-6 w-full">
+            <TextLink
+              onPress={() => openURL(termsUrl)}
+              label={t('legal.termsAndConditions')}
+              className="text-gray-4"
+            />
+            <TextLink
+              onPress={() => openURL(privacyUrl)}
+              align="center"
+              label={t('legal.privacy')}
+              className="text-gray-4"
+            />
+          </View>
         </View>
       </ImageBackground>
       <Modal
