@@ -8,6 +8,7 @@ interface ReferralListItem {
   _id: string;
   profilePic: string;
   name: string;
+  createdAt: string;
   '1day': string;
   '7day': string;
 }
@@ -45,7 +46,9 @@ export default function FriendsTable({ items }: { items: ReferralListItem[] }) {
               <View className="mr-auto ml-2">
                 <Text bold>{item.name}</Text>
                 <Text size="h7" className="text-gray-3">
-                  {moment(item['7day'] || item['1day']).format('DD/MM/YY')}
+                  {moment(
+                    item['7day'] || item['1day'] || item['createdAt']
+                  ).format('DD/MM/YY')}
                 </Text>
               </View>
               <View className="w-12  justify-center">
