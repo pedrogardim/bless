@@ -34,7 +34,7 @@ const useSubscription = () => {
           24 * 60 * 60 * 1000
       );
 
-      if (goldUntil > new Date(userData.goldUntil)) {
+      if (!userData.goldUntil || goldUntil > new Date(userData.goldUntil)) {
         userData.goldUntil = goldUntil.toISOString();
         planChanged = true;
       }
