@@ -15,6 +15,7 @@ export const interestCloud = {
     'soccer',
     'basketball',
     'tennis',
+    'tableTennis',
     'swimming',
     'cycling',
     'golf',
