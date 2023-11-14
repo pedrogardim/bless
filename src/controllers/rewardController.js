@@ -7,17 +7,26 @@ export const getUserReferrals = async (req, reply) => {
 
   userId = mongoose.Types.ObjectId(userId);
 
-  const referrals = await User.find(
+  const referrals = await User.aggregate([
     {
-      referrerId: userId,
+      $match: {
+        referrerId: userId,
+      },
     },
     {
-      '1day': '$rewards.firstLikeReceived',
-      '7day': '$rewards.firstConnection',
-      name: '$profile.firstName',
-      profilePic: { $first: '$profile.images' },
+      $project: {
+        '1day': {
+          $ifNull: ['$rewards.firstLikeReceived', ''],
+        },
+        '7day': {
+          $ifNull: ['$rewards.firstConnection', ''],
+        },
+        name: '$profile.firstName',
+        profilePic: { $first: '$profile.images' },
+        createdAt: 1,
+      },
     },
-  );
+  ]);
 
   return referrals;
 };
