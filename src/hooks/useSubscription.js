@@ -34,7 +34,7 @@ const useSubscription = () => {
           24 * 60 * 60 * 1000
       );
 
-      if (goldUntil > new Date(userData.goldUntil)) {
+      if (!userData.goldUntil || goldUntil > new Date(userData.goldUntil)) {
         userData.goldUntil = goldUntil.toISOString();
         planChanged = true;
       }
@@ -108,9 +108,9 @@ const useSubscription = () => {
 
     const { customerInfo } = await Purchases.purchasePackage(pack);
     await Purchases.setAttributes({
-      $displayName: appUser.name,
+      $displayName: `${appUser.profile.firstName} ${appUser.profile.lastName}`,
       $email: appUser.email,
-      $campaign: appUser.affiliateId || null
+      $campaign: appUser.referrerId || null
     });
     await checkUpdateUserPlan(customerInfo);
     setIsLoading(false);

@@ -48,12 +48,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
           headers: { Authorization: `Bearer ${accessToken}` }
         });
         const data = await resp.json();
-
-        console.log('data', data);
-
         const referrerId = await getReferrerId();
-
-        console.log('referrerId', referrerId);
 
         await dispatch(
           loginSignup({
