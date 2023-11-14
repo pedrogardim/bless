@@ -62,7 +62,7 @@ module.exports = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '10',
+        buildNumber: '11',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -89,7 +89,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 10,
+        versionCode: 11,
         intentFilters: [
           {
             action: 'VIEW',
