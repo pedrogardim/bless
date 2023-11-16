@@ -32,11 +32,13 @@ type ScreenType =
   | 'dislikes';
 interface ConnectButtonBarProps {
   itemId: string;
+  hideActionBar?: boolean;
   children: ReactNode;
 }
 
 const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   itemId,
+  hideActionBar = false,
   children
 }) => {
   const { t } = useTranslation();
@@ -68,6 +70,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   });
 
   const [instantBlockModal, setInstantBlockModal] = useState(false);
+  const [openDeleteMatchModal, setOpenDeleteMatchModal] = useState(false);
 
   const refetchCurrentScreen = {
     likes: refetchLikes,
@@ -81,8 +84,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     let success;
     switch (screenType) {
       case 'matches':
-        success = await onMatchRemove(matchId as string, itemId as string);
-        refetchMatches(appUser._id);
+        setOpenDeleteMatchModal(true);
         break;
       case 'likes':
         if (!isUserGold(appUser)) {
@@ -145,7 +147,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     screenType === 'matches' ||
     screenType === 'likesReceived' ||
     relationType === 'superlike';
-
   return (
     <>
       {isSaving && <LoadingIndicator />}
@@ -156,7 +157,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       >
         {children}
       </Animated.ScrollView>
-      {itemId !== appUser._id && (
+      {itemId !== appUser._id && !hideActionBar && (
         <Animated.View
           className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
           style={actionBarStyle}
@@ -190,6 +191,27 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
           label: t('ui.ok'),
           onPress: () => setInstantBlockModal(false)
         }}
+      />
+
+      <Modal
+        show={openDeleteMatchModal}
+        title={t('userDetails.deleteConectionModal.title')}
+        text={t('userDetails.deleteConectionModal.text')}
+        onClose={() => setOpenDeleteMatchModal(false)}
+        ctaPrimary={{
+          label: t('userDetails.deleteConectionModal.ctaLabel'),
+          onPress: async () => {
+            await onMatchRemove(matchId as string, itemId as string);
+            refetchMatches(appUser._id);
+            setOpenDeleteMatchModal(false);
+            router.back();
+          }
+        }}
+        ctaSecondary={{
+          label: t('ui.cancel'),
+          onPress: () => setOpenDeleteMatchModal(false)
+        }}
+        variant="warning"
       />
     </>
   );

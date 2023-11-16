@@ -401,6 +401,13 @@
       "loadMoreMessages": "Carregar mais mensagens",
       "sendAudioFreeModal": {
         "title": "Envio de áudio"
+      },
+
+      "deleteChat": "Deletar Chat",
+      "deleteChatModal": {
+        "title": "Deletar Conexão",
+        "text": "Atencão! Ao deletar este chat, a conexão com este usuário e todas as mensagens serão eliminadas.\n\nEsta ação não poderá ser desfeita.\nDeseja continuar?",
+        "ctaLabel": "Deletar conexão"
       }
     },
 
@@ -409,7 +416,12 @@
       "commonInterrests": "Em destaque, os interesses que vocês têm em comum.",
       "recentPosts": "Post recentes",
       "connections": "{{connections}} conexões",
-      "posts": "{{posts}} posts"
+      "posts": "{{posts}} posts",
+      "deleteConectionModal": {
+        "title": "Deletar Conexão",
+        "text": "Atencão! Ao deletar a conexão com este usuário, o chat e todas as mensagens serão eliminadas.\n\nEsta ação não poderá ser desfeita.\nDeseja continuar?",
+        "ctaLabel": "Deletar conexão"
+      }
     },
 
     "profile": {
