@@ -42,7 +42,7 @@ export default function UserProfile() {
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
   const params = useLocalSearchParams();
-  const { userProfileId } = params;
+  const { userProfileId, hideActionBar } = params;
 
   const { data: userProfile, isLoading } = useGetUserProfileQuery({
     _id: userProfileId,
@@ -62,7 +62,10 @@ export default function UserProfile() {
 
   return (
     <>
-      <ConnectActionBarWrapper itemId={userProfileId as string}>
+      <ConnectActionBarWrapper
+        itemId={userProfileId as string}
+        hideActionBar={hideActionBar}
+      >
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Swiper
             loop={false}
