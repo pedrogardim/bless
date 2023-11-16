@@ -450,7 +450,8 @@
         "launchCamera": "Abrir câmera",
         "fromGallery": "Escolher da galeria",
         "makeMain": "Escolher como principal",
-        "photoUpload": "Adicionar fotos"
+        "photoUpload": "Adicionar fotos",
+        "error": "Teu perfil deve ter pelo menos uma foto"
       },
       "completeProfileBanner": {
         "title": "Ganhe ENERGIA extra\nComplete seu perfil",
