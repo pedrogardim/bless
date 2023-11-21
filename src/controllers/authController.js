@@ -1,5 +1,6 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
+import { sendTelegramNotification } from '../utils/telegram.js';
 import twilio from 'twilio';
 import User from '../models/userModel.js';
 
@@ -25,6 +26,13 @@ export const loginSignup = async (fastify, req, reply) => {
       const jwtToken = fastify.jwt.sign(tokenPayload, {
         expiresIn: '90 days',
       });
+
+      const notificationMessage = `🟢 New user created
+Name: ${createdUser.profile.firstName} ${createdUser.profile.lastName}
+Email: ${createdUser.email}`;
+
+      await sendTelegramNotification(notificationMessage);
+
       return { user: createdUser, jwtToken };
     } else {
       user.lastLoginAt = new Date();
