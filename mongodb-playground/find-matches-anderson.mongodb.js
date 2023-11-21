@@ -5,7 +5,7 @@
 // The current database to use.
 use('agape');
 
-const userId = ObjectId('64eb507848eef2cbba77fa5c');
+const userId = ObjectId('64fd9d38fc9399a51566313f');
 const pipeline = [
   { $match: { match: userId } },
   { $unwind: '$match' },
@@ -32,6 +32,7 @@ const pipeline = [
       lastMessage: 1,
       'userData._id': 1,
       'userData.name': '$userData.profile.firstName',
+      'userData.email': '$userData.email',
       'userData.profileImage': { $first: '$userData.profile.images' },
     },
   },
