@@ -5,14 +5,15 @@ import Image from '../Image/Image';
 import Text from '../../foundation/Text/Text';
 import Icon from '../../foundation/Icon/Icon';
 import { theme } from '../../../tailwind.config';
-
 //@ts-ignore
 import ProgressCircle from 'react-native-progress/Circle';
 
+export type SortMode = 'affinity' | 'distance';
 export interface AffinityBubbleProps {
   item: Item;
   style?: object[];
   className?: string;
+  statusMode: SortMode;
 }
 
 //TODO: use User type
@@ -22,11 +23,21 @@ type Item = {
     images: string[];
   };
   affinity: number;
-  distance_in_meters: number;
+  distance: number;
 };
 
-const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
-  const { profile, affinity, distance_in_meters } = item;
+const AffinityBubble: React.FC<AffinityBubbleProps> = ({
+  item,
+  style,
+  statusMode
+}) => {
+  const { profile, affinity, distance } = item;
+
+  const statusIcon = statusMode === 'affinity' ? 'set-center' : 'map-marker';
+  const statusLabel =
+    statusMode === 'affinity'
+      ? Math.round(affinity * 100)
+      : `${Math.trunc(distance)}km`;
 
   return (
     <View
@@ -48,10 +59,8 @@ const AffinityBubble: React.FC<AffinityBubbleProps> = ({ item, style }) => {
           'flex-row'
         )}
       >
-        <Icon name="set-center" />
-        <Text className="text-white text-h4 ml-1">
-          {Math.round(affinity * 100)}
-        </Text>
+        <Icon name={statusIcon} />
+        <Text className="text-white text-h4 ml-1">{statusLabel}</Text>
       </View>
       <ProgressCircle
         size={200}

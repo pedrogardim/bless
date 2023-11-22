@@ -63,7 +63,11 @@ export default function Chat() {
         }
       ]}
     >
-      <ChatHeader userId={userId as string} targetId={appUser._id} />
+      <ChatHeader
+        matchId={matchId as string}
+        userId={appUser._id}
+        connectedUserId={userId as string}
+      />
       {(isUploading || isLoading) && <LoadingIndicator />}
       <GiftedChat
         messages={messages}
