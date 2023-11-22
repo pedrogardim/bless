@@ -3,7 +3,6 @@ var packagejson = require('./package.json');
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
-  // socketUrl: process.env.SOCKET_SERVER_URL,
   socketUrl: process.env.API_SERVER_URL,
   termsUrl: 'https://agape-app.com/terms',
   privacyUrl: 'https://agape-app.com/privacy',
@@ -62,7 +61,7 @@ module.exports = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '11',
+        buildNumber: '12',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -89,7 +88,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 11,
+        versionCode: 12,
         intentFilters: [
           {
             action: 'VIEW',

@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { NoResults, LoadingIndicator } from 'components';
 import { BubbleView, ButtonIcon, NavBar } from 'uikit';
+import { type SortMode } from 'uikit/structure/AffinityBubble/AffinityBubble';
 import classNames from 'classnames';
 
 import useEnergy from 'hooks/useEnergy';
@@ -13,8 +14,6 @@ import { fetchRecommendations, setSortMode } from 'store/recommendationsSlice';
 
 import { AppDispatch, RootState } from 'types/store';
 import { UserRecommendation } from 'types/user';
-
-type SortMode = 'affinity' | 'distance';
 
 export default function Discover() {
   const dispatch = useDispatch<AppDispatch>();
@@ -83,6 +82,7 @@ export default function Discover() {
             onItemPress={handleBubblePress}
             key={recommendations.length}
             className="-z-10"
+            statusMode={sortMode}
           />
           <ButtonIcon
             icon="refresh"
