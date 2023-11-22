@@ -9,6 +9,7 @@ import Distorter from './math/Distorter';
 import PanView from './components/PanView';
 import Bubble from './components/Bubble';
 import { AffinityBubble } from '../AffinityBubble';
+import { type SortMode } from '../AffinityBubble/AffinityBubble';
 
 const BUBBLE_SIZE = Dimensions.get('window').width * 0.28;
 const BUBBLE_DISTANCE = BUBBLE_SIZE * 1.1;
@@ -33,6 +34,7 @@ export type Props<T> = DefaultProps & {
   onItemBlur?: () => void;
   className?: string;
   style?: any[];
+  statusMode: SortMode;
 };
 
 class BubbleView<T> extends React.Component<Props<T>, void> {
@@ -303,7 +305,11 @@ class BubbleView<T> extends React.Component<Props<T>, void> {
           this.onBubblePress(index);
         }}
       >
-        <AffinityBubble item={item} index={index} />
+        <AffinityBubble
+          item={item}
+          index={index}
+          statusMode={this.props.statusMode}
+        />
       </Bubble>
     );
   }
