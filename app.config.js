@@ -110,6 +110,7 @@ module.exports = () => {
         policy: 'sdkVersion'
       },
       plugins: [
+        'expo-router',
         'expo-localization',
         'expo-av',
         'expo-apple-authentication',
