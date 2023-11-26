@@ -110,6 +110,17 @@ module.exports = () => {
         policy: 'sdkVersion'
       },
       plugins: [
+        [
+          'expo-build-properties',
+          {
+            android: {
+              compileSdkVersion: 33
+            },
+            ios: {
+              useFrameworks: 'static'
+            }
+          }
+        ],
         'expo-router',
         'expo-localization',
         'expo-av',
@@ -119,14 +130,6 @@ module.exports = () => {
           {
             apiKey: 'key_live_asnirZ3rqg27asWwblx0emcoqsmohTID',
             iosAppDomain: 'aga-p.app.link'
-          }
-        ],
-        [
-          'expo-build-properties',
-          {
-            ios: {
-              useFrameworks: 'static'
-            }
           }
         ]
       ],
