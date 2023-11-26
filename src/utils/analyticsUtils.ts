@@ -1,4 +1,4 @@
-import * as Analytics from 'expo-firebase-analytics';
+// import * as Analytics from 'expo-firebase-analytics';
 
 type CustomAnalyticsEvent =
   | 'login'
@@ -14,9 +14,11 @@ type CustomAnalyticsEvent =
   | 'energy_claim_not_needed';
 
 export const logEvent = async (event: CustomAnalyticsEvent, params: object) => {
-  return await Analytics.logEvent(event, params);
+  console.log('Analytics logEvent', event, params);
+  // return await Analytics.logEvent(event, params);
 };
 
 export const updateUserId = async (userId: string) => {
-  return await Analytics.setUserId(userId);
+  console.log('Analytics updateUserId', userId);
+  // return await Analytics.setUserId(userId);
 };
