@@ -1,5 +1,10 @@
 // import * as Analytics from 'expo-firebase-analytics';
 
+// AG-660 - update para expo 49
+// expo-firebase-analytics removido temporariamente do projeto
+// devido a bug no build para Android
+// esperando updates futuros para reativar analytcs
+
 type CustomAnalyticsEvent =
   | 'login'
   | 'navigation'
