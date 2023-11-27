@@ -24,12 +24,14 @@ import {
 import { SocketProvider } from 'context/socket';
 import { PortalProvider } from 'context/portal';
 
+SplashScreen.preventAutoHideAsync();
+
 export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Nunito_700Bold,
     Nunito_400Regular,
     Nunito_400Regular_Italic
@@ -42,8 +44,14 @@ export default function Layout() {
     });
   }, [pathname, params]);
 
-  if (!fontsLoaded) {
-    return <SplashScreen />;
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
   }
 
   if (Constants.expoConfig?.extra?.storybookEnabled === 'true') {

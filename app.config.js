@@ -61,7 +61,7 @@ module.exports = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '12',
+        buildNumber: '13',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -88,7 +88,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 12,
+        versionCode: 13,
         intentFilters: [
           {
             action: 'VIEW',
@@ -110,6 +110,18 @@ module.exports = () => {
         policy: 'sdkVersion'
       },
       plugins: [
+        [
+          'expo-build-properties',
+          {
+            android: {
+              compileSdkVersion: 33
+            },
+            ios: {
+              useFrameworks: 'static'
+            }
+          }
+        ],
+        'expo-router',
         'expo-localization',
         'expo-av',
         'expo-apple-authentication',
@@ -118,14 +130,6 @@ module.exports = () => {
           {
             apiKey: 'key_live_asnirZ3rqg27asWwblx0emcoqsmohTID',
             iosAppDomain: 'aga-p.app.link'
-          }
-        ],
-        [
-          'expo-build-properties',
-          {
-            ios: {
-              useFrameworks: 'static'
-            }
           }
         ]
       ],
