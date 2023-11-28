@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose from 'mongoose';
 import { ObjectId } from '@fastify/mongodb';
 
 // Setup schema
@@ -45,7 +45,7 @@ export const userSchema = mongoose.Schema({
   expoPushTokens: Array,
   fbId: String,
   socialAuthType: String,
-  referrerId: Schema.Types.Mixed,
+  referrerId: mongoose.Schema.Types.Mixed,
   affiliateUrl: String,
   platform: String,
   createdAt: Date,
