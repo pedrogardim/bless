@@ -12,3 +12,10 @@ export const sendTelegramNotification = async message => {
     console.error('Failed to send Telegram notification', err);
   }
 };
+
+// bot.on('message', msg => {
+//   const chatId = msg.chat.id;
+//   console.log('Chat ID: ', chatId);
+//   // You can also send the chat ID back to the group
+//   bot.sendMessage(chatId, `This group's chat ID is: ${chatId}`);
+// });
