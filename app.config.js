@@ -1,5 +1,5 @@
 import 'dotenv/config';
-var packagejson = require('./package.json');
+import packagejson from './package.json';
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
@@ -36,7 +36,7 @@ if (process.env.APP_ENV === 'production') {
   Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 }
 
-module.exports = () => {
+const config = () => {
   return {
     expo: {
       scheme: 'agape',
@@ -142,3 +142,5 @@ module.exports = () => {
     }
   };
 };
+
+export default config;
