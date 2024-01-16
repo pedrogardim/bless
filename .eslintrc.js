@@ -30,5 +30,8 @@ module.exports = {
         memberDelimiter: 'none'
       }
     ]
+  },
+  globals: {
+    process: true
   }
 };
