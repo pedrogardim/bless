@@ -17,7 +17,6 @@ db.getCollection('users').aggregate([
         $lte: '2005-08-03T21:57:41.487Z',
       },
       // 'filter.relationship': { $in: ['any', 'any'] },
-      // 'filter.smoking': { $in: ['not_smoking', 'any'] },
       // 'filter.children': { $in: ['no_children', 'any'] },
     },
   },
