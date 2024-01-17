@@ -12,7 +12,6 @@
       },
       "gender": "male",
       "firstName": "Pedro Gardim 4 4",
-      "smoke": false,
       "children": true
     },
     "preferences": {
@@ -62,7 +61,6 @@
       },
       "gender": "female",
       "firstName": "Ana Belén",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -119,7 +117,6 @@
       },
       "gender": "female",
       "firstName": "Lívia Vitória ",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -169,7 +166,6 @@
       },
       "gender": "female",
       "firstName": "Gabrielly Fernanda",
-      "smoke": false,
       "children": false
     },
     "preferences": {
@@ -227,7 +223,6 @@
       "gender": "female",
       "bio": "𝙍𝙚𝙣𝙙𝙞𝙙𝙖 𝙖𝙤𝙨 𝙥𝙚́𝙨 𝙙𝙚 𝙅𝙚𝙨𝙪𝙨❣  ✝️🛐",
       "firstName": "Rosangela Batista",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -283,7 +278,6 @@
       },
       "gender": "male",
       "firstName": "Adriano",
-      "smoke": false,
       "children": false
     },
     "preferences": {
@@ -333,7 +327,6 @@
       },
       "gender": "male",
       "firstName": "Pedro Henrique",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -386,7 +379,6 @@
       },
       "gender": "male",
       "firstName": "Elissandro",
-      "smoke": false,
       "children": true
     },
     "preferences": {
@@ -440,7 +432,6 @@
       },
       "gender": "female",
       "firstName": "Lauren Lanzarini",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -490,7 +481,6 @@
       },
       "gender": "female",
       "firstName": "Maiara Assis",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -540,7 +530,6 @@
       },
       "gender": "female",
       "firstName": "vane",
-      "smoke": false,
       "children": false
     },
     "preferences": {
@@ -598,7 +587,6 @@
       "gender": "male",
       "bio": "Sou cristão,Tenho a síndrome de Asperger que é um TEA transtorno do espectro autista uma forma de autismo leve  e Sou irmão mais velho.",
       "firstName": "Eduardo Guimarães ",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -649,7 +637,6 @@
       "gender": "female",
       "bio": "Hola",
       "firstName": "Yuvinka Villarroel",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -701,7 +688,6 @@
       },
       "gender": "female",
       "firstName": "Benizia Dias",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -751,7 +737,6 @@
       },
       "gender": "male",
       "firstName": "Rafael",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -801,7 +786,6 @@
       },
       "gender": "male",
       "firstName": "Pedro Gardim",
-      "smoke": true,
       "children": false
     },
     "preferences": {
@@ -851,7 +835,6 @@
       },
       "gender": "female",
       "firstName": "Matilde Andre",
-      "smoke": true,
       "children": true
     },
     "preferences": {
@@ -901,7 +884,6 @@
       },
       "gender": "female",
       "firstName": "Vitoria Azevedo ",
-      "smoke": false,
       "children": true
     },
     "preferences": {
@@ -951,7 +933,6 @@
       },
       "gender": "female",
       "firstName": "Marcelle ",
-      "smoke": false,
       "children": true
     },
     "preferences": {
@@ -1001,7 +982,6 @@
       },
       "gender": "female",
       "firstName": "Elda Silva",
-      "smoke": true,
       "children": true
     },
     "preferences": {
