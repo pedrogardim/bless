@@ -21,13 +21,6 @@ db.getCollection('users').updateMany({}, [
       'profile.images': '$profile.images',
       'profile.gender': '$profile.gender',
       'profile.birthday': '$profile.birthday',
-      'profile.smoke': {
-        $cond: {
-          if: { $gte: [{ $rand: {} }, 0.5] },
-          then: true,
-          else: false,
-        },
-      },
       'profile.children': {
         $cond: {
           if: { $gte: [{ $rand: {} }, 0.5] },
