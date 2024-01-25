@@ -8,6 +8,7 @@ export const userSchema = mongoose.Schema({
     firstName: String,
     lastName: String,
     bio: String,
+    faithDescription: String,
     images: Array,
     gender: String,
     birthday: Date,
