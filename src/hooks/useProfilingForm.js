@@ -26,7 +26,12 @@ const useProfilingForm = (...fields) => {
   const onChange = (field, newValue) => {
     validate(field, newValue);
     dispatch(setProfilingUserKey({ key: field, value: newValue }));
-    if ((field === 'firstName' || field === 'lastName') && newValue.length <= 3)
+    if (
+      (field === 'firstName' ||
+        field === 'lastName' ||
+        field === 'faithDescription') &&
+      newValue.length <= 3
+    )
       return;
     setIsModified(prev => ({ ...prev, [field]: true }));
   };

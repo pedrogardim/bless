@@ -24,6 +24,14 @@ const checkValidation = (field, value) => {
         error = 'lastNameTooLong';
       }
       break;
+    case 'faithDescription':
+      if (value?.trim().length < 10 || !value) {
+        error = 'faithDescriptionTooShort';
+      }
+      if (value?.trim().length >= 100) {
+        error = 'faithDescriptionTooLong';
+      }
+      break;
     case 'birthday':
       if (!value) {
         error = 'dateEmpty';

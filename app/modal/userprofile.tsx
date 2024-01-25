@@ -121,12 +121,17 @@ export default function UserProfile() {
               <View className="flex-row items-center">
                 <Text size="h2" bold>
                   {userProfile.profile.firstName}
-                  {userProfile.profile.lasstName &&
-                    ` ${userProfile.profile.lasstName}`}
+                  {userProfile.profile.lastName &&
+                    ` ${userProfile.profile.lastName}`}
                   , {birthdayToYearAge(userProfile.profile.birthday)}
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
+              {userProfile.profile.faithDescription && (
+                <Text size="h6" className="text-gray-5">
+                  {userProfile.profile.faithDescription}
+                </Text>
+              )}
               {(!!userProfile.postsCount || !!userProfile.matchesCount) && (
                 <View className="flex-row justify-center gap-x-4 mt-2">
                   {!!userProfile.matchesCount && (
@@ -163,7 +168,7 @@ export default function UserProfile() {
                 label: t(`MyInterests.${tag}`)
               }))}
               selection={appUser?.profile?.interests}
-              className="mt-3"
+              className="mt-2"
             />
             {userProfile.profile.interests.length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">
