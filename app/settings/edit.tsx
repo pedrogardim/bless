@@ -25,16 +25,8 @@ export default function EditProfile() {
 
   const { user, errors, isModified, onChange, onSave } = useProfileForm();
 
-  const {
-    firstName,
-    lastName,
-    birthday,
-    gender,
-    bio,
-    smoke,
-    children,
-    images
-  } = user.profile || {};
+  const { firstName, lastName, birthday, gender, bio, children, images } =
+    user.profile || {};
 
   const genderOptions = [
     { label: t('profiling.gender.female'), value: 'female' },
@@ -108,11 +100,6 @@ export default function EditProfile() {
             onChange={v => onChange('bio', v)}
             error={!!errors.bio}
             helperText={errors.bio}
-          />
-          <Toggle
-            onPress={() => onChange('smoke', !smoke)}
-            checked={smoke}
-            label={t('profile.fields.smoke')}
           />
           <Toggle
             onPress={() => onChange('children', !children)}

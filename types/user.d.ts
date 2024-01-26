@@ -8,7 +8,6 @@ export interface User {
     gender?: string;
     bio?: string;
     images?: string[];
-    smoke?: boolean;
     children?: boolean;
     interests?: string[];
   };
