@@ -55,17 +55,7 @@ export const calculateAffinity = (user, targetUser) => {
     //console.log('1.4 - Relationship Matching');
   }
 
-  // 1.5 - Smoking Matching
-  if (
-    (user.filter.smoking === 'smoking' && targetUser.profile.smoke) ||
-    (user.filter.smoking === 'not_smoking' && !targetUser.profile.smoke) ||
-    user.filter.smoking === 'any'
-  ) {
-    filterScore += scoreWeight.smoking;
-    //console.log('1.5 - Smoking Matching');
-  }
-
-  // 1.6 - Children Matching
+  // 1.5 - Children Matching
   if (
     (user.filter.children === 'children' && targetUser.profile.children) ||
     (user.filter.children === 'no_children' && !targetUser.profile.children) ||
@@ -79,7 +69,6 @@ export const calculateAffinity = (user, targetUser) => {
   const maxFilterScore =
     scoreWeight.relationship +
     scoreWeight.children +
-    scoreWeight.smoking +
     scoreWeight.gender +
     scoreWeight.age +
     scoreWeight.distance;
@@ -108,8 +97,7 @@ export const calculateAffinity = (user, targetUser) => {
 
 const scoreWeight = {
   relationship: 10,
-  children: 5,
-  smoking: 5,
+  children: 10,
   interests: 50,
   gender: 10,
   age: 10,
@@ -123,7 +111,6 @@ const scoreWeight = {
 //     birthday: '1998-09-20T17:42:37.000Z', //
 //     gender: 'female',
 //     firstName: 'Anne santthus',
-//     smoke: true,
 //     children: false,
 //   },
 //   preferences: {
@@ -140,7 +127,6 @@ const scoreWeight = {
 //     distance: 170,
 //     ageRange: [19, 30],
 //     showGender: 'any',
-//     smoking: 'any',
 //     children: 'any',
 //     relationship: 'wedding',
 //   },
@@ -188,7 +174,6 @@ const scoreWeight = {
 //     distance: 100,
 //     ageRange: [18, 37],
 //     relationship: 'wedding',
-//     smoking: 'any',
 //     children: 'any',
 //   },
 //   _id: '64a1a9235a5ec7440f1cf5a8',
