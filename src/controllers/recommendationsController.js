@@ -63,9 +63,6 @@ export const getRecommendations = async (req, reply) => {
             'profile.children':
               user.filter.children === 'children' ? true : false,
           }),
-          ...(user.filter.smoking !== 'any' && {
-            'profile.smoke': user.filter.smoking === 'smoking' ? true : false,
-          }),
           ...(user.filter.relationship !== 'any' && {
             'filter.relationship': {
               $in: [user.filter.relationship, 'any'],
@@ -133,12 +130,6 @@ export const getRecommendations = async (req, reply) => {
     //     console.log(user.profile.interests);
     //     console.log('>TARGET:');
     //     console.log(recUser.profile.interests);
-
-    //     console.log('>>>>>SMOKE');
-    //     console.log('>USER:');
-    //     console.log(user.filter.smoking);
-    //     console.log('>TARGET:');
-    //     console.log(recUser.profile.smoke);
 
     //     console.log('>>>>>CHILDREN');
     //     console.log('>USER:');

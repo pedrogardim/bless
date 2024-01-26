@@ -11,7 +11,6 @@ export const userSchema = mongoose.Schema({
     images: Array,
     gender: String,
     birthday: Date,
-    smoke: Boolean,
     children: Boolean,
     interests: Array,
   },
@@ -28,7 +27,6 @@ export const userSchema = mongoose.Schema({
     ageRange: Array,
     relationship: String,
     showGender: String,
-    smoking: String,
     children: String,
   },
   rewards: {
