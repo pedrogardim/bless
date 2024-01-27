@@ -337,8 +337,6 @@
       "wedding": "Casamento",
       "any": "Indiferente",
       "iprefer": "Eu Prefiro",
-      "not_smoking": "Não fumante",
-      "smoking": "Fumante",
       "no_children": "Sem filhos",
       "children": "Com filhos"
     },
@@ -439,7 +437,6 @@
       "fields": {
         "email": "E-mail",
         "bio": "Bio",
-        "smoke": "Fumo",
         "haveChildren": "Tenho filhos"
       },
       "placeholder": {

@@ -53,7 +53,6 @@ const useProfilingForm = (...fields) => {
       distance: 99999,
       ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
       relationship: profilingUser.filter.relationship,
-      smoking: 'any',
       children: 'any'
     };
 

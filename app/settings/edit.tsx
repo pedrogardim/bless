@@ -119,11 +119,6 @@ export default function EditProfile() {
             helperText={errors.bio}
           />
           <Toggle
-            onPress={() => onChange('smoke', !smoke)}
-            checked={smoke}
-            label={t('profile.fields.smoke')}
-          />
-          <Toggle
             onPress={() => onChange('children', !children)}
             checked={children}
             label={t('profile.fields.haveChildren')}
