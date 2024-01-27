@@ -34,7 +34,7 @@ const Relationship = () => {
       </View>
 
       <Button
-        onPress={() => onSubmit('/profiling/images')}
+        onPress={() => onSubmit('/profiling/faithDescription')}
         block
         label={t('profiling.next')}
         icon="chevron-right"

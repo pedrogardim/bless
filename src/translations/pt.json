@@ -151,6 +151,11 @@
         "wedding": "Casamento",
         "any": "Indiferente"
       },
+      "faithDescription": {
+        "title": "Como você descreveria sua fé?",
+        "placeholder": "Ex: Eu amo Jesus, Pentecostal 🙌",
+        "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo."
+      },
       "interests": {
         "title": "Meus interesses",
         "description": "Selecione 1 interesse em cada categoria, assim todos conhecem um pouco sobre você. ",
@@ -193,6 +198,8 @@
       "firstNameTooLong": "Seu nome deve ter no máximo 25 caracteres",
       "lastNameTooShort": "Seu sobrenome deve ter no mínimo 3 caracteres",
       "lastNameTooLong": "Seu sobrenome deve ter no máximo 25 caracteres",
+      "faithDescriptionTooShort": "Sua descrição de fé deve ter no mínimo 10 caracteres",
+      "faithDescriptionTooLong": "Sua descrição de fé deve ter no máximo 100 caracteres",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
       "dateEmpty": "Selecione uma data",
       "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",

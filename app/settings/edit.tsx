@@ -25,8 +25,16 @@ export default function EditProfile() {
 
   const { user, errors, isModified, onChange, onSave } = useProfileForm();
 
-  const { firstName, lastName, birthday, gender, bio, children, images } =
-    user.profile || {};
+  const {
+    firstName,
+    lastName,
+    faithDescription,
+    birthday,
+    gender,
+    bio,
+    children,
+    images
+  } = user.profile || {};
 
   const genderOptions = [
     { label: t('profiling.gender.female'), value: 'female' },
@@ -73,6 +81,15 @@ export default function EditProfile() {
             onChange={v => onChange('lastName', v)}
             error={!!errors.lastName}
             helperText={errors.lastName}
+          />
+          <Input
+            label={t('profiling.faithDescription.title')}
+            placeholder={t('profiling.faithDescription.placeholder')}
+            type="textarea"
+            value={faithDescription}
+            onChange={v => onChange('faithDescription', v)}
+            error={!!errors.faithDescription}
+            helperText={errors.faithDescription}
           />
           <DatePicker
             date={new Date(birthday)}
