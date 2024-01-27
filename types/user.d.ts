@@ -35,6 +35,8 @@ export interface User {
     extraInterests: boolean;
     extraImages: boolean;
     completedBio: boolean;
+    maritalStatus: boolean;
+    drinkingHabits: boolean;
   };
   plan?: string;
   goldUntil?: Date;

@@ -6,7 +6,9 @@ import useModal from 'hooks/useModal';
 export const energyRewards: EnergyRewards = {
   extraInterests: { value: 30, target: 5, field: 'interests' }, // 5 ou mais
   extraImages: { value: 30, target: 3, field: 'images' }, //initial 3 ou mais
-  completedBio: { value: 10, field: 'bio' }
+  completedBio: { value: 10, field: 'bio' },
+  maritalStatus: { value: 10, field: 'maritalStatus' },
+  drinkingHabits: { value: 10, field: 'drinkingHabits' }
 };
 
 const useRewards = () => {
@@ -17,10 +19,12 @@ const useRewards = () => {
     const { energyLevel } = user;
     const userRewards = user.rewards || {};
     let eneryEarned = 0;
-    let rewardsEarned = {};
+    const rewardsEarned = {};
     const newProfile = user.profile;
 
     let allCompleted =
+      userRewards.maritalStatus &&
+      userRewards.drinkingHabits &&
       userRewards.completedBio &&
       userRewards.extraImages &&
       userRewards.extraInterests;
@@ -45,6 +49,8 @@ const useRewards = () => {
     const newRewards = { ...userRewards, ...rewardsEarned };
 
     allCompleted =
+      userRewards.maritalStatus &&
+      userRewards.drinkingHabits &&
       newRewards.completedBio &&
       newRewards.extraImages &&
       newRewards.extraInterests;
