@@ -54,6 +54,16 @@ const Onboarding = () => {
           className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
         />
       )
+    },
+    {
+      title: t('Onboarding.header4'),
+      text: t('Onboarding.text4'),
+      image: (
+        <Image
+          source={require('assets/images/onboarding-image4.jpg')}
+          className="w-[238] h-[238] object-contain self-center mt-8 rounded-full"
+        />
+      )
     }
   ];
 
