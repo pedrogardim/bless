@@ -127,7 +127,7 @@ export const updateUser = async (req, reply) => {
     const _id = req.params._id;
     const userData = req.body.userData;
     userData.lastActivityAt = new Date();
-    console.log('>>>>>>> updateUser', _id, userData);
+    // console.log('>>>>>>> updateUser', _id, userData);
     const upsert = req.body.upsert || false;
 
     // console.log(_id, userData, upsert);
