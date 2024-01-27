@@ -36,6 +36,8 @@ export const userSchema = mongoose.Schema({
     extraInterests: Boolean,
     extraImages: Boolean,
     completedBio: Boolean,
+    maritalStatus: Boolean,
+    drinkingHabits: Boolean,
     firstLikeReceived: Date,
     firstConnection: Date,
   },
