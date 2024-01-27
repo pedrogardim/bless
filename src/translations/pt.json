@@ -3,12 +3,14 @@
     "new": "------------------------------------------------------------------------",
 
     "Onboarding": {
-      "header1": "Algorítmo Agape",
-      "text1": "Nós te conectamos com pessoas que vibram na mesma sintonia que você!",
-      "header2": "Recompensas",
-      "text2": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão",
-      "header3": "Mais que um encontro",
-      "text3": "Para quem busca conexões relevantes e inesquecíveis, para a vida toda!",
+      "header1": "Conexões de Fé",
+      "text1": "Encontre pessoas que compartilham sua fé e valores com o Algoritmo Ágape.",
+      "header2": "Perfis Autênticos",
+      "text2": "Mostre sua essência. Crie um perfil que espelha sua fé e individualidade.",
+      "header3": "Compartilhe Sua Fé",
+      "text3": "Compartilhe momentos e reflexões. Inspire e conecte-se na nossa comunidade.",
+      "header4": "Recompensas",
+      "text4": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão.",
       "signup": "Criar uma conta",
       "login": "Já tem uma conta?"
     },
