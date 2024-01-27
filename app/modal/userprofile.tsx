@@ -161,6 +161,27 @@ export default function UserProfile() {
                   {userProfile.profile.bio}
                 </Text>
               )}
+              {(!!userProfile.profile.maritalStatus ||
+                !!userProfile.profile.drinkingHabits) && (
+                <View className="flex-row justify-center gap-x-4 mt-2">
+                  {!!userProfile.profile.maritalStatus && (
+                    <StatusTag
+                      variant="default"
+                      label={t(
+                        `profiling.maritalStatus.${userProfile.profile.gender}.${userProfile.profile.maritalStatus}`
+                      )}
+                    />
+                  )}
+                  {!!userProfile.profile.drinkingHabits && (
+                    <StatusTag
+                      variant="default"
+                      label={t(
+                        `profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`
+                      )}
+                    />
+                  )}
+                </View>
+              )}
             </View>
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({

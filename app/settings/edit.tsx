@@ -31,6 +31,8 @@ export default function EditProfile() {
     faithDescription,
     birthday,
     gender,
+    maritalStatus,
+    drinkingHabits,
     bio,
     children,
     images
@@ -39,6 +41,21 @@ export default function EditProfile() {
   const genderOptions = [
     { label: t('profiling.gender.female'), value: 'female' },
     { label: t('profiling.gender.male'), value: 'male' }
+  ];
+
+  const maritalStatusOptions = [
+    { label: t(`profiling.maritalStatus.${gender}.single`), value: 'single' },
+    {
+      label: t(`profiling.maritalStatus.${gender}.divorced`),
+      value: 'divorced'
+    },
+    { label: t(`profiling.maritalStatus.${gender}.widow`), value: 'widow' }
+  ];
+
+  const drinkingHabitsOptions = [
+    { label: t('profiling.drinkingHabits.yes'), value: 'yes' },
+    { label: t('profiling.drinkingHabits.no'), value: 'no' },
+    { label: t('profiling.drinkingHabits.sometimes'), value: 'sometimes' }
   ];
 
   useEffect(() => {
@@ -82,6 +99,20 @@ export default function EditProfile() {
             error={!!errors.lastName}
             helperText={errors.lastName}
           />
+          <ButtonBar
+            options={genderOptions}
+            value={gender}
+            label={t('profiling.gender.title')}
+            onChange={v => onChange('gender', v)}
+          />
+          <DatePicker
+            date={new Date(birthday)}
+            onChange={v => onChange('birthday', v.toJSON())}
+            label={t('profiling.birthday.label')}
+            error={!!errors.birthday}
+            helperText={errors.birthday}
+          />
+
           <Input
             label={t('profiling.faithDescription.title')}
             placeholder={t('profiling.faithDescription.placeholder')}
@@ -91,24 +122,7 @@ export default function EditProfile() {
             error={!!errors.faithDescription}
             helperText={errors.faithDescription}
           />
-          <DatePicker
-            date={new Date(birthday)}
-            onChange={v => onChange('birthday', v.toJSON())}
-            label={t('profiling.birthday.label')}
-            error={!!errors.birthday}
-            helperText={errors.birthday}
-          />
-          <Input
-            disabled
-            label={t('profile.fields.email')}
-            value={user.email}
-          />
-          <ButtonBar
-            options={genderOptions}
-            value={gender}
-            label={t('profiling.gender.title')}
-            onChange={v => onChange('gender', v)}
-          />
+
           <Input
             label={t('profile.fields.bio')}
             placeholder={t('profile.placeholder.bio')}
@@ -118,10 +132,27 @@ export default function EditProfile() {
             error={!!errors.bio}
             helperText={errors.bio}
           />
+          <ButtonBar
+            options={maritalStatusOptions}
+            value={maritalStatus}
+            label={t('profiling.maritalStatus.title')}
+            onChange={v => onChange('maritalStatus', v)}
+          />
+          <ButtonBar
+            options={drinkingHabitsOptions}
+            value={drinkingHabits}
+            label={t('profiling.drinkingHabits.title')}
+            onChange={v => onChange('drinkingHabits', v)}
+          />
           <Toggle
             onPress={() => onChange('children', !children)}
             checked={children}
             label={t('profile.fields.haveChildren')}
+          />
+          <Input
+            disabled
+            label={t('profile.fields.email')}
+            value={user.email}
           />
         </View>
         <View className="gap-y-8 my-4 items-center">

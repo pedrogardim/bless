@@ -16,7 +16,12 @@ export interface EnergyActions {
   [key in EnergyActionKey]: EnergyAction;
 }
 
-export type EnergyRewardKey = 'extraInterests' | 'extraImages' | 'completedBio';
+export type EnergyRewardKey =
+  | 'extraInterests'
+  | 'extraImages'
+  | 'completedBio'
+  | 'maritalStatus'
+  | 'drinkingHabits';
 export interface EnergyReward {
   value: number;
   target: number;

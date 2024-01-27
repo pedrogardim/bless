@@ -146,6 +146,25 @@
         "male": "Homem",
         "female": "Mulher"
       },
+      "maritalStatus": {
+        "title": "Estado civil",
+        "male": {
+          "single": "Solteiro",
+          "divorced": "Divorciado",
+          "widow": "Viúvo"
+        },
+        "female": {
+          "single": "Solteira",
+          "divorced": "Divorciada",
+          "widow": "Viúva"
+        }
+      },
+      "drinkingHabits": {
+        "title": "Hábitos de Bebida",
+        "yes": "Bebo",
+        "no": "Não Bebo",
+        "sometimes": "Bebo às vezes"
+      },
       "relationship": {
         "title": "Eu busco",
         "friendship": "Amizade",
@@ -475,7 +494,9 @@
         "title": "Ganhe ENERGIA extra\nComplete seu perfil",
         "extraInterests": "Escolha 5+ interesses extra",
         "extraImages": "Escolha 3+ imagens extra",
-        "completedBio": "Complete a Bio"
+        "completedBio": "Complete a Bio",
+        "maritalStatus": "Estado Civil",
+        "drinkingHabits": "Hábitos de Bebida"
       },
       "profileCompleteModal": {
         "title": "Parabéns!",
