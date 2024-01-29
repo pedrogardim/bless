@@ -22,6 +22,7 @@ export default function Index() {
     appUser.profile.birthday &&
     appUser.profile.gender &&
     appUser.profile.faithDescription &&
+    appUser.profile.church &&
     appUser.profile.images &&
     appUser.profile.images[0] &&
     !isNaN(appUser.filter.distance)
