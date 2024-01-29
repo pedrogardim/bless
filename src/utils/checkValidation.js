@@ -46,6 +46,7 @@ const checkValidation = (field, value) => {
       break;
 
     case 'gender':
+    case 'church':
     case 'relationship':
       if (!value) {
         error = 'selectOneOption';
