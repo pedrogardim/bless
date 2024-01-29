@@ -220,7 +220,7 @@
       "lastNameTooShort": "Seu sobrenome deve ter no mínimo 3 caracteres",
       "lastNameTooLong": "Seu sobrenome deve ter no máximo 25 caracteres",
       "faithDescriptionTooShort": "Sua descrição de fé deve ter no mínimo 10 caracteres",
-      "faithDescriptionTooLong": "Sua descrição de fé deve ter no máximo 100 caracteres",
+      "faithDescriptionTooLong": "Sua descrição de fé deve ter no máximo 50 caracteres",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
       "dateEmpty": "Selecione uma data",
       "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",

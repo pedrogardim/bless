@@ -128,7 +128,7 @@ export default function UserProfile() {
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
               {userProfile.profile.faithDescription && (
-                <Text size="h6" className="text-gray-5">
+                <Text size="h6" className="text-gray-5" numberOfLines={1}>
                   {userProfile.profile.faithDescription}
                 </Text>
               )}
