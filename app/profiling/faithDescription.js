@@ -20,7 +20,6 @@ const Name = () => {
           {t(`profiling.${screen}.description`)}
         </Text>
         <Input
-          type="textarea"
           className="mb-4"
           placeholder={t(`profiling.${screen}.placeholder`)}
           onChange={text => onChange('faithDescription', text)}
