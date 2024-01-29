@@ -177,6 +177,9 @@
         "placeholder": "Ex: Eu amo Jesus, Pentecostal 🙌",
         "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo."
       },
+      "church": {
+        "title": "Denominação"
+      },
       "interests": {
         "title": "Meus interesses",
         "description": "Selecione 1 interesse em cada categoria, assim todos conhecem um pouco sobre você. ",
@@ -634,6 +637,30 @@
         "title": "Conexão Instantânea",
         "text": "Usuários GOLD podem conectar-se instantaneamente com outros usuários"
       }
+    },
+
+    "churches": {
+      "adventist": "Adventísta",
+      "anglican": "Anglicana",
+      "assembly_of_god": "Assembléia de Deus",
+      "bauptist": "Batista",
+      "catholic": "Católica",
+      "charismatic": "Carismática",
+      "christian_congregation": "Congregação Cristã",
+      "evangelical": "Evangélica",
+      "god_is_lovee": "Deus é Amor",
+      "lutheran": "Luterana",
+      "maranata": "Maranata",
+      "mundial": "Mundial",
+      "pentecostal": "Pentecostal",
+      "presbyterian": "Presbiteriana",
+      "protestant": "Protestante",
+      "quadrangular": "Quadrangular",
+      "sara_nossa_terra": "Sara Nossa Terra",
+      "snow_ball": "Bola de Neve",
+      "universal": "Universal do Reino de Deus",
+      "no_denominational": "Sem denominação",
+      "other": "Outra"
     },
 
     "old": "------------------------------------------------------------------------",

@@ -48,18 +48,6 @@ export const interestCloud = {
     'chef',
     'architect'
   ],
-  religion: [
-    'christianity',
-    'islam',
-    'hinduism',
-    'buddhism',
-    'judaism',
-    'sikhism',
-    'atheism',
-    'agnosticism',
-    'paganism',
-    'bahaIFaith'
-  ],
   music: [
     'rock',
     'pop',

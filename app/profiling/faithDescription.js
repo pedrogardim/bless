@@ -30,7 +30,7 @@ const Name = () => {
         />
       </View>
       <Button
-        onPress={() => onSubmit('/profiling/images')}
+        onPress={() => onSubmit('/profiling/church')}
         block
         label={t('profiling.next')}
         icon="chevron-right"
