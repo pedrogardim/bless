@@ -99,13 +99,17 @@ export default function UserProfile() {
               {/* TODO: Remover IFs */}
               {userProfile.affinity && (
                 <StatusTag
-                  variant="affinity"
+                  status="primary"
+                  iconName="set-center"
+                  size="medium"
                   label={Math.round(userProfile.affinity)}
                 />
               )}
               {typeof userProfile.distance !== 'undefined' && (
                 <StatusTag
-                  variant="distance"
+                  status="primary"
+                  iconName="map-marker"
+                  size="medium"
                   label={Math.floor(userProfile.distance) + 'km'}
                 />
               )}
@@ -136,7 +140,9 @@ export default function UserProfile() {
                 <View className="flex-row justify-center gap-x-4 mt-2">
                   {!!userProfile.matchesCount && (
                     <StatusTag
-                      variant="connections"
+                      status="neutral"
+                      iconName="link"
+                      size="small"
                       label={t('userDetails.connections', {
                         connections: userProfile.matchesCount
                       })}
@@ -144,7 +150,9 @@ export default function UserProfile() {
                   )}
                   {!!userProfile.postsCount && (
                     <StatusTag
-                      variant="posts"
+                      status="neutral"
+                      iconName="image-plus"
+                      size="small"
                       label={t('userDetails.posts', {
                         posts: userProfile.postsCount
                       })}
@@ -166,7 +174,8 @@ export default function UserProfile() {
                 <View className="flex-row justify-center gap-x-4 mt-2">
                   {!!userProfile.profile.maritalStatus && (
                     <StatusTag
-                      variant="default"
+                      status="neutral"
+                      size="small"
                       label={t(
                         `profiling.maritalStatus.${userProfile.profile.gender}.${userProfile.profile.maritalStatus}`
                       )}
@@ -174,7 +183,8 @@ export default function UserProfile() {
                   )}
                   {!!userProfile.profile.drinkingHabits && (
                     <StatusTag
-                      variant="default"
+                      status="neutral"
+                      size="small"
                       label={t(
                         `profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`
                       )}
