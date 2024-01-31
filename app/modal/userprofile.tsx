@@ -169,9 +169,16 @@ export default function UserProfile() {
                   {userProfile.profile.bio}
                 </Text>
               )}
-              {(!!userProfile.profile.maritalStatus ||
-                !!userProfile.profile.drinkingHabits) && (
-                <View className="flex-row justify-center gap-x-4 mt-2">
+              {
+                <View className="flex-row justify-center gap-x-2 mt-2">
+                  {!!userProfile.profile.church && (
+                    <StatusTag
+                      status="primary"
+                      size="small"
+                      iconName="church"
+                      label={t(`churches.${userProfile.profile.church}`)}
+                    />
+                  )}
                   {!!userProfile.profile.maritalStatus && (
                     <StatusTag
                       status="neutral"
@@ -191,7 +198,7 @@ export default function UserProfile() {
                     />
                   )}
                 </View>
-              )}
+              }
             </View>
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({
