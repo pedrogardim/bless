@@ -1,4 +1,25 @@
 export const interestCloud = {
+  ministry: [
+    'pastoral',
+    'worship',
+    'youth',
+    'children',
+    'missions',
+    'prayer',
+    'intercession',
+    'socialWork',
+    'communication',
+    'praise',
+    'multimedia',
+    'women',
+    'men',
+    'couples',
+    'teaching',
+    'hospitality',
+    'support',
+    'dance',
+    'theater'
+  ],
   hobbies: [
     'photography',
     'painting',
@@ -47,18 +68,6 @@ export const interestCloud = {
     'scientist',
     'chef',
     'architect'
-  ],
-  religion: [
-    'christianity',
-    'islam',
-    'hinduism',
-    'buddhism',
-    'judaism',
-    'sikhism',
-    'atheism',
-    'agnosticism',
-    'paganism',
-    'bahaIFaith'
   ],
   music: [
     'rock',
