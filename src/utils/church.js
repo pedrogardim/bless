@@ -1,0 +1,23 @@
+export const churches = [
+  'adventist',
+  'anglican',
+  'assembly_of_god',
+  'bauptist',
+  'catholic',
+  'charismatic',
+  'christian_congregation',
+  'evangelical',
+  'god_is_lovee',
+  'lutheran',
+  'maranata',
+  'mundial',
+  'pentecostal',
+  'presbyterian',
+  'protestant',
+  'quadrangular',
+  'sara_nossa_terra',
+  'snow_ball',
+  'universal',
+  'no_denominational',
+  'other'
+];

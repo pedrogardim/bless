@@ -10,10 +10,12 @@ import {
   ScrollContainer,
   Toggle,
   UserPhoto,
-  Modal
+  Modal,
+  TagCloud
 } from 'uikit';
 import { DatePicker } from 'components';
 import useProfileForm from 'hooks/useProfileForm';
+import { churches } from 'utils/church';
 
 export default function EditProfile() {
   const { t } = useTranslation();
@@ -34,6 +36,7 @@ export default function EditProfile() {
     maritalStatus,
     drinkingHabits,
     bio,
+    church,
     children,
     images
   } = user.profile || {};
@@ -122,7 +125,15 @@ export default function EditProfile() {
             error={!!errors.faithDescription}
             helperText={errors.faithDescription}
           />
-
+          <TagCloud
+            options={churches.map(opt => ({
+              label: t(`churches.${opt}`),
+              value: opt
+            }))}
+            selection={[church]}
+            onSelect={value => onChange('church', value)}
+            label={t(`profiling.church.title`)}
+          />
           <Input
             label={t('profile.fields.bio')}
             placeholder={t('profile.placeholder.bio')}
