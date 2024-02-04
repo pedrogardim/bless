@@ -119,7 +119,6 @@ export default function EditProfile() {
           <Input
             label={t('profiling.faithDescription.title')}
             placeholder={t('profiling.faithDescription.placeholder')}
-            type="textarea"
             value={faithDescription}
             onChange={v => onChange('faithDescription', v)}
             error={!!errors.faithDescription}

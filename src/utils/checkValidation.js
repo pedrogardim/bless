@@ -28,7 +28,7 @@ const checkValidation = (field, value) => {
       if (value?.trim().length < 10 || !value) {
         error = 'faithDescriptionTooShort';
       }
-      if (value?.trim().length >= 100) {
+      if (value?.trim().length >= 50) {
         error = 'faithDescriptionTooLong';
       }
       break;
