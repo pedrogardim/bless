@@ -1,4 +1,25 @@
 export const interestCloud = {
+  ministry: [
+    'pastoral',
+    'worship',
+    'youth',
+    'children',
+    'missions',
+    'prayer',
+    'intercession',
+    'socialWork',
+    'communication',
+    'praise',
+    'multimedia',
+    'women',
+    'men',
+    'couples',
+    'teaching',
+    'hospitality',
+    'support',
+    'dance',
+    'theater'
+  ],
   hobbies: [
     'photography',
     'painting',
