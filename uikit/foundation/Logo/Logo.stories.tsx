@@ -23,7 +23,7 @@ export const LogoPrimary = Template.bind({});
 LogoPrimary.args = {
   color: 'primary',
   label: true,
-  width: 123,
-  height: 183
+  width: 113,
+  height: 193
 };
 LogoPrimary.storyName = 'Logo';
