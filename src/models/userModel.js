@@ -14,6 +14,7 @@ export const userSchema = mongoose.Schema({
     birthday: Date,
     children: Boolean,
     interests: Array,
+    church: String,
     maritalStatus: String,
     drinkingHabits: String,
   },

@@ -66,14 +66,20 @@ export const calculateAffinity = (user, targetUser) => {
   }
 
   // Calculate the maximum filter score based on the scoreWeight object
-  const maxFilterScore =
-    scoreWeight.relationship +
-    scoreWeight.children +
-    scoreWeight.gender +
-    scoreWeight.age +
-    scoreWeight.distance;
+  // const maxFilterScore =
+  //   scoreWeight.relationship +
+  //   scoreWeight.children +
+  //   scoreWeight.gender +
+  //   scoreWeight.age +
+  //   scoreWeight.distance;
 
   // ...
+
+  // Church Matching
+  let churchScore = 0;
+  if (targetUser.profile.church === user.profile.church) {
+    churchScore = scoreWeight.church;
+  }
 
   // Interests Matching
   let interestsScore = 0;
@@ -88,9 +94,14 @@ export const calculateAffinity = (user, targetUser) => {
   // Final Scoring
   // Normalize the filter score by dividing by maxFilterScore and multiplying by 100 minus the weight of interests
   // Normalize the interests score by multiplying by the weight of interests
-  const finalScore =
-    (filterScore / maxFilterScore) * (100 - scoreWeight.interests) +
-    interestsScore;
+  //
+  // TODO: Review if previous logic is necesary
+  //
+  // const finalScore =
+  //   (filterScore / maxFilterScore) * (100 - scoreWeight.interests) +
+  //   interestsScore;
+
+  const finalScore = filterScore + churchScore + interestsScore;
 
   return finalScore;
 };
@@ -98,7 +109,8 @@ export const calculateAffinity = (user, targetUser) => {
 const scoreWeight = {
   relationship: 10,
   children: 10,
-  interests: 50,
+  interests: 40,
+  church: 10,
   gender: 10,
   age: 10,
   distance: 10,
@@ -111,6 +123,7 @@ const scoreWeight = {
 //     birthday: '1998-09-20T17:42:37.000Z', //
 //     gender: 'female',
 //     firstName: 'Anne santthus',
+//     church: 'lutheran',
 //     children: false,
 //   },
 //   preferences: {
@@ -160,6 +173,7 @@ const scoreWeight = {
 //     gender: 'male',
 //     firstName: 'Anderson',
 //     lastName: 'Miranda',
+//     church: 'lutheran',
 //   },
 //   preferences: {
 //     invisibleMode: false,
@@ -188,4 +202,4 @@ const scoreWeight = {
 
 // Example usage
 // const affinityScore = calculateAffinity(user, targetUser);
-// //console.log(`Affinity Score: ${affinityScore}`);
+// console.log(`Affinity Score: ${affinityScore}`);
