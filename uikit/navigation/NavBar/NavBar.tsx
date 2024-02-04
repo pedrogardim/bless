@@ -80,7 +80,7 @@ const NavBar: React.FC<NavBarProps> = ({
             {opt.logo && (
               <Logo
                 color="secondary"
-                width={16}
+                width={18}
                 height={24}
                 className="-mb-[6]"
               />

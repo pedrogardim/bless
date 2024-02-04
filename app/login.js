@@ -33,8 +33,8 @@ const LoginScreen = () => {
         <Logo
           variant="primary"
           label={true}
-          width={76}
-          height={115}
+          width={73}
+          height={126}
           className="mb-16"
         />
         {Platform.OS === 'ios' && (
