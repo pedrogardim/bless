@@ -76,6 +76,13 @@ export const getRecommendations = async (req, reply) => {
             $add: [
               0.5,
               {
+                $cond: {
+                  if: { $eq: ['profile.church', user.profile.church] },
+                  then: 0.1,
+                  else: 0,
+                },
+              },
+              {
                 $divide: [
                   {
                     $multiply: [
@@ -87,7 +94,7 @@ export const getRecommendations = async (req, reply) => {
                           ],
                         },
                       },
-                      0.5,
+                      0.4,
                     ],
                   },
                   user.profile.interests.length,
