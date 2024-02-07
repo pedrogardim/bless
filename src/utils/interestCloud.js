@@ -11,6 +11,7 @@ export const interestCloud = {
     'communication',
     'praise',
     'multimedia',
+    'administrative',
     'women',
     'men',
     'couples',
