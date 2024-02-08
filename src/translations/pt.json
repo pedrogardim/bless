@@ -3,7 +3,7 @@
     "new": "------------------------------------------------------------------------",
 
     "Onboarding": {
-      "header1": "Conexões de Fé",
+      "header1": "Conectando Propósitos",
       "text1": "Encontre pessoas que compartilham sua fé e valores com o Algoritmo Ágape.",
       "header2": "Perfis Autênticos",
       "text2": "Mostre sua essência. Crie um perfil que espelha sua fé e individualidade.",
@@ -132,8 +132,9 @@
       "dance": "Dança",
       "theater": "Teatro",
       "hospitality": "Acolhimento",
+      "administrative": "Administrativo",
       "prayer": "Oração",
-      "support": "Assistência",
+      "support": "Assistência Social",
       "multimedia": "Multimídia"
     },
 
@@ -198,7 +199,10 @@
         "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo."
       },
       "church": {
-        "title": "Denominação"
+        "title": "Denominação",
+        "description": "Selecione 1 das igrejas abaixo como aquela que está mais alinhada com o exercício da sua Fé.",
+        "bannerTitle": "Importante!",
+        "bannerText": "Mesmo que você não seja um membro, escolha a denominação com a qual você mais de identifica."
       },
       "interests": {
         "title": "Meus interesses",

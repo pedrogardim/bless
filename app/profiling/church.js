@@ -2,7 +2,14 @@ import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import useProfilingForm from 'hooks/useProfilingForm';
-import { Button, Container, TagCloud, Text } from 'uikit';
+import {
+  Button,
+  Container,
+  TagCloud,
+  Text,
+  Banner,
+  ScrollContainer
+} from 'uikit';
 import { churches } from 'utils/church';
 
 const Church = () => {
@@ -13,33 +20,44 @@ const Church = () => {
     useProfilingForm(screen);
 
   return (
-    <Container className="flex justify-between">
-      <View>
-        <Text size="h2" bold className="mt-8 mb-8">
-          {t(`profiling.${screen}.title`)}
-        </Text>
-        <TagCloud
-          options={churches.map(opt => ({
-            label: t(`churches.${opt}`),
-            value: opt
-          }))}
-          selection={[user.profile.church]}
-          onSelect={value => onChange('church', value)}
-        />
-        {isModified[screen] && !!errors[screen] && (
-          <Text size="h7" className="text-danger mt-2">
-            {errors[screen]}
+    <ScrollContainer>
+      <Container className="flex justify-between">
+        <View className="mb-8">
+          <Text size="h2" bold className="mt-8 mb-2">
+            {t(`profiling.${screen}.title`)}
           </Text>
-        )}
-      </View>
+          <Text size="h6" className="text-gray-3 mb-3">
+            {t(`profiling.${screen}.description`)}
+          </Text>
+          <Banner
+            variant="warning"
+            title={t(`profiling.${screen}.bannerTitle`)}
+            text={t(`profiling.${screen}.bannerText`)}
+            className="mb-4"
+          />
+          <TagCloud
+            options={churches.map(opt => ({
+              label: t(`churches.${opt}`),
+              value: opt
+            }))}
+            selection={[user.profile.church]}
+            onSelect={value => onChange('church', value)}
+          />
+          {isModified[screen] && !!errors[screen] && (
+            <Text size="h7" className="text-danger mt-2">
+              {errors[screen]}
+            </Text>
+          )}
+        </View>
 
-      <Button
-        onPress={() => onSubmit('/profiling/images')}
-        block
-        label={t('profiling.next')}
-        icon="chevron-right"
-      />
-    </Container>
+        <Button
+          onPress={() => onSubmit('/profiling/images')}
+          block
+          label={t('profiling.next')}
+          icon="chevron-right"
+        />
+      </Container>
+    </ScrollContainer>
   );
 };
 
