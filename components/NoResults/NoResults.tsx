@@ -42,7 +42,7 @@ const bottomComponent: BottomComponentType = {
   likesReceived: <BannerReferAFriend />,
   likes: <BannerReferAFriend />,
   dislikes: <BannerReferAFriend />,
-  feed: <BannerReferAFriend />,
+  feed: null,
   chats: null,
   myPosts: null
 };
