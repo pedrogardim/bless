@@ -55,17 +55,7 @@ export const calculateAffinity = (user, targetUser) => {
     //console.log('1.4 - Relationship Matching');
   }
 
-  // 1.5 - Smoking Matching
-  if (
-    (user.filter.smoking === 'smoking' && targetUser.profile.smoke) ||
-    (user.filter.smoking === 'not_smoking' && !targetUser.profile.smoke) ||
-    user.filter.smoking === 'any'
-  ) {
-    filterScore += scoreWeight.smoking;
-    //console.log('1.5 - Smoking Matching');
-  }
-
-  // 1.6 - Children Matching
+  // 1.5 - Children Matching
   if (
     (user.filter.children === 'children' && targetUser.profile.children) ||
     (user.filter.children === 'no_children' && !targetUser.profile.children) ||
@@ -76,15 +66,20 @@ export const calculateAffinity = (user, targetUser) => {
   }
 
   // Calculate the maximum filter score based on the scoreWeight object
-  const maxFilterScore =
-    scoreWeight.relationship +
-    scoreWeight.children +
-    scoreWeight.smoking +
-    scoreWeight.gender +
-    scoreWeight.age +
-    scoreWeight.distance;
+  // const maxFilterScore =
+  //   scoreWeight.relationship +
+  //   scoreWeight.children +
+  //   scoreWeight.gender +
+  //   scoreWeight.age +
+  //   scoreWeight.distance;
 
   // ...
+
+  // Church Matching
+  let churchScore = 0;
+  if (targetUser.profile.church === user.profile.church) {
+    churchScore = scoreWeight.church;
+  }
 
   // Interests Matching
   let interestsScore = 0;
@@ -99,18 +94,23 @@ export const calculateAffinity = (user, targetUser) => {
   // Final Scoring
   // Normalize the filter score by dividing by maxFilterScore and multiplying by 100 minus the weight of interests
   // Normalize the interests score by multiplying by the weight of interests
-  const finalScore =
-    (filterScore / maxFilterScore) * (100 - scoreWeight.interests) +
-    interestsScore;
+  //
+  // TODO: Review if previous logic is necesary
+  //
+  // const finalScore =
+  //   (filterScore / maxFilterScore) * (100 - scoreWeight.interests) +
+  //   interestsScore;
+
+  const finalScore = filterScore + churchScore + interestsScore;
 
   return finalScore;
 };
 
 const scoreWeight = {
   relationship: 10,
-  children: 5,
-  smoking: 5,
-  interests: 50,
+  children: 10,
+  interests: 40,
+  church: 10,
   gender: 10,
   age: 10,
   distance: 10,
@@ -123,7 +123,7 @@ const scoreWeight = {
 //     birthday: '1998-09-20T17:42:37.000Z', //
 //     gender: 'female',
 //     firstName: 'Anne santthus',
-//     smoke: true,
+//     church: 'lutheran',
 //     children: false,
 //   },
 //   preferences: {
@@ -140,7 +140,6 @@ const scoreWeight = {
 //     distance: 170,
 //     ageRange: [19, 30],
 //     showGender: 'any',
-//     smoking: 'any',
 //     children: 'any',
 //     relationship: 'wedding',
 //   },
@@ -174,6 +173,7 @@ const scoreWeight = {
 //     gender: 'male',
 //     firstName: 'Anderson',
 //     lastName: 'Miranda',
+//     church: 'lutheran',
 //   },
 //   preferences: {
 //     invisibleMode: false,
@@ -188,7 +188,6 @@ const scoreWeight = {
 //     distance: 100,
 //     ageRange: [18, 37],
 //     relationship: 'wedding',
-//     smoking: 'any',
 //     children: 'any',
 //   },
 //   _id: '64a1a9235a5ec7440f1cf5a8',
@@ -203,4 +202,4 @@ const scoreWeight = {
 
 // Example usage
 // const affinityScore = calculateAffinity(user, targetUser);
-// //console.log(`Affinity Score: ${affinityScore}`);
+// console.log(`Affinity Score: ${affinityScore}`);
