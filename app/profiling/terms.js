@@ -6,25 +6,12 @@ import { Button, Container, Text } from 'uikit';
 import terms from './terms.json';
 
 const Terms = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
 
   const screen = 'terms';
   const handleSubmit = async () => {
     router.push('/profiling/name');
-  };
-
-  const isCloseToBottom = ({
-    layoutMeasurement,
-    contentOffset,
-    contentSize
-  }) => {
-    const paddingToBottom = 20;
-    return (
-      layoutMeasurement.height + contentOffset.y >=
-      contentSize.height - paddingToBottom
-    );
   };
 
   return (
@@ -39,23 +26,13 @@ const Terms = () => {
             // style={{ height: height - insets.bottom - insets.top - 221 }}
             className="rounded-3xl bg-gray-1 px-4"
             scrollEventThrottle={16}
-            onScroll={({ nativeEvent }) => {
-              if (isCloseToBottom(nativeEvent)) {
-                setIsScrolled(true);
-              }
-            }}
           >
             <Text size="h7">{terms.text}</Text>
           </ScrollView>
         </View>
       </View>
 
-      <Button
-        disabled={!isScrolled}
-        onPress={handleSubmit}
-        block
-        label={t('profiling.accept')}
-      />
+      <Button onPress={handleSubmit} block label={t('profiling.accept')} />
     </Container>
   );
 };
