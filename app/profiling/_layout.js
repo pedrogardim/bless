@@ -22,13 +22,16 @@ const OnboardingStack = () => {
       setProfilingUser({
         ...appUser,
         profile: {
+          ...appUser.profile,
           firstName: appUser.profile?.firstName || '',
           lastName: appUser.profile?.lastName || '',
-          birthday: new Date().toJSON(),
-          interests: [],
-          images: []
+          birthday: appUser.profile?.birthday || new Date().toJSON(),
+          interests: appUser.profile?.interests || [],
+          images: appUser.profile?.images || []
         },
-        filter: {}
+        filter: {
+          ...appUser.filter
+        }
       })
     );
   }, [dispatch, appUser]);
