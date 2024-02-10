@@ -7,7 +7,7 @@ import { Select, Button, Container, Text } from 'uikit';
 const Gender = () => {
   const screen = 'gender';
   const { t } = useTranslation();
-  const { user, isTouched, errorMessage, onChange, onSubmit } =
+  const { user, isModified, errorMessage, onChange, onSubmit } =
     useProfilingForm(screen);
 
   const options = [
@@ -26,8 +26,8 @@ const Gender = () => {
           options={options}
           value={user.profile.gender}
           onSelect={selected => onChange(screen, selected)}
-          error={isTouched && errorMessage}
-          helperText={isTouched && errorMessage}
+          error={isModified && errorMessage}
+          helperText={isModified && errorMessage}
         />
       </View>
 
