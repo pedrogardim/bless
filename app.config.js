@@ -61,7 +61,7 @@ const config = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '15',
+        buildNumber: '16',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -88,7 +88,7 @@ const config = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 15,
+        versionCode: 16,
         intentFilters: [
           {
             action: 'VIEW',

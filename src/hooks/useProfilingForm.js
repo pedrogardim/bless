@@ -87,8 +87,8 @@ const useProfilingForm = (...fields) => {
       completedBio: profilingUser.rewards.completedBio || false,
       maritalStatus: profilingUser.rewards.maritalStatus || false,
       drinkingHabits: profilingUser.rewards.drinkingHabits || false,
-      firstLikeReceived: profilingUser.rewards.firstLikeReceived || false,
-      firstConnection: profilingUser.rewards.firstConnection || false
+      firstLikeReceived: profilingUser.rewards.firstLikeReceived || undefined,
+      firstConnection: profilingUser.rewards.firstConnection || undefined
     };
 
     const userData = {
