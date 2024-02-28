@@ -99,13 +99,17 @@ export default function UserProfile() {
               {/* TODO: Remover IFs */}
               {userProfile.affinity && (
                 <StatusTag
-                  variant="affinity"
+                  status="primary"
+                  iconName="set-center"
+                  size="medium"
                   label={Math.round(userProfile.affinity)}
                 />
               )}
               {typeof userProfile.distance !== 'undefined' && (
                 <StatusTag
-                  variant="distance"
+                  status="primary"
+                  iconName="map-marker"
+                  size="medium"
                   label={Math.floor(userProfile.distance) + 'km'}
                 />
               )}
@@ -121,17 +125,24 @@ export default function UserProfile() {
               <View className="flex-row items-center">
                 <Text size="h2" bold>
                   {userProfile.profile.firstName}
-                  {userProfile.profile.lasstName &&
-                    ` ${userProfile.profile.lasstName}`}
+                  {userProfile.profile.lastName &&
+                    ` ${userProfile.profile.lastName}`}
                   , {birthdayToYearAge(userProfile.profile.birthday)}
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
+              {userProfile.profile.faithDescription && (
+                <Text size="h6" className="text-gray-5" numberOfLines={1}>
+                  {userProfile.profile.faithDescription}
+                </Text>
+              )}
               {(!!userProfile.postsCount || !!userProfile.matchesCount) && (
                 <View className="flex-row justify-center gap-x-4 mt-2">
                   {!!userProfile.matchesCount && (
                     <StatusTag
-                      variant="connections"
+                      status="neutral"
+                      iconName="link"
+                      size="small"
                       label={t('userDetails.connections', {
                         connections: userProfile.matchesCount
                       })}
@@ -139,7 +150,9 @@ export default function UserProfile() {
                   )}
                   {!!userProfile.postsCount && (
                     <StatusTag
-                      variant="posts"
+                      status="neutral"
+                      iconName="image-plus"
+                      size="small"
                       label={t('userDetails.posts', {
                         posts: userProfile.postsCount
                       })}
@@ -156,6 +169,36 @@ export default function UserProfile() {
                   {userProfile.profile.bio}
                 </Text>
               )}
+              {
+                <View className="flex-row justify-center gap-x-2 mt-2">
+                  {!!userProfile.profile.church && (
+                    <StatusTag
+                      status="primary"
+                      size="small"
+                      iconName="church"
+                      label={t(`churches.${userProfile.profile.church}`)}
+                    />
+                  )}
+                  {!!userProfile.profile.maritalStatus && (
+                    <StatusTag
+                      status="neutral"
+                      size="small"
+                      label={t(
+                        `profiling.maritalStatus.${userProfile.profile.gender}.${userProfile.profile.maritalStatus}`
+                      )}
+                    />
+                  )}
+                  {!!userProfile.profile.drinkingHabits && (
+                    <StatusTag
+                      status="neutral"
+                      size="small"
+                      label={t(
+                        `profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`
+                      )}
+                    />
+                  )}
+                </View>
+              }
             </View>
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({
@@ -163,7 +206,7 @@ export default function UserProfile() {
                 label: t(`MyInterests.${tag}`)
               }))}
               selection={appUser?.profile?.interests}
-              className="mt-3"
+              className="mt-2"
             />
             {userProfile.profile.interests.length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">

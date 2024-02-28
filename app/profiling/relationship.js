@@ -7,7 +7,7 @@ import { Select, Button, Container, Text } from 'uikit';
 const Relationship = () => {
   const screen = 'relationship';
   const { t } = useTranslation();
-  const { user, isTouched, errorMessage, onChange, onSubmit } =
+  const { user, isModified, errorMessage, onChange, onSubmit } =
     useProfilingForm(screen);
 
   const options = [
@@ -28,13 +28,13 @@ const Relationship = () => {
           options={options}
           value={user.filter.relationship}
           onSelect={selected => onChange(screen, selected)}
-          error={isTouched && errorMessage}
-          helperText={isTouched && errorMessage}
+          error={isModified && errorMessage}
+          helperText={isModified && errorMessage}
         />
       </View>
 
       <Button
-        onPress={() => onSubmit('/profiling/images')}
+        onPress={() => onSubmit('/profiling/faithDescription')}
         block
         label={t('profiling.next')}
         icon="chevron-right"

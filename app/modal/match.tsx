@@ -31,7 +31,9 @@ export default function Match() {
           className="w-[200] h-[200] ml-24 rounded-full"
         />
         <StatusTag
-          variant="affinity"
+          status="primary"
+          iconName="set-center"
+          size="medium"
           label={Math.round(userProfile?.affinity)}
           className="self-end mt-4 mr-2"
         />

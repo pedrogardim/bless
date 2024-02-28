@@ -8,7 +8,7 @@ import { PhotoSelector } from 'components';
 const Images = () => {
   const screen = 'images';
   const { t } = useTranslation();
-  const { user, isTouched, errorMessage, onChange, onSubmit } =
+  const { user, isModified, errorMessage, onChange, onSubmit } =
     useProfilingForm(screen);
 
   return (
@@ -30,7 +30,7 @@ const Images = () => {
           images={user.profile.images}
           onChange={images => onChange(screen, images)}
         />
-        {isTouched && errorMessage && (
+        {isModified && errorMessage && (
           <Text size="h7" className="text-danger mt-2">
             {errorMessage}
           </Text>
