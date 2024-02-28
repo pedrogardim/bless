@@ -1,5 +1,5 @@
 import 'dotenv/config';
-var packagejson = require('./package.json');
+import packagejson from './package.json';
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
@@ -36,7 +36,7 @@ if (process.env.APP_ENV === 'production') {
   Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 }
 
-module.exports = () => {
+const config = () => {
   return {
     expo: {
       scheme: 'agape',
@@ -61,7 +61,7 @@ module.exports = () => {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'com.agapeapp.app',
-        buildNumber: '12',
+        buildNumber: '16',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
@@ -88,7 +88,7 @@ module.exports = () => {
         },
         googleServicesFile: './config/google-services.json',
         package: 'com.agapeapp.app',
-        versionCode: 12,
+        versionCode: 16,
         intentFilters: [
           {
             action: 'VIEW',
@@ -110,6 +110,18 @@ module.exports = () => {
         policy: 'sdkVersion'
       },
       plugins: [
+        [
+          'expo-build-properties',
+          {
+            android: {
+              compileSdkVersion: 33
+            },
+            ios: {
+              useFrameworks: 'static'
+            }
+          }
+        ],
+        'expo-router',
         'expo-localization',
         'expo-av',
         'expo-apple-authentication',
@@ -118,14 +130,6 @@ module.exports = () => {
           {
             apiKey: 'REDACTED',
             iosAppDomain: 'aga-p.app.link'
-          }
-        ],
-        [
-          'expo-build-properties',
-          {
-            ios: {
-              useFrameworks: 'static'
-            }
           }
         ]
       ],
@@ -138,3 +142,5 @@ module.exports = () => {
     }
   };
 };
+
+export default config;

@@ -8,7 +8,6 @@ export interface User {
     gender?: string;
     bio?: string;
     images?: string[];
-    smoke?: boolean;
     children?: boolean;
     interests?: string[];
   };
@@ -36,6 +35,8 @@ export interface User {
     extraInterests: boolean;
     extraImages: boolean;
     completedBio: boolean;
+    maritalStatus: boolean;
+    drinkingHabits: boolean;
   };
   plan?: string;
   goldUntil?: Date;

@@ -31,7 +31,7 @@ export default function HeaderImage() {
         }}
       >
         <Image
-          source={require('assets/images/onboarding-image2.jpg')}
+          source={require('assets/images/onboarding-image4.jpg')}
           className="bottom-0 absolute"
           style={{
             height: screenHeight / 2,

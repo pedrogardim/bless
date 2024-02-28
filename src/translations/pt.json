@@ -3,16 +3,19 @@
     "new": "------------------------------------------------------------------------",
 
     "Onboarding": {
-      "header1": "Algorítmo Agape",
-      "text1": "Nós te conectamos com pessoas que vibram na mesma sintonia que você!",
-      "header2": "Recompensas",
-      "text2": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão",
-      "header3": "Mais que um encontro",
-      "text3": "Para quem busca conexões relevantes e inesquecíveis, para a vida toda!",
+      "header1": "Conectando Propósitos",
+      "text1": "Encontre pessoas que compartilham sua fé e valores com o Algoritmo Ágape.",
+      "header2": "Perfis Autênticos",
+      "text2": "Mostre sua essência. Crie um perfil que espelha sua fé e individualidade.",
+      "header3": "Compartilhe Sua Fé",
+      "text3": "Compartilhe momentos e reflexões. Inspire e conecte-se na nossa comunidade.",
+      "header4": "Recompensas",
+      "text4": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão.",
       "signup": "Criar uma conta",
       "login": "Já tem uma conta?"
     },
     "MyInterestsCategories": {
+      "ministry": "Ministério",
       "hobbies": "Hobbies",
       "sports": "Esportes",
       "language": "Idioma",
@@ -112,7 +115,27 @@
       "weightLifting": "Levantamento de pesos",
       "zumbaOrDanceFitness": "Zumba ou dança fitness",
       "kickboxing": "Kickboxing",
-      "taiChiOrQiGong": "Tai Chi ou Qi Gong"
+      "taiChiOrQiGong": "Tai Chi ou Qi Gong",
+      "pastoral": "Pastoral",
+      "worship": "Adoração",
+      "children": "Infantil",
+      "youth": "Jovens",
+      "women": "Mulheres",
+      "men": "Homens",
+      "couples": "Casais",
+      "missions": "Missões",
+      "teaching": "Ensino",
+      "intercession": "Intercessão",
+      "socialWork": "Social",
+      "communication": "Comunicação",
+      "praise": "Louvor",
+      "dance": "Dança",
+      "theater": "Teatro",
+      "hospitality": "Acolhimento",
+      "administrative": "Administrativo",
+      "prayer": "Oração",
+      "support": "Assistência Social",
+      "multimedia": "Multimídia"
     },
 
     "LoginScreen": {
@@ -144,12 +167,42 @@
         "male": "Homem",
         "female": "Mulher"
       },
+      "maritalStatus": {
+        "title": "Estado civil",
+        "male": {
+          "single": "Solteiro",
+          "divorced": "Divorciado",
+          "widow": "Viúvo"
+        },
+        "female": {
+          "single": "Solteira",
+          "divorced": "Divorciada",
+          "widow": "Viúva"
+        }
+      },
+      "drinkingHabits": {
+        "title": "Hábitos de Bebida",
+        "yes": "Bebo",
+        "no": "Não Bebo",
+        "sometimes": "Bebo às vezes"
+      },
       "relationship": {
         "title": "Eu busco",
         "friendship": "Amizade",
         "dating": "Namoro",
         "wedding": "Casamento",
         "any": "Indiferente"
+      },
+      "faithDescription": {
+        "title": "Como você descreveria sua fé?",
+        "placeholder": "Ex: Eu amo Jesus, Pentecostal 🙌",
+        "description": "Aqui você pode resumir sua fé em uma frase. Pode ter a ver com a sua relação com Deus, denominação, forma de adorar ou versículo."
+      },
+      "church": {
+        "title": "Denominação",
+        "description": "Selecione 1 das igrejas abaixo como aquela que está mais alinhada com o exercício da sua Fé.",
+        "bannerTitle": "Importante!",
+        "bannerText": "Mesmo que você não seja um membro, escolha a denominação com a qual você mais de identifica."
       },
       "interests": {
         "title": "Meus interesses",
@@ -193,6 +246,8 @@
       "firstNameTooLong": "Seu nome deve ter no máximo 25 caracteres",
       "lastNameTooShort": "Seu sobrenome deve ter no mínimo 3 caracteres",
       "lastNameTooLong": "Seu sobrenome deve ter no máximo 25 caracteres",
+      "faithDescriptionTooShort": "Sua descrição de fé deve ter no mínimo 10 caracteres",
+      "faithDescriptionTooLong": "Sua descrição de fé deve ter no máximo 50 caracteres",
       "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
       "dateEmpty": "Selecione uma data",
       "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",
@@ -330,8 +385,6 @@
       "wedding": "Casamento",
       "any": "Indiferente",
       "iprefer": "Eu Prefiro",
-      "not_smoking": "Não fumante",
-      "smoking": "Fumante",
       "no_children": "Sem filhos",
       "children": "Com filhos"
     },
@@ -432,7 +485,6 @@
       "fields": {
         "email": "E-mail",
         "bio": "Bio",
-        "smoke": "Fumo",
         "haveChildren": "Tenho filhos"
       },
       "placeholder": {
@@ -469,7 +521,9 @@
         "title": "Ganhe ENERGIA extra\nComplete seu perfil",
         "extraInterests": "Escolha 5+ interesses extra",
         "extraImages": "Escolha 3+ imagens extra",
-        "completedBio": "Complete a Bio"
+        "completedBio": "Complete a Bio",
+        "maritalStatus": "Informe estado civil",
+        "drinkingHabits": "Informe hábitos de bebida"
       },
       "profileCompleteModal": {
         "title": "Parabéns!",
@@ -563,7 +617,7 @@
         },
         "3dayRemember": {
           "title": "Tem uma galera no Ágape esperando você!",
-          "body": "Que tal reabastecer sua reserva de Energia e se conectar com gente nova, interessante?"
+          "body": "Que tal reabastecer sua reserva de Energia e se conectar com mais pessoas"
         }
       },
       "tipsModals": {
@@ -607,6 +661,30 @@
         "title": "Conexão Instantânea",
         "text": "Usuários GOLD podem conectar-se instantaneamente com outros usuários"
       }
+    },
+
+    "churches": {
+      "adventist": "Adventísta",
+      "anglican": "Anglicana",
+      "assembly_of_god": "Assembléia de Deus",
+      "bauptist": "Batista",
+      "catholic": "Católica",
+      "charismatic": "Carismática",
+      "christian_congregation": "Congregação Cristã",
+      "evangelical": "Evangélica",
+      "god_is_lovee": "Deus é Amor",
+      "lutheran": "Luterana",
+      "maranata": "Maranata",
+      "mundial": "Mundial",
+      "pentecostal": "Pentecostal",
+      "presbyterian": "Presbiteriana",
+      "protestant": "Protestante",
+      "quadrangular": "Quadrangular",
+      "sara_nossa_terra": "Sara Nossa Terra",
+      "snow_ball": "Bola de Neve",
+      "universal": "Universal do Reino de Deus",
+      "no_denominational": "Sem denominação",
+      "other": "Outra"
     },
 
     "old": "------------------------------------------------------------------------",

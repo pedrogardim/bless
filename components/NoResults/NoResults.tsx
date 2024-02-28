@@ -32,7 +32,7 @@ const imagesVariants = {
   likes: require('assets/images/noresults-likes.jpg'),
   dislikes: require('assets/images/noresults-dislikes.jpg'),
   chats: require('assets/images/noresults-chats.jpg'),
-  feed: require('assets/images/onboarding-image3.jpg'),
+  feed: require('assets/images/noresults-feed2.jpg'),
   myPosts: require('assets/images/noresults-myposts.jpg')
 };
 
@@ -42,7 +42,7 @@ const bottomComponent: BottomComponentType = {
   likesReceived: <BannerReferAFriend />,
   likes: <BannerReferAFriend />,
   dislikes: <BannerReferAFriend />,
-  feed: <BannerReferAFriend />,
+  feed: null,
   chats: null,
   myPosts: null
 };
