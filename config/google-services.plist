@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>967484767326-7d7pljdgn95gt7qkoh9gk46i9hfqbeb2.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.967484767326-7d7pljdgn95gt7qkoh9gk46i9hfqbeb2</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>967484767326-4fj6a11hcb3pvi0q8f2bcot9es5025o9.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDu9lcIXRMXioRYIzvcrwh4ayKSERoAj0c</string>
+	<key>GCM_SENDER_ID</key>
+	<string>967484767326</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.agapeapp.app</string>
+	<key>PROJECT_ID</key>
+	<string>agape-app-4502d</string>
+	<key>STORAGE_BUCKET</key>
+	<string>agape-app-4502d.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:967484767326:ios:c7de2e9eccfdc7f35e48cf</string>
+</dict>
+</plist>
