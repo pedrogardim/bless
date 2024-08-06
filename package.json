@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "name": "bless-monorepo",
+  "version": "1.0.0",
+  "packageManager": "yarn@1.22.10",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "turbo typecheck",
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
