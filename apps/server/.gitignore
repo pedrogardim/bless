@@ -6,4 +6,7 @@ node_modules
 !.elasticbeanstalk/*.global.yml
 .DS_Store
 
+dump
+mongodb-playground
+
 # .env
