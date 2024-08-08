@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextStyle, TouchableHighlight } from 'react-native';
+import { TouchableHighlight } from 'react-native';
 import { theme } from '../../../tailwind.config';
 import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 
@@ -30,7 +30,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
   onPress = () => {},
   style
 }) => {
-  const { colors } = theme;
+  const { colors } = theme.extend;
 
   const containedStyling = {
     primary: {
@@ -39,7 +39,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
     },
     secondary: {
       disabled: 'bg-gray-1',
-      enabled: 'bg-gray-1 border border-gray-4'
+      enabled: 'bg-gray-2'
     },
     tertiary: {
       disabled: 'bg-gray-1',
@@ -99,6 +99,7 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
         name={icon}
         style={style?.find(e => e.color)}
         className={classNames(
+          variant !== 'transparent' && 'text-white',
           disabled && 'text-background',
           size === 'medium' ? 'text-h1' : 'text-h3',
           variant === 'warning' && 'text-background'

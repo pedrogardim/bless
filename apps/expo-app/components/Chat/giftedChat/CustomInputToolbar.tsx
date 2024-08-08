@@ -6,7 +6,7 @@ const CustomInputToolbar = (props: InputToolbarProps<any>) => (
     {...props}
     containerStyle={{
       flexDirection: 'row',
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.extend.colors.background,
       borderTopWidth: 0,
       alignItems: 'center',
       paddingTop: 8

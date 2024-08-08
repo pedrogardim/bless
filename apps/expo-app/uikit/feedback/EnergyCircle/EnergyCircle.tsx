@@ -38,8 +38,8 @@ const EnergyCircle: React.FC<EnergyCircleProps> = ({ value, style }) => {
       onLayout={onViewLayout}
     >
       <LiquidProgress
-        frontWaveColor={theme.colors[status].DEFAULT}
-        backWaveColor={theme.colors[status].dark}
+        frontWaveColor={theme.extend.colors[status].DEFAULT}
+        backWaveColor={theme.extend.colors[status].dark}
         fill={value / 100}
         size={size}
       />

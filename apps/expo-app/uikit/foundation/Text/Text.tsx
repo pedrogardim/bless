@@ -30,7 +30,7 @@ const Text: React.FC<TextProps> = ({
           'text-h7': size === 'h7'
         },
         bold ? 'font-sans-bold' : 'font-sans',
-        'text-white'
+        'text-gray-3'
       )}
       style={style}
       {...props}

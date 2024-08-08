@@ -12,6 +12,7 @@ import { logEvent } from 'utils/analyticsUtils';
 import { StoreProvider } from '../src/store/store';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { ButtonIcon } from 'uikit';
+import { theme } from '../tailwind.config';
 
 import '../src/translations';
 
@@ -30,6 +31,7 @@ export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const { background, gray } = theme.extend.colors;
 
   const [fontsLoaded, fontError] = useFonts({
     Nunito_700Bold,
@@ -72,7 +74,7 @@ export default function Layout() {
   const stackOptions = {
     title: null,
     headerBackTitleVisible: false,
-    headerTintColor: '#FFFFFF',
+    headerTintColor: gray[4],
     headerTransparent: true,
     headerShown: false
   };
@@ -81,7 +83,7 @@ export default function Layout() {
     headerLeft: renderBackButton,
     headerShown: true,
     headerStyle: {
-      backgroundColor: '#343434',
+      backgroundColor: background,
       elevation: 0
     },
     headerTransparent: false,
@@ -102,7 +104,7 @@ export default function Layout() {
       <PortalProvider>
         <StoreProvider>
           <SocketProvider>
-            <StatusBar barStyle="light-content" />
+            <StatusBar />
             <Stack screenOptions={stackOptions}>
               <Stack.Screen name="settings/edit" options={screenOptions} />
               <Stack.Screen name="settings/interests" options={screenOptions} />

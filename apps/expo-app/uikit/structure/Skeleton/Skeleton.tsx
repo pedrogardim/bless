@@ -11,6 +11,7 @@ export interface SkeletonProps {
 
 const Skeleton: React.FC<SkeletonProps> = ({ style, duration = 1500 }) => {
   const animatedValue = useRef(new Animated.Value(0)).current;
+  const { gray } = theme?.extend?.colors;
 
   useEffect(() => {
     const startAnimation = () => {
@@ -32,11 +33,7 @@ const Skeleton: React.FC<SkeletonProps> = ({ style, duration = 1500 }) => {
 
   const interpolatedColor = animatedValue.interpolate({
     inputRange: [0, 0.5, 1],
-    outputRange: [
-      theme?.colors?.gray[1],
-      theme?.colors?.gray[3],
-      theme?.colors?.gray[1]
-    ]
+    outputRange: [gray[1], gray[3], gray[1]]
   });
 
   return (

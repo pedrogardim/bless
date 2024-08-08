@@ -20,9 +20,9 @@ const ImageText: React.FC<ImageTextProps> = ({
     <View style={style} className="items-center">
       <Image
         source={imgSource}
-        className="w-[210] h-[210] object-contain rounded-full -mb-8 opacity-60"
+        className="w-[210] h-[210] object-contain rounded-full mb-2 opacity-80"
       />
-      <View className="self-center gap-y-4 px-8">
+      <View className="self-center gap-y-1 px-8">
         <Text size="h4" bold className="text-center">
           {title}
         </Text>

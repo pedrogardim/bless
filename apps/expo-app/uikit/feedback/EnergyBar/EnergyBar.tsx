@@ -98,7 +98,7 @@ const EnergyBar: React.FC<EnergyBarProps> = ({
         style={style}
         className={classNames(
           'flex flex-row h-4 rounded-lg bg-warning items-center',
-          'bg-gray-1',
+          'bg-gray-0',
           'w-full'
         )}
       >
