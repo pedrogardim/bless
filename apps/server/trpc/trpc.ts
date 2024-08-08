@@ -1,6 +1,5 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import { Context } from "./context";
-export { AppRouter } from "./router";
 
 export const t = initTRPC.context<Context>().create({
   //   transformer: superjson,

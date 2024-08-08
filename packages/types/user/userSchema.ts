@@ -48,7 +48,7 @@ const locationSchema = z.object({
   coordinates: z.array(z.number()),
 });
 
-const userSchema = z.object({
+export const userSchema = z.object({
   _id: z.string(),
   email: z.string().email(),
   profile: profileSchema,
@@ -74,5 +74,3 @@ const userSchema = z.object({
   postsCount: z.number().optional(),
   matchesCount: z.number().optional(),
 });
-
-export { userSchema };
