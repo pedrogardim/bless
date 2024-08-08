@@ -1,6 +1,8 @@
 import boom from 'boom';
 import util from 'util';
 import mongoose from 'mongoose';
+import * as dotenv from "dotenv";
+dotenv.config();
 
 import User from '../models/userModel.js';
 import DeletedUser from '../models/deletedUserModel.js';
