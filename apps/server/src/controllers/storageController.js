@@ -1,16 +1,15 @@
-import { Storage } from '@google-cloud/storage';
-import boom from 'boom';
+import { Storage } from "@google-cloud/storage";
+import boom from "boom";
 
 const gcs = new Storage({
   projectId: process.env.GCP_PROJECT_ID,
-  keyFilename: 'src/config/gcs-credentials.json',
+  keyFilename: "src/config/gcs-credentials.json",
 });
 
-const bucketName = process.env.GCP_BUCKET_NAME;
+const bucketName = process.env.GCP_BUCKET_NAME || "bucket-name";
 const bucket = gcs.bucket(bucketName);
 
-const getPublicUrl = filename =>
-  `https://storage.googleapis.com/${bucketName}/${filename}`;
+const getPublicUrl = (filename) => `https://storage.googleapis.com/${bucketName}/${filename}`;
 
 const uploadGCSProcess = (fileData, route) =>
   new Promise(async (resolve, reject) => {
@@ -20,11 +19,11 @@ const uploadGCSProcess = (fileData, route) =>
 
     const blobStream = blob.createWriteStream();
 
-    blobStream.on('finish', () => {
+    blobStream.on("finish", () => {
       resolve(getPublicUrl(filename));
     });
 
-    blobStream.on('error', err => {
+    blobStream.on("error", (err) => {
       reject(err);
       throw boom.boomify(err);
     });
@@ -54,30 +53,25 @@ export const upload = async (req, res) => {
 
 export const remove = async (req, res) => {
   const { fileUrl } = req.body;
-  const fileName = fileUrl.replace(
-    `https://storage.googleapis.com/${bucketName}/`,
-    '',
-  );
+  const fileName = fileUrl.replace(`https://storage.googleapis.com/${bucketName}/`, "");
 
-  if (await fileExists(sizeToFilename(fileName, 'md'))) {
-    await bucket.file(sizeToFilename(fileName, 'md')).delete();
-    await bucket.file(sizeToFilename(fileName, 'sm')).delete();
+  if (await fileExists(sizeToFilename(fileName, "md"))) {
+    await bucket.file(sizeToFilename(fileName, "md")).delete();
+    await bucket.file(sizeToFilename(fileName, "sm")).delete();
   }
   return await bucket.file(fileName).delete();
 };
 
-export const removeFolder = async folder => {
+export const removeFolder = async (folder) => {
   try {
     const [files] = await bucket.getFiles({ prefix: `${folder}` });
-    return await Promise.allSettled(
-      files.map(file => file.delete({ ignoreNotFound: true })),
-    );
+    return await Promise.allSettled(files.map((file) => file.delete({ ignoreNotFound: true })));
   } catch (err) {
     throw boom.boomify(err);
   }
 };
 
-const fileExists = async fileName => {
+const fileExists = async (fileName) => {
   const file = bucket.file(fileName);
   try {
     await file.getMetadata();
@@ -87,5 +81,4 @@ const fileExists = async fileName => {
   }
 };
 
-const sizeToFilename = (fileName, size) =>
-  fileName.replace('.jpg', `-${size}.jpg`);
+const sizeToFilename = (fileName, size) => fileName.replace(".jpg", `-${size}.jpg`);
