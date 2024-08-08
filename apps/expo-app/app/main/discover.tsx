@@ -72,7 +72,11 @@ export default function Discover() {
           className="flex-1 mr-2 z-10"
           value={sortMode}
         />
-        <ButtonIcon icon="tune" onPress={() => router.push('/modal/filters')} />
+        <ButtonIcon
+          icon="tune"
+          className="text-gray-2"
+          onPress={() => router.push('/modal/filters')}
+        />
       </View>
       {isLoading && <LoadingIndicator showBackground={false} />}
       {!isLoading && recommendations?.length > 0 && (

@@ -86,7 +86,6 @@ export default function UserProfile() {
             size="small"
             onPress={router.back}
           />
-
           <View
             className={classNames(
               'rounded-t-[30px] bg-background',
@@ -213,7 +212,6 @@ export default function UserProfile() {
                 {t('userDetails.commonInterrests')}
               </Text>
             )}
-            <PostsGrid userId={userProfileId as string} />
             <View className="flex-row mt-4 w-full justify-between px-4">
               <TextLink
                 label="Bloquear usuário"

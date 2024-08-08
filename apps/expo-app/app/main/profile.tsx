@@ -75,7 +75,7 @@ export default function Profile() {
               </Link>
               <Text>{t('profile.interests')}</Text>
             </View>
-            <View className="items-center">
+            {/* <View className="items-center">
               <Link href="/settings/userposts" asChild>
                 <ButtonIcon
                   icon="image-plus"
@@ -85,7 +85,7 @@ export default function Profile() {
                 />
               </Link>
               <Text>{t('profile.posts')}</Text>
-            </View>
+            </View> */}
           </View>
         </View>
         {/*==*/}

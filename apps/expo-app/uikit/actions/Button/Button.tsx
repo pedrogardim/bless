@@ -28,7 +28,7 @@ const Button: React.FC<ButtonProps> = ({
   onPress = () => {},
   style
 }) => {
-  const { colors } = theme;
+  const { colors } = theme.extend;
 
   const containedStyling = {
     primary: {
@@ -37,7 +37,7 @@ const Button: React.FC<ButtonProps> = ({
     },
     secondary: {
       disabled: 'bg-gray-1',
-      enabled: 'bg-gray-1 border border-gray-4'
+      enabled: 'bg-gray-2'
     },
     success: {
       disabled: 'bg-success-dark',
@@ -68,7 +68,7 @@ const Button: React.FC<ButtonProps> = ({
     variant === 'primary'
       ? colors.primary['light-1']
       : variant === 'secondary'
-      ? colors.gray[2]
+      ? colors.gray[1]
       : colors[variant].light;
 
   return (
@@ -93,8 +93,9 @@ const Button: React.FC<ButtonProps> = ({
           size="h5"
           bold
           className={classNames(
-            disabled && 'text-background',
-            variant === 'warning' && 'text-background'
+            'text-white',
+            disabled && 'text-gray-2',
+            variant === 'warning' && 'text-gray-4'
           )}
         >
           {label}
@@ -103,9 +104,10 @@ const Button: React.FC<ButtonProps> = ({
           <Icon
             name={icon}
             className={classNames(
-              disabled && 'text-background',
+              'text-white',
+              disabled && 'text-gray-2',
               'ml-2 text-h3',
-              variant === 'warning' && 'text-background'
+              variant === 'warning' && 'text-gray-4'
             )}
           />
         )}
