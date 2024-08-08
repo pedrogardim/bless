@@ -18,7 +18,7 @@ const Spinner = ({
   label,
   style,
   size = 64,
-  color = theme.colors.primary.DEFAULT,
+  color = theme.extend.colors.primary.DEFAULT,
   thickness = 5,
   showBackground = true
 }: SpinnerProps) => {

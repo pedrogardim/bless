@@ -40,13 +40,12 @@ export default function MyEnergy() {
           icon="battery-charging"
           onPress={handleRechargePress}
         />
-        <Text size="h5" className="text-white text-center" bold>
+        <Text size="h5" className="text-center" bold>
           {t(`energy.${textType}.title`)}
         </Text>
-        <Text size="h6" className="text-gray-3 text-center mx-8">
+        <Text size="h6" className="text-center mx-8">
           {t(`energy.${textType}.text`)}
         </Text>
-        {}
         {!isUserGold(appUser) && (
           <Button
             block

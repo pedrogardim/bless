@@ -31,9 +31,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
             key={key}
             className="flex-row justify-between items-center w-full px-8"
           >
-            <Text className="text-gray-4">
-              {t(`profile.completeProfileBanner.${key}`)}
-            </Text>
+            <Text>{t(`profile.completeProfileBanner.${key}`)}</Text>
             <Icon
               className={userRewards[key] ? 'text-success' : 'text-danger'}
               name={userRewards[key] ? 'check' : 'close'}

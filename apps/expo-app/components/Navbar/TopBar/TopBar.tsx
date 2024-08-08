@@ -16,16 +16,16 @@ const TopBar = () => {
   }, [pathName]);
 
   const routes = [
-    {
-      label: t('topTabs.feed'),
-      value: '/main/connections/feed',
-      icon: 'format-list-checkbox',
-      badgeCount: badgeCounters.feed
-    },
+    // {
+    //   label: t('topTabs.feed'),
+    //   value: '/main/connections/feed',
+    //   icon: 'format-list-checkbox',
+    //   badgeCount: badgeCounters.feed
+    // },
     {
       label: t('topTabs.matches'),
       value: '/main/connections/matches',
-      logo: true,
+      icon: 'account-heart-outline',
       badgeCount: badgeCounters.matches
     },
     {

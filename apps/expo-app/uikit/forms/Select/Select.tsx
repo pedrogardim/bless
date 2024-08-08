@@ -37,11 +37,11 @@ const Select: React.FC<SelectProps> = ({
             key={index}
             onPress={onSelect ? () => onSelect(item.value, index) : undefined}
             disabled={selected}
-            underlayColor={theme?.colors?.gray[2]}
+            underlayColor={theme?.extend?.colors?.gray[0]}
             className={classNames(
               'my-2',
               'py-3 px-5',
-              'border border-gray-2',
+              // 'border border-gray-2',
               'rounded-full',
               'bg-gray-1',
               selected && 'bg-primary border-primary',
@@ -52,11 +52,11 @@ const Select: React.FC<SelectProps> = ({
               <Text
                 size="h5"
                 bold={selected}
-                className={classNames(selected && 'text-gray')}
+                className={classNames(selected && 'text-white')}
               >
                 {item.label}
               </Text>
-              {selected && <Icon name="check" className="text-gray text-h4" />}
+              {selected && <Icon name="check" className="text-white text-h4" />}
             </>
           </TouchableHighlight>
         );

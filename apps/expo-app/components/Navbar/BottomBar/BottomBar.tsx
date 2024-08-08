@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { NavBar, EnergyBar } from 'uikit';
 import useEnergy from 'hooks/useEnergy';
 import { useSelector } from 'react-redux';
+import { NavBarOption } from 'uikit/navigation/NavBar/NavBar';
 
 const BottomBar = () => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const BottomBar = () => {
     setCurrentRoute(path);
   }, [pathName]);
 
-  const routes = [
+  const routes: NavBarOption[] = [
     {
       label: t('bottomTabs.discover'),
       value: '/main/discover',
