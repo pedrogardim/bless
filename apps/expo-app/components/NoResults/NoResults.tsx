@@ -56,7 +56,7 @@ const NoResults: React.FC<NoResultsProps> = ({ style, variant }) => {
         imgSource={imagesVariants[variant]}
         title={t(`noResults.${variant}.title`) as string}
         text={t(`noResults.${variant}.text`) as string}
-        className="mb-6"
+        className="mb-4"
       />
       {bottomComponent[variant]}
     </View>

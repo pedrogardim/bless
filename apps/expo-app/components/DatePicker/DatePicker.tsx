@@ -64,7 +64,6 @@ const DatePicker = ({
             mode="date"
             display="spinner"
             onChange={onDateChange}
-            textColor="white"
           />
         )}
         {!isIOS && (
@@ -87,10 +86,8 @@ const DatePicker = ({
         )}
         <TouchableOpacity
           className={classNames(
-            'bg-gray-1',
+            'bg-gray-0',
             'rounded-full',
-            'border border-gray-1',
-            'focus:border-gray-4',
             error && 'border-danger',
             'flex-row items-center'
           )}
@@ -120,7 +117,6 @@ const DatePicker = ({
               mode="date"
               display="spinner"
               onChange={onDateChange}
-              themeVariant="dark"
             />
           </Modal>
         )}

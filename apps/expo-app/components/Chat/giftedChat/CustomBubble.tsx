@@ -16,7 +16,8 @@ const CustomBubble = (props: BubbleProps<any>) => (
             fontFamily: 'Nunito_400Regular'
           },
           left: {
-            fontFamily: 'Nunito_400Regular'
+            fontFamily: 'Nunito_400Regular',
+            color: theme?.extend?.colors?.gray[4]
           }
         }}
       />
@@ -29,7 +30,7 @@ const CustomBubble = (props: BubbleProps<any>) => (
         paddingVertical: 4,
         paddingHorizontal: 2,
         marginBottom: 2,
-        backgroundColor: theme?.colors?.primary['dark-2']
+        backgroundColor: theme?.extend?.colors?.primary['DEFAULT']
       },
       left: {
         borderRadius: 16,
@@ -38,7 +39,7 @@ const CustomBubble = (props: BubbleProps<any>) => (
         paddingVertical: 4,
         paddingHorizontal: 2,
         marginBottom: 2,
-        backgroundColor: theme?.colors?.gray[1]
+        backgroundColor: theme?.extend?.colors?.gray[0]
       }
     }}
     textStyle={{
@@ -47,7 +48,7 @@ const CustomBubble = (props: BubbleProps<any>) => (
         fontFamily: 'Nunito_400Regular'
       },
       left: {
-        color: 'white',
+        color: theme?.extend?.colors?.gray[4],
         fontFamily: 'Nunito_400Regular'
       }
     }}

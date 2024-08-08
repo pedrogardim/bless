@@ -29,7 +29,7 @@ const Accordion: React.FC<AccordionProps> = ({
         activeOpacity={0.5}
         className={classNames(
           'flex flex-row justify-between py-2',
-          variant === 'background' && 'px-4 bg-gray-1'
+          variant === 'background' && 'px-4'
         )}
       >
         <Text size="h5" className="flex-1 font-sans-bold mt-[2px]">

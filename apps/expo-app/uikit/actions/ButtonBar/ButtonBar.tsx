@@ -33,9 +33,8 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
     <View
       className={classNames(
         'flex flex-row',
-        'border border-gray-2',
         'rounded-full',
-        'bg-gray-1',
+        'bg-gray-0',
         'h-10'
       )}
     >
@@ -56,7 +55,11 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
               selected && 'bg-primary outline'
             )}
           >
-            <Text size="h6" bold={selected}>
+            <Text
+              size="h6"
+              bold={selected}
+              className={classNames(selected && 'text-white')}
+            >
               {optLabel}
             </Text>
           </TouchableOpacity>

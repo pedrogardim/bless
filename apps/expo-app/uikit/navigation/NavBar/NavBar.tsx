@@ -2,15 +2,14 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
-import Icon from '../../foundation/Icon/Icon';
+import Icon, { MaterialIconType } from '../../foundation/Icon/Icon';
 import { Logo } from 'uikit/foundation';
-import { Badge } from 'react-native-paper';
 import { BadgeCounter } from 'uikit/feedback';
 
-type Option = {
+export type NavBarOption = {
   value: string;
   label: string;
-  icon?: string;
+  icon?: MaterialIconType;
   logo?: boolean;
   badgeCount?: number;
 };
@@ -18,7 +17,7 @@ type Option = {
 export interface NavBarProps {
   value?: string;
   variant?: 'top' | 'bottom';
-  options: Option[];
+  options: NavBarOption[];
   onChange: (option: string, index: number) => void;
   style?: object;
   className?: string;
@@ -35,8 +34,7 @@ const NavBar: React.FC<NavBarProps> = ({
     <View
       className={classNames(
         'flex flex-row',
-        'rounded-full',
-        variant === 'bottom' ? 'bg-gray-1' : 'bg-gray-0',
+        'rounded-full bg-gray-0',
         variant === 'bottom' ? 'p-2' : 'p-1'
       )}
     >
@@ -69,14 +67,13 @@ const NavBar: React.FC<NavBarProps> = ({
             )}
             {opt.icon && (
               <Icon
-                name={opt.icon as string}
+                name={opt.icon}
                 className={classNames(
                   'text-h3 self-center',
-                  selected ? 'text-white' : 'text-gray-3'
+                  selected ? 'text-white' : 'text-gray-2'
                 )}
               />
             )}
-
             {opt.logo && (
               <Logo
                 color="secondary"
@@ -85,9 +82,8 @@ const NavBar: React.FC<NavBarProps> = ({
                 className="-mb-[6]"
               />
             )}
-
             {selected && opt.label && (
-              <Text size="h6" className="ml-2">
+              <Text size="h6" className="ml-2 text-white">
                 {optLabel}
               </Text>
             )}
