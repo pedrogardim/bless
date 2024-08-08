@@ -1,2 +1,2 @@
-export * from "./userSchema";
-export * from "./User";
+export { userSchema } from "./userSchema";
+export { User } from "./User";
