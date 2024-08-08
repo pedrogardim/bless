@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 //@ts-ignore
 import branchio from "branchio-sdk";
 
-import User from "./model";
+import User from "../../src/models/userModel";
 import DeletedUser from "../../src/models/deletedUserModel";
 import Relation from "../../src/models/relationModel";
 import Match from "../../src/models/matchModel";
@@ -12,7 +12,7 @@ import { onRemoveMatch } from "../../src/controllers/matchController";
 import { removeFolder } from "../../src/controllers/storageController";
 import { calculateAffinity, calculateDistance } from "../../src/utils/affinityScore";
 
-import type { User as UserType } from "@repo/types/user";
+import type { User as UserType } from "@bless/types/user";
 
 import {
   GetUserProfileInput,

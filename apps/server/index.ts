@@ -1,7 +1,8 @@
+import * as dotenv from "dotenv";
+dotenv.config();
 import fastify from "fastify";
 import socketio from "fastify-socket.io";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 
 import { fastifyTRPCPlugin } from "@trpc/server/adapters/fastify";
 import multipart from "@fastify/multipart";
@@ -27,8 +28,6 @@ import { test } from "./src/routes/testRoute.js";
 import { posts } from "./src/routes/postsRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
-dotenv.config();
-
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
 export const start = async () => {
@@ -52,8 +51,6 @@ export const start = async () => {
   app.register(storage, { prefix: "/api/v1/storage" });
   app.register(user, { prefix: "/api/v1/users" });
   app.register(rewards, { prefix: "/api/v1/rewards" });
-
-  app.register(multipart, { attachFieldsToBody: true });
 
   app.register(fastifyTRPCPlugin, {
     prefix: "/trpc",
