@@ -18,8 +18,8 @@ const Logo: React.FC<LogoProps> = ({
   height = 193,
   style
 }) => {
-  const { primary, white } = theme?.colors;
-  const fill = color === 'primary' ? primary['light-1'] : white;
+  const { primary } = theme?.extend?.colors;
+  const fill = color === 'primary' ? primary['light-1'] : '#fff';
   return (
     <Svg
       width={width}

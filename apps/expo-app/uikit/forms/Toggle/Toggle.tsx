@@ -19,7 +19,7 @@ const Toggle: React.FC<ToggleProps> = ({
   onPress,
   style
 }) => {
-  const { colors } = theme;
+  const { primary, gray } = theme.extend.colors;
 
   const handlePress = () => {
     if (!disabled) onPress();
@@ -40,10 +40,13 @@ const Toggle: React.FC<ToggleProps> = ({
       )}
       <TouchableHighlight
         onPress={handlePress}
-        style={style}
-        underlayColor={colors.primary['dark-2']}
+        style={[
+          style,
+          { backgroundColor: checked ? primary['dark-1'] + '99' : gray[1] }
+        ]}
+        underlayColor={gray[0]}
         className={classNames(
-          checked ? ' bg-primary-dark-2' : 'bg-gray-1',
+          // checked ? primary['dark-1'] + '99' : 'bg-gray-1',
           label && 'self-end',
           'rounded-full',
           'h-[30px] w-[50px]'
@@ -52,7 +55,7 @@ const Toggle: React.FC<ToggleProps> = ({
         <View
           className={classNames(
             checked ? ' self-end' : 'self-start',
-            disabled ? 'bg-primary-dark-1' : 'bg-primary ',
+            disabled ? 'bg-primary-dark-1' : 'bg-primary',
             'rounded-full',
             'h-[30px] w-[30px]',
             'transition-all ease-in-out duration-500'

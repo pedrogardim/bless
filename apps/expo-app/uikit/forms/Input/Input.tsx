@@ -60,11 +60,11 @@ const Input: React.FC<InputProps> = ({
       )}
       <View
         className={classNames(
-          'bg-gray-1',
-          disabled && 'bg-background',
+          'bg-gray-0',
+          disabled && 'bg-background border-gray-2',
           'rounded-full',
-          'border border-gray-1',
-          'focus:border-gray-4',
+          'border border-gray-0',
+          'focus:border-gray-1',
           error && 'border-danger',
           'flex-row items-center',
           type === 'textarea' && 'rounded-3xl h-22 items-start max-h-32'

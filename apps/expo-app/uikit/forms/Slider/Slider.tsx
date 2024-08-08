@@ -40,12 +40,11 @@ const Slider = ({
   style
 }: SliderProps) => {
   const rangeThumbDistance = 2;
+  const { primary, gray } = theme?.extend.colors;
 
   const colors = {
-    primary: disabled
-      ? theme?.colors?.primary?.['dark-1']
-      : theme?.colors?.primary?.DEFAULT,
-    gray: theme?.colors?.gray[2]
+    primary: disabled ? gray[1] : primary?.DEFAULT,
+    gray: gray[2]
   };
 
   const valueWithThumbDistance = !value
