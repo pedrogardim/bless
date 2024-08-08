@@ -33,16 +33,16 @@ export default function Index() {
       const jwtToken = await AsyncStorage.getItem('jwtToken');
       if (jwtToken) {
         //TEST jwtToken (expired, etc)
-        try {
-          await authRequest('test');
-        } catch (err) {
-          if ((err as AxiosError).response?.status === 401) {
-            console.log('>>>>Token expired');
-            await AsyncStorage.removeItem('jwtToken');
-            dispatch(setUser({ _id: null }));
-            router.replace('/login');
-          }
-        }
+        // try {
+        //   await authRequest('test');
+        // } catch (err) {
+        //   if ((err as AxiosError).response?.status === 401) {
+        //     console.log('>>>>Token expired');
+        //     await AsyncStorage.removeItem('jwtToken');
+        //     dispatch(setUser({ _id: null }));
+        //     router.replace('/login');
+        //   }
+        // }
       }
       if (appUser?._id && !isUserComplete) {
         purchaseLogin();

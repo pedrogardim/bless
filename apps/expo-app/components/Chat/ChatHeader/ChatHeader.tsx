@@ -61,7 +61,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({
 
   return (
     <>
-      <View className="flex-row items-center border-b border-gray-2 pb-1 -mt-3">
+      <View className="flex-row items-center border-b border-gray-0 pb-2 -mt-3">
         <ButtonIcon
           icon="chevron-left"
           onPress={() => router.back()}

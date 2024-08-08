@@ -18,8 +18,8 @@ const Tag: React.FC<TagProps> = ({ label, selected, onPress, style }) => {
       disabled={!onPress}
       style={style}
       className={classNames(
-        'border',
-        selected ? 'border-gray-2 bg-gray-2' : 'border-gray-3',
+        'border border-gray-2',
+        selected && 'bg-gray-2',
         'rounded-full',
         'self-start',
         'py-1 px-2',

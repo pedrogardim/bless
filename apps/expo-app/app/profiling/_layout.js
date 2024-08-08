@@ -14,7 +14,7 @@ const OnboardingStack = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { appUser } = useSelector(state => state.appUser);
-  const { colors } = theme;
+  const { colors } = theme.extend;
 
   const loadAppUserData = useCallback(() => {
     //add empty profile and filter to avoid crashing

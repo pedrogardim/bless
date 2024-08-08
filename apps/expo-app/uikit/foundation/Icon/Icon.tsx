@@ -3,6 +3,7 @@ import React from 'react';
 import IconComponent from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Icon as VectorIconsIconType } from '@expo/vector-icons/build/createIconSet';
+import { theme } from '../../../tailwind.config';
 
 type ExtractIconType<T> = T extends VectorIconsIconType<infer U, any>
   ? U
@@ -20,7 +21,7 @@ export interface IconProps {
 const Icon: React.FC<IconProps> = ({ style, name, onPress }) => {
   const defaultStyles = {
     fontSize: 24,
-    color: 'white'
+    color: theme?.extend?.colors?.gray[3]
   };
   const parsedStyle = {
     ...defaultStyles,
