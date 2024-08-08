@@ -42,9 +42,9 @@ const Toggle: React.FC<ToggleProps> = ({
         onPress={handlePress}
         style={[
           style,
-          { backgroundColor: checked ? primary['dark-1'] + '99' : gray[1] }
+          { backgroundColor: checked ? primary['dark-1'] + '99' : gray[0] }
         ]}
-        underlayColor={gray[0]}
+        underlayColor={gray[1]}
         className={classNames(
           // checked ? primary['dark-1'] + '99' : 'bg-gray-1',
           label && 'self-end',

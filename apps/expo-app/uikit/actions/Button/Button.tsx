@@ -92,7 +92,11 @@ const Button: React.FC<ButtonProps> = ({
         <Text
           size="h5"
           bold
-          className={classNames('text-white', disabled && 'text-gray-2')}
+          className={classNames(
+            'text-white',
+            disabled && 'text-gray-2',
+            variant === 'warning' && 'text-gray-4'
+          )}
         >
           {label}
         </Text>
@@ -102,7 +106,8 @@ const Button: React.FC<ButtonProps> = ({
             className={classNames(
               'text-white',
               disabled && 'text-gray-2',
-              'ml-2 text-h3'
+              'ml-2 text-h3',
+              variant === 'warning' && 'text-gray-4'
             )}
           />
         )}
