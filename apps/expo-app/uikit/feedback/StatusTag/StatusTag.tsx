@@ -31,16 +31,16 @@ const StatusTag: React.FC<TagProps> = ({
   }[size];
 
   const statusContainerStyle = {
-    primary: 'bg-primary-dark-2',
-    neutral: 'bg-gray-1',
+    primary: 'bg-primary',
+    neutral: 'bg-gray-2',
     success: 'bg-success-dark',
     warning: 'bg-warning-dark',
     danger: 'bg-danger-dark'
   }[status];
 
   const statusTextStyle = {
-    primary: 'text-primary',
-    neutral: 'text-gray-5',
+    primary: 'text-white',
+    neutral: 'text-white',
     success: 'text-success-light',
     warning: 'text-warning-light',
     danger: 'text-danger-light'
