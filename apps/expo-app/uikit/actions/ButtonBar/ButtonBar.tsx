@@ -2,10 +2,12 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import classNames from 'classnames';
 import Text from '../../foundation/Text/Text';
+import Icon, { MaterialIconType } from 'uikit/foundation/Icon/Icon';
 
 type Option = {
   value: string;
   label: string;
+  icon?: MaterialIconType;
 };
 
 export interface ButtonBarProps {
@@ -47,14 +49,16 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
             key={opt.value}
             onPress={() => onChange(opt.value, index)}
             className={classNames(
-              'flex',
-              'flex-1',
-              'justify-center',
-              'items-center',
-              'rounded-full',
+              'flex flex-1 justify-center items-center rounded-full flex-row',
               selected && 'bg-primary outline'
             )}
           >
+            {opt.icon && (
+              <Icon
+                name={opt.icon}
+                className={classNames('text-lg mr-1', selected && 'text-white')}
+              />
+            )}
             <Text
               size="h6"
               bold={selected}
