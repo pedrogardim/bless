@@ -48,10 +48,10 @@ const BottomBar = () => {
   };
 
   return (
-    <View>
+    <View className="px-3 pb-2">
       <EnergyBar
         value={energyLevel}
-        className="mt-3 mb-2"
+        className="mt-1 mb-2"
         rechargeAlert={canBeClaimed}
         rechargeLabel={t('energy.pressToRecharge')}
         onPress={() => router.push('/modal/myenergy')}
