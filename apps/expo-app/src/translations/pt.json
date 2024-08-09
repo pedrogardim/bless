@@ -386,7 +386,8 @@
       "any": "Indiferente",
       "iprefer": "Eu Prefiro",
       "no_children": "Sem filhos",
-      "children": "Com filhos"
+      "children": "Com filhos",
+      "orderBy": "Ordenar por"
     },
 
     "preferences": {

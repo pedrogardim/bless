@@ -22,22 +22,28 @@ export default function Filter() {
   const router = useRouter();
   const { updateEnergy } = useEnergy();
   const { appUser } = useSelector(state => state.appUser);
+  const { sortMode } = useSelector(state => state.recommendations);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const { showGender, relationship, children, ageRange, distance } = userFilter;
+  const { relationship, children, ageRange, distance } = userFilter;
 
   const relationValue = relationship || 'any';
   const childrenValue = children || 'any';
-  const showGenderValue =
-    showGender || (appUser.profile.gender === 'male' ? 'women' : 'men');
 
   const onChange = (key: string, value: any) => {
     setUserFilter(prev => ({ ...prev, [key]: value }));
   };
 
-  const genderOptions = [
-    { label: t('filters.women'), value: 'female' },
-    { label: t('filters.men'), value: 'male' },
-    { label: t('filters.both'), value: 'any' }
+  const orderOptions = [
+    {
+      value: 'affinity',
+      label: t('topTabsDiscovery.affinity'),
+      icon: 'set-center' as const
+    },
+    {
+      value: 'distance',
+      label: t('topTabsDiscovery.distance'),
+      icon: 'map-marker' as const
+    }
   ];
 
   const relationOptions = [
@@ -52,6 +58,15 @@ export default function Filter() {
     { label: t('filters.children'), value: 'children' },
     { label: t('filters.any'), value: 'any' }
   ];
+
+  // const handleChangeMode = (selectedMode: SortMode) => {
+  //   if (selectedMode !== sortMode) {
+  //     const energyLeft = updateEnergy('changeSortMode');
+  //     if (energyLeft < 0) return;
+  //     dispatch(fetchRecommendations(selectedMode));
+  //   }
+  //   dispatch(setSortMode(selectedMode));
+  // };
 
   const onSave = async () => {
     await dispatch(
@@ -74,10 +89,10 @@ export default function Filter() {
             Filtros
           </Text>
           <ButtonBar
-            options={genderOptions}
-            label={t('filters.show')}
-            value={showGenderValue}
-            onChange={v => onChange('showGender', v)}
+            options={orderOptions}
+            label={t('filters.orderBy')}
+            value={sortMode} // TODO
+            onChange={v => onChange('relationship', v)}
           />
           <Slider
             label={t('filters.age')}
@@ -98,12 +113,8 @@ export default function Filter() {
             max={6}
             step={1}
             onChange={v => onChange('distance', v)}
-            // TODO: To be removed
-            // value={distance}
-            value={99999}
-            disabled={true}
+            value={distance}
           />
-
           <ButtonBar
             options={relationOptions}
             label={t('filters.ilookfor')}
