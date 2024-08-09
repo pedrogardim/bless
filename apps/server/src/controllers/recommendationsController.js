@@ -48,7 +48,7 @@ export const getRecommendations = async (req, reply) => {
           _id: { $nin: swipes },
           'profile.images': { $exists: true, $type: 'array', $ne: [] },
           'preferences.invisibleMode': false,
-          // 'profile.gender': { $in: [user.filter.showGender, 'any'] },
+          'profile.gender': { $in: [user.filter.showGender, 'any'] },
           'profile.birthday': {
             $gte: dateRange1,
             $lte: dateRange0,
@@ -113,13 +113,12 @@ export const getRecommendations = async (req, reply) => {
         $project: {
           distance: { $divide: ['$distance_in_meters', 1000] },
           affinity: 1,
-          'profile.images': 1,
+          profile: 1,
         },
       },
     ].filter(stage => !!stage);
 
     let recommendations = await User.aggregate(pipeline);
-
     //TODO: Remove after QA
     // console.log(user.filter);
     // recommendations.forEach(async r => {
