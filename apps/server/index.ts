@@ -10,6 +10,7 @@ import jwt from "@fastify/jwt";
 import cookie from "@fastify/cookie";
 
 import { appRouter } from "./trpc/router";
+import { createContext } from "./trpc/context";
 
 import { ad } from "./src/routes/adRoute.js";
 import { auth } from "./src/routes/authRoute.js";
@@ -54,7 +55,7 @@ export const start = async () => {
 
   app.register(fastifyTRPCPlugin, {
     prefix: "/trpc",
-    trpcOptions: { router: appRouter },
+    trpcOptions: { router: appRouter, createContext },
   });
 
   await mongoose.connect(MONGODB_URI);
