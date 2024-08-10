@@ -31,6 +31,7 @@ const filterSchema = z.object({
   relationship: z.string(),
   showGender: z.string(),
   children: z.string(),
+  sortMode: z.union([z.literal("affinity"), z.literal("distance")]),
 });
 
 const rewardsSchema = z.object({
