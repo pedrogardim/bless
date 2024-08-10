@@ -24,6 +24,7 @@ import {
 } from '@expo-google-fonts/nunito';
 import { SocketProvider } from 'context/socket';
 import { PortalProvider } from 'context/portal';
+import { TRPCContext } from 'modules/common/trpc';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -100,37 +101,48 @@ export default function Layout() {
   };
 
   return (
-    <ActionSheetProvider>
-      <PortalProvider>
-        <StoreProvider>
-          <SocketProvider>
-            <StatusBar />
-            <Stack screenOptions={stackOptions}>
-              <Stack.Screen name="settings/edit" options={screenOptions} />
-              <Stack.Screen name="settings/interests" options={screenOptions} />
-              <Stack.Screen name="settings/myphotos" options={screenOptions} />
-              <Stack.Screen name="settings/userposts" options={screenOptions} />
-              <Stack.Screen name="settings/newpost" options={screenOptions} />
-              <Stack.Screen
-                name="settings/preferences"
-                options={screenOptions}
-              />
-              <Stack.Screen name="modal/filters" options={modalOptions} />
-              <Stack.Screen name="modal/refer" options={modalOptions} />
-              <Stack.Screen name="modal/paywall" options={modalOptions} />
-              <Stack.Screen name="modal/myenergy" options={modalOptions} />
-              <Stack.Screen
-                name="modal/userprofile"
-                options={{ presentation: 'modal' }}
-              />
-              <Stack.Screen
-                name="modal/match"
-                options={{ presentation: 'modal' }}
-              />
-            </Stack>
-          </SocketProvider>
-        </StoreProvider>
-      </PortalProvider>
-    </ActionSheetProvider>
+    <TRPCContext>
+      <ActionSheetProvider>
+        <PortalProvider>
+          <StoreProvider>
+            <SocketProvider>
+              <StatusBar />
+              <Stack screenOptions={stackOptions}>
+                <Stack.Screen name="settings/edit" options={screenOptions} />
+                <Stack.Screen
+                  name="settings/interests"
+                  options={screenOptions}
+                />
+                <Stack.Screen
+                  name="settings/myphotos"
+                  options={screenOptions}
+                />
+                <Stack.Screen
+                  name="settings/userposts"
+                  options={screenOptions}
+                />
+                <Stack.Screen name="settings/newpost" options={screenOptions} />
+                <Stack.Screen
+                  name="settings/preferences"
+                  options={screenOptions}
+                />
+                <Stack.Screen name="modal/filters" options={modalOptions} />
+                <Stack.Screen name="modal/refer" options={modalOptions} />
+                <Stack.Screen name="modal/paywall" options={modalOptions} />
+                <Stack.Screen name="modal/myenergy" options={modalOptions} />
+                <Stack.Screen
+                  name="modal/userprofile"
+                  options={{ presentation: 'modal' }}
+                />
+                <Stack.Screen
+                  name="modal/match"
+                  options={{ presentation: 'modal' }}
+                />
+              </Stack>
+            </SocketProvider>
+          </StoreProvider>
+        </PortalProvider>
+      </ActionSheetProvider>
+    </TRPCContext>
   );
 }
