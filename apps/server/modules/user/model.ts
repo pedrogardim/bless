@@ -31,6 +31,7 @@ export const userSchema = new mongoose.Schema({
     relationship: String,
     showGender: String,
     children: String,
+    sortMode: String,
   },
   rewards: {
     extraInterests: Boolean,
@@ -59,6 +60,7 @@ export const userSchema = new mongoose.Schema({
   distance: Number,
   postsCount: Number,
   matchesCount: Number,
+  recommendations: Array,
 });
 
 // Export Contact model
