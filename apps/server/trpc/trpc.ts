@@ -4,6 +4,7 @@ import { Context } from "./context";
 export const t = initTRPC.context<Context>().create({
   //   transformer: superjson,
   errorFormatter({ shape, error, ctx }) {
+    console.error(error);
     if (error.code === "INTERNAL_SERVER_ERROR") {
       ctx?.req.log.error(error);
       return { ...shape, message: "Internal server error" };

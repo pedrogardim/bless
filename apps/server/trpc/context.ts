@@ -1,23 +1,29 @@
-import { verify } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
+const { verify } = jwt;
+
 import { inferAsyncReturnType, TRPCError } from "@trpc/server";
 import { CreateFastifyContextOptions } from "@trpc/server/adapters/fastify";
+import { updateUserActivity } from "../modules/user/service";
 
-export interface User {
+export interface TokenPayload {
+  userId: string;
   email: string;
-  role: "user" | "admin";
+  iat: number;
+  exp: number;
 }
 
 const { JWT_SECRET } = process.env as Record<string, string>;
 
-async function decodeAndVerifyJwtToken(token: string): Promise<User> {
+async function decodeAndVerifyJwtToken(token: string): Promise<TokenPayload> {
   const decoded = verify(token, JWT_SECRET);
-  return decoded as User;
+  return decoded as TokenPayload;
 }
 
 export async function createContext({ req, res }: CreateFastifyContextOptions) {
   if (req.headers.authorization) {
     try {
       const user = await decodeAndVerifyJwtToken(req.headers.authorization.split(" ")[1]);
+      updateUserActivity(user.userId);
       return { req, res, user };
     } catch (err) {
       throw new TRPCError({ message: "Unauthorized", code: "UNAUTHORIZED" });
