@@ -69,7 +69,8 @@ const useProfilingForm = (...fields) => {
         userAge + 5
       ],
       relationship: profilingUser.filter.relationship,
-      children: profilingUser.filter.children || 'any'
+      children: profilingUser.filter.children || 'any',
+      sortMode: profilingUser.filter.sortMode || 'affinity'
     };
 
     const userPreferences = {

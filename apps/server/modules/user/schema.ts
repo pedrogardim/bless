@@ -1,4 +1,4 @@
-import { userSchema } from "@bless/types/user";
+import { userSchema } from "@bless/types/user/schema";
 import { z } from "zod";
 
 export const getUserSchema = z.object({
