@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import DeckSwiper from 'react-native-deck-swiper';
 import UserCard from '../UserCard/UserCard';
 
-import useSwipeCard from 'hooks/useSwipeCard';
+import useSwipeCard from 'modules/relation/application/useSwipeCard';
 
 import { getButtonsFill } from 'utils/swipeUtils';
 
