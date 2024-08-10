@@ -12,7 +12,7 @@ import { Tag } from '../../../../uikit/forms/Tag';
 import { birthdayToYearAge } from 'utils/index';
 import { moreAboutMeIconsMap as iconsMap } from 'utils/profileUtils';
 import { Text } from 'uikit/foundation';
-// import { LinearGradient } from 'expo-linear-gradient';
+import { LinearGradient } from 'expo-linear-gradient';
 
 type UserCardProps = {
   data: {
@@ -57,10 +57,10 @@ export const UserCard = ({ data }: UserCardProps) => {
         source={cardImageSource}
         className="flex-1 w-full rounded-3xl pb-20"
       >
-        {/* <LinearGradient
-          colors={['transparent', 'transparent', 'rgba(0,0,0,0.5)']}
-          className="absolute bottom-0 w-full h-20"
-        /> */}
+        <LinearGradient
+          colors={['transparent', 'rgba(0,0,0,0.4)', 'rgba(0,0,0,0.7)']}
+          className="absolute bottom-0 w-full h-full"
+        />
         <View className="flex-1 justify-end px-4 gap-y-1">
           <View className="flex-col w-full">
             <Text bold className="text-white text-3xl mr-2" numberOfLines={1}>
