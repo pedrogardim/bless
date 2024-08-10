@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link, useRouter } from 'expo-router';
-import { Text, ButtonIcon, UserBadge, UserPhoto } from 'uikit';
+import { Text, ButtonIcon, UserBadge, UserPhoto, Container } from 'uikit';
 import { BannerCompleteProfile, BannerReferAFriend } from 'components/Banners';
 import { birthdayToYearAge } from 'utils';
 import { isUserGold } from 'utils/planUtils';
@@ -26,7 +26,7 @@ export default function Profile() {
   const profileRewardsCompleted = extraInterests && extraImages && completedBio;
 
   return (
-    <View className="flex-1">
+    <Container safeArea="none">
       <View className="flex-row items-center justify-end absolute w-full z-10">
         <Link href="/settings/preferences" asChild>
           <ButtonIcon icon="cog" />
@@ -98,6 +98,6 @@ export default function Profile() {
           {appUser.energyLevel >= 80 ? t('profile.congratsText') : '\n'}
         </Text>
       </View>
-    </View>
+    </Container>
   );
 }
