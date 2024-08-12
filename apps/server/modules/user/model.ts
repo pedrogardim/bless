@@ -1,7 +1,7 @@
-import mongoose from "mongoose";
+import { Schema, model } from "mongoose";
+import { User } from "@bless/types/user/type";
 
-// Setup schema
-export const userSchema = new mongoose.Schema({
+export const userSchema = new Schema<User>({
   email: String,
   profile: {
     firstName: String,
@@ -43,13 +43,13 @@ export const userSchema = new mongoose.Schema({
     firstConnection: Date,
   },
   goldUntil: Date,
-  location: mongoose.Schema.Types.Mixed,
+  location: Schema.Types.Mixed,
   plan: String,
   planExpirationDate: Date,
   expoPushTokens: Array,
   fbId: String,
   socialAuthType: String,
-  referrerId: mongoose.Schema.Types.Mixed,
+  referrerId: Schema.Types.Mixed,
   affiliateUrl: String,
   platform: String,
   createdAt: Date,
@@ -58,10 +58,8 @@ export const userSchema = new mongoose.Schema({
   energyLevel: Number,
   affinity: Number,
   distance: Number,
-  postsCount: Number,
   matchesCount: Number,
   recommendations: Array,
 });
 
-// Export Contact model
-// export default mongoose.model("User", userSchema);
+export default model("User", userSchema);

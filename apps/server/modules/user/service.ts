@@ -82,7 +82,6 @@ export const getUserProfile = async ({ id, targetId }: GetUserProfileInput) => {
 export const addUser = async (userData: UserType) => {
   userData.createdAt = new Date();
   const user = await User.create(userData);
-  console.log("user", user);
   return user;
 };
 
