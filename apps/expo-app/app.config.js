@@ -39,15 +39,15 @@ if (process.env.APP_ENV === 'production') {
 const config = () => {
   return {
     expo: {
-      scheme: 'agape',
+      scheme: 'ls-bless',
       web: {
         bundler: 'metro'
       },
-      name: 'Agape',
-      slug: 'agape-app',
+      name: 'Bless',
+      slug: 'bless',
       version: packagejson.version,
-      currentFullName: '@agape-tech/agape',
-      originalFullName: '@agape-tech/agape',
+      currentFullName: '@lightstand-io/bless',
+      originalFullName: '@lightstand-io/bless',
       orientation: 'portrait',
       icon: './assets/images/icon.png',
       userInterfaceStyle: 'light',
@@ -60,24 +60,24 @@ const config = () => {
       ios: {
         googleServicesFile: './config/google-services.plist',
         supportsTablet: false,
-        bundleIdentifier: 'com.agapeapp.app',
+        bundleIdentifier: 'io.lightstand.bless',
         buildNumber: '16',
         associatedDomains: ['applinks:agape-app.com'],
         infoPlist: {
           NSCameraUsageDescription:
-            'Agape requires access to your camera to let you add pictures to your profile',
+            'Bless requires access to your camera to let you add pictures to your profile',
           NSPhotoLibraryUsageDescription:
-            'Agape needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
           NSPhotoLibraryAddUsageDescription:
-            'Agape needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
+            'Bless needs to access your camera roll so that you can upload images. Your images will not be shared without your permission',
           NSLocationWhenInUseUsageDescription:
-            'Agape requires your location so that we can show you people next you',
+            'Bless requires your location so that we can show you people next you',
           NSLocationAlwaysUsageDescription:
-            'Agape requires your location so that we can show you people next you',
+            'Bless requires your location so that we can show you people next you',
           NSLocationAlwaysAndWhenInUseUsageDescription:
-            'Agape requires your location so that we can show you people next you',
+            'Bless requires your location so that we can show you people next you',
           NSLocationUsageDescription:
-            'Agape requires your location so that we can show you people next you'
+            'Bless requires your location so that we can show you people next you'
         }
       },
 
@@ -87,7 +87,7 @@ const config = () => {
           backgroundColor: '#343434'
         },
         googleServicesFile: './config/google-services.json',
-        package: 'com.agapeapp.app',
+        package: 'io.lightstand.bless',
         versionCode: 16,
         intentFilters: [
           {
@@ -105,7 +105,7 @@ const config = () => {
         ]
       },
 
-      owner: 'agape-tech',
+      owner: 'lightstand-io',
       runtimeVersion: {
         policy: 'sdkVersion'
       },
@@ -135,7 +135,7 @@ const config = () => {
       ],
       extra: {
         eas: {
-          projectId: '2205fb32-f10e-4fc5-a77e-2e2d225a74b7'
+          projectId: 'f7baa76b-3543-4eb9-b3d9-fed763c41a7f'
         },
         ...Config
       }
