@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:967484767326:android:de337d00a0789cb15e48cf",
         "android_client_info": {
-          "package_name": "com.agapeapp.app"
+          "package_name": "io.lightstand.bless"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "967484767326-e9gveqif5aof7r45f5fif0sqcsd6ko6a.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.agapeapp.app",
+            "package_name": "io.lightstand.bless",
             "certificate_hash": "cd6e6d2588c6d0112808e24c724b17dc59a8c260"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "967484767326-7d7pljdgn95gt7qkoh9gk46i9hfqbeb2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.agapeapp.app",
+                "bundle_id": "io.lightstand.bless",
                 "app_store_id": "6466262448"
               }
             }

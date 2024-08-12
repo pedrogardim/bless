@@ -1,5 +1,5 @@
 {
-  "name": "agape-app",
+  "name": "@bless/expo-app",
   "version": "1.2.2",
   "main": "index.js",
   "private": true,
