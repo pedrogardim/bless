@@ -64,7 +64,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({
       <View className="flex-row items-center border-b border-gray-0 pb-2 -mt-3">
         <ButtonIcon
           icon="chevron-left"
-          onPress={() => router.back()}
+          onPress={() => router.replace('/main/chatList')}
           size="small"
         />
         <TouchableOpacity
