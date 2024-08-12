@@ -37,13 +37,13 @@ const Select: React.FC<SelectProps> = ({
             key={index}
             onPress={onSelect ? () => onSelect(item.value, index) : undefined}
             disabled={selected}
-            underlayColor={theme?.extend?.colors?.gray[0]}
+            underlayColor={theme?.extend?.colors?.gray[1]}
             className={classNames(
               'my-2',
               'py-3 px-5',
               // 'border border-gray-2',
               'rounded-full',
-              'bg-gray-1',
+              'bg-gray-0',
               selected && 'bg-primary border-primary',
               'flex-row items-center justify-between'
             )}

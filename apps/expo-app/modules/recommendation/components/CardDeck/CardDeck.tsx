@@ -1,0 +1,79 @@
+import DeckSwiper from 'react-native-deck-swiper';
+import UserCard from '../UserCard/UserCard';
+
+import useSwipeCard from 'modules/relation/application/useSwipeCard';
+
+import SwipeScreenButtons from './partials/SwipeScreenButtons';
+import { Recommendation } from '@bless/types/recommendation/type';
+import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
+
+interface CardDeckProps {
+  recommendationsQuery: UseTRPCQueryResult<Recommendation[], unknown>;
+}
+
+export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
+  const {
+    onUndo,
+    swipePosition,
+    swiperRef,
+    isBlocked,
+    ...deckProps
+    // isAdCard,
+    // isTutorialCard,
+  } = useSwipeCard(recommendationsQuery);
+
+  const { data: recommendations = [] } = recommendationsQuery;
+
+  return (
+    <>
+      <DeckSwiper
+        ref={swiperRef}
+        animateCardOpacity={true}
+        horizontalSwipe={!isBlocked}
+        verticalSwipe={false}
+        containerStyle={{
+          flex: 1,
+          padding: 8,
+          paddingBottom: 0,
+          backgroundColor: 'transparent',
+          height: '100%'
+        }}
+        cardStyle={{
+          flex: 1,
+          padding: 8,
+          paddingBottom: 0,
+          height: '100%'
+        }}
+        cards={recommendations}
+        renderCard={
+          data =>
+            // data.tutorialCard ? (
+            //   <TutorialCard index={index} />
+            // ) : data.adCard ? (
+            //   <AdCard data={data} isFocused={swiperCardIndex === index} />
+            // ) : (
+            data && <UserCard {...data} />
+          // )
+        }
+        stackSize={4}
+        infinite={false}
+        showSecondCard={true}
+        animateOverlayLabelsOpacity={true}
+        cardVerticalMargin={0}
+        cardHorizontalMargin={0}
+        swipeBackCard={true}
+        // overlayLabels={swipeOverlays}
+        {...deckProps}
+      />
+      <SwipeScreenButtons
+        swipePosition={swipePosition}
+        swiperRef={swiperRef}
+        isSwiperBlocked={isBlocked}
+        isAdCard={false} //TODO
+        onUndo={onUndo}
+      />
+    </>
+  );
+};
+
+export default CardDeck;

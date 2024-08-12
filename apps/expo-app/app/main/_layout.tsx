@@ -15,9 +15,8 @@ export default function Layout() {
   useAppInit();
 
   //now using Tabs insted of Slot to prevent unmont of discover screen
-
   return (
-    <Container className="justify-between">
+    <Container className="justify-between p-0">
       <Tabs {...tabsProps}>
         <Tabs.Screen name="discover" options={{ unmountOnBlur: false }} />
       </Tabs>

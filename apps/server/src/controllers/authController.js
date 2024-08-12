@@ -2,7 +2,7 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import { sendTelegramNotification } from '../utils/telegram.js';
 import twilio from 'twilio';
-import User from '../models/userModel.js';
+import User from '../../modules/user/model';
 
 const AccessToken = twilio.jwt.AccessToken;
 const VideoGrant = AccessToken.VideoGrant;

@@ -5,5 +5,8 @@
   "types": "./index.ts",
   "scripts": {
     "type-check": "tsc"
+  },
+  "dependencies": {
+    "@bless/server": "*"
   }
 }

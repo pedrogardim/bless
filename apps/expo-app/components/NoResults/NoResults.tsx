@@ -16,8 +16,7 @@ type Variant =
   | 'likes'
   | 'dislikes'
   | 'chats'
-  | 'feed'
-  | 'myPosts';
+  | 'feed';
 
 export interface NoResultsProps {
   variant: Variant;
@@ -32,8 +31,7 @@ const imagesVariants = {
   likes: require('assets/images/noresults-likes.jpg'),
   dislikes: require('assets/images/noresults-dislikes.jpg'),
   chats: require('assets/images/noresults-chats.jpg'),
-  feed: require('assets/images/noresults-feed2.jpg'),
-  myPosts: require('assets/images/noresults-myposts.jpg')
+  feed: require('assets/images/noresults-feed2.jpg')
 };
 
 const bottomComponent: BottomComponentType = {
@@ -43,8 +41,7 @@ const bottomComponent: BottomComponentType = {
   likes: <BannerReferAFriend />,
   dislikes: <BannerReferAFriend />,
   feed: null,
-  chats: null,
-  myPosts: null
+  chats: null
 };
 
 const NoResults: React.FC<NoResultsProps> = ({ style, variant }) => {
