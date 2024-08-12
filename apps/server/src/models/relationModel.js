@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 // Setup schema
 var relationSchema = mongoose.Schema({
@@ -11,4 +11,4 @@ var relationSchema = mongoose.Schema({
 //     Relation.find(callback).limit(limit);
 // };
 
-export default mongoose.model('Relation', relationSchema);
+export default mongoose.model("Relation2", relationSchema);

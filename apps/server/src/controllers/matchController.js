@@ -1,7 +1,7 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 import Match from '../models/matchModel.js';
-import User from '../models/userModel.js';
+import User from '../../modules/user/model';
 import Message from '../models/messageModel.js';
 import { removeFolder } from './storageController.js';
 import { checkAndRewardAffiliate } from './rewardController.js';
