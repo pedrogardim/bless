@@ -1,173 +1,163 @@
-import { useState, useEffect } from 'react';
-import { useSelector, useDispatch, batch } from 'react-redux';
-import { sendPushNotification } from 'utils/notificationsUtils';
-import { useTranslation } from 'react-i18next';
-import { getRelationBack, saveRelation } from 'store/cardsSlice';
-import { saveMatch } from 'store/matchesSlice';
-import { getCards } from 'store/cardsSlice';
-import { undoRelation } from 'store/relationsSlice';
-import { openNewMatchModal, setTutorialCompleted } from 'store/appStatusSlice';
+import { useState, useEffect, useRef, type MutableRefObject } from 'react';
+import { getButtonsFill } from 'utils/swipeUtils';
+import { trpc } from 'modules/common/trpc';
+import { useRouter } from 'expo-router';
+import Swiper, { type SwiperProps } from 'react-native-deck-swiper';
+import type { Recommendation } from '@bless/types/recommendation/type';
+import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
 
-const useSwipeCard = ({ setButtonsBlocked, swipePosition, swiperRef }) => {
-  const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
-  const { cards } = useSelector(state => state.cards);
-  const { matches } = useSelector(state => state.matches);
+export interface UseSwipeCardReturnType
+  extends Partial<SwiperProps<Recommendation>> {
+  recommendations: Recommendation[];
+  isLoading: boolean;
+  isBlocked: boolean;
+  onUndo: () => void;
+  cardIndex: number;
+  swipePosition: MutableRefObject<number[]>;
+  swiperRef: MutableRefObject<Swiper<Recommendation> | null>;
+}
+
+const useSwipeCard = (
+  recommendationsQuery: UseTRPCQueryResult<Recommendation[], unknown>
+): UseSwipeCardReturnType => {
+  const router = useRouter();
+
+  const {
+    data: recommendations = [],
+    isFetching: isLoading,
+    refetch: refetchRecommendations
+  } = recommendationsQuery;
+
+  const { mutateAsync: saveRelation, isPending: isLoadingRelation } =
+    trpc.relation.save.useMutation();
+
+  const { mutateAsync: undoRelation, isPending: isLoadingUndo } =
+    trpc.relation.undo.useMutation();
+
+  const swipePosition = useRef([0, 0]);
+  const swiperRef = useRef<Swiper<Recommendation> | null>(null);
+
   const [undoTriggered, setUndoTriggered] = useState(false);
-  const [swiperCardIndex, setSwiperCardIndex] = useState(0);
-  const [isSavingRelation, setIsSavingRelation] = useState(false);
-  const [isLastSwipe, setIsLastSwipe] = useState(false);
-  const [isAdCard, setIsAdCard] = useState(false);
-  const { t } = useTranslation();
+  const [cardIndex, setCardIndex] = useState(0);
+  // const [isAdCard, setIsAdCard] = useState(false);
+
+  const isBlocked = isLoading || isLoadingRelation || isLoadingUndo;
+
+  const onSaveRelation = async (
+    index: number,
+    input: Parameters<typeof saveRelation>[0]
+  ) => {
+    const relation = await saveRelation(input);
+    if (index === recommendations.length - 1) refetchRecommendations();
+    return relation;
+  };
+
+  // useEffect(() => {
+  //   if (!isSavingRelation && isLastSwipe) {
+  //     dispatch(getCards(appUser));
+  //     setIsLastSwipe(false);
+  //   }
+  // }, [isSavingRelation, isLastSwipe, appUser, dispatch]);
 
   useEffect(() => {
-    if (!isSavingRelation && isLastSwipe) {
-      dispatch(getCards(appUser));
-      setIsLastSwipe(false);
-    }
-  }, [isSavingRelation, isLastSwipe, appUser, dispatch]);
+    if (recommendations.length > 0 && cardIndex !== 0) setCardIndex(0);
+  }, [recommendations]);
+  // useEffect(() => {
+  //   setIsAdCard(!!recommendations[cardIndex]?.adCard);
+  // }, [recommendations, cardIndex]);
 
-  useEffect(() => {
-    setSwiperCardIndex(0);
-  }, [cards]);
-
-  useEffect(() => {
-    setIsAdCard(!!cards.items[swiperCardIndex]?.adCard);
-  }, [cards, swiperCardIndex]);
-
-  const isTutorialCard = !!cards.items[swiperCardIndex]?.tutorialCard;
-
-  const openMatchModal = (matchId, cardNumber) =>
-    dispatch(
-      openNewMatchModal({
-        userData: cards.items[cardNumber],
-        matchId: matchId
-      })
-    );
+  // const isTutorialCard = !!recommendations[cardIndex]?.tutorialCard;
 
   const undoSwipe = async () => {
-    const matchToUndo = matches.find(
-      match => match.userData._id === cards.items[swiperCardIndex - 1]._id
-    )?._id;
-
-    await dispatch(
-      undoRelation(
-        appUser._id,
-        cards.items[swiperCardIndex - 1]._id,
-        matchToUndo
-      )
-    );
-    setSwiperCardIndex(prev => prev - 1);
-    setButtonsBlocked(false);
+    await undoRelation(recommendations[cardIndex - 1]._id);
+    setCardIndex(prev => prev - 1);
     setUndoTriggered(false);
   };
 
   const onUndo = () => {
-    if (swiperCardIndex === 0) {
-      setButtonsBlocked(false);
-      return;
-    }
+    if (cardIndex === 0 || !swiperRef.current) return;
     setUndoTriggered(true);
-    setButtonsBlocked(true);
     swiperRef.current.swipeBack();
   };
 
-  const onSwiped = cardNumber => {
+  const onSwiped = (index: number) => {
     swipePosition.current = [0, 0];
-    if (cardNumber === cards.items.length - 1) {
-      setIsLastSwipe(true);
-      // dispatch(getCards(appUser));
-    }
+    if (!recommendations) return;
+
     if (undoTriggered) {
       undoSwipe();
       return;
     }
-    if (isTutorialCard && cardNumber === 3) {
-      dispatch(setTutorialCompleted());
-    }
-    setSwiperCardIndex(cardNumber + 1);
-    setButtonsBlocked(false);
+    // if (isTutorialCard && cardNumber === 3) setTutorialCompleted());
+    setCardIndex(index + 1);
   };
 
-  const onSwipedTop = async cardNumber => {
-    const cardUser = cards.items[cardNumber];
+  const onSwipedTop = async (index: number) => {
+    if (!recommendations) return;
+    const cardUser = recommendations[index];
+    // if (isAdCard || isTutorialCard) return;
 
-    if (isAdCard || isTutorialCard) {
-      return;
-    }
+    //const { matchId } =
+    await onSaveRelation(index, { itemId: cardUser._id, type: 'superlike' });
 
-    setIsSavingRelation(true);
-
-    batch(async () => {
-      await dispatch(saveRelation(appUser._id, cardUser._id, 'superlike'));
-      await dispatch(saveRelation(cardUser._id, appUser._id, 'superlike'));
-    });
-
-    const matchId = await dispatch(saveMatch(appUser, cardUser));
-
-    setIsSavingRelation(false);
-
-    openMatchModal(matchId, cardNumber);
-    return matchId;
+    // openMatchModal(matchId); TODO: Modal
   };
 
-  const onSwipedRight = async cardNumber => {
-    const cardUser = cards.items[cardNumber];
-    if (isAdCard || isTutorialCard) {
-      return;
-    }
+  const onSwipedRight = async (index: number) => {
+    if (!recommendations) return;
+    const cardUser = recommendations[index];
 
-    setIsSavingRelation(true);
+    // if (isAdCard || isTutorialCard) return;
 
-    await dispatch(saveRelation(appUser._id, cardUser._id, 'like'));
+    // const { likeBack, matchId } =
+    await onSaveRelation(index, { itemId: cardUser._id, type: 'like' });
 
-    sendPushNotification({
-      receiverId: cardUser._id,
-      title: appUser.name,
-      text: t('notification.liked'),
-      data: {
-        type: 'likeReceived',
-        conversationId: null,
-        userData: appUser
+    // if (likeBack) openMatchModal(matchId); TODO: Modal
+  };
+
+  const onSwipedLeft = async (index: number) => {
+    if (!recommendations) return;
+    const cardUser = recommendations[index];
+    // if (isAdCard || isTutorialCard) return;
+
+    await onSaveRelation(index, { itemId: cardUser._id, type: 'dislike' });
+  };
+
+  const onTapCard = (cardNumber: number) => {
+    router.push({
+      pathname: '/modal/userprofile',
+      params: {
+        userProfileId: recommendations[cardNumber]._id,
+        screen: 'discover'
       }
     });
-
-    // verifica se cardUser._id deu like back
-    const relationBack = await dispatch(
-      getRelationBack(cardUser._id, appUser._id)
-    );
-
-    setIsSavingRelation(false);
-
-    if (relationBack === 'like') {
-      const matchId = await dispatch(saveMatch(appUser, cardUser));
-      openMatchModal(matchId, cardNumber);
-
-      return matchId;
-    }
-    return null;
   };
 
-  const onSwipedLeft = async cardNumber => {
-    const cardUser = cards.items[cardNumber];
-    if (isAdCard || isTutorialCard) {
-      return;
-    }
-    setIsSavingRelation(true);
-    await dispatch(saveRelation(appUser._id, cardUser._id, 'dislike'));
-    setIsSavingRelation(false);
-    return false;
+  const onSwiping = (x: number) => {
+    swipePosition.current = getButtonsFill(x);
+  };
+
+  const onSwipedAborted = () => {
+    swipePosition.current = [0, 0];
   };
 
   return {
+    recommendations,
+    isLoading,
+    onUndo,
+    cardIndex,
+    swipePosition,
+    swiperRef,
+    isBlocked,
     onSwipedTop,
     onSwipedLeft,
     onSwipedRight,
     onSwiped,
-    onUndo,
-    swiperCardIndex,
-    isAdCard,
-    isTutorialCard
+    onSwiping,
+    onTapCard,
+    onSwipedAborted
+    // isAdCard,
+    // isTutorialCard
   };
 };
 

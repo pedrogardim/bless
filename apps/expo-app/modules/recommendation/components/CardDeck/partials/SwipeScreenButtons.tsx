@@ -1,25 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, MutableRefObject } from 'react';
 import { View } from 'react-native';
-import { useTheme } from 'react-native-paper';
-import SwipeScreenButton from './SwipeScreenButton';
-
+import Swiper from 'react-native-deck-swiper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import SwipeScreenButton from './SwipeScreenButton';
+import type { Recommendation } from '@bless/types/recommendation/type';
+
+type SwipeType = 'swipeLeft' | 'swipeRight' | 'swipeTop' | 'undo';
+
 interface SwipeScreenButtonsProps {
-  swiperRef: React.MutableRefObject<any>;
-  swipePosition: React.MutableRefObject<number[]>;
+  swiperRef: MutableRefObject<Swiper<Recommendation> | null>;
+  swipePosition: MutableRefObject<number[]>;
   isSwiperBlocked: boolean;
   isAdCard: boolean;
+  onUndo: () => void;
 }
 
 const SwipeScreenButtons = ({
   swiperRef,
   isSwiperBlocked,
   isAdCard,
-  swipePosition
+  swipePosition,
+  onUndo
 }: SwipeScreenButtonsProps) => {
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
   const [buttonsFill, setButtonsFill] = useState([0, 0]);
 
@@ -40,13 +44,14 @@ const SwipeScreenButtons = ({
     };
   }, [swipePosition]);
 
-  const handleButtonPress = (action: string) => {
-    if (buttonsBlocked || isSwiperBlocked) {
+  const handleButtonPress = (action: SwipeType) => {
+    if (buttonsBlocked || isSwiperBlocked || !swiperRef.current) return;
+    if (action === 'undo') {
+      onUndo();
       return;
     }
     if (!isAdCard) {
       swiperRef.current[action]();
-      setButtonsBlocked(true);
     } else {
       swiperRef.current.swipeLeft();
     }
@@ -60,16 +65,16 @@ const SwipeScreenButtons = ({
       {!isAdCard && (
         <>
           <SwipeScreenButton
+            onPress={() => handleButtonPress('undo')}
+            icon="arrow-u-left-top"
+            color="#7D83FF"
+            size={23}
+          />
+          <SwipeScreenButton
             onPress={() => handleButtonPress('swipeLeft')}
             icon="close-thick"
             color="#e8315b"
             intensity={buttonsFill[0]}
-          />
-          <SwipeScreenButton
-            onPress={() => handleButtonPress('swipeTop')}
-            icon="lightning-bolt"
-            color="#3c94dc"
-            size={23}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeRight')}
@@ -77,16 +82,22 @@ const SwipeScreenButtons = ({
             color="#44d48c"
             intensity={buttonsFill[1]}
           />
+          <SwipeScreenButton
+            onPress={() => handleButtonPress('swipeTop')}
+            icon="lightning-bolt"
+            color="#3c94dc"
+            size={23}
+          />
         </>
       )}
-      {isAdCard && (
+      {/* {isAdCard && (
         <SwipeScreenButton
           onPress={() => handleButtonPress('skipAd')}
           icon="arrow-right"
-          color={colors.primary}
+          color="#e8315b"
           disabled={isSwiperBlocked}
         />
-      )}
+      )} */}
     </View>
   );
 };
