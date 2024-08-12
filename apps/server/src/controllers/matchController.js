@@ -1,12 +1,12 @@
-import boom from 'boom';
-import mongoose from 'mongoose';
-import Match from '../models/matchModel.js';
-import User from '../../modules/user/model';
-import Message from '../models/messageModel.js';
-import { removeFolder } from './storageController.js';
-import { checkAndRewardAffiliate } from './rewardController.js';
-import { energyActions } from '../utils/energyActions.js';
-import { onSwitchRelationType } from './relationController.js';
+import boom from "boom";
+import mongoose from "mongoose";
+import Match from "../../modules/match/model";
+import User from "../../modules/user/model";
+import Message from "../models/messageModel.js";
+import { removeFolder } from "./storageController.js";
+import { checkAndRewardAffiliate } from "./rewardController.js";
+import { energyActions } from "../utils/energyActions.js";
+import { onSwitchRelationType } from "./relationController.js";
 
 export const addMatch = async (req, reply) => {
   try {
@@ -20,7 +20,7 @@ export const addMatch = async (req, reply) => {
       match: [userId, itemId],
       createdAt: new Date(),
       lastMessage: {
-        text: '',
+        text: "",
         createdAt: new Date(),
       },
       ...(isInstant && { isInstant: true }),
@@ -28,11 +28,11 @@ export const addMatch = async (req, reply) => {
 
     await User.updateMany(
       { _id: { $in: [userId, itemId] } },
-      { $inc: { energyLevel: energyActions.newConnection } },
+      { $inc: { energyLevel: energyActions.newConnection } }
     );
 
-    checkAndRewardAffiliate('firstConnection', userId);
-    checkAndRewardAffiliate('firstConnection', itemId);
+    checkAndRewardAffiliate("firstConnection", userId);
+    checkAndRewardAffiliate("firstConnection", itemId);
 
     // console.log('match', match);
     return match;
@@ -57,7 +57,7 @@ export const resetUserMatches = async (req, reply) => {
     const userId = mongoose.Types.ObjectId(req.params.userId);
     const pipeline = [
       { $match: { match: userId } },
-      { $unwind: '$match' },
+      { $unwind: "$match" },
       { $match: { match: { $ne: userId } } },
       {
         $project: {
@@ -68,7 +68,7 @@ export const resetUserMatches = async (req, reply) => {
 
     const userMatches = await Match.aggregate(pipeline);
 
-    await Promise.all(userMatches.map(match => onRemoveMatch(match._id)));
+    await Promise.all(userMatches.map((match) => onRemoveMatch(match._id)));
 
     // const deletedMatches = await onRemoveMatch(_id);
 
@@ -91,7 +91,7 @@ export const onRemoveMatch = async (matchId, sourceUserId, targetUserId) => {
     await onSwitchRelationType({
       relationId: sourceUserId,
       userId: targetUserId,
-      newType: 'dislike',
+      newType: "dislike",
     });
     return { deletedMessages, deletedMatch, removeFiles };
   } catch (err) {
@@ -104,22 +104,22 @@ export const getByUserId = async (req, reply) => {
     userId = mongoose.Types.ObjectId(userId);
     const pipeline = [
       { $match: { match: userId } },
-      { $unwind: '$match' },
+      { $unwind: "$match" },
       { $match: { match: { $ne: userId } } },
 
       //procura dados do usuário
       {
         $lookup: {
-          from: 'users',
-          localField: 'match',
-          foreignField: '_id',
-          as: 'userDetails',
+          from: "users",
+          localField: "match",
+          foreignField: "_id",
+          as: "userDetails",
         },
       },
 
       // poe likes como campo do objeto
       {
-        $addFields: { userData: { $arrayElemAt: ['$userDetails', 0] } },
+        $addFields: { userData: { $arrayElemAt: ["$userDetails", 0] } },
       },
 
       // define que campos devolver
@@ -128,12 +128,12 @@ export const getByUserId = async (req, reply) => {
           lastMessage: 1,
           isInstant: 1,
           createdAt: 1,
-          'userData._id': 1,
-          'userData.name': '$userData.profile.firstName',
-          'userData.profileImage': { $first: '$userData.profile.images' },
+          "userData._id": 1,
+          "userData.name": "$userData.profile.firstName",
+          "userData.profileImage": { $first: "$userData.profile.images" },
         },
       },
-      { $sort: { 'lastMessage.createdAt': -1 } },
+      { $sort: { "lastMessage.createdAt": -1 } },
     ];
 
     const matches = await Match.aggregate(pipeline);

@@ -1,6 +1,6 @@
 import boom from "boom";
 import mongoose from "mongoose";
-import Relation from "../models/relationModel.js";
+import Relation from "../../modules/relation/model";
 import { updateUserActivity } from "./userController.js";
 import { onRemoveMatch } from "./matchController.js";
 import { checkAndRewardAffiliate } from "./rewardController.js";
