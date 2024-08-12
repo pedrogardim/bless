@@ -3,6 +3,7 @@ dotenv.config();
 import fastify from "fastify";
 import socketio from "fastify-socket.io";
 import mongoose from "mongoose";
+import pino from "pino";
 
 import { fastifyTRPCPlugin } from "@trpc/server/adapters/fastify";
 import multipart from "@fastify/multipart";
@@ -28,10 +29,12 @@ import { rewards } from "./src/routes/rewardsRoute.js";
 import { test } from "./src/routes/testRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
+const log = pino({ transport: { target: "pino-pretty" } });
+
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
 export const start = async () => {
-  const app = fastify({ logger: true });
+  const app = fastify({ logger: log });
 
   app.register(cookie);
   app.register(jwt, { secret: JWT_SECRET });
