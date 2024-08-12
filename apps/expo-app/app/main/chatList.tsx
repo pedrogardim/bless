@@ -39,7 +39,7 @@ export default function ChatList() {
   }, []);
 
   return (
-    <Container className="p-0" safeArea="none">
+    <Container safeArea="none">
       <Input
         placeholder={t('chat.search')}
         value={searchValue}

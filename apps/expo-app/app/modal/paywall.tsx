@@ -5,7 +5,12 @@ import Constants from 'expo-constants';
 import useSubscription from 'hooks/useSubscription';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, TouchableOpacity, View } from 'react-native';
+import {
+  ImageBackground,
+  ScrollView,
+  TouchableOpacity,
+  View
+} from 'react-native';
 import { Icon, Modal, Spinner, Text, TextLink } from 'uikit';
 
 const Feature: React.FC<{ label: string }> = ({ label }) => {
@@ -77,14 +82,15 @@ export default function Paywall() {
   };
 
   return (
-    <>
+    <ScrollView>
       <ImageBackground
         source={require('assets/images/paywall-background.jpg')}
         resizeMode="cover"
+        className="pt-4 flex-1 h-full"
       >
         {isLoading && <Spinner label={t('paywall.processingPayment')} />}
 
-        <View className="absolute w-full h-full bg-background opacity-80 top-0 left-0 p-4" />
+        <View className="absolute w-full h-full bg-background opacity-80 top-0 left-0 p-4 flex-1" />
         <View className="flex h-full justify-end p-4">
           <Text size="h1" bold className="text-warning mb-4">
             {t('paywall.title')}
@@ -219,6 +225,6 @@ export default function Paywall() {
             : undefined
         }
       />
-    </>
+    </ScrollView>
   );
 }

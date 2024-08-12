@@ -1,6 +1,6 @@
-import mongoose from 'mongoose';
-import User from '../models/userModel.js';
-import { sendExpoPushNotification } from './pushController.js';
+import mongoose from "mongoose";
+import User from "../../modules/user/model";
+import { sendExpoPushNotification } from "./pushController.js";
 
 export const getUserReferrals = async (req, reply) => {
   let userId = req.params.id;
@@ -15,14 +15,14 @@ export const getUserReferrals = async (req, reply) => {
     },
     {
       $project: {
-        '1day': {
-          $ifNull: ['$rewards.firstLikeReceived', ''],
+        "1day": {
+          $ifNull: ["$rewards.firstLikeReceived", ""],
         },
-        '7day': {
-          $ifNull: ['$rewards.firstConnection', ''],
+        "7day": {
+          $ifNull: ["$rewards.firstConnection", ""],
         },
-        name: '$profile.firstName',
-        profilePic: { $first: '$profile.images' },
+        name: "$profile.firstName",
+        profilePic: { $first: "$profile.images" },
         createdAt: 1,
       },
     },
@@ -39,16 +39,15 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   if (user.isRewardCompleted || !user.referrerId) return;
 
-  if (!(rewardType === 'firstLikeReceived' || rewardType === 'firstConnection'))
-    return;
+  if (!(rewardType === "firstLikeReceived" || rewardType === "firstConnection")) return;
 
-  if (rewardType === 'firstLikeReceived') {
+  if (rewardType === "firstLikeReceived") {
     const daysToReward = 1;
     await incrementDaysOfGold(user._id, daysToReward);
     await incrementDaysOfGold(user.referrerId, daysToReward);
   }
 
-  if (rewardType === 'firstConnection') {
+  if (rewardType === "firstConnection") {
     const daysToReward = 7;
     await incrementDaysOfGold(user.referrerId, daysToReward);
   }
@@ -59,7 +58,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
       $set: {
         [`rewards.${rewardType}`]: new Date(),
       },
-    },
+    }
   );
 
   return;
@@ -68,35 +67,30 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 export const incrementDaysOfGold = async (userId, numberOfDays) => {
   //aggregate for calculating the new goldUntil.
   //updateOne doesn't allow $ifNull
-
-  const aggregatedResults = await User.aggregate([
-    { $match: { _id: userId } },
-    {
-      $addFields: {
-        goldUntil: {
-          $dateAdd: {
-            startDate: { $ifNull: ['$goldUntil', '$$NOW'] },
-            unit: 'day',
-            amount: numberOfDays,
-          },
-        },
-      },
-    },
-    { $project: { goldUntil: 1, plan: 1 } },
-  ]);
-
-  const newGoldUntil = aggregatedResults[0].goldUntil;
-
-  await User.updateOne({ _id: userId }, { $set: { goldUntil: newGoldUntil } });
-
-  if (aggregatedResults[0].plan === 'gold') return;
-
-  await sendExpoPushNotification({
-    receiverId: userId,
-    title: 'Parabéns!',
-    text: `Você ganhou ${numberOfDays} dia${
-      numberOfDays > 1 ? 's' : ''
-    } de Gold`,
-    data: {},
-  });
+  // const aggregatedResults = await User.aggregate([
+  //   { $match: { _id: userId } },
+  //   {
+  //     $addFields: {
+  //       goldUntil: {
+  //         $dateAdd: {
+  //           startDate: { $ifNull: ['$goldUntil', '$$NOW'] },
+  //           unit: 'day',
+  //           amount: numberOfDays,
+  //         },
+  //       },
+  //     },
+  //   },
+  //   { $project: { goldUntil: 1, plan: 1 } },
+  // ]);
+  // const newGoldUntil = aggregatedResults[0].goldUntil;
+  // await User.updateOne({ _id: userId }, { $set: { goldUntil: newGoldUntil } });
+  // if (aggregatedResults[0].plan === 'gold') return;
+  // await sendExpoPushNotification({
+  //   receiverId: userId,
+  //   title: 'Parabéns!',
+  //   text: `Você ganhou ${numberOfDays} dia${
+  //     numberOfDays > 1 ? 's' : ''
+  //   } de Gold`,
+  //   data: {},
+  // });
 };

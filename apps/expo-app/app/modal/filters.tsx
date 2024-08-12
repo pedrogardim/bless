@@ -3,9 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import useEnergy from 'hooks/useEnergy';
 import { updateUser } from 'store/appUserSlice';
-import { fetchRecommendations } from 'store/recommendationsSlice';
 
 import {
   Button,
@@ -16,28 +14,36 @@ import {
   Text
 } from 'uikit';
 
+import { trpc } from 'modules/common/trpc';
+
 export default function Filter() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
-  const { updateEnergy } = useEnergy();
   const { appUser } = useSelector(state => state.appUser);
+  const { sortMode } = useSelector(state => state.recommendations);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const { showGender, relationship, children, ageRange, distance } = userFilter;
+  const { relationship, children, ageRange, distance } = userFilter;
+  const utils = trpc.useUtils();
 
   const relationValue = relationship || 'any';
   const childrenValue = children || 'any';
-  const showGenderValue =
-    showGender || (appUser.profile.gender === 'male' ? 'women' : 'men');
 
   const onChange = (key: string, value: any) => {
     setUserFilter(prev => ({ ...prev, [key]: value }));
   };
 
-  const genderOptions = [
-    { label: t('filters.women'), value: 'female' },
-    { label: t('filters.men'), value: 'male' },
-    { label: t('filters.both'), value: 'any' }
+  const orderOptions = [
+    {
+      value: 'affinity',
+      label: t('topTabsDiscovery.affinity'),
+      icon: 'set-center' as const
+    },
+    {
+      value: 'distance',
+      label: t('topTabsDiscovery.distance'),
+      icon: 'map-marker' as const
+    }
   ];
 
   const relationOptions = [
@@ -57,12 +63,12 @@ export default function Filter() {
     await dispatch(
       updateUser(appUser._id, {
         ...appUser,
-        filter: userFilter
+        filter: userFilter,
+        recommendations: []
       })
     );
-    const energyLeft = updateEnergy('reloadRecomendations');
-    if (energyLeft < 0) return;
-    dispatch(fetchRecommendations());
+
+    await utils.recommendations.getForUser.invalidate();
     router.back();
   };
 
@@ -74,14 +80,18 @@ export default function Filter() {
             Filtros
           </Text>
           <ButtonBar
-            options={genderOptions}
-            label={t('filters.show')}
-            value={showGenderValue}
-            onChange={v => onChange('showGender', v)}
+            options={orderOptions}
+            label={t('filters.orderBy')}
+            value={sortMode} // TODO
+            onChange={v => onChange('relationship', v)}
           />
           <Slider
             label={t('filters.age')}
-            labelFormat={a => `${a[0]} - ${a[1]} ${t('filters.years')}`}
+            labelFormat={age =>
+              `${age as number[][0]} - ${age as number[][1]} ${t(
+                'filters.years'
+              )}`
+            }
             value={ageRange}
             min={18}
             max={100}
@@ -98,12 +108,8 @@ export default function Filter() {
             max={6}
             step={1}
             onChange={v => onChange('distance', v)}
-            // TODO: To be removed
-            // value={distance}
-            value={99999}
-            disabled={true}
+            value={distance}
           />
-
           <ButtonBar
             options={relationOptions}
             label={t('filters.ilookfor')}
