@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 // Setup schema
 var matchSchema = mongoose.Schema({
@@ -9,4 +9,4 @@ var matchSchema = mongoose.Schema({
   isInstant: Boolean,
 });
 
-export default mongoose.model('Match', matchSchema);
+export default mongoose.model("Match2", matchSchema);

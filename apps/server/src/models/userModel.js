@@ -63,6 +63,6 @@ export const userSchema = mongoose.Schema({
   recommendations: Array,
 });
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.model("User2", userSchema);
 
 export default User;

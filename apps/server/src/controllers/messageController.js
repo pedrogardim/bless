@@ -1,7 +1,7 @@
 import boom from 'boom';
 import mongoose from 'mongoose';
 import Message from '../models/messageModel.js';
-import Match from '../models/matchModel.js';
+import Match from '../../modules/match/model';
 import { updateUserActivity } from './userController.js';
 
 export const addMessage = async (req, reply) => {
