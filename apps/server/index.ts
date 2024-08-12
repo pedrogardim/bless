@@ -26,7 +26,6 @@ import { storage } from "./src/routes/storageRoute.js";
 import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
 import { test } from "./src/routes/testRoute.js";
-import { posts } from "./src/routes/postsRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;

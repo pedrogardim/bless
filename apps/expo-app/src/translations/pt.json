@@ -284,10 +284,6 @@
       "feed": {
         "title": "Convide a sua galera!",
         "text": "Aqui você verá as publicações das pessoas conectadas com você.\n\nA melhor forma desse mural ficar cheio de dicas interessantes de coisas pra você fazer e lugares pra você conhecer é chamando seus amigos para se juntar a você no Agape."
-      },
-      "myPosts": {
-        "title": "Que tal falar um pouco sobre você?",
-        "text": "Que tal escolher uma foto que conte uma história importante pra você.\n\nDaquele momento especial que mostra porque você é apaixonada por vinho, ama maratonar serie debaixo das cobertas ou adora o vento batendo no rosto quando você desce a ladeira de bike.\n\nAssim você ajuda a outra pessoa a quebrar o gelo com um tema interessante quando a outra pessoa vier puxar assunto contigo, que tal?"
       }
     },
     "social": {
@@ -297,8 +293,6 @@
       "chooseAPicture": "Selecione uma foto",
       "caption": "Descrição",
       "publish": "Publicar",
-      "myPosts": "Meus posts",
-      "postsOf": "Posts de {{user}}",
       "editPost": "Editar Post",
       "deletePostModal": {
         "title": "Excluir post",
@@ -468,9 +462,7 @@
     "userDetails": {
       "connectedAt": "Conectados em",
       "commonInterrests": "Em destaque, os interesses que vocês têm em comum.",
-      "recentPosts": "Post recentes",
       "connections": "{{connections}} conexões",
-      "posts": "{{posts}} posts",
       "deleteConectionModal": {
         "title": "Deletar Conexão",
         "text": "Atencão! Ao deletar a conexão com este usuário, o chat e todas as mensagens serão eliminadas.\n\nEsta ação não poderá ser desfeita.\nDeseja continuar?",
@@ -482,7 +474,6 @@
       "title": "Editar perfil",
       "profile": "Perfil",
       "interests": "Interesses",
-      "posts": "Posts",
       "fields": {
         "email": "E-mail",
         "bio": "Bio",

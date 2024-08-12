@@ -118,11 +118,6 @@ export default function Layout() {
                   options={screenOptions}
                 />
                 <Stack.Screen
-                  name="settings/userposts"
-                  options={screenOptions}
-                />
-                <Stack.Screen name="settings/newpost" options={screenOptions} />
-                <Stack.Screen
                   name="settings/preferences"
                   options={screenOptions}
                 />
