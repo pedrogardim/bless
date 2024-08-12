@@ -27,7 +27,10 @@
     "moment": "^2.29.4",
     "mongoose": "^6.9.0",
     "node-telegram-bot-api": "^0.64.0",
+    "pino": "^9.3.2",
+    "pino-pretty": "^11.2.2",
     "socket.io": "^4.5.4",
+    "superjson": "^2.2.1",
     "twilio": "^4.7.2",
     "zod": "^3.23.8"
   },
