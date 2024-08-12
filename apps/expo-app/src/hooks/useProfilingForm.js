@@ -59,37 +59,37 @@ const useProfilingForm = (...fields) => {
     const userAge = birthdayToYearAge(profilingUser.profile.birthday);
     const userFilter = {
       showGender:
-        profilingUser.profile.showGender ||
-        profilingUser.profile.gender === 'female'
+        profilingUser.profile?.showGender ||
+        profilingUser.profile?.gender === 'female'
           ? 'male'
           : 'female',
-      distance: profilingUser.filter.distance || 99999,
-      ageRange: profilingUser.filter.ageRange || [
+      distance: profilingUser.filter?.distance || 99999,
+      ageRange: profilingUser.filter?.ageRange || [
         userAge - 5 < 18 ? 18 : userAge - 5,
         userAge + 5
       ],
-      relationship: profilingUser.filter.relationship,
-      children: profilingUser.filter.children || 'any',
-      sortMode: profilingUser.filter.sortMode || 'affinity'
+      relationship: profilingUser.filter?.relationship,
+      children: profilingUser.filter?.children || 'any',
+      sortMode: profilingUser.filter?.sortMode || 'affinity'
     };
 
     const userPreferences = {
-      invisibleMode: profilingUser.preferences.invisibleMode || false,
-      blockSuggestion: profilingUser.preferences.blockSuggestion || false,
-      blockInstant: profilingUser.preferences.blockInstant || false,
-      pushOnMessage: profilingUser.preferences.pushOnMessage || true,
-      pushOnLike: profilingUser.preferences.pushOnLike || true,
-      pushOnConnect: profilingUser.preferences.pushOnConnect || true
+      invisibleMode: profilingUser.preferences?.invisibleMode || false,
+      blockSuggestion: profilingUser.preferences?.blockSuggestion || false,
+      blockInstant: profilingUser.preferences?.blockInstant || false,
+      pushOnMessage: profilingUser.preferences?.pushOnMessage || true,
+      pushOnLike: profilingUser.preferences?.pushOnLike || true,
+      pushOnConnect: profilingUser.preferences?.pushOnConnect || true
     };
 
     const userRewards = {
-      extraInterests: profilingUser.rewards.extraInterests || false,
-      extraImages: profilingUser.rewards.extraImages || false,
-      completedBio: profilingUser.rewards.completedBio || false,
-      maritalStatus: profilingUser.rewards.maritalStatus || false,
-      drinkingHabits: profilingUser.rewards.drinkingHabits || false,
-      firstLikeReceived: profilingUser.rewards.firstLikeReceived || undefined,
-      firstConnection: profilingUser.rewards.firstConnection || undefined
+      extraInterests: profilingUser.rewards?.extraInterests || false,
+      extraImages: profilingUser.rewards?.extraImages || false,
+      completedBio: profilingUser.rewards?.completedBio || false,
+      maritalStatus: profilingUser.rewards?.maritalStatus || false,
+      drinkingHabits: profilingUser.rewards?.drinkingHabits || false,
+      firstLikeReceived: profilingUser.rewards?.firstLikeReceived || undefined,
+      firstConnection: profilingUser.rewards?.firstConnection || undefined
     };
 
     const userData = {
