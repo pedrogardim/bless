@@ -97,10 +97,15 @@ const useSwipeCard = (
     const cardUser = recommendations[index];
     // if (isAdCard || isTutorialCard) return;
 
-    //const { matchId } =
-    await onSaveRelation(index, { itemId: cardUser._id, type: 'superlike' });
+    const { matchId } = await onSaveRelation(index, {
+      itemId: cardUser._id,
+      type: 'superlike'
+    });
 
-    // openMatchModal(matchId); TODO: Modal
+    router.replace({
+      pathname: '/modal/match',
+      params: { userProfileId: cardUser._id, matchId }
+    });
   };
 
   const onSwipedRight = async (index: number) => {
@@ -109,10 +114,16 @@ const useSwipeCard = (
 
     // if (isAdCard || isTutorialCard) return;
 
-    // const { likeBack, matchId } =
-    await onSaveRelation(index, { itemId: cardUser._id, type: 'like' });
+    const { likeBack, matchId } = await onSaveRelation(index, {
+      itemId: cardUser._id,
+      type: 'like'
+    });
 
-    // if (likeBack) openMatchModal(matchId); TODO: Modal
+    if (likeBack)
+      router.replace({
+        pathname: '/modal/match',
+        params: { userProfileId: cardUser._id, matchId }
+      });
   };
 
   const onSwipedLeft = async (index: number) => {

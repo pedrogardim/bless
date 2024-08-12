@@ -27,7 +27,7 @@ const BottomBar = () => {
     {
       label: t('bottomTabs.discover'),
       value: '/main/discover',
-      icon: 'chart-bubble'
+      icon: 'cards'
     },
     {
       label: t('bottomTabs.connections'),

@@ -56,7 +56,7 @@ export default function Match() {
         <Button
           label={t('match.sendamessage')}
           block
-          className="mb-6"
+          className="mb-2"
           onPress={() =>
             router.replace(
               matchId
