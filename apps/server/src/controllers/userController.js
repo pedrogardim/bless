@@ -4,10 +4,10 @@ import mongoose from 'mongoose';
 import * as dotenv from "dotenv";
 dotenv.config();
 
-import User from '../models/userModel.js';
+import User from '../../modules/user/model';
 import DeletedUser from '../models/deletedUserModel.js';
 import Relation from '../models/relationModel.js';
-import Match from '../models/matchModel.js';
+import Match from '../../modules/match/model';
 import Post from '../models/postsModel.js';
 
 import { onRemoveMatch } from './matchController.js';
