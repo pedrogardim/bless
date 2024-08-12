@@ -74,4 +74,5 @@ export const userSchema = z.object({
   distance: z.number().optional(),
   postsCount: z.number().optional(),
   matchesCount: z.number().optional(),
+  recommendations: z.array(z.string()).optional(),
 });
