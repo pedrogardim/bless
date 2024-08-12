@@ -3,9 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import useEnergy from 'hooks/useEnergy';
 import { updateUser } from 'store/appUserSlice';
-import { fetchRecommendations } from 'store/recommendationsSlice';
 
 import {
   Button,
@@ -16,15 +14,17 @@ import {
   Text
 } from 'uikit';
 
+import { trpc } from 'modules/common/trpc';
+
 export default function Filter() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
-  const { updateEnergy } = useEnergy();
   const { appUser } = useSelector(state => state.appUser);
   const { sortMode } = useSelector(state => state.recommendations);
   const [userFilter, setUserFilter] = useState(appUser.filter);
   const { relationship, children, ageRange, distance } = userFilter;
+  const utils = trpc.useUtils();
 
   const relationValue = relationship || 'any';
   const childrenValue = children || 'any';
@@ -59,25 +59,16 @@ export default function Filter() {
     { label: t('filters.any'), value: 'any' }
   ];
 
-  // const handleChangeMode = (selectedMode: SortMode) => {
-  //   if (selectedMode !== sortMode) {
-  //     const energyLeft = updateEnergy('changeSortMode');
-  //     if (energyLeft < 0) return;
-  //     dispatch(fetchRecommendations(selectedMode));
-  //   }
-  //   dispatch(setSortMode(selectedMode));
-  // };
-
   const onSave = async () => {
     await dispatch(
       updateUser(appUser._id, {
         ...appUser,
-        filter: userFilter
+        filter: userFilter,
+        recommendations: []
       })
     );
-    const energyLeft = updateEnergy('reloadRecomendations');
-    if (energyLeft < 0) return;
-    dispatch(fetchRecommendations());
+
+    await utils.recommendations.getForUser.invalidate();
     router.back();
   };
 
@@ -96,7 +87,11 @@ export default function Filter() {
           />
           <Slider
             label={t('filters.age')}
-            labelFormat={a => `${a[0]} - ${a[1]} ${t('filters.years')}`}
+            labelFormat={age =>
+              `${age as number[][0]} - ${age as number[][1]} ${t(
+                'filters.years'
+              )}`
+            }
             value={ageRange}
             min={18}
             max={100}
