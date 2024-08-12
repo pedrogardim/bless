@@ -26,8 +26,7 @@ import {
   BlockUserModal,
   ConnectActionBarWrapper,
   ReportUserModal,
-  LoadingIndicator,
-  PostsGrid
+  LoadingIndicator
 } from 'components';
 
 import { useGetUserProfileQuery } from 'store/userApi';
@@ -134,30 +133,6 @@ export default function UserProfile() {
                 <Text size="h6" className="text-gray-5" numberOfLines={1}>
                   {userProfile.profile.faithDescription}
                 </Text>
-              )}
-              {(!!userProfile.postsCount || !!userProfile.matchesCount) && (
-                <View className="flex-row justify-center gap-x-4 mt-2">
-                  {!!userProfile.matchesCount && (
-                    <StatusTag
-                      status="neutral"
-                      iconName="link"
-                      size="small"
-                      label={t('userDetails.connections', {
-                        connections: userProfile.matchesCount
-                      })}
-                    />
-                  )}
-                  {!!userProfile.postsCount && (
-                    <StatusTag
-                      status="neutral"
-                      iconName="image-plus"
-                      size="small"
-                      label={t('userDetails.posts', {
-                        posts: userProfile.postsCount
-                      })}
-                    />
-                  )}
-                </View>
               )}
               {userProfile.profile.bio && (
                 <Text
