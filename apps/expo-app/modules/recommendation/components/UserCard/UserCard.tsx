@@ -1,39 +1,15 @@
 import React from 'react';
 import { View, ImageBackground } from 'react-native';
-// import { LinearGradient } from 'expo-linear-gradient';
-
 import { useTranslation } from 'react-i18next';
 
-// import styles from "./styles";
-const styles = {};
 //@ts-expect-error not ts
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Tag } from '../../../../uikit/forms/Tag';
 import { birthdayToYearAge } from 'utils/index';
-import { moreAboutMeIconsMap as iconsMap } from 'utils/profileUtils';
 import { Text } from 'uikit/foundation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Recommendation } from '@bless/types/recommendation/type';
 
-type UserCardProps = {
-  data: {
-    name: string;
-    profile: {
-      firstName: string;
-      lastName: string;
-      images: string[];
-      birthday: Date;
-      faithDescription: string;
-      place: string;
-      interests: string[];
-      moreAboutMe: {
-        [key: string]: string[];
-      };
-    };
-    distance: number;
-  };
-};
-export const UserCard = ({ data }: UserCardProps) => {
-  const { name, profile, distance } = data;
+export const UserCard = ({ profile, distance }: Recommendation) => {
   const { t } = useTranslation();
 
   const distance_label =
@@ -43,13 +19,9 @@ export const UserCard = ({ data }: UserCardProps) => {
         t('cards.distance_suffix')
       : '';
 
-  let cardImageSource;
-
-  if (profile?.images?.length > 0) {
-    cardImageSource = { uri: profile.images[0] };
-  } else {
-    cardImageSource = { uri: '' };
-  }
+  const cardImageSource = {
+    uri: profile?.images?.length ? profile.images[0] : ''
+  };
 
   return (
     <View className="flex-1 bg-gray-2 m-0 rounded-3xl overflow-hidden">
@@ -64,7 +36,7 @@ export const UserCard = ({ data }: UserCardProps) => {
         <View className="flex-1 justify-end px-4 gap-y-1">
           <View className="flex-col w-full">
             <Text bold className="text-white text-3xl mr-2" numberOfLines={1}>
-              {profile.firstName || ''}
+              {profile?.firstName || ''}
               {profile?.birthday
                 ? `, ${birthdayToYearAge(profile.birthday)}`
                 : ''}
