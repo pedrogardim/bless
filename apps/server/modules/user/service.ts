@@ -6,7 +6,6 @@ import User from "../../src/models/userModel";
 import DeletedUser from "../../src/models/deletedUserModel";
 import Relation from "../../src/models/relationModel";
 import Match from "../../src/models/matchModel";
-import Post from "../../src/models/postsModel";
 
 import { onRemoveMatch } from "../../src/controllers/matchController";
 import { removeFolder } from "../../src/controllers/storageController";
@@ -74,7 +73,6 @@ export const getUserProfile = async ({ id, targetId }: GetUserProfileInput) => {
       user.distance = calculateDistance(user.location.coordinates, targetUser.location.coordinates);
     }
 
-    user.postsCount = await Post.count({ userId: id });
     user.matchesCount = await Match.count({ match: id });
   }
 
@@ -84,7 +82,6 @@ export const getUserProfile = async ({ id, targetId }: GetUserProfileInput) => {
 export const addUser = async (userData: UserType) => {
   userData.createdAt = new Date();
   const user = await User.create(userData);
-  console.log("user", user);
   return user;
 };
 

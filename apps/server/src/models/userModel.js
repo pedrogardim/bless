@@ -1,5 +1,4 @@
-import mongoose from 'mongoose';
-import { ObjectId } from '@fastify/mongodb';
+import mongoose from "mongoose";
 
 // Setup schema
 export const userSchema = mongoose.Schema({
@@ -32,6 +31,7 @@ export const userSchema = mongoose.Schema({
     relationship: String,
     showGender: String,
     children: String,
+    sortMode: String,
   },
   rewards: {
     extraInterests: Boolean,
@@ -60,7 +60,9 @@ export const userSchema = mongoose.Schema({
   distance: Number,
   postsCount: Number,
   matchesCount: Number,
+  recommendations: Array,
 });
 
-// Export Contact model
-export default mongoose.model('User', userSchema);
+export const User = mongoose.model("User2", userSchema);
+
+export default User;

@@ -1,9 +1,9 @@
-import boom from 'boom';
-import mongoose from 'mongoose';
-import Relation from '../models/relationModel.js';
-import { updateUserActivity } from './userController.js';
-import { onRemoveMatch } from './matchController.js';
-import { checkAndRewardAffiliate } from './rewardController.js';
+import boom from "boom";
+import mongoose from "mongoose";
+import Relation from "../../modules/relation/model";
+import { updateUserActivity } from "./userController.js";
+import { onRemoveMatch } from "./matchController.js";
+import { checkAndRewardAffiliate } from "./rewardController.js";
 
 export const getRelations = async (req, res) => {
   try {
@@ -11,28 +11,28 @@ export const getRelations = async (req, res) => {
     const { limit, skip } = req.query;
 
     const typeQuery = {
-      'swipes.type': type === 'like' ? { $in: ['like', 'superlike'] } : type,
+      "swipes.type": type === "like" ? { $in: ["like", "superlike"] } : type,
     };
 
     userId = mongoose.Types.ObjectId(userId);
 
     const relations = await Relation.aggregate([
       { $match: { _id: userId } },
-      { $unwind: '$swipes' },
+      { $unwind: "$swipes" },
       { $match: typeQuery },
       {
         $lookup: {
-          from: 'users',
-          localField: 'swipes.uid',
-          foreignField: '_id',
-          as: 'userDetails',
+          from: "users",
+          localField: "swipes.uid",
+          foreignField: "_id",
+          as: "userDetails",
         },
       },
       {
         $addFields: {
-          type: '$swipes.type',
-          createdAt: '$swipes.createdAt',
-          userData: { $arrayElemAt: ['$userDetails', 0] },
+          type: "$swipes.type",
+          createdAt: "$swipes.createdAt",
+          userData: { $arrayElemAt: ["$userDetails", 0] },
         },
       },
       {
@@ -42,21 +42,18 @@ export const getRelations = async (req, res) => {
       },
       {
         $lookup: {
-          from: 'matches',
-          let: { userId: '$userData._id' },
+          from: "matches",
+          let: { userId: "$userData._id" },
           pipeline: [
             {
               $match: {
                 $expr: {
-                  $and: [
-                    { $in: ['$$userId', '$match'] },
-                    { $in: [userId, '$match'] },
-                  ],
+                  $and: [{ $in: ["$$userId", "$match"] }, { $in: [userId, "$match"] }],
                 },
               },
             },
           ],
-          as: 'matches',
+          as: "matches",
         },
       },
       {
@@ -70,9 +67,9 @@ export const getRelations = async (req, res) => {
           type: 1,
           matches: 1,
           createdAt: 1,
-          'userData._id': 1,
-          'userData.name': 1,
-          'userData.profileImage': { $first: '$userData.profile.images' },
+          "userData._id": 1,
+          "userData.name": 1,
+          "userData.profileImage": { $first: "$userData.profile.images" },
         },
       },
       { $sort: { createdAt: -1 } },
@@ -107,12 +104,12 @@ export const getRelationBack = async (req, res) => {
 
     const relation = await Relation.findOne(
       {
-        $and: [{ _id: userId }, { 'swipes.uid': targetUserId }],
+        $and: [{ _id: userId }, { "swipes.uid": targetUserId }],
       },
       {
-        'swipes.type': 1,
+        "swipes.type": 1,
         _id: 0,
-      },
+      }
     );
     return relation?.swipes[0]?.type;
   } catch (err) {
@@ -129,10 +126,10 @@ export const addRelation = async (req, res) => {
     const relation = await Relation.updateOne(
       { _id: userId },
       { $push: { swipes: { uid: itemId, type: type, createdAt: new Date() } } },
-      { upsert: true },
+      { upsert: true }
     );
 
-    checkAndRewardAffiliate('firstLikeReceived', itemId);
+    checkAndRewardAffiliate("firstLikeReceived", itemId);
 
     updateUserActivity(userId);
 
@@ -150,7 +147,7 @@ export const undoRelation = async (req, res) => {
 
     const relation = await Relation.updateOne(
       { _id: userId },
-      { $pull: { swipes: { uid: itemId } } },
+      { $pull: { swipes: { uid: itemId } } }
     );
 
     if (matchId) {
@@ -174,33 +171,33 @@ export const getReceivedLikes = async (req, res) => {
     let swipes = [];
     if (relatedUsers !== null) {
       const relatedUsers2 = relatedUsers.toObject();
-      swipes = relatedUsers2.swipes.map(swipe => swipe.uid);
+      swipes = relatedUsers2.swipes.map((swipe) => swipe.uid);
     }
 
     const likes = await Relation.aggregate([
-      { $unwind: '$swipes' },
+      { $unwind: "$swipes" },
       {
         $match: {
           $and: [
             {
-              'swipes.uid': userId,
-              'swipes.type': { $in: ['like', 'superlike'] },
+              "swipes.uid": userId,
+              "swipes.type": { $in: ["like", "superlike"] },
             },
           ],
         },
       },
       {
         $lookup: {
-          from: 'users',
-          localField: '_id',
-          foreignField: '_id',
-          as: 'userDetails',
+          from: "users",
+          localField: "_id",
+          foreignField: "_id",
+          as: "userDetails",
         },
       },
       {
         $addFields: {
-          userData: { $arrayElemAt: ['$userDetails', 0] },
-          relation: '$swipes',
+          userData: { $arrayElemAt: ["$userDetails", 0] },
+          relation: "$swipes",
         },
       },
       {
@@ -210,21 +207,18 @@ export const getReceivedLikes = async (req, res) => {
       },
       {
         $lookup: {
-          from: 'matches',
-          let: { userId: '$userData._id' },
+          from: "matches",
+          let: { userId: "$userData._id" },
           pipeline: [
             {
               $match: {
                 $expr: {
-                  $and: [
-                    { $in: ['$$userId', '$match'] },
-                    { $in: [userId, '$match'] },
-                  ],
+                  $and: [{ $in: ["$$userId", "$match"] }, { $in: [userId, "$match"] }],
                 },
               },
             },
           ],
-          as: 'matches',
+          as: "matches",
         },
       },
       {
@@ -235,12 +229,12 @@ export const getReceivedLikes = async (req, res) => {
       {
         $project: {
           _id: 1,
-          createdAt: '$swipes.createdAt',
+          createdAt: "$swipes.createdAt",
           relation: 1,
-          'userData._id': 1,
-          'userData.name': '$userData.profile.firstName',
-          'userData.profileImage': {
-            $arrayElemAt: ['$userData.profile.images', 0],
+          "userData._id": 1,
+          "userData.name": "$userData.profile.firstName",
+          "userData.profileImage": {
+            $arrayElemAt: ["$userData.profile.images", 0],
           },
         },
       },
@@ -272,9 +266,9 @@ export const onSwitchRelationType = async ({ relationId, userId, newType }) => {
     userId = mongoose.Types.ObjectId(userId);
 
     const relation = await Relation.updateOne(
-      { _id: relationId, 'swipes.uid': userId },
-      { $set: { 'swipes.$.type': newType } },
-      { upsert: true },
+      { _id: relationId, "swipes.uid": userId },
+      { $set: { "swipes.$.type": newType } },
+      { upsert: true }
     );
     updateUserActivity(userId);
     return relation;

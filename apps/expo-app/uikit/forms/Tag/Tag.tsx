@@ -16,22 +16,18 @@ const Tag: React.FC<TagProps> = ({ label, selected, onPress, style }) => {
     <TouchableOpacity
       onPress={onPress && onPress}
       disabled={!onPress}
-      style={style}
       className={classNames(
         'border border-gray-2',
         selected && 'bg-gray-2',
         'rounded-full',
         'self-start',
-        'py-1 px-2',
-        label === '+' && 'bg-warning border-warning px-6'
+        'py-1 px-2'
       )}
+      style={[style]}
     >
       <Text
         size="h7"
-        className={classNames(
-          selected ? 'text-white' : 'text-gray-3',
-          label === '+' && 'text-background'
-        )}
+        className={classNames(selected ? 'text-white' : 'text-gray-3')}
       >
         {label}
       </Text>

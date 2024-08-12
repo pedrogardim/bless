@@ -20,7 +20,7 @@ import {
   updateUserSchema,
 } from "./schema";
 
-import { userSchema } from "@bless/types/user";
+import { userSchema } from "@bless/types/user/schema";
 
 export const userRouter = t.router({
   get: procedure.input(getUserSchema).query(({ input }) => getUsers(input)),

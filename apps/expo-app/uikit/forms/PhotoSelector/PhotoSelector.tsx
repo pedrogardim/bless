@@ -48,7 +48,7 @@ const PhotoSelector: React.FC<PhotoSelectorProps> = ({
                     'overflow-hidden',
                     'justify-center items-center',
                     !item &&
-                      'bg-gray-1 border-gray-3 border-[1px] ios:border-2 ios:border-dotted',
+                      'bg-gray-0 border-gray-1 border-[1px] ios:border-2 ios:border-dotted',
                     error && index === 0 && 'border-danger'
                   )}
                 >
