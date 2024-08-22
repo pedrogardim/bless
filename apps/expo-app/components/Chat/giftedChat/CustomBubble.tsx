@@ -30,7 +30,7 @@ const CustomBubble = (props: BubbleProps<any>) => (
         paddingVertical: 4,
         paddingHorizontal: 2,
         marginBottom: 2,
-        backgroundColor: theme?.extend?.colors?.primary['DEFAULT']
+        backgroundColor: theme?.extend?.colors?.primary['DEFAULT'] + 'B0'
       },
       left: {
         borderRadius: 16,
