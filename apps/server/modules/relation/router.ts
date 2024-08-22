@@ -1,9 +1,8 @@
 import { z } from "zod";
-import { t, procedure } from "../../trpc/trpc";
+import { t } from "../../trpc/trpc";
 
-import { saveRelationInput, undoRelationInput } from "@bless/types/relation/schema";
+import { saveRelationInput } from "@bless/types/relation/schema";
 import { getRelationBack, saveRelation, undoRelation } from "./service";
-import { get } from "mongoose";
 
 export const relationRouter = t.router({
   save: t.procedure

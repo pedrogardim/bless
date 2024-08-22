@@ -23,7 +23,6 @@ import { relation } from "./src/routes/relationRoute.js";
 import { report } from "./src/routes/reportRoute.js";
 import { settings } from "./src/routes/settingsRoute.js";
 import { stats } from "./src/routes/statsRoute.js";
-import { storage } from "./src/routes/storageRoute.js";
 import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
 import { test } from "./src/routes/testRoute.js";
@@ -51,7 +50,6 @@ export const start = async () => {
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });
   app.register(stats, { prefix: "/api/v1/stats" });
-  app.register(storage, { prefix: "/api/v1/storage" });
   app.register(user, { prefix: "/api/v1/users" });
   app.register(rewards, { prefix: "/api/v1/rewards" });
 
