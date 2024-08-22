@@ -10,7 +10,7 @@
       "header3": "Compartilhe Sua Fé",
       "text3": "Compartilhe momentos e reflexões. Inspire e conecte-se na nossa comunidade.",
       "header4": "Recompensas",
-      "text4": "Para as pessoas que ajudam o Agape a crescer e cumprir nossa missão.",
+      "text4": "Para as pessoas que ajudam o Bless a crescer e cumprir nossa missão.",
       "signup": "Criar uma conta",
       "login": "Já tem uma conta?"
     },
@@ -211,7 +211,7 @@
       },
       "location": {
         "title": "Onde estou",
-        "description": "Se você decidir não ativar a localização agora, poderá usar o Agape, porém não conseguiremos mostrar as pessoas mais próximas de você.",
+        "description": "Se você decidir não ativar a localização agora, poderá usar o Bless, porém não conseguiremos mostrar as pessoas mais próximas de você.",
         "bannerTitle": "Você decide, mas...",
         "bannerText": "93,7% dos nossos usuários que se conectaram nas primeiras 24h de uso do Ágape, ativaram a localização nesta tela."
       },
@@ -238,7 +238,7 @@
       "lastNameTooLong": "Seu sobrenome deve ter no máximo 25 caracteres",
       "faithDescriptionTooShort": "Sua descrição de fé deve ter no mínimo 10 caracteres",
       "faithDescriptionTooLong": "Sua descrição de fé deve ter no máximo 50 caracteres",
-      "only18plus": "Somente usuários com mais de 18 anos podem usar o Agape!",
+      "only18plus": "Somente usuários com mais de 18 anos podem usar o Bless!",
       "dateEmpty": "Selecione uma data",
       "atLeastOneImage": "Seu perfil precisa ter pelo menos uma foto",
       "selectOneOption": "Por favor selecione uma opção",
@@ -273,7 +273,7 @@
       },
       "feed": {
         "title": "Convide a sua galera!",
-        "text": "Aqui você verá as publicações das pessoas conectadas com você.\n\nA melhor forma desse mural ficar cheio de dicas interessantes de coisas pra você fazer e lugares pra você conhecer é chamando seus amigos para se juntar a você no Agape."
+        "text": "Aqui você verá as publicações das pessoas conectadas com você.\n\nA melhor forma desse mural ficar cheio de dicas interessantes de coisas pra você fazer e lugares pra você conhecer é chamando seus amigos para se juntar a você no Bless."
       }
     },
     "social": {
@@ -304,11 +304,11 @@
         "title": "Perguntas frequentes",
         "howItWorks": {
           "title": "Como funciona?",
-          "text": "Ao compartilhar o seu link exclusivo, nós conseguimos detectar se a pessoa que você convidou criou uma conta e se tornou um usuário ativo no AGAPE."
+          "text": "Ao compartilhar o seu link exclusivo, nós conseguimos detectar se a pessoa que você convidou criou uma conta e se tornou um usuário ativo no BLESS."
         },
         "rewards": {
           "title": "Quais as recompensas*?",
-          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no AGAPE;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no AGAPE."
+          "text": "Você pode receber até 2 recompensas por cada amiga(o) convidada(o):\n1. UM DIA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo no BLESS;\n2. UMA SEMANA de uso gratuito* de todas as funcionalidades GOLD, para cada convidado ativo que aceitar a primeira conexão com outro usuário no BLESS."
         },
         "rewardTime": {
           "title": "Em quanto tempo liberam as recompensas?",
@@ -434,7 +434,7 @@
     "chat": {
       "search": "Buscar",
       "chatlistBannerTitle": "Cuidado! Pelo menos por 9 dias",
-      "chatlistNumBannerText": "Aproveite o chat do Agape para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
+      "chatlistNumBannerText": "Aproveite o chat do Bless para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.",
       "inputPlaceholder": "Comece a escrever...",
       "loadMoreMessages": "Carregar mais mensagens",
       "sendAudioFreeModal": {
@@ -483,7 +483,7 @@
         "text": "Esta ação não poderá ser desfeita.\nTodos seus dados serão eliminados de forma definitiva!\n\nAinda assim, deseja continuar?"
       },
       "deletedAccountModal": {
-        "title": "Detectamos que seu usuário foi removido do Agape em outro dispositivo.",
+        "title": "Detectamos que seu usuário foi removido do Bless em outro dispositivo.",
         "ctaLabel": "Criar nova conta"
       },
       "discardChangesModal": {
@@ -682,7 +682,7 @@
       "youAnd": "Você e",
       "areNowConnected": "agora estão conectados!",
       "noOneHere": "Ninguém por aqui...",
-      "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Agape!",
+      "tryDifferentSettings": "Experimente alterar as suas preferências, ou espere algum cristão mais perto de você se juntar ao Bless!",
       "changePreferences": "Alterar Preferências",
       "removeConnectionWith": "Quer deletar a conexão com",
       "block": "Bloquear",
@@ -733,7 +733,7 @@
     },
     "tutorial": {
       "welcome": "Bem-vindo!",
-      "seeIntroduction": "Você gostaría de ver uma pequena introdução de como funciona o Agape ou já começar a usá-lo?",
+      "seeIntroduction": "Você gostaría de ver uma pequena introdução de como funciona o Bless ou já começar a usá-lo?",
       "skip": "Pular",
       "seeTutorial": "Ver Tutorial",
       "dislikeText1": "Se não gostar de uma pessoa, basta deslizar o cartão para a esquerda, ou apertar o botão",
@@ -752,7 +752,7 @@
     },
     "settings": {
       "preferences": "Preferências",
-      "showMe": "Mostre-me no Agape",
+      "showMe": "Mostre-me no Bless",
       "showMen": "Mostrar Homens",
       "showWomen": "Mostrar Mulheres",
       "discovery": "Descubra",
@@ -762,7 +762,7 @@
       "age": "Idade",
       "pushNotifications": "Notificações",
       "notifications": {
-        "newMatches": "Novos Agape",
+        "newMatches": "Novos Bless",
         "messages": "Mensagens"
       },
       "genderOpt": {
@@ -777,13 +777,13 @@
     },
 
     "subscription": {
-      "upgradeToAgapeGold": "Mude para o Agape Gold",
-      "agapeGold": "Agape Gold",
+      "upgradeToBlessGold": "Mude para o Bless Gold",
+      "blessGold": "Bless Gold",
       "features": {
         "unlimitedPeople": "Veja pessoas ilimitadas",
         "removeAds": "Remova anúncios",
         "undoActions": "Desfaça suas ações",
-        "instantAgape": "Agape instantâneo",
+        "instantBless": "Bless instantâneo",
         "seeLikes": "Saiba quem te deu like",
         "changeYourLocation": "Mude sua localização"
       },
@@ -796,7 +796,7 @@
         "header1": "Seja Gold",
         "text1": "Deslize ilimitadas vezes, desfaça ações, tenha a Insígnia VIP e mais.",
         "header2": "Desfaça ações",
-        "text2": "Você poderá desfazer ações que se arrepender com o Agape Gold.",
+        "text2": "Você poderá desfazer ações que se arrepender com o Bless Gold.",
         "header3": "Insígnia VIP",
         "text3": "Destaque-se de outros usuários com a insígnia VIP.",
         "header4": "Acesso Ilimitado",
@@ -821,20 +821,20 @@
       "peopleWhoLikeYouWillAppearHere": "As pessoas que gostarem de você aparecerão aqui!",
       "peopleLikeYou": "pessoas gostam de você!",
       "personLikeYou": "Uma pessoa gosta de você!",
-      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Agape Gold e descubra quem é!",
-      "goldBannerText": "Veja quem é, e quem sabe... pode ser um Agape!"
+      "freeBannerText": "Tem gente querendo te conhecer! Seja um usuário Bless Gold e descubra quem é!",
+      "goldBannerText": "Veja quem é, e quem sabe... pode ser um Bless!"
     },
     "swipeHistory": {
       "peopleWhoYouSawWillAppearHere": "As pessoas que já viu aparecerão aqui!",
       "freeBannerTitle": "Mudou de idéia?",
       "goldBannerTitle": "Reveja as pessoas",
-      "freeBannerText": "Se arrependeu de dar dislike em alguém? Com o Agape Gold você pode mudar de ideia!",
+      "freeBannerText": "Se arrependeu de dar dislike em alguém? Com o Bless Gold você pode mudar de ideia!",
       "goldBannerText": "...e mude de opinião se quiser!"
     },
 
     "notification": {
-      "newAgape": {
-        "title": "Um novo Agape!",
+      "newBless": {
+        "title": "Um novo Bless!",
         "areNowConnected": "e você agora estão conectados!"
       },
       "liked": "te deu um like!"
