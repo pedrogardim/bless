@@ -10,27 +10,25 @@ import {
   saveMessage,
   loadMoreMessages
 } from 'store/messagesSlice';
-import { updateLastMessage } from 'store/matchesSlice';
 import { clearChat } from 'store/messagesSlice';
 
 import { sendPushNotification } from 'utils/notificationsUtils';
-import { pickOrTakePictureAsync, uploadAudio } from 'utils/mediaUtils';
-import { authRequest } from 'utils/http';
+import { usePickImage } from 'modules/storage/application/usePickImage';
+import { useUploadFile } from 'modules/storage/application/useUploadFile';
 
 const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const socket = useContext(SocketContext);
+  const { pickAndUploadImage, isPending: isImagePending } = usePickImage();
+  const { uploadFile, isPending: isAudioPending } = useUploadFile();
 
   const [typingText, setTypingText] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
 
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
 
   const { appUser } = useSelector(state => state.appUser);
-  const { messages, messageCount, isLoading } = useSelector(
-    state => state.messages
-  );
+  const { messages } = useSelector(state => state.messages);
 
   useEffect(() => {
     initConnectionChat();
@@ -115,43 +113,38 @@ const useChatConnection = ({ matchId, userId }) => {
     });
   };
 
-  const sendImage = isCamera => {
-    const sendMessageWithImage = url => {
-      sendMessage([
-        {
-          //this id is temp, only for the sender, on reload, message will take MongoDB id
-          _id: Math.random(),
-          user: {
-            _id: appUser._id
-          },
-          image: url,
-          createdAt: new Date()
-        }
-      ]);
-    };
-    pickOrTakePictureAsync(
-      sendMessageWithImage,
-      setIsUploading,
-      isCamera,
-      `chat/${matchId}/`
-    );
+  const sendImage = async isCamera => {
+    const url = await pickAndUploadImage({
+      method: isCamera ? 'camera' : 'gallery',
+      folder: `chat/${matchId}`
+    });
+
+    sendMessage([
+      {
+        //this id is temp, only for the sender, on reload, message will take MongoDB id
+        _id: Math.random(),
+        user: {
+          _id: appUser._id
+        },
+        image: url,
+        createdAt: new Date()
+      }
+    ]);
   };
 
-  const sendAudio = uri => {
-    const sendMessageWithAudio = url => {
-      sendMessage([
-        {
-          //this id is temp, only for the sender, on reload, message will take MongoDB id
-          _id: Math.random(),
-          user: {
-            _id: appUser._id
-          },
-          audio: url,
-          createdAt: new Date()
-        }
-      ]);
-    };
-    uploadAudio(uri, sendMessageWithAudio, setIsUploading, `chat/${matchId}/`);
+  const sendAudio = async uri => {
+    const url = await uploadFile(uri, `chat/${matchId}/${Date.now()}.m4a`);
+    sendMessage([
+      {
+        //this id is temp, only for the sender, on reload, message will take MongoDB id
+        _id: Math.random(),
+        user: {
+          _id: appUser._id
+        },
+        audio: url,
+        createdAt: new Date()
+      }
+    ]);
   };
 
   const onLoadEarlier = async () => {
@@ -166,7 +159,7 @@ const useChatConnection = ({ matchId, userId }) => {
     typingText,
     sendImage,
     sendAudio,
-    isUploading,
+    isUploading: isImagePending || isAudioPending,
     onLoadEarlier,
     isLoadingEarlier
   };
