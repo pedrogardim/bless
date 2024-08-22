@@ -5,6 +5,8 @@
   "author": "Anderson Miranda",
   "license": "MIT",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.635.0",
+    "@aws-sdk/s3-request-presigner": "^3.635.0",
     "@bless/types": "*",
     "@fastify/cookie": "^8.3.0",
     "@fastify/cors": "^8.2.1",

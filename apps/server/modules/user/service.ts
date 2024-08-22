@@ -8,10 +8,9 @@ import Relation from "../../src/models/relationModel";
 import Match from "../../src/models/matchModel";
 
 import { onRemoveMatch } from "../../src/controllers/matchController";
-import { removeFolder } from "../../src/controllers/storageController";
 import { calculateAffinity, calculateDistance } from "../../src/utils/affinityScore";
 
-import type { User as UserType } from "@bless/types/user";
+import type { User as UserType } from "@bless/types/user/type";
 
 import {
   GetUserProfileInput,
@@ -20,6 +19,7 @@ import {
   GetUserByInput,
   UpdateUserInput,
 } from "./schema";
+import { deleteFolder } from "../storage/service";
 
 const branchioClient = branchio({
   key: process.env.BRANCHIO_KEY,
@@ -118,7 +118,7 @@ export const deleteUser = async (id: string) => {
 
   const removedRelation = await Relation.findOneAndDelete({ _id: userId });
   const removedUser = await User.findOneAndDelete({ _id: userId });
-  const removedImages = await removeFolder(`users/${userId}/`);
+  const removedImages = await deleteFolder(`users/${userId}/`);
 
   await DeletedUser.create({
     _id: userId,
