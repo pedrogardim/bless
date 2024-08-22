@@ -32,9 +32,13 @@ module.exports = {
           5: '#414141'
         },
         background: '#F3F3F3',
-        danger: { DEFAULT: '#F46463', light: '#F79191', dark: '#924F4F' },
-        success: { DEFAULT: '#7CA859', light: '#A6C38D', dark: '#526840' },
-        warning: { DEFAULT: '#EEC24F', light: '#F2CE73', dark: '#896C24' }
+        // danger: { DEFAULT: '#F46463', light: '#F79191', dark: '#924F4F' },
+        // success: { DEFAULT: '#7CA859', light: '#A6C38D', dark: '#526840' },
+        // warning: { DEFAULT: '#EEC24F', light: '#F2CE73', dark: '#896C24' },
+        danger: { DEFAULT: '#ff736b', light: '#fc9f9a', dark: '#a6635e' },
+        success: { DEFAULT: '#07C586', light: '#85ffd6', dark: '#42ad89' },
+        warning: { DEFAULT: '#F4D06F', light: '#ffe6a1', dark: '#c7ae69' },
+        info: { DEFAULT: '#8FBFE0', dark: '#7C77B9' }
       },
       fontFamily: {
         sans: ['Nunito_400Regular', 'sans-serif'],
