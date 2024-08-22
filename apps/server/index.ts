@@ -25,7 +25,6 @@ import { settings } from "./src/routes/settingsRoute.js";
 import { stats } from "./src/routes/statsRoute.js";
 import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
-import { test } from "./src/routes/testRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
 const log = pino({ transport: { target: "pino-pretty" } });
