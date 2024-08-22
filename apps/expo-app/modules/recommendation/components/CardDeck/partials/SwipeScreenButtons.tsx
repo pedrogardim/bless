@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SwipeScreenButton from './SwipeScreenButton';
 import type { Recommendation } from '@bless/types/recommendation/type';
+import { theme } from '../../../../../tailwind.config';
 
 type SwipeType = 'swipeLeft' | 'swipeRight' | 'swipeTop' | 'undo';
 
@@ -24,6 +25,7 @@ const SwipeScreenButtons = ({
   onUndo
 }: SwipeScreenButtonsProps) => {
   const insets = useSafeAreaInsets();
+  const colors = theme?.extend?.colors;
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
   const [buttonsFill, setButtonsFill] = useState([0, 0]);
 
@@ -67,26 +69,26 @@ const SwipeScreenButtons = ({
           <SwipeScreenButton
             onPress={() => handleButtonPress('undo')}
             icon="arrow-u-left-top"
-            color="#7D83FF"
-            size={23}
+            color={colors.info.dark}
+            // size={23}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeLeft')}
             icon="close-thick"
-            color="#e8315b"
+            color={colors.danger.DEFAULT}
             intensity={buttonsFill[0]}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeRight')}
             icon="heart"
-            color="#44d48c"
+            color={colors.success.DEFAULT}
             intensity={buttonsFill[1]}
           />
           <SwipeScreenButton
             onPress={() => handleButtonPress('swipeTop')}
             icon="lightning-bolt"
-            color="#3c94dc"
-            size={23}
+            color={colors.info.DEFAULT}
+            // size={23}
           />
         </>
       )}

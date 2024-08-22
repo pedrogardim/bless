@@ -23,7 +23,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
     androidClientId,
     iosClientId,
     redirectUri: makeRedirectUri({
-      scheme: 'com.agapeapp.app'
+      scheme: 'io.lightstand.bless'
     })
   });
 
