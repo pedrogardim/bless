@@ -3,10 +3,10 @@ import mongoose from "mongoose";
 import Match from "../../modules/match/model";
 import User from "../../modules/user/model";
 import Message from "../models/messageModel.js";
-import { removeFolder } from "./storageController.js";
 import { checkAndRewardAffiliate } from "./rewardController.js";
 import { energyActions } from "../utils/energyActions.js";
 import { onSwitchRelationType } from "./relationController.js";
+import { deleteFolder } from "../../modules/storage/service";
 
 export const addMatch = async (req, reply) => {
   try {
@@ -87,7 +87,7 @@ export const onRemoveMatch = async (matchId, sourceUserId, targetUserId) => {
       conversationId: matchId,
     });
     const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
-    const removeFiles = await removeFolder(`chat/${matchId}/`);
+    const removeFiles = await deleteFolder(`chat/${matchId}/`);
     await onSwitchRelationType({
       relationId: sourceUserId,
       userId: targetUserId,
