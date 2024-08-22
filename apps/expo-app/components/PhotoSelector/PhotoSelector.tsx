@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import { PhotoSelector as UIPhotoSelector } from 'uikit';
 import { LoadingIndicator } from 'components/LoadingIndicator';
 
@@ -7,10 +6,9 @@ import { useSelector } from 'react-redux';
 
 import { useActionSheet } from '@expo/react-native-action-sheet';
 
-import {
-  pickOrTakePictureAsync,
-  removeFileFromStorage
-} from 'utils/mediaUtils';
+import { usePickImage } from 'modules/storage/application/usePickImage';
+import { Alert } from 'react-native';
+import { RootState } from 'types/store';
 
 interface PhotoSelectorProps {
   images: string[];
@@ -24,13 +22,8 @@ let lastSelectedItemIndex: null | number = null;
 const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const { t } = useTranslation();
   const { showActionSheetWithOptions } = useActionSheet();
-  const [isLoading, setIsLoading] = useState(false);
-  const { appUser } = useSelector((state: any) => state.appUser);
-
-  const onImageUploaded = (url: string) => {
-    // console.log('url', url);
-    onChange([...images, url]);
-  };
+  const { pickAndUploadImage, isPending, deleteObject } = usePickImage();
+  const { appUser } = useSelector((state: RootState) => state.appUser);
 
   const setItemAsMain = () => {
     const newImageArray = [...images];
@@ -39,18 +32,23 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
     onChange(newImageArray);
   };
 
-  const removeImage = async index => {
-    setIsLoading(true);
-    const success = await removeFileFromStorage(images[index as number]);
-    if (success) {
-      onChange(images.filter((_, i) => i !== index));
-    }
-    setIsLoading(false);
+  const removeImage = async (index: number) => {
+    const success = await deleteObject(images[index as number]);
+    if (success) onChange(images.filter((_, i) => i !== index));
   };
 
   const onGalleryItemPress = (index: number) => {
     lastSelectedItemIndex = index;
     index < images.length ? openPhotoOptions() : openPhotoUploadOptions();
+  };
+
+  const onPhotoUpload = async (method: 'camera' | 'gallery') => {
+    const url = await pickAndUploadImage({
+      method,
+      folder: `users/${appUser._id as string}`
+    });
+    if (!url) return Alert.alert('Error');
+    onChange([...images, url as string]);
   };
 
   const openPhotoUploadOptions = () => {
@@ -66,12 +64,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
         if (selectedIndex === 2) {
           return;
         }
-        pickOrTakePictureAsync(
-          onImageUploaded,
-          setIsLoading,
-          selectedIndex === 0 ? true : false,
-          `users/${appUser._id}/`
-        );
+        onPhotoUpload(selectedIndex === 0 ? 'camera' : 'gallery');
       }
     );
   };
@@ -91,7 +84,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
             setItemAsMain();
             return;
           case 1:
-            removeImage(lastSelectedItemIndex);
+            removeImage(lastSelectedItemIndex as number);
             return;
 
           default:
@@ -103,7 +96,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
 
   return (
     <>
-      {isLoading && <LoadingIndicator />}
+      {isPending && <LoadingIndicator />}
 
       <UIPhotoSelector
         images={images}

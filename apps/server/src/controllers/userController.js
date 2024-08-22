@@ -11,13 +11,13 @@ import Match from '../../modules/match/model';
 import Post from '../models/postsModel.js';
 
 import { onRemoveMatch } from './matchController.js';
-import { removeFolder } from './storageController.js';
 import {
   calculateAffinity,
   calculateDistance,
 } from '../utils/affinityScore.js';
 
 import branchio from 'branchio-sdk';
+import { deleteFolder } from '../../modules/storage/service';
 
 const client = branchio({
   key: process.env.BRANCHIO_KEY,
@@ -187,7 +187,7 @@ export const deleteUser = async (req, reply) => {
 
     const removedRelation = await Relation.findOneAndDelete({ _id: userId });
     const removedUser = await User.findOneAndDelete({ _id: userId });
-    const removedImages = await removeFolder(`users/${userId}/`);
+    const removedImages = await deleteFolder(`users/${userId}/`);
 
     await DeletedUser.create({
       _id: userId,
