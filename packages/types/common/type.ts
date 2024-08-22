@@ -1,3 +1,3 @@
-import { appRouter } from "@bless/server/trpc/router";
+import { appRouter } from "../../../apps/server/trpc/router";
 
 export type AppRouter = typeof appRouter;
