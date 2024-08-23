@@ -27,10 +27,11 @@ export default function Profile() {
 
   return (
     <Container safeArea="none">
-      <View className="flex-row items-center justify-end absolute w-full z-10">
-        <Link href="/settings/preferences" asChild>
-          <ButtonIcon icon="cog" />
-        </Link>
+      <View className="flex-row items-center justify-end absolute w-full z-10 right-4">
+        <ButtonIcon
+          icon="cog"
+          onPress={() => router.push('/settings/preferences')}
+        />
       </View>
       {/*=Content=*/}
       <View className="flex-1 justify-between">
@@ -54,25 +55,23 @@ export default function Profile() {
           {/*=Buttons=*/}
           <View className="flex-row justify-evenly w-full my-3">
             <View className="items-center">
-              <Link href="/settings/edit" asChild>
-                <ButtonIcon
-                  icon="account"
-                  size="medium"
-                  variant="primary"
-                  className="mb-1"
-                />
-              </Link>
+              <ButtonIcon
+                icon="account"
+                size="medium"
+                variant="primary"
+                className="mb-1"
+                onPress={() => router.push('/settings/edit')}
+              />
               <Text>{t('profile.profile')}</Text>
             </View>
             <View className="items-center">
-              <Link href="/settings/interests" asChild>
-                <ButtonIcon
-                  icon="tag-outline"
-                  size="medium"
-                  variant="primary"
-                  className="mb-1"
-                />
-              </Link>
+              <ButtonIcon
+                icon="tag-outline"
+                size="medium"
+                variant="primary"
+                className="mb-1"
+                onPress={() => router.push('/settings/interests')}
+              />
               <Text>{t('profile.interests')}</Text>
             </View>
           </View>
