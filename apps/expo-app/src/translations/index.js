@@ -8,7 +8,7 @@ import * as es from './es.json';
 i18n.use(initReactI18next).init({
   compatibilityJSON: 'v3',
   resources: { en, pt, es },
-  fallbackLng: 'pt',
+  fallbackLng: 'en',
   lng: getLocales()[0].languageCode,
   interpolation: {
     escapeValue: false
