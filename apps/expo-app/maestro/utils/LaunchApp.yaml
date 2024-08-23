@@ -1,0 +1,18 @@
+appId: io.lightstand.bless
+---
+- clearState
+- launchApp
+- extendedWaitUntil:
+    visible: 'Bless'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: 'http://localhost:8081'
+    commands:
+      - tapOn: 'http://localhost:8081'
+- extendedWaitUntil:
+    visible: 'This is the developer menu. It gives you access to useful tools in your development builds.'
+    timeout: 60000
+- tapOn: 'Continue'
+- tapOn:
+    point: 50%,5%
