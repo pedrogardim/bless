@@ -1,0 +1,4 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Notifications'
+- tapOn: 'Continue 󰅂'
