@@ -1,0 +1,4 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Terms and conditions'
+- tapOn: 'I accept the terms of use'

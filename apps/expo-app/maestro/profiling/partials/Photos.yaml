@@ -1,0 +1,18 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Add Photos'
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'Your profile must have at least one photo'
+- assertNotVisible: 'My Interests'
+- tapOn:
+    point: '19%,47%'
+- tapOn: 'Choose from gallery'
+- extendedWaitUntil:
+    visible: 'Cancel'
+    timeout: 10000
+- tapOn:
+    point: '16%,24%'
+- extendedWaitUntil:
+    visible: 'Continue 󰅂'
+    timeout: 10000
+- tapOn: 'Continue 󰅂'
