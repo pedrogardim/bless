@@ -1,0 +1,20 @@
+appId: io.lightstand.bless
+---
+- runFlow: ../utils/LaunchApp.yaml
+- runFlow: ../auth/GoogleAuth.yaml
+- runFlow:
+    when:
+      notVisible: Terms and Conditions
+    file: ../auth/GoogleAuth.yaml
+- runFlow: ./partials/Terms.yaml
+- runFlow: ./partials/Name.yaml
+- runFlow: ./partials/Birthday.yaml
+- runFlow: ./partials/Gender.yaml
+- runFlow: ./partials/Preference.yaml
+- runFlow: ./partials/FaithDescription.yaml
+- runFlow: ./partials/Denomination.yaml
+- runFlow: ./partials/Photos.yaml
+- runFlow: ./partials/Interests.yaml
+- runFlow: ./partials/Location.yaml
+- runFlow: ./partials/Notification.yaml
+- runFlow: ./partials/RemoveAccount.yaml
