@@ -1,0 +1,42 @@
+appId: io.lightstand.bless
+# Login with lightstand.e2e@gmail.com account before. Password: lightstand123
+---
+- launchApp
+- runFlow:
+    when:
+      visible: 'http://localhost:8081'
+    commands:
+      - tapOn: 'http://localhost:8081'
+- runFlow:
+    when:
+      visible: Create an account
+    commands:
+      - tapOn: Create an account
+- assertVisible: 'Continue with Google'
+- tapOn: 'Continue with Google'
+- assertVisible: 'Continue'
+- tapOn: 'Continue'
+
+- runFlow:
+    when:
+      visible: 'lightstand.e2e*'
+    commands:
+      - tapOn: 'lightstand.e2e*'
+# - assertVisible: 'Use another account'
+# - tapOn: 'Use another account'
+# - inputText: 'lightstand.e2e'
+# - tapOn: 'Next'
+# - inputText: 'lightstand123'
+# - tapOn: 'Next'
+# - runFlow:
+#     when:
+#       visible: Save Password
+#     commands:
+#       - tapOn: Save Password
+- scrollUntilVisible:
+    element: 'Continue'
+- tapOn: 'Continue'
+- assertVisible: 'Terms and conditions'
+- tapOn:
+    point: '10%,6%'
+- tapOn: 'Log Out'
