@@ -1,0 +1,11 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Denomination'
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'Please select an option'
+- assertNotVisible: 'Add Photos'
+- assertVisible: 'Baptist'
+- assertVisible: 'Catholic'
+- assertVisible: 'Evangelical'
+- tapOn: 'Evangelical'
+- tapOn: 'Continue 󰅂'

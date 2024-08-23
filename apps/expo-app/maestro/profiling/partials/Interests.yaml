@@ -1,0 +1,15 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'My Interests'
+- assertVisible: 'Ministry 󰅃'
+- assertVisible: 'Hobbies 󰅀'
+- assertVisible: 'Pastoral'
+- tapOn: 'Worship'
+- tapOn: 'Hobbies 󰅀'
+- assertVisible: 'Dancing'
+- tapOn: 'Cooking'
+- tapOn: 'Sports 󰅀'
+- tapOn: 'Soccer'
+- scrollUntilVisible:
+    element: 'Continue 󰅂'
+- tapOn: 'Continue 󰅂'
