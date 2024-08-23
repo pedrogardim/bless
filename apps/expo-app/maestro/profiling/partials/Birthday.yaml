@@ -1,0 +1,10 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Born On'
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'Only users over 18 years old can use Bless!'
+- assertNotVisible: 'I Am'
+- swipe:
+    from: '2024'
+    direction: DOWN
+- tapOn: 'Continue 󰅂'

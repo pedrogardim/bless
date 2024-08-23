@@ -1,0 +1,11 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'I Am Looking For'
+- assertVisible: 'Friendship'
+- assertVisible: 'Dating'
+- assertVisible: 'Marriage'
+- assertVisible: 'No preference'
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'Please select an option'
+- tapOn: 'Dating'
+- tapOn: 'Continue 󰅂'

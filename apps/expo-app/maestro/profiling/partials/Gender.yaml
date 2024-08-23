@@ -1,0 +1,8 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'I Am'
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'Please select an option'
+- assertNotVisible: 'I Am Looking For'
+- tapOn: 'Male'
+- tapOn: 'Continue 󰅂'
