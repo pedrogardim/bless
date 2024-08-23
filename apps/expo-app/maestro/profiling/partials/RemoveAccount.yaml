@@ -1,0 +1,12 @@
+appId: io.lightstand.bless
+---
+- extendedWaitUntil:
+    visible: '*Discover'
+    timeout: 60000
+- tapOn:
+    point: '86%,94%'
+- tapOn:
+    point: '90%,6%'
+- tapOn: 'Delete my account'
+- assertVisible: 'Attention!'
+- tapOn: 'Confirm'

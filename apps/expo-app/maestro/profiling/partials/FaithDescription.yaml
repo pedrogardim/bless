@@ -1,0 +1,9 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'How would you describe your faith?'
+- tapOn: 'Continue 󰅂'
+- assertNotVisible: 'Denomination'
+- assertVisible: 'Your faith description must be at least 10 characters long'
+- tapOn: 'Ex: I love Jesus, Pentecostal 🙌'
+- inputText: 'I love Jesus, Pentecostal 🙌'
+- tapOn: 'Continue 󰅂'

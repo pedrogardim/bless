@@ -1,0 +1,18 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'My Name'
+- assertVisible: 'First Name'
+- assertVisible: 'Last Name'
+- tapOn: 'Enter your first name'
+- eraseText
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'My Name'
+- assertNotVisible: 'Born On'
+- inputText: 'Lightstand'
+- tapOn: 'Enter your last name'
+- eraseText
+- tapOn: 'Continue 󰅂'
+- assertVisible: 'My Name'
+- assertNotVisible: 'Born On'
+- inputText: 'E2E'
+- tapOn: 'Continue 󰅂'

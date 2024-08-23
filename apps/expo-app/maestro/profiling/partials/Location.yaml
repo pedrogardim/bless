@@ -1,0 +1,7 @@
+appId: io.lightstand.bless
+---
+- assertVisible: 'Where I Am'
+- tapOn: 'Continue 󰅂'
+- extendedWaitUntil:
+    visible: 'Notifications'
+    timeout: 20000
