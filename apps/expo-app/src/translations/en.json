@@ -1,16 +1,777 @@
 {
   "translation": {
-    "welcome": { "message": "Hi" },
-    "Welcome to React": "Welcome to React and react-i18next"
-  },
-  "LoginScreen": {
-    "googleButton": "Continuar com Google",
-    "facebookButton": "Continuar com Facebook",
-    "emailButton": "Continuar com Email",
-    "agreeText": "By signing in, you agree with our terms of services and privacy settings"
-  },
-  "chat": {
-    "inputPlaceholder": "Start to writing...",
-    "loadMoreMessages": "Load more messages"
+    "new": "------------------------------------------------------------------------",
+
+    "Onboarding": {
+      "header1": "Connecting Purposes",
+      "text1": "Find people who share your faith and values with the Bless Algorithm.",
+      "header2": "Authentic Profiles",
+      "text2": "Show your essence. Create a profile that reflects your faith and individuality.",
+      "header3": "Share Your Faith",
+      "text3": "Share moments and reflections. Inspire and connect with our community.",
+      "header4": "Rewards",
+      "text4": "For people who help Bless grow and fulfill our mission.",
+      "signup": "Create an account",
+      "login": "Already have an account?"
+    },
+    "MyInterestsCategories": {
+      "ministry": "Ministry",
+      "hobbies": "Hobbies",
+      "sports": "Sports",
+      "language": "Language",
+      "occupation": "Occupation",
+      "religion": "Religion",
+      "music": "Music",
+      "travelAndAdventure": "Travel and Adventure",
+      "foodAndCulinary": "Food and Culinary",
+      "fitnessAndWellness": "Fitness and Wellness"
+    },
+    "MyInterests": {
+      "photography": "Photography",
+      "painting": "Painting",
+      "cooking": "Cooking",
+      "playingMusicalInstruments": "Playing musical instruments",
+      "gardening": "Gardening",
+      "writing": "Writing",
+      "dancing": "Dancing",
+      "knittingOrCrocheting": "Knitting or crocheting",
+      "crafts": "Crafts",
+      "collectingStampsOrCoins": "Collecting stamps or coins",
+      "soccer": "Soccer",
+      "basketball": "Basketball",
+      "tennis": "Tennis",
+      "tableTennis": "Table tennis",
+      "swimming": "Swimming",
+      "cycling": "Cycling",
+      "golf": "Golf",
+      "volleyball": "Volleyball",
+      "martialArts": "Martial arts",
+      "yoga": "Yoga",
+      "skiingOrSnowboarding": "Skiing or snowboarding",
+      "english": "English",
+      "spanish": "Spanish",
+      "french": "French",
+      "mandarin": "Mandarin",
+      "german": "German",
+      "japanese": "Japanese",
+      "arabic": "Arabic",
+      "russian": "Russian",
+      "portuguese": "Portuguese",
+      "italian": "Italian",
+      "teacher": "Teacher",
+      "engineer": "Engineer",
+      "doctor": "Doctor",
+      "writer": "Writer",
+      "lawyer": "Lawyer",
+      "entrepreneur": "Entrepreneur",
+      "artist": "Artist",
+      "scientist": "Scientist",
+      "chef": "Chef",
+      "architect": "Architect",
+      "rock": "Rock",
+      "pop": "Pop",
+      "hipHop": "Hip-hop",
+      "jazz": "Jazz",
+      "classical": "Classical",
+      "rAndB": "R&B",
+      "country": "Country",
+      "electronic": "Electronic",
+      "reggae": "Reggae",
+      "metal": "Metal",
+      "backpacking": "Backpacking",
+      "roadTrips": "Road trips",
+      "hiking": "Hiking",
+      "camping": "Camping",
+      "diving": "Diving",
+      "surfing": "Surfing",
+      "skydiving": "Skydiving",
+      "mountainClimbing": "Mountain climbing",
+      "wildlifeSafaris": "Wildlife safaris",
+      "culturalExploration": "Cultural exploration",
+      "italianCuisine": "Italian cuisine",
+      "japaneseCuisine": "Japanese cuisine",
+      "mexicanCuisine": "Mexican cuisine",
+      "indianCuisine": "Indian cuisine",
+      "veganOrVegetarian": "Vegan or vegetarian",
+      "baking": "Baking",
+      "barbecue": "Barbecue",
+      "gourmetDining": "Gourmet dining",
+      "brazilianCuisine": "Brazilian cuisine",
+      "sweetsAndDesserts": "Sweets and desserts",
+      "running": "Running",
+      "crossFit": "CrossFit",
+      "pilates": "Pilates",
+      "meditation": "Meditation",
+      "weightLifting": "Weightlifting",
+      "zumbaOrDanceFitness": "Zumba or dance fitness",
+      "kickboxing": "Kickboxing",
+      "taiChiOrQiGong": "Tai Chi or Qi Gong",
+      "pastoral": "Pastoral",
+      "worship": "Worship",
+      "children": "Children",
+      "youth": "Youth",
+      "women": "Women",
+      "men": "Men",
+      "couples": "Couples",
+      "missions": "Missions",
+      "teaching": "Teaching",
+      "intercession": "Intercession",
+      "socialWork": "Social work",
+      "communication": "Communication",
+      "praise": "Praise",
+      "dance": "Dance",
+      "theater": "Theater",
+      "hospitality": "Hospitality",
+      "administrative": "Administrative",
+      "prayer": "Prayer",
+      "support": "Support",
+      "multimedia": "Multimedia"
+    },
+
+    "LoginScreen": {
+      "googleButton": "Continue with Google",
+      "appleButton": "Continue with Apple",
+      "facebookButton": "Continue with Facebook",
+      "emailButton": "Continue with Email",
+      "agreeText": "By registering, you agree to our "
+    },
+    "profiling": {
+      "terms": {
+        "title": "Terms and Conditions",
+        "buttonText": "I accept the terms"
+      },
+      "name": {
+        "title": "My Name",
+        "labelName": "First Name",
+        "placeholderName": "Enter your first name",
+        "labelLastName": "Last Name",
+        "placeholderLastName": "Enter your last name"
+      },
+      "birthday": {
+        "title": "Born On",
+        "label": "Date of Birth",
+        "placeholder": ""
+      },
+      "gender": {
+        "title": "I Am",
+        "male": "Male",
+        "female": "Female"
+      },
+      "maritalStatus": {
+        "title": "Marital Status",
+        "male": {
+          "single": "Single",
+          "divorced": "Divorced",
+          "widow": "Widower"
+        },
+        "female": {
+          "single": "Single",
+          "divorced": "Divorced",
+          "widow": "Widow"
+        }
+      },
+      "drinkingHabits": {
+        "title": "Drinking Habits",
+        "yes": "I drink",
+        "no": "I don't drink",
+        "sometimes": "I drink sometimes"
+      },
+      "relationship": {
+        "title": "I Am Looking For",
+        "friendship": "Friendship",
+        "dating": "Dating",
+        "wedding": "Marriage",
+        "any": "No preference"
+      },
+      "faithDescription": {
+        "title": "How would you describe your faith?",
+        "placeholder": "Ex: I love Jesus, Pentecostal 🙌",
+        "description": "Here you can summarize your faith in one sentence. It could be related to your relationship with God, denomination, way of worship, or a verse."
+      },
+      "church": {
+        "title": "Denomination",
+        "description": "Select one of the churches below as the one most aligned with the practice of your faith.",
+        "bannerTitle": "Important!",
+        "bannerText": "Even if you are not a member, choose the denomination with which you most identify."
+      },
+      "interests": {
+        "title": "My Interests",
+        "description": "Select one interest in each category so everyone can get to know you a bit better.",
+        "bannerTitle": "Perfect Match!",
+        "bannerText": "Choose your interests carefully as they will be used by the Bless Algorithm to suggest your connections.",
+        "bannerTitleError": "Choose at least 3 interests",
+        "bannerTextError": "So our algorithm can suggest the best connections for you.",
+        "suggest": "Suggest another interest"
+      },
+      "images": {
+        "title": "Add Photos",
+        "description": "Upload your best photos",
+        "bannerTitle": "4x more connections!",
+        "bannerText": "Profiles with more than 3 photos receive 4x more interactions, so choose wisely!"
+      },
+      "location": {
+        "title": "Where I Am",
+        "description": "If you choose not to activate location now, you can still use Bless, but we won't be able to show you people who are near you.",
+        "bannerTitle": "It's up to you, but...",
+        "bannerText": "93.7% of our users who connected within the first 24 hours of using Bless activated location on this screen."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Someone you want to connect with responded to your message and you didn't see it. Doesn't make sense, right?\n\nActivate notifications and we'll let you know immediately when a new connection happens.",
+        "bannerTitle": "12 minutes!",
+        "bannerText": "That's the average response time for connections between Bless members."
+      },
+      "accept": "I accept the terms of use",
+      "next": "Continue",
+      "skip": "Skip",
+      "activateLocation": "Activate location",
+      "activateNotifications": "Activate notifications",
+      "backDialog": {
+        "title": "Disconnect from the current account?",
+        "text": "By going back, you will be disconnected from your current account."
+      }
+    },
+    "validation": {
+      "firstNameTooShort": "Your first name must be at least 3 characters long",
+      "firstNameTooLong": "Your first name must be no more than 25 characters long",
+      "lastNameTooShort": "Your last name must be at least 3 characters long",
+      "lastNameTooLong": "Your last name must be no more than 25 characters long",
+      "faithDescriptionTooShort": "Your faith description must be at least 10 characters long",
+      "faithDescriptionTooLong": "Your faith description must be no more than 50 characters long",
+      "only18plus": "Only users over 18 years old can use Bless!",
+      "dateEmpty": "Please select a date",
+      "atLeastOneImage": "Your profile must have at least one photo",
+      "selectOneOption": "Please select an option",
+      "cantBeEmpty": "This field cannot be empty"
+    },
+
+    "noResults": {
+      "discover": {
+        "title": "Oops!",
+        "text": "Adjust the filters to widen your search.",
+        "CTA": "Adjust filters"
+      },
+      "matches": {
+        "title": "Your connections",
+        "text": "Here you will see the list of people you have already connected with and you can interact with them."
+      },
+      "likesReceived": {
+        "title": "Awaiting your response",
+        "text": "Here you will find the people who liked you."
+      },
+      "likes": {
+        "title": "Your likes",
+        "text": "Here you will find the people you liked."
+      },
+      "dislikes": {
+        "title": "Changed your mind?",
+        "text": "Here you will find the people you passed on."
+      },
+      "chats": {
+        "title": "Chat",
+        "text": "Here are the messages between you and the people you've connected with."
+      },
+      "feed": {
+        "title": "Invite your friends!",
+        "text": "Here you will see posts from people connected with you.\n\nThe best way to fill this wall with interesting tips on things to do and places to visit is to invite your friends to join you on Bless."
+      }
+    },
+    "social": {
+      "createPost": "Create post",
+      "publishSomething": "Post something interesting",
+      "category": "Category",
+      "chooseAPicture": "Select a photo",
+      "caption": "Caption",
+      "publish": "Publish",
+      "editPost": "Edit Post",
+      "deletePostModal": {
+        "title": "Delete post",
+        "text": "Are you sure you want to delete this post?"
+      }
+    },
+    "referAFriend": {
+      "bannerRefer": {
+        "title": "Send a gift to your friends!",
+        "text": "1 FREE day on the GOLD Plan for each one.",
+        "goldText": "1 FREE day on the GOLD Plan.",
+        "CTA": "See INVITATION link"
+      },
+      "title": "Use Bless\nfor free!",
+      "linkText": "Send your EXCLUSIVE invitation link to friends and use the GOLD features for free*.",
+      "buttonsText": "Use the buttons below, if you prefer:",
+      "shareText": "I have a gift for you!",
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "howItWorks": {
+          "title": "How does it work?",
+          "text": "By sharing your exclusive link, we can detect if the person you invited created an account and became an active user on BLESS."
+        },
+        "rewards": {
+          "title": "What are the rewards*?",
+          "text": "You can receive up to 2 rewards for each friend invited:\n1. ONE DAY of free use* of all GOLD features for each active invitee on BLESS;\n2. ONE WEEK of free use* of all GOLD features for each active invitee who accepts the first connection with another user on BLESS."
+        },
+        "rewardTime": {
+          "title": "How long before rewards are released?",
+          "text": "Rewards are automatically released within 72 hours after the invited account is activated and you will be notified via the App."
+        }
+      },
+      "friends": {
+        "title": "Friends",
+        "day": "1 day",
+        "week": "7 days",
+        "noFriends": "You don't have any invited friends yet 🙁"
+      }
+    },
+
+    "auth": {
+      "login": "Log In",
+      "logout": "Log Out"
+    },
+    "legal": {
+      "termsAndConditions": "Terms of Use",
+      "privacy": "Privacy Policy"
+    },
+
+    "topTabs": {
+      "feed": "Feed",
+      "matches": "Active",
+      "likesReceived": "Who Liked Me",
+      "likes": "I Liked",
+      "dislikes": "I Passed"
+    },
+
+    "topTabsDiscovery": {
+      "affinity": "Affinity",
+      "distance": "Distance"
+    },
+
+    "bottomTabs": {
+      "discover": "Discover",
+      "connections": "Connections",
+      "chat": "Chat",
+      "profile": "Profile"
+    },
+
+    "filters": {
+      "show": "Show me",
+      "women": "Women",
+      "men": "Men",
+      "both": "Both",
+      "age": "Age",
+      "years": "years",
+      "distance": "Distance",
+      "miles": "miles",
+      "km": "km",
+      "unlimited": "Unlimited",
+      "ilookfor": "I am looking for",
+      "friendship": "Friendship",
+      "dating": "Dating",
+      "wedding": "Marriage",
+      "any": "No preference",
+      "iprefer": "I Prefer",
+      "no_children": "No children",
+      "children": "With children",
+      "orderBy": "Sort by"
+    },
+
+    "preferences": {
+      "notifications": "Notifications",
+      "goldOnly": "*Features available only for Gold users",
+
+      "invisibleMode": {
+        "label": "Activate Invisible Mode*",
+        "helperText": "Do not show my profile to other users in the App"
+      },
+      "blockSuggestion": {
+        "label": "Block Content Suggestion*",
+        "helperText": "Do not show the window with content about relationships"
+      },
+      "blockInstant": {
+        "label": "Block Instant Connection*",
+        "helperText": ""
+      },
+      "pushOnMessage": {
+        "label": "When I receive a message"
+      },
+      "pushOnLike": {
+        "label": "When someone likes me"
+      },
+      "pushOnConnect": {
+        "label": "When a connection happens"
+      },
+      "setFreeModal": {
+        "title": "Preferences",
+        "text": "GOLD users have access to special Preference settings"
+      }
+    },
+
+    "match": {
+      "connected": "Connected!",
+      "someonewaiting": "It's up to you now.\nSomeone is waiting for your message!",
+      "sendamessage": "Send a message",
+      "moreconnections": "Find more connections"
+    },
+
+    "connections": {
+      "match": "People you've already connected with",
+      "likesReceived": "People who want to connect with you",
+      "likes": "You liked them, but they haven't connected with you yet",
+      "dislikes": "People you've seen but didn't want to connect with",
+      "likesReceivedFreeModal": {
+        "title": "View profile details",
+        "text": "This action consumes energy.\nDo you want to continue?",
+        "cancel": "Cancel",
+        "ok": "Ok"
+      },
+      "undoFreeModal": {
+        "title": "Changed your mind?",
+        "text": "GOLD members can change their mind at any time",
+        "cancel": "Back",
+        "ok": "I want to be Gold"
+      }
+    },
+
+    "chat": {
+      "search": "Search",
+      "chatlistBannerTitle": "Careful! At least for 9 days",
+      "chatlistNumBannerText": "Take advantage of Bless chat to talk and get to know people before exchanging phone contacts. Your safety is in your hands.",
+      "inputPlaceholder": "Start typing...",
+      "loadMoreMessages": "Load more messages",
+      "sendAudioFreeModal": {
+        "title": "Sending audio"
+      },
+
+      "deleteChat": "Delete Chat",
+      "deleteChatModal": {
+        "title": "Delete Connection",
+        "text": "Attention! By deleting this chat, the connection with this user and all messages will be erased.\n\nThis action cannot be undone.\nDo you want to continue?",
+        "ctaLabel": "Delete connection"
+      }
+    },
+
+    "userDetails": {
+      "connectedAt": "Connected on",
+      "commonInterrests": "Highlighted are the interests you have in common.",
+      "connections": "{{connections}} connections",
+      "deleteConectionModal": {
+        "title": "Delete Connection",
+        "text": "Attention! By deleting the connection with this user, the chat and all messages will be erased.\n\nThis action cannot be undone.\nDo you want to continue?",
+        "ctaLabel": "Delete connection"
+      }
+    },
+
+    "profile": {
+      "title": "Edit profile",
+      "profile": "Profile",
+      "interests": "Interests",
+      "fields": {
+        "email": "Email",
+        "bio": "Bio",
+        "haveChildren": "I have children"
+      },
+      "placeholder": {
+        "bio": "Say something about yourself"
+      },
+      "images": {
+        "title": "My photos",
+        "tip": "Tap the + to add a photo.\nTap the photo to set it as the main one or delete it."
+      },
+      "congratsText": "Congratulations! You are part of a special group of users with over 80% Energy. Enjoy!",
+      "deleteAccount": "Delete my account",
+      "deleteAccountModal": {
+        "title": "Attention!",
+        "text": "This action cannot be undone.\nAll your data will be permanently deleted!\n\nDo you still want to continue?"
+      },
+      "deletedAccountModal": {
+        "title": "We detected that your user was removed from Bless on another device.",
+        "ctaLabel": "Create a new account"
+      },
+      "discardChangesModal": {
+        "title": "Attention!",
+        "text": "Changes will not be saved!\nDo you still want to continue?"
+      },
+      "photoSelector": {
+        "modifyPhoto": "Modify photo",
+        "removePhoto": "Remove photo",
+        "launchCamera": "Open camera",
+        "fromGallery": "Choose from gallery",
+        "makeMain": "Set as main",
+        "photoUpload": "Add photos",
+        "error": "Your profile must have at least one photo"
+      },
+      "completeProfileBanner": {
+        "title": "Earn extra ENERGY\nComplete your profile",
+        "extraInterests": "Choose 5+ extra interests",
+        "extraImages": "Choose 3+ extra images",
+        "completedBio": "Complete the Bio",
+        "maritalStatus": "Provide marital status",
+        "drinkingHabits": "Provide drinking habits"
+      },
+      "profileCompleteModal": {
+        "title": "Congratulations!",
+        "text": "You earned 50% energy by adding extra information to your profile"
+      },
+      "logout": "Log Out"
+    },
+
+    "ui": {
+      "preferences": "Preferences",
+      "profile": "Profile",
+      "cancel": "Cancel",
+      "save": "Save",
+      "discart": "Discard",
+      "open": "Open",
+      "delete": "Delete",
+      "ok": "OK",
+      "ops": "Oops...",
+      "tryagain": "Try again",
+      "confirm": "Confirm",
+      "err_network": "Error connecting to server",
+      "understood": "Understood"
+    },
+
+    "paywall": {
+      "title": "Be Gold",
+      "feature1": "Invisible Mode",
+      "feature2": "Send Audio",
+      "feature3": "Second chance",
+      "feature4": "Unlimited Energy",
+      "feature5": "Instant Connection",
+      "popular": "POPULAR",
+      "hours": "hours",
+      "month": "month",
+      "months": "months",
+      "disclaimer": "* Recurring charge, no commitment.\nYou can cancel at any time.",
+      "processingPayment": "Processing payment",
+      "generalError": "Error processing subscription service",
+      "defaultModal": {
+        "title": "Oops...",
+        "text": "This feature is only available for Gold users.\nBefore continuing, you need to upgrade.",
+        "ctaPrimaryLabel": "I want to be Gold",
+        "ctaSecondaryLabel": "Back"
+      },
+      "successPaymentModal": {
+        "title": "Congratulations!",
+        "text": "GOLD features have been unlocked",
+        "ctaPrimaryLabel": "Continue"
+      },
+      "cancelPaymentModal": {
+        "title": "Purchase canceled",
+        "text": "It seems the purchase process was interrupted",
+        "ctaPrimaryLabel": "Try again later"
+      },
+      "errorPaymentModal": {
+        "title": "Oops...",
+        "text": "There was an error processing your upgrade",
+        "ctaPrimaryLabel": "Try again later"
+      }
+    },
+
+    "energy": {
+      "recharge": "Recharge",
+      "pressToRecharge": "Tap to recharge",
+      "unlimitedRecharges": "Unlimited Recharges",
+      "justClaimed": {
+        "title": "Energy Recharged",
+        "text": "Your energy has been successfully recharged! \n\nRemember, ENERGY is how we reward the most engaged users on Bless. With it, you can enjoy the App's features without interruptions.\n\nDon't forget to come back tomorrow for your FREE daily recharge. Keep your notifications on to be reminded!"
+      },
+      "avaliable": {
+        "title": "Your energy reserve",
+        "text": "We want to connect as many people as possible in 2023!\n\nThat's why some actions on Bless are rewarded with ENERGY, our way of rewarding the most engaged users with the App.\n\nKeep an eye on your notifications to get your free energy recharge."
+      },
+      "unavaliable": {
+        "title": "Free recharge not available",
+        "_text": "You are entitled to 1 FREE daily recharge.\n\nYou can recharge up to 15 minutes after we send the notification by clicking the Battery button above while it is active.\n\nMake sure your notifications are active in your mobile device settings so you don't miss any of the alerts.",
+        "text": "You are entitled to 1 FREE daily recharge.\n\nYou can recharge by clicking the Battery button above while it is active.\n\nMake sure your notifications are active in your mobile device settings so you don't miss any of the alerts."
+      },
+      "lowEnergyBlocked": {
+        "title": "Insufficient energy",
+        "text": "Oops! It looks like you don't have enough energy to perform this action. \n\nOn Bless, some actions require a certain amount of ENERGY. \n\nPlease wait for the next free recharge to continue using all the App's features."
+      },
+      "notifications": {
+        "dailyClaim": {
+          "title": "Checked your energy today?",
+          "body": "Every day Bless rewards its users with an energy “refill.”"
+        },
+        "2dayRemember": {
+          "title": "Keep an Eye!",
+          "body": "You missed our gift yesterday! Log in to Bless and check your energy reserve now!"
+        },
+        "3dayRemember": {
+          "title": "There's a lot of people waiting for you on Bless!",
+          "body": "How about refilling your Energy reserve and connecting with more people"
+        }
+      },
+      "tipsModals": {
+        "lowEnergyGold": {
+          "title": "Congratulations!",
+          "text": "As a special user of Bless, your energy has been automatically recharged. Keep enjoying and exploring all the features of the App without interruptions!"
+        },
+        "lowEnergyFree": {
+          "title": "Oops...",
+          "text": "It looks like you've exhausted all your energy. As a standard Bless user, you are entitled to one free daily recharge."
+        }
+      },
+      "rechargeFreeModal": {
+        "title": "Unlimited Recharges",
+        "text": "GOLD users have unlimited automatic recharges"
+      }
+    },
+    "blockModal": {
+      "title": "Block user",
+      "text": "By blocking {{name}}, you will not be able to connect with them in the future.\nThis action cannot be undone.",
+      "cancel": "Cancel",
+      "block": "Block"
+    },
+
+    "reportModal": {
+      "title": "Report user",
+      "text": "Tell us the reason for the report.\nWe will review it as soon as possible.",
+      "inputPlaceholder": "Write the reason",
+      "disclaimer": "By reporting, you will also block {{name}}. You will not be able to connect with them in the future.\nThis action cannot be undone.",
+      "cancel": "Cancel",
+      "report": "Report"
+    },
+
+    "instantBlockModal": {
+      "title": "Oops!",
+      "text": "This GOLD member chose not to receive Instant Connections"
+    },
+
+    "connectActionBar": {
+      "instantConnectFreeModal": {
+        "title": "Instant Connection",
+        "text": "GOLD users can instantly connect with other users"
+      }
+    },
+
+    "churches": {
+      "adventist": "Adventist",
+      "anglican": "Anglican",
+      "assembly_of_god": "Assembly of God",
+      "bauptist": "Baptist",
+      "catholic": "Catholic",
+      "charismatic": "Charismatic",
+      "christian_congregation": "Christian Congregation",
+      "evangelical": "Evangelical",
+      "god_is_lovee": "God is Love",
+      "lutheran": "Lutheran",
+      "maranata": "Maranatha",
+      "mundial": "Worldwide",
+      "pentecostal": "Pentecostal",
+      "presbyterian": "Presbyterian",
+      "protestant": "Protestant",
+      "quadrangular": "Foursquare",
+      "sara_nossa_terra": "Sara Nossa Terra",
+      "snow_ball": "Snowball",
+      "universal": "Universal Church of the Kingdom of God",
+      "no_denominational": "Non-denominational",
+      "other": "Other"
+    },
+
+    "old": "------------------------------------------------------------------------",
+
+    "navigation": {
+      "back": "Back"
+    },
+    "tutorial": {
+      "welcome": "Welcome!",
+      "seeIntroduction": "Would you like to see a short introduction on how Bless works or start using it right away?",
+      "skip": "Skip",
+      "seeTutorial": "See Tutorial",
+      "dislikeText1": "If you don't like someone, just swipe the card to the left, or press the button",
+      "likeText1": "If you like someone, swipe your card to the right, or press",
+      "likeText2": "If they like you too, you'll connect and can start chatting!",
+      "tapText": "Tap the card to see more information about the person",
+      "moreActions1": "You can also:",
+      "moreActions2": "Undo your actions",
+      "moreActions3": "Instantly connect with the user",
+      "onlyGold": "Only available to Gold users"
+    },
+    "cards": {
+      "distance_prefix": "At ",
+      "distance_suffix": " km",
+      "years": "years"
+    },
+    "settings": {
+      "preferences": "Preferences",
+      "showMe": "Show me on Bless",
+      "showMen": "Show Men",
+      "showWomen": "Show Women",
+      "discovery": "Discover",
+      "visibility": "Visibility",
+      "distanceRadius": "Distance",
+      "distance": { "unlimited": "Unlimited" },
+      "age": "Age",
+      "pushNotifications": "Notifications",
+      "notifications": {
+        "newMatches": "New Bless",
+        "messages": "Messages"
+      },
+      "genderOpt": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "save": "Save",
+      "deleteAccount": "Delete account",
+      "deleteUser": "Delete user?",
+      "deleteConfirm": "All your information, connections, and messages will be deleted! Do you want to continue?",
+      "deleteAreYouSure": "Are you sure?"
+    },
+
+    "subscription": {
+      "upgradeToBlessGold": "Upgrade to Bless Gold",
+      "blessGold": "Bless Gold",
+      "features": {
+        "unlimitedPeople": "See unlimited people",
+        "removeAds": "Remove ads",
+        "undoActions": "Undo your actions",
+        "instantBless": "Instant Bless",
+        "seeLikes": "See who liked you",
+        "changeYourLocation": "Change your location"
+      },
+      "periods": {
+        "month": "Month",
+        "months": "Months",
+        "year": "Year"
+      },
+      "slides": {
+        "header1": "Be Gold",
+        "text1": "Swipe unlimited times, undo actions, get the VIP Badge, and more.",
+        "header2": "Undo actions",
+        "text2": "You can undo actions you regret with Bless Gold.",
+        "header3": "VIP Badge",
+        "text3": "Stand out from other users with the VIP badge.",
+        "header4": "Unlimited Access",
+        "text4": "Have unlimited access to the app and more features coming soon."
+      },
+      "cheapest": "Most economical!",
+      "autoCharge": "Auto-debit. Cancel anytime.\n",
+      "checkingOfferings": "Checking plans",
+      "processingOffer": "Processing your request.\nPlease wait...",
+      "validthru": "Plan valid until",
+      "generalError": "Error processing subscription service"
+    },
+    "receivedLikes": {
+      "peopleWhoLikeYouWillAppearHere": "The people who like you will appear here!",
+      "peopleLikeYou": "people like you!",
+      "personLikeYou": "One person likes you!",
+      "freeBannerText": "Someone wants to meet you! Be a Bless Gold user and find out who it is!",
+      "goldBannerText": "See who it is, and who knows... it could be a Bless!"
+    },
+    "swipeHistory": {
+      "peopleWhoYouSawWillAppearHere": "The people you've seen will appear here!",
+      "freeBannerTitle": "Changed your mind?",
+      "goldBannerTitle": "Review people",
+      "freeBannerText": "Regret disliking someone? With Bless Gold you can change your mind!",
+      "goldBannerText": "...and change your opinion if you want!"
+    },
+    "notification": {
+      "newBless": {
+        "title": "A new Bless!",
+        "areNowConnected": "and you are now connected!"
+      },
+      "liked": "liked you!"
+    }
   }
 }
