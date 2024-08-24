@@ -167,3 +167,10 @@ export const getRefererLink = async (id: string) => {
   });
   return url;
 };
+
+export const isUserGold = (appUser: UserType) => {
+  const isPaidGold = appUser.plan === "gold";
+  const isTempGold = !!appUser.goldUntil && +new Date(appUser.goldUntil) > +new Date();
+
+  return isPaidGold || isTempGold;
+};
