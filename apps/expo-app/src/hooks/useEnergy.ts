@@ -10,16 +10,7 @@ import { EnergyActionKey, EnergyActions } from 'types/energy';
 import { logEvent } from 'utils/analyticsUtils';
 import { isUserGold } from 'utils/planUtils';
 import useModal from './useModal';
-
-const energyActions: EnergyActions = {
-  like: { operation: 'add', value: -5 },
-  dislike: { operation: 'add', value: -5 },
-  revealLike: { operation: 'add', value: -5 },
-  changeSortMode: { operation: 'add', value: -10 },
-  reloadRecomendations: { operation: 'add', value: -10 },
-  recharge: { operation: 'set', value: 50 },
-  fullRecharge: { operation: 'set', value: 100 }
-};
+import { energyActions } from '@bless/settings/energy';
 
 interface UseEnergyArgs {
   claimCheckInterval?: boolean;
