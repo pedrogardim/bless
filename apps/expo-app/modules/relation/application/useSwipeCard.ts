@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, type MutableRefObject } from 'react';
 import { getButtonsFill } from 'utils/swipeUtils';
-import { trpc } from 'modules/common/trpc';
 import { useRouter } from 'expo-router';
 import Swiper, { type SwiperProps } from 'react-native-deck-swiper';
 import type { Recommendation } from '@bless/types/recommendation/type';
 import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
+import useRelation from './useRelation';
 
 export interface UseSwipeCardReturnType
   extends Partial<SwiperProps<Recommendation>> {
@@ -28,11 +28,13 @@ const useSwipeCard = (
     refetch: refetchRecommendations
   } = recommendationsQuery;
 
-  const { mutateAsync: saveRelation, isPending: isLoadingRelation } =
-    trpc.relation.save.useMutation();
-
-  const { mutateAsync: undoRelation, isPending: isLoadingUndo } =
-    trpc.relation.undo.useMutation();
+  const {
+    onLike,
+    onDislike,
+    onInstantLike,
+    onUndo: onUndoMutation,
+    isLoading: isLoadingRelation
+  } = useRelation();
 
   const swipePosition = useRef([0, 0]);
   const swiperRef = useRef<Swiper<Recommendation> | null>(null);
@@ -41,15 +43,10 @@ const useSwipeCard = (
   const [cardIndex, setCardIndex] = useState(0);
   // const [isAdCard, setIsAdCard] = useState(false);
 
-  const isBlocked = isLoading || isLoadingRelation || isLoadingUndo;
+  const isBlocked = isLoading || isLoadingRelation;
 
-  const onSaveRelation = async (
-    index: number,
-    input: Parameters<typeof saveRelation>[0]
-  ) => {
-    const relation = await saveRelation(input);
+  const afterRelationSave = async (index: number) => {
     if (index === recommendations.length - 1) refetchRecommendations();
-    return relation;
   };
 
   // useEffect(() => {
@@ -62,6 +59,7 @@ const useSwipeCard = (
   useEffect(() => {
     if (recommendations.length > 0 && cardIndex !== 0) setCardIndex(0);
   }, [recommendations]);
+
   // useEffect(() => {
   //   setIsAdCard(!!recommendations[cardIndex]?.adCard);
   // }, [recommendations, cardIndex]);
@@ -69,7 +67,7 @@ const useSwipeCard = (
   // const isTutorialCard = !!recommendations[cardIndex]?.tutorialCard;
 
   const undoSwipe = async () => {
-    await undoRelation(recommendations[cardIndex - 1]._id);
+    await onUndoMutation(recommendations[cardIndex - 1]._id);
     setCardIndex(prev => prev - 1);
     setUndoTriggered(false);
   };
@@ -84,10 +82,7 @@ const useSwipeCard = (
     swipePosition.current = [0, 0];
     if (!recommendations) return;
 
-    if (undoTriggered) {
-      undoSwipe();
-      return;
-    }
+    if (undoTriggered) return undoSwipe();
     // if (isTutorialCard && cardNumber === 3) setTutorialCompleted());
     setCardIndex(index + 1);
   };
@@ -97,15 +92,12 @@ const useSwipeCard = (
     const cardUser = recommendations[index];
     // if (isAdCard || isTutorialCard) return;
 
-    const { matchId } = await onSaveRelation(index, {
-      itemId: cardUser._id,
-      type: 'superlike'
-    });
-
-    router.replace({
-      pathname: '/modal/match',
-      params: { userProfileId: cardUser._id, matchId }
-    });
+    const { blocked } = await onInstantLike(cardUser._id);
+    if (blocked) {
+      swiperRef.current?.swipeBack();
+      setCardIndex(index);
+    }
+    afterRelationSave(index);
   };
 
   const onSwipedRight = async (index: number) => {
@@ -114,16 +106,12 @@ const useSwipeCard = (
 
     // if (isAdCard || isTutorialCard) return;
 
-    const { likeBack, matchId } = await onSaveRelation(index, {
-      itemId: cardUser._id,
-      type: 'like'
-    });
-
-    if (likeBack)
-      router.replace({
-        pathname: '/modal/match',
-        params: { userProfileId: cardUser._id, matchId }
-      });
+    const { blocked } = await onLike(cardUser._id);
+    if (blocked) {
+      swiperRef.current?.swipeBack();
+      setCardIndex(index);
+    }
+    afterRelationSave(index);
   };
 
   const onSwipedLeft = async (index: number) => {
@@ -131,7 +119,12 @@ const useSwipeCard = (
     const cardUser = recommendations[index];
     // if (isAdCard || isTutorialCard) return;
 
-    await onSaveRelation(index, { itemId: cardUser._id, type: 'dislike' });
+    const { blocked } = await onDislike(cardUser._id);
+    if (blocked) {
+      swiperRef.current?.swipeBack();
+      setCardIndex(index);
+    }
+    afterRelationSave(index);
   };
 
   const onTapCard = (cardNumber: number) => {
