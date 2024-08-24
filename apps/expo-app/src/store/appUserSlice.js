@@ -60,7 +60,7 @@ export const updateUser = (_id, userData) => async dispatch => {
 
 export const updateUserEnergy = (_id, energyLevel) => async dispatch => {
   try {
-    await authRequest(`users/energy/${_id}`, { energyLevel }, 'PUT');
+    // await authRequest(`users/energy/${_id}`, { energyLevel }, 'PUT'); TEMP!
     dispatch(setUserEnergy(energyLevel));
   } catch (err) {
     throw new Error(err);

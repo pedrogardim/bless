@@ -7,7 +7,7 @@ import { onRemoveMatch } from "../../src/controllers/matchController";
 import { SaveRelationInput } from "@bless/types/relation/schema";
 import { saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../../src/controllers/pushController";
-import { energyActions } from "../../src/utils/energyActions";
+import { checkAndUpdateEnergy } from "../energy/service";
 
 export const saveRelation = async (
   userId: string,
@@ -15,6 +15,10 @@ export const saveRelation = async (
   type: SaveRelationInput["type"]
 ) => {
   const user = await User.findById(userId);
+  if (!user) return {};
+
+  const { blocked, energyLeft } = await checkAndUpdateEnergy(user, type);
+  if (blocked) return { blocked };
 
   await Relation.updateOne(
     { _id: userId },
@@ -26,13 +30,7 @@ export const saveRelation = async (
     { upsert: true }
   );
 
-  await User.updateOne(
-    { _id: userId },
-    {
-      $inc: { energyLevel: -energyActions.newConnection },
-      $pull: { recommendations: itemId },
-    }
-  );
+  await User.updateOne({ _id: userId }, { $pull: { recommendations: itemId } });
 
   checkAndRewardAffiliate("firstLikeReceived", itemId);
 
@@ -41,7 +39,7 @@ export const saveRelation = async (
 
     if (relationBack === "like") {
       const match = await saveMatch(userId, { itemId, isInstant: false });
-      return { likeBack: true, matchId: match._id };
+      return { likeBack: true, matchId: match._id, energyLeft };
     }
 
     sendExpoPushNotification({
@@ -69,10 +67,10 @@ export const saveRelation = async (
     );
 
     const match = await saveMatch(userId, { itemId, isInstant: false });
-    return { likeBack: true, matchId: match._id };
+    return { likeBack: true, matchId: match._id, energyLeft };
   }
 
-  return { likeBack: false, matchId: null };
+  return { likeBack: false, matchId: null, energyLeft };
 };
 
 export const getRelationBack = async (userId: string, itemId: string) => {
