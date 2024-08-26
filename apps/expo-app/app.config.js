@@ -4,9 +4,9 @@ import packagejson from './package.json';
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
   socketUrl: process.env.API_SERVER_URL,
-  termsUrl: 'https://agape-app.com/terms',
-  privacyUrl: 'https://agape-app.com/privacy',
-  deepLinkingDomain: 'https://agape-app.com',
+  termsUrl: 'https://bless.lightstand.io/terms',
+  privacyUrl: 'https://bless.lightstand.io/privacy',
+  deepLinkingDomain: 'https://bless.direct',
   revenuecatCredentials: {
     iosRevCatKey: process.env.REVENUE_CAT_IOS_KEY,
     androidRevCatKey: process.env.REVENUE_CAT_ANDROID_KEY
@@ -25,13 +25,9 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  // Config.apiUrl = 'https://api-production.agape-app.com/api/v1';
-  // Config.socketUrl = 'https://socket-production.agape-app.com/';
   Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
   Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 } else if (process.env.APP_ENV === 'staging') {
-  // Config.apiUrl = 'https://api-staging.agape-app.com/api/v1';
-  // Config.socketUrl = 'https://socket-staging.agape-app.com/';
   Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
   Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
 }
@@ -62,7 +58,7 @@ const config = () => {
         supportsTablet: false,
         bundleIdentifier: 'io.lightstand.bless',
         buildNumber: '16',
-        associatedDomains: ['applinks:agape-app.com'],
+        associatedDomains: ['applinks:bless.lightstand.io'],
         infoPlist: {
           NSCameraUsageDescription:
             'Bless requires access to your camera to let you add pictures to your profile',
@@ -96,7 +92,7 @@ const config = () => {
             data: [
               {
                 scheme: 'https',
-                host: 'agape-app.com',
+                host: 'bless.direct',
                 pathPrefix: '/'
               }
             ],

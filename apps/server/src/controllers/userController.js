@@ -243,9 +243,9 @@ export const getRefererLink = async (req, reply) => {
       campaign: _id,
       custom: _id,
       data: {
-        $desktop_deepviewinfo_outline: 'agape_deepview_upzc',
-        $ios_deepview: 'agape_deepview_upzc',
-        $android_deepview: 'agape_deepview_upzc',
+        $desktop_deepviewinfo_outline: 'agape_deepview_g3td',
+        $ios_deepview: 'agape_deepview_g3td',
+        $android_deepview: 'agape_deepview_g3td',
         $deeplink_path: '/login',
       },
     });
