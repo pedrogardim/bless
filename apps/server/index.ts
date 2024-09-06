@@ -12,6 +12,7 @@ import cookie from "@fastify/cookie";
 
 import { appRouter } from "./trpc/router";
 import { createContext } from "./trpc/context";
+import { logger } from "./utils/logger";
 
 import { ad } from "./src/routes/adRoute.js";
 import { auth } from "./src/routes/authRoute.js";
@@ -27,12 +28,10 @@ import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
-const log = pino({ transport: { target: "pino-pretty" } });
-
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
 export const start = async () => {
-  const app = fastify({ logger: log });
+  const app = fastify({ logger });
 
   app.register(cookie);
   app.register(jwt, { secret: JWT_SECRET });
