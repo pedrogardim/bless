@@ -52,7 +52,7 @@ export default function Dislikes() {
       refreshControl={
         <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
-      className="flex-1"
+      className="p-4"
     >
       {dislikes?.length === 0 && <NoResults variant="dislikes" />}
       {dislikes?.length > 0 && (

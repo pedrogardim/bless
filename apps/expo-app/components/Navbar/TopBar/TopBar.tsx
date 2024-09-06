@@ -56,7 +56,7 @@ const TopBar = () => {
       value={currentRoute}
       options={routes}
       onChange={(value: string) => handleOptionChange(value)}
-      className="mb-4"
+      className="px-4 pt-4"
     />
   );
 };
