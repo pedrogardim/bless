@@ -43,7 +43,7 @@ const Modal: React.FC<ModalProps> = ({
   return (
     <RNModal visible={show} animationType="fade" transparent>
       <Backdrop onPress={onClose} />
-      <View style={style} className="flex justify-center m-auto z-20">
+      <View style={style} className="flex justify-center m-auto z-20 px-4">
         <View className="flex p-6 rounded-3xl bg-background">
           {closeable && (
             <TouchableOpacity

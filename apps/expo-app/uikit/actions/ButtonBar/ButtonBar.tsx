@@ -49,7 +49,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
             key={opt.value}
             onPress={() => onChange(opt.value, index)}
             className={classNames(
-              'flex flex-1 justify-center items-center rounded-full flex-row',
+              'flex flex-1 justify-center items-center rounded-full flex-row px-1',
               selected && 'bg-primary outline'
             )}
           >
@@ -62,6 +62,7 @@ const ButtonBar: React.FC<ButtonBarProps> = ({
             <Text
               size="h6"
               bold={selected}
+              numberOfLines={1}
               className={classNames(selected && 'text-white')}
             >
               {optLabel}
