@@ -9,7 +9,7 @@ import { resetRecommendationsSlice } from './recommendationsSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
-  initialState: { appUser: {} },
+  initialState: { appUser: { _id: '' } },
   reducers: {
     setUser(state, action) {
       state.appUser = action.payload;

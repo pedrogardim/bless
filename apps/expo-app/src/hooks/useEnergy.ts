@@ -40,7 +40,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
           energyLeft = 100;
         }
         if (energyLeft < 0) {
-          let { shouldBlock, preventUpdate } = handleLowEnergy(action);
+          const { shouldBlock, preventUpdate } = handleLowEnergy(action);
           shouldUpdate = !preventUpdate;
           if (shouldBlock) return energyLeft;
         }
