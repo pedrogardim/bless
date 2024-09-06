@@ -2,10 +2,10 @@ import mongoose from "mongoose";
 //@ts-ignore
 import branchio from "branchio-sdk";
 
-import User from "../../src/models/userModel";
+import User from "../user/model";
 import DeletedUser from "../../src/models/deletedUserModel";
-import Relation from "../../src/models/relationModel";
-import Match from "../../src/models/matchModel";
+import Relation from "../relation/model";
+import Match from "../match/model";
 
 import { onRemoveMatch } from "../../src/controllers/matchController";
 import { calculateAffinity, calculateDistance } from "../../src/utils/affinityScore";
@@ -168,9 +168,11 @@ export const getRefererLink = async (id: string) => {
   return url;
 };
 
-export const isUserGold = (appUser: UserType) => {
-  const isPaidGold = appUser.plan === "gold";
-  const isTempGold = !!appUser.goldUntil && +new Date(appUser.goldUntil) > +new Date();
+export const isUserGold = async (id: string) => {
+  const user = await User.findById(id);
+  if (!user) return false;
+  const isPaidGold = user.plan === "gold";
+  const isTempGold = !!user.goldUntil && +new Date(user.goldUntil) > +new Date();
 
   return isPaidGold || isTempGold;
 };

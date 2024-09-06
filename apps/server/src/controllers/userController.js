@@ -6,7 +6,7 @@ dotenv.config();
 
 import User from '../../modules/user/model';
 import DeletedUser from '../models/deletedUserModel.js';
-import Relation from '../models/relationModel.js';
+import Relation from '../../modules/relation/model';
 import Match from '../../modules/match/model';
 import Post from '../models/postsModel.js';
 
