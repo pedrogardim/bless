@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type MutableRefObject } from 'react';
+import { useState, useRef, type MutableRefObject } from 'react';
 import { getButtonsFill } from 'utils/swipeUtils';
 import { useRouter } from 'expo-router';
 import Swiper, { type SwiperProps } from 'react-native-deck-swiper';
@@ -67,9 +67,11 @@ const useSwipeCard = (
   // const isTutorialCard = !!recommendations[cardIndex]?.tutorialCard;
 
   const undoSwipe = async () => {
-    await onUndoMutation(recommendations[cardIndex - 1]._id);
-    setCardIndex(prev => prev - 1);
+    const cardUser = recommendations[cardIndex - 1];
+    const { blocked } = await onUndoMutation(cardUser._id);
     setUndoTriggered(false);
+    if (blocked) return swiperRef?.current?.jumpToCardIndex(cardIndex);
+    setCardIndex(prev => prev - 1);
   };
 
   const onUndo = () => {
