@@ -1,13 +1,12 @@
 import { FC, ReactNode, useState } from 'react';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import Animated from 'react-native-reanimated';
 
-import { ConnectButton, Modal } from 'uikit';
+import { Modal } from 'uikit';
 import { LoadingIndicator } from 'components/LoadingIndicator';
 
-import useRelation from 'hooks/useRelation';
 import useActionBarScroll from './useActionBarScroll';
 
 import { useLazyGetUserMatchesQuery } from 'store/matchApi';
@@ -17,12 +16,13 @@ import {
   useLazyGetReceivedLikesQuery
 } from 'store/relationApi';
 
-import { removeRecommendation } from 'store/recommendationsSlice';
 import { useGetUserProfileQuery } from 'store/userApi';
 
 import { RootState } from 'types/store';
 import { useTranslation } from 'react-i18next';
-import { isUserGold } from 'utils/planUtils';
+import SwipeScreenButtons from 'modules/recommendation/components/CardDeck/partials/SwipeScreenButtons';
+import useRelation from 'modules/relation/application/useRelation';
+import { useRecommendations } from 'modules/recommendation/application/useRecommendations';
 
 type ScreenType =
   | 'discover'
@@ -43,17 +43,11 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 }) => {
   const { t } = useTranslation();
   const router = useRouter();
-  const dispatch = useDispatch();
   const { appUser } = useSelector((state: RootState) => state.appUser);
   const { screen, matchId, relationType } = useLocalSearchParams();
-  const {
-    onLike,
-    onDislike,
-    onInstantConnect,
-    onUndo,
-    onMatchRemove,
-    isSaving
-  } = useRelation();
+  const { onLike, onDislike, onInstantLike, onMatchRemove, isLoading } =
+    useRelation();
+  const { removeRecommendation } = useRecommendations();
 
   const screenType = screen as ScreenType;
 
@@ -64,7 +58,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const [refetchLikes] = useLazyGetLikesQuery();
   const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();
 
-  const { data: userProfile, isLoading } = useGetUserProfileQuery({
+  const { data: userProfile } = useGetUserProfileQuery({
     _id: itemId,
     targetId: appUser._id
   });
@@ -81,64 +75,38 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   }[screenType];
 
   const handleDislikePress = async () => {
-    let success;
-    switch (screenType) {
-      case 'matches':
-        setOpenDeleteMatchModal(true);
-        break;
-      case 'likes':
-        if (!isUserGold(appUser)) {
-          router.push('/modal/paywall');
-          return;
-        }
-        success = await onUndo(itemId);
-      default:
-        success = await onDislike(itemId);
-        refetchCurrentScreen(appUser._id);
-        refetchDislikes(appUser._id);
+    if (screenType === 'matches') {
+      setOpenDeleteMatchModal(true);
+    } else {
+      const { blocked } = await onDislike(itemId);
+      if (blocked) return;
+      removeRecommendation(itemId);
+      refetchCurrentScreen(appUser._id);
+      router.back();
     }
-    if (success) router.back();
   };
 
   const handleLikePress = async () => {
-    let success;
-    switch (screenType) {
-      case 'dislikes':
-        if (!isUserGold(appUser)) {
-          router.push('/modal/paywall');
-          return;
-        }
-        success = await onUndo(itemId);
-      default:
-        success = await onLike(itemId);
-        refetchCurrentScreen(appUser._id);
-        refetchLikes(appUser._id);
-    }
-    if (success) router.back();
+    const { blocked, likeBack } = await onLike(itemId);
+    if (blocked) return;
+    removeRecommendation(itemId);
+    refetchCurrentScreen(appUser._id);
+    if (!likeBack) router.back();
   };
 
   const handleInstantLikePress = async () => {
-    if (!isUserGold(appUser)) {
-      router.push({
-        pathname: '/modal/paywall',
-        params: {
-          title: t('connectActionBar.instantConnectFreeModal.title'),
-          text: t('connectActionBar.instantConnectFreeModal.text')
-        }
-      });
-      return;
-    }
+    if (userProfile.preferences.blockInstant) return setInstantBlockModal(true);
 
-    if (userProfile.preferences.blockInstant) {
-      setInstantBlockModal(true);
-      return;
-    }
-
-    await onInstantConnect(itemId);
-    if (screenType === 'discover') {
-      dispatch(removeRecommendation(itemId));
-    }
+    const { blocked } = await onInstantLike(itemId);
+    if (blocked) return;
+    removeRecommendation(itemId);
     refetchCurrentScreen(appUser._id);
+  };
+
+  const handleDeleteMatch = async () => {
+    await onMatchRemove(matchId as string, appUser._id, itemId as string);
+    setOpenDeleteMatchModal(false);
+    router.back();
   };
 
   const dislikeDisabled = screenType === 'dislikes';
@@ -149,7 +117,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     relationType === 'superlike';
   return (
     <>
-      {isSaving && <LoadingIndicator />}
+      {isLoading && <LoadingIndicator />}
       <Animated.ScrollView
         scrollEventThrottle={16}
         onScroll={scrollHandler}
@@ -162,22 +130,22 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
           className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
           style={actionBarStyle}
         >
-          <View className="flex-row items-center justify-center gap-x-6">
-            <ConnectButton
-              type="dislike"
-              disabled={dislikeDisabled}
-              onPress={handleDislikePress}
-            />
-            <ConnectButton
-              type="like"
-              size="large"
-              disabled={likeDisabled}
-              onPress={handleLikePress}
-            />
-            <ConnectButton
-              type="instant"
-              disabled={instantLikeDisabled}
-              onPress={handleInstantLikePress}
+          <View className="flex-row items-center justify-center pb-4">
+            <SwipeScreenButtons
+              variant="filled"
+              isSwiper={false}
+              actions={{
+                dislike: handleDislikePress,
+                like: handleLikePress,
+                undo: () => {},
+                superlike: handleInstantLikePress
+              }}
+              disabledActions={{
+                dislike: dislikeDisabled,
+                like: likeDisabled,
+                undo: false,
+                superlike: instantLikeDisabled
+              }}
             />
           </View>
         </Animated.View>
@@ -200,12 +168,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
         onClose={() => setOpenDeleteMatchModal(false)}
         ctaPrimary={{
           label: t('userDetails.deleteConectionModal.ctaLabel'),
-          onPress: async () => {
-            await onMatchRemove(matchId as string, itemId as string);
-            refetchMatches(appUser._id);
-            setOpenDeleteMatchModal(false);
-            router.back();
-          }
+          onPress: handleDeleteMatch
         }}
         ctaSecondary={{
           label: t('ui.cancel'),
