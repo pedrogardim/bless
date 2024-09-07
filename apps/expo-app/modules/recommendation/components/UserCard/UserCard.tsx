@@ -8,8 +8,9 @@ import { birthdayToYearAge } from 'utils/index';
 import { Text } from 'uikit/foundation';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Recommendation } from '@bless/types/recommendation/type';
+import { StatusTag } from 'uikit/feedback';
 
-export const UserCard = ({ profile, distance }: Recommendation) => {
+export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
   const { t } = useTranslation();
 
   const distance_label =
@@ -24,16 +25,24 @@ export const UserCard = ({ profile, distance }: Recommendation) => {
   };
 
   return (
-    <View className="flex-1 bg-gray-2 m-0 rounded-3xl overflow-hidden">
+    <View className="flex-1 bg-gray-2 m-0 rounded-4xl overflow-hidden">
       <ImageBackground
         source={cardImageSource}
-        className="flex-1 w-full rounded-3xl pb-20"
+        className="flex-1 w-full rounded-3xl pb-24"
       >
         <LinearGradient
           colors={['transparent', 'rgba(0,0,0,0.4)', 'rgba(0,0,0,0.7)']}
           className="absolute bottom-0 w-full h-full"
         />
         <View className="flex-1 justify-end px-4 gap-y-1">
+          {affinity && (
+            <StatusTag
+              status="primary"
+              iconName="set-center"
+              size="medium"
+              label={Math.round(affinity)}
+            />
+          )}
           <View className="flex-col w-full">
             <Text bold className="text-white text-3xl mr-2" numberOfLines={1}>
               {profile?.firstName || ''}
@@ -60,13 +69,13 @@ export const UserCard = ({ profile, distance }: Recommendation) => {
           </View>
           {profile?.interests && (
             <View className="flex-1 flex-row flex-wrap max-h-[52px] overflow-hidden gap-1">
-              {/* {Object.entries(profile.interests)
-                .filter(e => e[0] === 'church')
-                .map(categ =>
-                  categ[1].map(e => (
-                    <Tag label={t(`MyInterests.${e}`)} key={e} />
-                  ))
-                )} */}
+              {profile.church && (
+                <View className="border border-white px-1 rounded-md">
+                  <Text className="text-white">
+                    {t(`churches.${profile.church}`)}
+                  </Text>
+                </View>
+              )}
               {profile.interests.map(item => (
                 <View
                   className="border border-white px-1 rounded-md"

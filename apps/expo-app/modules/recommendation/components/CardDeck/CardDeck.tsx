@@ -17,6 +17,7 @@ export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
     swipePosition,
     swiperRef,
     isBlocked,
+    cardIndex,
     ...deckProps
     // isAdCard,
     // isTutorialCard,
@@ -45,6 +46,7 @@ export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
           height: '100%'
         }}
         cards={recommendations}
+        cardIndex={cardIndex}
         renderCard={
           data =>
             // data.tutorialCard ? (
@@ -66,11 +68,18 @@ export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
         {...deckProps}
       />
       <SwipeScreenButtons
+        className="absolute bottom-0 pb-2 mb-3"
         swipePosition={swipePosition}
         swiperRef={swiperRef}
         isSwiperBlocked={isBlocked}
         isAdCard={false} //TODO
-        onUndo={onUndo}
+        isSwiper={true}
+        actions={{
+          like: () => swiperRef.current?.swipeRight(),
+          dislike: () => swiperRef.current?.swipeLeft(),
+          superlike: () => swiperRef.current?.swipeTop(),
+          undo: onUndo
+        }}
       />
     </>
   );

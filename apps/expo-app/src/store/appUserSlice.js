@@ -9,7 +9,7 @@ import { resetRecommendationsSlice } from './recommendationsSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
-  initialState: { appUser: {} },
+  initialState: { appUser: { _id: '' } },
   reducers: {
     setUser(state, action) {
       state.appUser = action.payload;
@@ -60,7 +60,7 @@ export const updateUser = (_id, userData) => async dispatch => {
 
 export const updateUserEnergy = (_id, energyLevel) => async dispatch => {
   try {
-    await authRequest(`users/energy/${_id}`, { energyLevel }, 'PUT');
+    // await authRequest(`users/energy/${_id}`, { energyLevel }, 'PUT'); TEMP!
     dispatch(setUserEnergy(energyLevel));
   } catch (err) {
     throw new Error(err);

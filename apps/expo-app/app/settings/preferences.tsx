@@ -79,7 +79,7 @@ export default function Preferences() {
       <Container safeArea="none" className="justify-between">
         <View className="gap-y-3">
           <Stack.Screen options={{ title: t('ui.preferences') }} />
-          <View className="px-4 pt-2 pb-4 border border-gray-3 rounded-2xl gap-y-2">
+          <View className="px-4 pt-2 pb-4 border border-gray-1 rounded-2xl gap-y-2">
             {['invisibleMode', /* 'blockSuggestion', */ 'blockInstant'].map(
               item => (
                 <View key={item}>

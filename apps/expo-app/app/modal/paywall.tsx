@@ -219,7 +219,7 @@ export default function Paywall() {
                   t('paywall.defaultModal.ctaSecondaryLabel'),
                 onPress: () => {
                   setShowModal(false);
-                  router.back();
+                  // router.back();
                 }
               }
             : undefined
