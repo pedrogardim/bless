@@ -46,7 +46,11 @@ const useSwipeCard = (
   const isBlocked = isLoading || isLoadingRelation;
 
   const afterRelationSave = async (index: number) => {
-    if (index === recommendations.length - 1) refetchRecommendations();
+    if (index === recommendations.length - 1) {
+      refetchRecommendations();
+      setCardIndex(0);
+      swiperRef.current?.jumpToCardIndex(0);
+    }
   };
 
   // useEffect(() => {
@@ -55,10 +59,6 @@ const useSwipeCard = (
   //     setIsLastSwipe(false);
   //   }
   // }, [isSavingRelation, isLastSwipe, appUser, dispatch]);
-
-  useEffect(() => {
-    if (recommendations.length > 0 && cardIndex !== 0) setCardIndex(0);
-  }, [recommendations]);
 
   // useEffect(() => {
   //   setIsAdCard(!!recommendations[cardIndex]?.adCard);
