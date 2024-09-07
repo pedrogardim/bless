@@ -4,7 +4,7 @@ import { Container } from 'uikit/structure';
 
 export default function Layout() {
   return (
-    <Container safeArea="none">
+    <Container safeArea="none" className="p-0">
       <TopBar />
       <Slot />
     </Container>

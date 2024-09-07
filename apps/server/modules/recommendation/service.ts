@@ -9,7 +9,7 @@ import { Recommendation } from "@bless/types/recommendation/type";
 
 const recommendationSize = 10;
 
-export const getRecommendations = async (userId: string) => {
+export const getRecommendations = async (userId: string, regenerate: boolean) => {
   const user = await User.findOne({ _id: new mongoose.Types.ObjectId(userId) });
 
   if (!user) throw new Error("User not found");
@@ -22,7 +22,7 @@ export const getRecommendations = async (userId: string) => {
     {
       $match: { _id: { $in: user.recommendations?.map((id) => new mongoose.Types.ObjectId(id)) } },
     },
-    addFieldPipelineStep(user),
+    ...addFieldPipelineStep(user),
     {
       $project: {
         distance: { $divide: ["$distance_in_meters", 1000] },
@@ -90,8 +90,8 @@ export const regenerateRecommendations = async (user: IUser) => {
         }),
       },
     },
-    addFieldPipelineStep(user),
-    user.filter.sortMode === "affinity" && { $sample: { size: recommendationSize } },
+    ...addFieldPipelineStep(user),
+    user.filter.sortMode === "affinity" && { $sort: { affinity: -1 } },
     user.filter.sortMode === "distance" && { $sort: { distance_in_meters: 1 } },
     {
       $limit: recommendationSize,
@@ -115,34 +115,57 @@ export const regenerateRecommendations = async (user: IUser) => {
   return recommendations;
 };
 
-const addFieldPipelineStep = (user: IUser) => ({
-  $addFields: {
-    affinity: {
-      $add: [
-        0.5,
-        {
-          $cond: {
-            if: { $eq: ["profile.church", user.profile.church] },
-            then: 0.1,
-            else: 0,
-          },
-        },
-        {
-          $divide: [
-            {
-              $multiply: [
-                {
-                  $size: {
-                    $setIntersection: ["$profile.interests", user.profile.interests],
-                  },
-                },
-                0.4,
-              ],
+const addFieldPipelineStep = (user: IUser) => [
+  {
+    $addFields: {
+      affinity: {
+        $add: [
+          50,
+          {
+            $cond: {
+              if: { $eq: ["profile.church", user.profile.church] },
+              then: 10,
+              else: 0,
             },
-            user.profile.interests.length,
-          ],
-        },
-      ],
+          },
+          {
+            $multiply: [
+              {
+                $size: {
+                  $setIntersection: ["$profile.interests", user.profile.interests],
+                },
+              },
+              10,
+            ],
+          },
+          // {
+          //   $divide: [
+          //     {
+          //       $multiply: [
+          //         {
+          //           $size: {
+          //             $setIntersection: ["$profile.interests", user.profile.interests],
+          //           },
+          //         },
+          //         40,
+          //       ],
+          //     },
+          //     user.profile.interests.length,
+          //   ],
+          // },
+        ],
+      },
     },
   },
-});
+  {
+    $set: {
+      affinity: {
+        $cond: {
+          if: { $gt: ["$affinity", 100] },
+          then: 100,
+          else: "$affinity",
+        },
+      },
+    },
+  },
+];

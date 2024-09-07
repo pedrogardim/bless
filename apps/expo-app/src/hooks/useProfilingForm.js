@@ -31,7 +31,6 @@ const useProfilingForm = (...fields) => {
   }, [appUser]);
 
   const onChange = (field, newValue) => {
-    console.log('onChange', field, newValue);
     validate(field, newValue);
     dispatch(setProfilingUserKey({ key: field, value: newValue }));
     if (

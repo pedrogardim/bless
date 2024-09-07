@@ -21,9 +21,8 @@ export default function Filter() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
-  const { sortMode } = useSelector(state => state.recommendations);
   const [userFilter, setUserFilter] = useState(appUser.filter);
-  const { relationship, children, ageRange, distance } = userFilter;
+  const { relationship, children, ageRange, distance, sortMode } = userFilter;
   const utils = trpc.useUtils();
 
   const relationValue = relationship || 'any';
@@ -83,12 +82,12 @@ export default function Filter() {
             options={orderOptions}
             label={t('filters.orderBy')}
             value={sortMode} // TODO
-            onChange={v => onChange('relationship', v)}
+            onChange={v => onChange('sortMode', v)}
           />
           <Slider
             label={t('filters.age')}
             labelFormat={age =>
-              `${age as number[][0]} - ${age as number[][1]} ${t(
+              `${(age as number[])[0]} - ${(age as number[])[1]} ${t(
                 'filters.years'
               )}`
             }

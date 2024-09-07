@@ -1,0 +1,12 @@
+{
+  "name": "@bless/settings",
+  "version": "1.0.0",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "dependencies": {
+    "@bless/types": "*"
+  },
+  "scripts": {
+    "type-check": "tsc"
+  }
+}
