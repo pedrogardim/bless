@@ -33,7 +33,7 @@ export default function Matches() {
       refreshControl={
         <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
-      className="flex-1"
+      className="p-4"
     >
       {matches?.length === 0 && <NoResults variant="matches" />}
       {matches?.length > 0 && (

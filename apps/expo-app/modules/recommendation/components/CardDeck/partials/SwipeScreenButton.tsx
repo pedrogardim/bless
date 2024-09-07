@@ -1,21 +1,20 @@
+import classNames from 'classnames';
 import React, { useRef } from 'react';
 import { TouchableWithoutFeedback, Animated, Easing, View } from 'react-native';
 
-// @ts-ignore
+// @ts-expect-error icon
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-
-// import styles from './styles';
-const styles = {};
 
 import { hexToRgb } from 'utils/swipeUtils';
 
-interface SwipeScreenButtonProps {
+export interface SwipeScreenButtonProps {
   onPress: () => void;
   icon: string;
   color: string;
   disabled?: boolean;
   size?: number;
   intensity?: number;
+  variant?: 'filled' | 'outlined';
 }
 
 const SwipeScreenButton = ({
@@ -23,7 +22,8 @@ const SwipeScreenButton = ({
   icon,
   color,
   disabled,
-  size = 33,
+  size = 40,
+  variant = 'outlined',
   intensity
 }: SwipeScreenButtonProps) => {
   const scaleValue = useRef(new Animated.Value(0));
@@ -53,13 +53,19 @@ const SwipeScreenButton = ({
   return (
     <TouchableWithoutFeedback onPress={handlePress} disabled={disabled}>
       <Animated.View
-        className={`flex-row items-center justify-center rounded-full border`}
+        className={classNames(
+          `flex-row items-center justify-center rounded-full`,
+          variant === 'outlined' && 'border'
+        )}
         style={[{ borderColor: color }, getButtonStyle(scaleValue.current)]}
       >
         <View
           className="absolute w-full h-full rounded-full"
           style={{
-            backgroundColor: hexToRgb(color, (intensity as number) * 0.8)
+            backgroundColor:
+              variant === 'filled'
+                ? 'white'
+                : hexToRgb(color, (intensity as number) * 0.8)
           }}
         />
         <Icon

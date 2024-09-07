@@ -2,8 +2,8 @@ import mongoose from 'mongoose';
 import boom from 'boom';
 import moment from 'moment';
 
-import User from '../models/userModel.js';
-import Relation from '../models/relationModel.js';
+import User from '../../modules/user/model';
+import Relation from '../../modules/relation/model';
 
 import { updateUserActivity } from './userController.js';
 

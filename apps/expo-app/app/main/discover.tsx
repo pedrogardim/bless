@@ -17,8 +17,9 @@ export default function Discover() {
     <View className="flex-1">
       <ButtonIcon
         icon="tune"
+        size="medium"
         variant="primary"
-        className="absolute right-2 top-2 z-50 shadow-lg"
+        className="absolute right-4 top-4 z-50 shadow-lg"
         onPress={() => router.push('/modal/filters')}
       />
       {isFetching && <LoadingIndicator showBackground={false} />}

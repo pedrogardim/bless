@@ -1,43 +1,52 @@
 import React, { useState, useEffect, MutableRefObject } from 'react';
-import { View } from 'react-native';
+import { View, ViewProps } from 'react-native';
 import Swiper from 'react-native-deck-swiper';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import SwipeScreenButton from './SwipeScreenButton';
+import SwipeScreenButton, { SwipeScreenButtonProps } from './SwipeScreenButton';
 import type { Recommendation } from '@bless/types/recommendation/type';
 import { theme } from '../../../../../tailwind.config';
 
-type SwipeType = 'swipeLeft' | 'swipeRight' | 'swipeTop' | 'undo';
+type SwipeType = 'dislike' | 'like' | 'superlike' | 'undo';
 
-interface SwipeScreenButtonsProps {
-  swiperRef: MutableRefObject<Swiper<Recommendation> | null>;
-  swipePosition: MutableRefObject<number[]>;
-  isSwiperBlocked: boolean;
-  isAdCard: boolean;
-  onUndo: () => void;
+interface SwipeScreenButtonsProps extends ViewProps {
+  swiperRef?: MutableRefObject<Swiper<Recommendation> | null>;
+  swipePosition?: MutableRefObject<number[]>;
+  isSwiperBlocked?: boolean;
+  isAdCard?: boolean;
+  variant?: SwipeScreenButtonProps['variant'];
+  onUndo?: () => void;
+  actions: Record<SwipeType, () => void>;
+  disabledActions?: Record<SwipeType, boolean>;
+  isSwiper: boolean;
 }
 
 const SwipeScreenButtons = ({
-  swiperRef,
   isSwiperBlocked,
   isAdCard,
   swipePosition,
-  onUndo
+  variant = 'outlined',
+  isSwiper,
+  actions,
+  disabledActions = {
+    like: false,
+    dislike: false,
+    superlike: false,
+    undo: false
+  },
+  style
 }: SwipeScreenButtonsProps) => {
-  const insets = useSafeAreaInsets();
   const colors = theme?.extend?.colors;
   const [buttonsBlocked, setButtonsBlocked] = useState(false);
   const [buttonsFill, setButtonsFill] = useState([0, 0]);
 
   useEffect(() => {
-    if (buttonsBlocked) {
-      setTimeout(() => setButtonsBlocked(false), 350);
-    }
+    if (buttonsBlocked) setTimeout(() => setButtonsBlocked(false), 350);
   }, [buttonsBlocked]);
 
   useEffect(() => {
+    if (!isSwiper) return;
     const animInterval = setInterval(
-      () => setButtonsFill(swipePosition.current),
+      () => swipePosition?.current && setButtonsFill(swipePosition.current),
       //60fps
       1000 / 60
     );
@@ -47,47 +56,46 @@ const SwipeScreenButtons = ({
   }, [swipePosition]);
 
   const handleButtonPress = (action: SwipeType) => {
-    if (buttonsBlocked || isSwiperBlocked || !swiperRef.current) return;
-    if (action === 'undo') {
-      onUndo();
-      return;
-    }
-    if (!isAdCard) {
-      swiperRef.current[action]();
-    } else {
-      swiperRef.current.swipeLeft();
-    }
+    if (isSwiper && (buttonsBlocked || isSwiperBlocked)) return;
+    actions[action]();
   };
 
   return (
-    <View
-      className="absolute bottom-0 flex-row items-center justify-evenly w-full pb-2"
-      style={[{ bottom: insets.bottom + 10 }]}
-    >
+    <View className="flex-row items-center justify-evenly w-full" style={style}>
       {!isAdCard && (
         <>
+          {isSwiper && (
+            <SwipeScreenButton
+              onPress={() => handleButtonPress('undo')}
+              icon="arrow-u-left-top"
+              color={colors.info.dark}
+              variant={variant}
+              disabled={disabledActions['undo']}
+              // size={23}
+            />
+          )}
           <SwipeScreenButton
-            onPress={() => handleButtonPress('undo')}
-            icon="arrow-u-left-top"
-            color={colors.info.dark}
-            // size={23}
-          />
-          <SwipeScreenButton
-            onPress={() => handleButtonPress('swipeLeft')}
+            onPress={() => handleButtonPress('dislike')}
             icon="close-thick"
             color={colors.danger.DEFAULT}
             intensity={buttonsFill[0]}
+            variant={variant}
+            disabled={disabledActions['dislike']}
           />
           <SwipeScreenButton
-            onPress={() => handleButtonPress('swipeRight')}
+            onPress={() => handleButtonPress('like')}
             icon="heart"
             color={colors.success.DEFAULT}
             intensity={buttonsFill[1]}
+            variant={variant}
+            disabled={disabledActions['like']}
           />
           <SwipeScreenButton
-            onPress={() => handleButtonPress('swipeTop')}
+            onPress={() => handleButtonPress('superlike')}
             icon="lightning-bolt"
             color={colors.info.DEFAULT}
+            variant={variant}
+            disabled={disabledActions['superlike']}
             // size={23}
           />
         </>

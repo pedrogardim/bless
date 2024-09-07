@@ -53,7 +53,7 @@ export default function LikesReceived() {
         refreshControl={
           <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
         }
-        className="flex-1"
+        className="p-4"
       >
         {receivedLikes?.length === 0 && <NoResults variant="likesReceived" />}
         {receivedLikes?.length > 0 && (

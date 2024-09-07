@@ -49,7 +49,7 @@ export default function Likes() {
       refreshControl={
         <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
       }
-      className="flex-1"
+      className="p-4"
     >
       {likes?.length === 0 && <NoResults variant="likes" />}
       {likes?.length > 0 && (

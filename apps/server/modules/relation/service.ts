@@ -7,7 +7,8 @@ import { onRemoveMatch } from "../../src/controllers/matchController";
 import { SaveRelationInput } from "@bless/types/relation/schema";
 import { saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../../src/controllers/pushController";
-import { energyActions } from "../../src/utils/energyActions";
+import { checkAndUpdateEnergy } from "../energy/service";
+import { isUserGold } from "../user/service";
 
 export const saveRelation = async (
   userId: string,
@@ -15,33 +16,52 @@ export const saveRelation = async (
   type: SaveRelationInput["type"]
 ) => {
   const user = await User.findById(userId);
+  if (!user) return {};
+  const userOid = new mongoose.Types.ObjectId(userId);
+  const itemOid = new mongoose.Types.ObjectId(itemId);
 
-  await Relation.updateOne(
-    { _id: userId },
-    {
-      $push: {
-        swipes: { uid: new mongoose.Types.ObjectId(itemId), type, createdAt: new Date() },
+  const { blocked, energyLeft } = await checkAndUpdateEnergy(user, type);
+  if (blocked) return { blocked };
+
+  const relation = await Relation.findOne({ _id: userOid, "swipes.uid": itemOid });
+
+  const current = relation?.swipes.find((swipe) => swipe.uid.toString() === itemId);
+
+  if (current?.type === type) return {};
+
+  if (current) {
+    await Relation.updateOne(
+      { _id: userOid, "swipes.uid": itemOid },
+      {
+        $set: {
+          "swipes.$.type": type,
+          "swipes.$.createdAt": new Date(),
+        },
       },
-    },
-    { upsert: true }
-  );
+      { upsert: true }
+    );
+  } else {
+    await Relation.updateOne(
+      { _id: userOid },
+      {
+        $push: {
+          swipes: { uid: itemOid, type, createdAt: new Date() },
+        },
+      },
+      { upsert: true }
+    );
 
-  await User.updateOne(
-    { _id: userId },
-    {
-      $inc: { energyLevel: -energyActions.newConnection },
-      $pull: { recommendations: itemId },
-    }
-  );
+    await User.updateOne({ _id: userId }, { $pull: { recommendations: itemOid } });
+  }
 
   checkAndRewardAffiliate("firstLikeReceived", itemId);
 
   if (type === "like") {
     const relationBack = await getRelationBack(itemId, userId);
 
-    if (relationBack === "like") {
+    if (relationBack === "like" || relationBack === "superlike") {
       const match = await saveMatch(userId, { itemId, isInstant: false });
-      return { likeBack: true, matchId: match._id };
+      return { likeBack: true, matchId: match._id, energyLeft };
     }
 
     sendExpoPushNotification({
@@ -59,20 +79,20 @@ export const saveRelation = async (
   if (type === "superlike") {
     // TODO: Check user gold
     await Relation.updateOne(
-      { _id: new mongoose.Types.ObjectId(itemId) },
+      { _id: itemOid },
       {
         $push: {
-          swipes: { uid: new mongoose.Types.ObjectId(userId), type, createdAt: new Date() },
+          swipes: { uid: userOid, type, createdAt: new Date() },
         },
       },
       { upsert: true }
     );
 
     const match = await saveMatch(userId, { itemId, isInstant: false });
-    return { likeBack: true, matchId: match._id };
+    return { likeBack: true, matchId: match._id, energyLeft };
   }
 
-  return { likeBack: false, matchId: null };
+  return { likeBack: false, matchId: null, energyLeft };
 };
 
 export const getRelationBack = async (userId: string, itemId: string) => {
@@ -92,16 +112,19 @@ export const getRelationBack = async (userId: string, itemId: string) => {
 };
 
 export const undoRelation = async (userId: string, itemId: string) => {
+  const isGold = await isUserGold(userId);
+  if (!isGold) return { blocked: true };
+
   const relation = await Relation.updateOne(
     { _id: new mongoose.Types.ObjectId(userId) },
-    { $pull: { swipes: { uid: itemId } } }
+    { $pull: { swipes: { uid: new mongoose.Types.ObjectId(itemId) } } }
   );
 
   await User.updateOne({ _id: userId }, { $push: { recommendations: itemId } });
 
   // Check match existance
-  const match = await Match.findOne({ $all: [{ match: { $all: [userId, itemId] } }] });
+  const match = await Match.findOne({ match: { $all: [userId, itemId] } });
   if (match) await onRemoveMatch(match._id);
 
-  return relation;
+  return { ...relation, blocked: false };
 };
