@@ -50,7 +50,7 @@ const config = () => {
       splash: {
         image: './assets/images/splash.png',
         resizeMode: 'contain',
-        backgroundColor: '#343434'
+        backgroundColor: '#FFFFFF'
       },
 
       ios: {
@@ -80,7 +80,7 @@ const config = () => {
       android: {
         adaptiveIcon: {
           foregroundImage: './assets/images/adaptive-icon.png',
-          backgroundColor: '#343434'
+          backgroundColor: '#FFFFFF'
         },
         googleServicesFile: './config/google-services.json',
         package: 'io.lightstand.bless',
