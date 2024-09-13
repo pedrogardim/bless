@@ -54,7 +54,7 @@ const config = () => {
       },
 
       ios: {
-        googleServicesFile: './config/google-services.plist',
+        googleServicesFile: './credentials/google-services.plist',
         supportsTablet: false,
         bundleIdentifier: 'io.lightstand.bless',
         buildNumber: '16',
@@ -82,7 +82,7 @@ const config = () => {
           foregroundImage: './assets/images/adaptive-icon.png',
           backgroundColor: '#FFFFFF'
         },
-        googleServicesFile: './config/google-services.json',
+        googleServicesFile: './credentials/google-services.json',
         package: 'io.lightstand.bless',
         versionCode: 16,
         intentFilters: [
