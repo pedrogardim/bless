@@ -1,5 +1,4 @@
-import { z } from "zod";
-import { t, procedure } from "../../trpc/trpc";
+import { t } from "../../trpc/trpc";
 
 import { saveMatchInput } from "@bless/types/match/schema";
 import { saveMatch } from "./service";
