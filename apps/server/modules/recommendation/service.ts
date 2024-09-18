@@ -9,7 +9,7 @@ import { Recommendation } from "@bless/types/recommendation/type";
 
 const recommendationSize = 10;
 
-export const getRecommendations = async (userId: string, regenerate: boolean) => {
+export const getRecommendations = async (userId: string) => {
   const user = await User.findOne({ _id: new mongoose.Types.ObjectId(userId) });
 
   if (!user) throw new Error("User not found");

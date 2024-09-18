@@ -1,5 +1,4 @@
 import { z } from "zod";
-import mongoose from "mongoose";
 
 const profileSchema = z.object({
   firstName: z.string(),
