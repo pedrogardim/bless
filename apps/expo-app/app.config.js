@@ -25,11 +25,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
+  Config.apiUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/api/v1';
+  Config.socketUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://agape-servers-dev.uc.r.appspot.com/api/v1';
-  Config.socketUrl = 'https://agape-servers-dev.uc.r.appspot.com/';
+  Config.apiUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/api/v1';
+  Config.socketUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/';
 }
 
 const config = () => {
@@ -125,7 +125,7 @@ const config = () => {
           '@config-plugins/react-native-branch',
           {
             apiKey: 'REDACTED',
-            iosAppDomain: 'aga-p.app.link'
+            iosAppDomain: 'bless.direct',
           }
         ]
       ],
