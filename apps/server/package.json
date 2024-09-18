@@ -1,7 +1,7 @@
 {
   "name": "@bless/server",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
   "author": "Anderson Miranda",
   "license": "MIT",
   "dependencies": {
@@ -37,9 +37,9 @@
     "twilio": "^4.7.2",
     "zod": "^3.23.8"
   },
-  "type": "module",
   "scripts": {
-    "start": "node -r dotenv/config ./src/server.js",
+    "start": "tsx ./index.ts",
+    "build": "tsc",
     "dev": "tsx watch ./index.ts",
     "deploy-production": "gcloud app deploy --project=bless-backend"
   },

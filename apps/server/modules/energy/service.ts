@@ -13,10 +13,11 @@ export const checkAndUpdateEnergy = async (user: IUser, action: EnergyActionKey)
       if (energyLeft > energyActions.fullRecharge.value) {
         energyLeft = energyActions.fullRecharge.value;
       }
-      if (energyLeft < 0 && !isUserGold(user)) {
+      const isGold = await isUserGold(user._id);
+      if (energyLeft < 0 && !isGold) {
         return { blocked: true };
       }
-      if (energyLeft < 0 && isUserGold(user)) {
+      if (energyLeft < 0 && isGold) {
         energyLeft = energyActions.fullRecharge.value;
       }
       break;
