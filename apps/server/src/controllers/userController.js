@@ -19,6 +19,8 @@ import {
 import branchio from 'branchio-sdk';
 import { deleteFolder } from '../../modules/storage/service';
 
+console.log(process.env)
+
 const client = branchio({
   key: process.env.BRANCHIO_KEY,
   secret: process.env.BRANCHIO_SECRET,
