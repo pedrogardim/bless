@@ -25,11 +25,11 @@ let Config = {
 };
 
 if (process.env.APP_ENV === 'production') {
-  Config.apiUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/api/v1';
-  Config.socketUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/';
+  Config.apiUrl = 'https://jellyfish-app-abmcz.ondigitalocean.app/api/v1';
+  Config.socketUrl = 'https://jellyfish-app-abmcz.ondigitalocean.app/';
 } else if (process.env.APP_ENV === 'staging') {
-  Config.apiUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/api/v1';
-  Config.socketUrl = 'https://am7kuyzumg.eu-west-2.awsapprunner.com/';
+  Config.apiUrl = 'https://jellyfish-app-abmcz.ondigitalocean.app/api/v1';
+  Config.socketUrl = 'https://jellyfish-app-abmcz.ondigitalocean.app/';
 }
 
 const config = () => {
