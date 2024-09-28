@@ -27,6 +27,8 @@ export const saveRelation = async (
 
   const current = relation?.swipes.find((swipe) => swipe.uid.toString() === itemId);
 
+  await User.updateOne({ _id: userId }, { $pull: { recommendations: itemId } });
+
   if (current?.type === type) return {};
 
   if (current) {
@@ -50,8 +52,6 @@ export const saveRelation = async (
       },
       { upsert: true }
     );
-
-    await User.updateOne({ _id: userId }, { $pull: { recommendations: itemOid } });
   }
 
   checkAndRewardAffiliate("firstLikeReceived", itemId);
