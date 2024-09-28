@@ -8,7 +8,7 @@ import { ButtonIcon, Modal, Text, UserPhoto } from 'uikit';
 
 import { useGetUserProfileQuery } from 'store/userApi';
 import { useLazyGetUserMatchesQuery } from 'store/matchApi';
-import useRelation from 'hooks/useRelation';
+import useRelation from 'modules/relation/application/useRelation';
 
 interface ChatHeaderProps {
   matchId: string;
