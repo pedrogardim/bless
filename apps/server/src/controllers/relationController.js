@@ -166,14 +166,6 @@ export const getReceivedLikes = async (req, res) => {
 
     userId = mongoose.Types.ObjectId(userId);
 
-    const relatedUsers = await Relation.findOne({ _id: userId });
-
-    let swipes = [];
-    if (relatedUsers !== null) {
-      const relatedUsers2 = relatedUsers.toObject();
-      swipes = relatedUsers2.swipes.map((swipe) => swipe.uid);
-    }
-
     const likes = await Relation.aggregate([
       { $unwind: "$swipes" },
       {
@@ -181,7 +173,7 @@ export const getReceivedLikes = async (req, res) => {
           $and: [
             {
               "swipes.uid": userId,
-              "swipes.type": { $in: ["like", "superlike"] },
+              "swipes.type": { $in: ["like"] },
             },
           ],
         },
