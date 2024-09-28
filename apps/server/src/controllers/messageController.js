@@ -5,6 +5,7 @@ import Match from '../../modules/match/model';
 import User from '../../modules/user/model';
 import { updateUserActivity } from './userController.js';
 import { sendExpoPushNotification } from './pushController.js';
+import { t } from '../../assets/translations/index.js';
 
 export const addMessage = async (req, reply) => {
   try {
@@ -46,9 +47,9 @@ export const onAddMessage = async message => {
       receiverId,
       title: sender.profile.firstName,
       text: image
-        ? 'Photo 📸'
+        ? t(sender.language)["notifications"]["photo"]
         : audio
-          ? 'Audio 🔊'
+          ? t(sender.language)["notifications"]["audio"]
           : text,
       data: {
         type: 'message',
