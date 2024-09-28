@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, Icon } from 'uikit';
 import { useSelector } from 'react-redux';
@@ -18,9 +18,10 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
   const userRewards = appUser.rewards || {};
 
   return (
-    <View
-      className="rounded-xl bg-gray-0 gap-y-0 pt-2 pb-3 px-3 w-full items-center"
+    <ScrollView
+      className="rounded-xl bg-gray-0 gap-y-0 pt-2 pb-3 px-3 w-full flex-0 max-h-[200px]"
       style={style}
+      contentContainerStyle={{ alignItems: 'center', paddingBottom: 16 }}
     >
       <Text size="h5" bold className="text-center mb-1">
         {t('profile.completeProfileBanner.title')}
@@ -39,7 +40,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
           </View>
         );
       })}
-    </View>
+    </ScrollView>
   );
 };
 

@@ -144,7 +144,7 @@ export default function UserProfile() {
                 </Text>
               )}
               {
-                <View className="flex-row justify-center flex-wrap mt-2 px-2 gap-1">
+                <View className="flex-row justify-center flex-wrap px-1 gap-1 mt-1">
                   {!!userProfile.profile.church && (
                     <StatusTag
                       status="primary"
