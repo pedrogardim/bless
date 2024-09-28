@@ -39,7 +39,6 @@ const useSwipeCard = (
   const swipePosition = useRef([0, 0]);
   const swiperRef = useRef<Swiper<Recommendation> | null>(null);
 
-  const [undoTriggered, setUndoTriggered] = useState(false);
   const [cardIndex, setCardIndex] = useState(0);
   // const [isAdCard, setIsAdCard] = useState(false);
 
@@ -66,25 +65,22 @@ const useSwipeCard = (
 
   // const isTutorialCard = !!recommendations[cardIndex]?.tutorialCard;
 
-  const undoSwipe = async () => {
-    const cardUser = recommendations[cardIndex - 1];
-    const { blocked } = await onUndoMutation(cardUser._id);
-    setUndoTriggered(false);
-    if (blocked) return swiperRef?.current?.jumpToCardIndex(cardIndex);
-    setCardIndex(prev => prev - 1);
-  };
-
-  const onUndo = () => {
+  const onUndo = async () => {
     if (cardIndex === 0 || !swiperRef.current) return;
-    setUndoTriggered(true);
+
+    const previousCardIndex = cardIndex - 1;
+    const cardUser = recommendations[previousCardIndex];
+
+    const { blocked } = await onUndoMutation(cardUser._id);
+    if (blocked) return;
+
     swiperRef.current.swipeBack();
+    setCardIndex(previousCardIndex);
   };
 
   const onSwiped = (index: number) => {
     swipePosition.current = [0, 0];
     if (!recommendations) return;
-
-    if (undoTriggered) return undoSwipe();
     // if (isTutorialCard && cardNumber === 3) setTutorialCompleted());
     setCardIndex(index + 1);
   };
