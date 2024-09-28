@@ -1,7 +1,7 @@
-import geolib from "geolib";
+import { getDistance } from "geolib";
 
 export const calculateDistance = (coord1, coord2) => {
-  const distance = geolib.getDistance(
+  const distance = getDistance(
     { latitude: coord1[1], longitude: coord1[0] },
     { latitude: coord2[1], longitude: coord2[0] }
   );
