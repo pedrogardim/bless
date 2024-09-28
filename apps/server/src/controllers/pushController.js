@@ -1,5 +1,5 @@
 import boom from 'boom';
-import User from '../models/userModel.js';
+import User from '../../modules/user/model';
 import axios from 'axios';
 
 export const sendPushNotification = async (req, reply) => {
