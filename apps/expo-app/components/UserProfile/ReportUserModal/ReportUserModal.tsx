@@ -3,16 +3,17 @@ import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import type { UserRecommendation } from 'types/user';
-import { removeCard, saveRelation } from 'store/cardsSlice';
 import { deleteMatch } from 'store/matchesSlice';
 import { Input, Modal, Text } from 'uikit';
 import { reportUser } from 'utils/reportUtils';
 import checkValidation from 'utils/checkValidation';
+import useRelation from 'modules/relation/application/useRelation';
+import { trpc } from 'modules/common/trpc';
 
 interface ReportUserModalProps {
   show?: boolean;
   userProfile: UserRecommendation;
-  matchId?: number;
+  matchId?: string;
   onClose: VoidFunction;
   className?: string;
   style?: object[];
@@ -30,6 +31,9 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
   const { matches } = useSelector(state => state.matches);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+
+  const { onDislike } = useRelation();
+  const utils = trpc.useUtils();
 
   const dispatch = useDispatch();
 
@@ -54,13 +58,15 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
     });
 
     // TODO - Revisar lógica para bloquear usuario
-    dispatch(saveRelation(appUser._id, userProfile._id, 'report'));
+    await onDislike(userProfile._id);
+    await utils.recommendations.getForUser.invalidate();
+
     matches.map(match => {
       if (match._id === matchId) {
         dispatch(deleteMatch(match));
       }
     });
-    dispatch(removeCard(userProfile._id));
+
     onClose();
   };
 
