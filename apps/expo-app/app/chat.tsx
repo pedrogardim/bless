@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { View, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { GiftedChat } from 'react-native-gifted-chat';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container } from 'uikit';
 import useChatConnection from 'hooks/useChatConnection';
 import {
@@ -21,13 +20,11 @@ import { LoadingIndicator } from 'components/LoadingIndicator';
 import { useSelector } from 'react-redux';
 
 export default function Chat() {
-  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
   const params = useLocalSearchParams();
 
   const [isRecording, setIsRecording] = useState(false);
-  const [inputToolbarHeight, setInputToolbarHeight] = useState(0);
 
   const { messages, messageCount, isLoading } = useSelector(
     state => state.messages
@@ -49,19 +46,9 @@ export default function Chat() {
     userId
   });
 
-  const [isInputFocused, setIsInputFocused] = useState(false);
-
   return (
     <Container
-      style={[
-        {
-          paddingBottom:
-            16 +
-            (isInputFocused && Platform.OS === 'ios'
-              ? inputToolbarHeight - 32 - insets.bottom
-              : 0)
-        }
-      ]}
+      avoidKeyboard={Platform.OS === 'android'}
     >
       <ChatHeader
         matchId={matchId as string}
@@ -81,9 +68,6 @@ export default function Chat() {
             onRecorded={sendAudio}
             isRecording={isRecording}
             setIsRecording={setIsRecording}
-            setInputToolbarHeight={setInputToolbarHeight}
-            onFocus={() => setIsInputFocused(true)}
-            onBlur={() => setIsInputFocused(false)}
           />
         )}
         renderInputToolbar={props => <CustomInputToolbox {...props} />}
@@ -98,14 +82,6 @@ export default function Chat() {
         loadEarlier={messages?.length < messageCount}
         placeholder={t('chat.inputPlaceholder') as string}
         renderAvatar={null}
-        renderFooter={() => (
-          //to push content up as input grows
-          <View
-            style={{
-              height: inputToolbarHeight - 32
-            }}
-          />
-        )}
       />
     </Container>
   );
