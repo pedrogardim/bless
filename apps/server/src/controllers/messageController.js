@@ -2,7 +2,9 @@ import boom from 'boom';
 import mongoose from 'mongoose';
 import Message from '../models/messageModel.js';
 import Match from '../../modules/match/model';
+import User from '../../modules/user/model';
 import { updateUserActivity } from './userController.js';
+import { sendExpoPushNotification } from './pushController.js';
 
 export const addMessage = async (req, reply) => {
   try {
@@ -18,7 +20,7 @@ export const onAddMessage = async message => {
   try {
     // console.log("saving message...", message);
 
-    let { text, conversationId, senderId, createdAt, image, location, audio } =
+    let { text, conversationId, senderId, createdAt, image, location, audio, receiverId, title } =
       message;
     conversationId = mongoose.Types.ObjectId(conversationId);
     senderId = mongoose.Types.ObjectId(senderId);
@@ -37,6 +39,23 @@ export const onAddMessage = async message => {
         },
       },
     );
+
+    const sender = await User.findById(senderId)
+
+    await sendExpoPushNotification({
+      receiverId,
+      title: sender.profile.firstName,
+      text: image
+        ? 'Photo 📸'
+        : audio
+          ? 'Audio 🔊'
+          : text,
+      data: {
+        type: 'message',
+        conversationId,
+        userData: sender
+      }
+    })
 
     // add message to collection
     const response2 = await Message.create({

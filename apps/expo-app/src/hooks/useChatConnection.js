@@ -12,7 +12,6 @@ import {
 } from 'store/messagesSlice';
 import { clearChat } from 'store/messagesSlice';
 
-import { sendPushNotification } from 'utils/notificationsUtils';
 import { usePickImage } from 'modules/storage/application/usePickImage';
 import { useUploadFile } from 'modules/storage/application/useUploadFile';
 
@@ -96,21 +95,6 @@ const useChatConnection = ({ matchId, userId }) => {
       sent: true
     };
     dispatch(addLocalMessage(messageToChat));
-
-    sendPushNotification({
-      receiverId: userId,
-      title: appUser.profile.firstName,
-      text: message[0].image
-        ? 'Foto 📸'
-        : message[0].audio
-        ? 'Audio 🔊'
-        : message[0].text,
-      data: {
-        type: 'message',
-        conversationId: matchId,
-        userData: appUser
-      }
-    });
   };
 
   const sendImage = async isCamera => {
