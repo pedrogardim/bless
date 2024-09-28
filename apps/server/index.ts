@@ -18,7 +18,6 @@ import { ad } from "./src/routes/adRoute.js";
 import { auth } from "./src/routes/authRoute.js";
 import { match } from "./src/routes/matchRoute.js";
 import { message } from "./src/routes/messageRoute.js";
-import { push } from "./src/routes/pushRoute.js";
 import { recommendation } from "./src/routes/recommendationsRoute.js";
 import { relation } from "./src/routes/relationRoute.js";
 import { report } from "./src/routes/reportRoute.js";
@@ -42,7 +41,6 @@ export const start = async () => {
   app.register(auth, { prefix: "/api/v1/auth" });
   app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
-  app.register(push, { prefix: "/api/v1/push" });
   app.register(relation, { prefix: "/api/v1/relations" });
   app.register(recommendation, { prefix: "/api/v1/recommendations" });
   app.register(report, { prefix: "/api/v1/report" });

@@ -40,14 +40,6 @@ export const getExpoPushToken = async () => {
   return token;
 };
 
-export const sendPushNotification = async notification => {
-  try {
-    await authRequest('push', notification, 'POST');
-  } catch (err) {
-    throw new Error(err);
-  }
-};
-
 export const scheduleDailyClaimNotifications = async scheduleDateTimestamp => {
   const { status } = await Notifications.requestPermissionsAsync();
 

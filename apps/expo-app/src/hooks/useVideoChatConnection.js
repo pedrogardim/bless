@@ -3,8 +3,6 @@ import { PermissionsAndroid, Platform } from 'react-native';
 import { SocketContext } from '../context/socket';
 import { httpRequest } from 'utils/http';
 
-// import { sendPushNotification } from 'utils/notificationsUtils';
-
 const useVideoChatConnection = ({ matchId, userData, setCallState }) => {
   const socket = useContext(SocketContext);
   const [isLocalAudioEnabled, setIsLocalAudioEnabled] = useState(true);
