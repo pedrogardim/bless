@@ -9,6 +9,7 @@ import { saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../../src/controllers/pushController";
 import { checkAndUpdateEnergy } from "../energy/service";
 import { isUserGold } from "../user/service";
+import { t } from "../../assets/translations";
 
 export const saveRelation = async (
   userId: string,
@@ -59,21 +60,21 @@ export const saveRelation = async (
   if (type === "like") {
     const relationBack = await getRelationBack(itemId, userId);
 
-    if (relationBack === "like" || relationBack === "superlike") {
-      const match = await saveMatch(userId, { itemId, isInstant: false });
-      return { likeBack: true, matchId: match._id, energyLeft };
-    }
-
     sendExpoPushNotification({
       receiverId: itemId,
       title: user?.profile.firstName,
-      text: "Alguém gostou de você (TODO locale)",
+      text: t(user?.language)["notifications"]["like"],
       data: {
         type: "likeReceived",
         conversationId: null,
         userData: user,
       },
     });
+
+    if (relationBack === "like" || relationBack === "superlike") {
+      const match = await saveMatch(userId, { itemId, isInstant: false });
+      return { likeBack: true, matchId: match._id, energyLeft };
+    }
   }
 
   if (type === "superlike") {
@@ -89,6 +90,18 @@ export const saveRelation = async (
     );
 
     const match = await saveMatch(userId, { itemId, isInstant: false });
+
+    sendExpoPushNotification({
+      receiverId: itemId,
+      title: user?.profile.firstName,
+      text: t(user?.language)["notifications"]["superlike"],
+      data: {
+        type: "likeReceived",
+        conversationId: null,
+        userData: user,
+      },
+    });
+
     return { likeBack: true, matchId: match._id, energyLeft };
   }
 
