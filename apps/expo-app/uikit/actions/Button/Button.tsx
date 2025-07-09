@@ -32,7 +32,7 @@ const Button: React.FC<ButtonProps> = ({
 
   const containedStyling = {
     primary: {
-      disabled: 'bg-primary-dark-1',
+      disabled: 'bg-gray-1',
       enabled: 'bg-primary'
     },
     secondary: {
