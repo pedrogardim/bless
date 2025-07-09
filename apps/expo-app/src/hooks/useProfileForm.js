@@ -21,6 +21,7 @@ const useProfileForm = () => {
 
   const onSave = async () => {
     const updatedRewardsAndEnergy = checkRewards(profilingUser);
+    // TODO: THIS IS NOT SAFE
     await dispatch(
       updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy })
     );
