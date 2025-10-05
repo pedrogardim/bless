@@ -1,13 +1,13 @@
 import {
   requestCameraPermissionsAsync,
   launchCameraAsync,
-  launchImageLibraryAsync
-} from 'expo-image-picker';
-import { imageNameGenerator, processImage } from '../utils/imageUtils';
-import { useUploadFile } from './useUploadFile';
+  launchImageLibraryAsync,
+} from "expo-image-picker";
+import { imageNameGenerator, processImage } from "../utils/imageUtils";
+import { useUploadFile } from "./useUploadFile";
 
 type PickImageInput = {
-  method: 'camera' | 'gallery';
+  method: "camera" | "gallery";
   folder: string;
 };
 
@@ -15,14 +15,12 @@ export const usePickImage = () => {
   const { uploadFile, isPending, deleteObject } = useUploadFile();
 
   const pickAndUploadImage = async ({ method, folder }: PickImageInput) => {
-    if (method === 'camera') {
+    if (method === "camera") {
       const permission = await requestCameraPermissionsAsync();
       if (!permission.granted) return;
     }
 
-    const result = await (method === 'camera'
-      ? launchCameraAsync()
-      : launchImageLibraryAsync());
+    const result = await (method === "camera" ? launchCameraAsync() : launchImageLibraryAsync());
 
     // console.log('>>>>>>> result', result);
 
@@ -35,7 +33,7 @@ export const usePickImage = () => {
 
     const file = await processImage(pickedImage);
 
-    return await uploadFile(file.uri, `${folder}/${fileName}.jpg`);
+    return await uploadFile(file.uri, `${folder}/${fileName}.jpg`, "user-images");
 
     // Alert.alert('Erro ao carregar foto');
   };
@@ -43,6 +41,6 @@ export const usePickImage = () => {
   return {
     pickAndUploadImage,
     deleteObject,
-    isPending
+    isPending,
   };
 };

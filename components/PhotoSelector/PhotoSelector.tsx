@@ -46,7 +46,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const onPhotoUpload = async (method: "camera" | "gallery") => {
     const url = await pickAndUploadImage({
       method,
-      folder: `users/${appUser._id as string}`,
+      folder: `users/${appUser.id as string}`,
     });
     if (!url) return Alert.alert("Error");
     onChange([...images, url as string]);

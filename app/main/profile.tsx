@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useRouter } from "expo-router";
 import { Text, ButtonIcon, UserBadge, UserPhoto, Container } from "uikit";
 import { BannerCompleteProfile, BannerReferAFriend } from "components/Banners";
-import { birthdayToYearAge } from "utils";
+import { birthdayToYearAge } from "../../src/utils";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
 
@@ -16,10 +16,7 @@ export default function Profile() {
   //to avoid error when deleting account
 
   const { plan } = appUser || {};
-  const { images, first_name, birthday } = appUser || {
-    images: [],
-    birthday: new Date(),
-  };
+  const { images = [], first_name = "", birthday = new Date() } = appUser || {};
 
   const { extraInterests, extraImages, completedBio } = appUser?.rewards || {};
 
@@ -37,7 +34,7 @@ export default function Profile() {
           {/*=Image=*/}
           <UserPhoto
             className="h-36 w-36 rounded-full"
-            source={{ uri: images[0] }}
+            source={{ uri: images?.[0] || "" }}
             buttonIcon="edit"
             onPress={() => router.push("/settings/myphotos")}
             onButtonPress={() => router.push("/settings/myphotos")}
@@ -45,7 +42,7 @@ export default function Profile() {
           {/*=Name=*/}
           <View className="flex-row items-center">
             <Text size="h3" bold>
-              {`${first_name || ""}, ${birthday && birthdayToYearAge(birthday)}`}
+              {`${first_name || ""}, ${birthday ? birthdayToYearAge(new Date(birthday)) : ""}`}
             </Text>
             {isUserGold(appUser) && <UserBadge className="m-2 ml-3" />}
           </View>

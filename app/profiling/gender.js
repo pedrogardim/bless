@@ -1,18 +1,17 @@
-import React from 'react';
-import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import useProfilingForm from 'hooks/useProfilingForm';
-import { Select, Button, Container, Text } from 'uikit';
+import React from "react";
+import { View } from "react-native";
+import { useTranslation } from "react-i18next";
+import useProfilingForm from "hooks/useProfilingForm";
+import { Select, Button, Container, Text } from "uikit";
 
 const Gender = () => {
-  const screen = 'gender';
+  const screen = "gender";
   const { t } = useTranslation();
-  const { user, isModified, errorMessage, onChange, onSubmit } =
-    useProfilingForm(screen);
+  const { user, isModified, errorMessage, onChange, onSubmit } = useProfilingForm(screen);
 
   const options = [
-    { label: t('profiling.gender.female'), value: 'female' },
-    { label: t('profiling.gender.male'), value: 'male' }
+    { label: t("profiling.gender.female"), value: "female" },
+    { label: t("profiling.gender.male"), value: "male" },
   ];
 
   return (
@@ -24,17 +23,17 @@ const Gender = () => {
 
         <Select
           options={options}
-          value={user.profile.gender}
-          onSelect={selected => onChange(screen, selected)}
+          value={user.profile?.gender || ""}
+          onSelect={(selected) => onChange(screen, selected)}
           error={isModified && errorMessage}
           helperText={isModified && errorMessage}
         />
       </View>
 
       <Button
-        onPress={() => onSubmit('/profiling/relationship')}
+        onPress={() => onSubmit("/main/profile")}
         block
-        label={t('profiling.next')}
+        label={t("profiling.next")}
         icon="chevron-right"
       />
     </Container>

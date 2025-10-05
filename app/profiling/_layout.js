@@ -29,6 +29,7 @@ const OnboardingStack = () => {
           firstName: appUser.first_name || "",
           lastName: appUser.last_name || "",
           birthday: appUser.birthday || new Date().toJSON(),
+          gender: appUser.gender || "",
           interests: appUser.interests || [],
           images: appUser.images || [],
         },
@@ -78,7 +79,7 @@ const OnboardingStack = () => {
 
   return (
     <Stack
-      initialRouteName="terms"
+      initialRouteName="birthday"
       screenOptions={{
         title: null,
         headerBackTitleVisible: false,
@@ -87,7 +88,10 @@ const OnboardingStack = () => {
         headerStyle: { backgroundColor: colors.background },
         headerLeft: renderBackButton,
       }}
-    />
+    >
+      <Stack.Screen name="birthday" />
+      <Stack.Screen name="gender" />
+    </Stack>
   );
 };
 

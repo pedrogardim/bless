@@ -28,6 +28,8 @@ export default function Index() {
     !isNaN(appUser.filter_distance || 0)
   );
 
+  const isBasicOnboardingComplete = !!(appUser && appUser.birthday && appUser.gender);
+
   useEffect(() => {
     // Verificar que el store esté listo
     // El store está listo cuando appUser no es undefined (puede ser null si no hay usuario)
@@ -66,7 +68,7 @@ export default function Index() {
         //   }
         // }
       }
-      if (appUser?.id && !isUserComplete) {
+      if (appUser?.id && !isBasicOnboardingComplete) {
         purchaseLogin();
         router.replace("/profiling");
       } else if (appUser?.id && !!jwtToken) {
@@ -83,7 +85,7 @@ export default function Index() {
       }
     };
     checkUserStatus();
-  }, [appUser?.id, appStatus, isUserComplete, purchaseLogin, router, isStoreReady]);
+  }, [appUser?.id, appStatus, isBasicOnboardingComplete, purchaseLogin, router, isStoreReady]);
 
   // No renderizar hasta que el store esté listo
   if (!isStoreReady) {

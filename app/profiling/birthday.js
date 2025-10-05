@@ -1,16 +1,15 @@
-import React from 'react';
-import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import useProfilingForm from 'hooks/useProfilingForm';
-import { Button, Container, Text } from 'uikit';
-import { DatePicker } from 'components';
+import React from "react";
+import { View } from "react-native";
+import { useTranslation } from "react-i18next";
+import useProfilingForm from "hooks/useProfilingForm";
+import { Button, Container, Text } from "uikit";
+import { DatePicker } from "components";
 
 const Birthday = () => {
   const { t } = useTranslation();
 
-  const screen = 'birthday';
-  const { user, isModified, errors, onChange, onSubmit } =
-    useProfilingForm(screen);
+  const screen = "birthday";
+  const { user, isModified, errors, onChange, onSubmit } = useProfilingForm(screen);
 
   return (
     <Container className="flex justify-between">
@@ -21,8 +20,8 @@ const Birthday = () => {
 
         <DatePicker
           inline
-          onChange={date => onChange('birthday', date.toJSON())}
-          date={new Date(user.profile[screen])}
+          onChange={(date) => onChange("birthday", date.toJSON())}
+          date={new Date(user.profile?.[screen] || new Date().toJSON())}
         />
 
         {isModified[screen] && !!errors[screen] && (
@@ -33,9 +32,9 @@ const Birthday = () => {
       </View>
 
       <Button
-        onPress={() => onSubmit('/profiling/gender')}
+        onPress={() => onSubmit("/profiling/gender")}
         block
-        label={t('profiling.next')}
+        label={t("profiling.next")}
         icon="chevron-right"
       />
     </Container>

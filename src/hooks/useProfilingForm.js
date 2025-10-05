@@ -21,13 +21,14 @@ const useProfilingForm = (...fields) => {
   const { rescheduleClaim } = useEnergy();
 
   useEffect(() => {
+    if (!profilingUser) return;
     fields.forEach((field) =>
       validate(
         field,
-        field === "relationship" ? profilingUser.filter[field] : profilingUser.profile[field]
+        field === "relationship" ? profilingUser.filter?.[field] : profilingUser.profile?.[field]
       )
     );
-  }, [appUser]);
+  }, [appUser, profilingUser]);
 
   const onChange = (field, newValue) => {
     validate(field, newValue);
@@ -48,10 +49,67 @@ const useProfilingForm = (...fields) => {
     });
     // setTimeout(isValid && router.push(route), 500);
     console.log("errors", errors);
-    Object.values(errors).length === 0 && router.push(newRoute);
+    if (Object.values(errors).length === 0) {
+      // Si estamos completando el onboarding básico (solo birthday y gender)
+      if (newRoute === "/main/profile" && fields.includes("gender")) {
+        await onBasicOnboardingDone();
+      } else {
+        router.push(newRoute);
+      }
+    }
+  };
+
+  const onBasicOnboardingDone = async () => {
+    if (!profilingUser?.profile?.birthday) return;
+    const userAge = birthdayToYearAge(profilingUser.profile.birthday);
+    const userFilter = {
+      showGender:
+        profilingUser.profile?.showGender || profilingUser.profile?.gender === "female"
+          ? "male"
+          : "female",
+      distance: 50, // Valor por defecto
+      ageRange: [userAge - 5 < 18 ? 18 : userAge - 5, userAge + 5],
+      relationship: null,
+      children: "any",
+      sortMode: "affinity",
+    };
+
+    const userPreferences = {
+      invisibleMode: false,
+      blockSuggestion: false,
+      blockInstant: false,
+      pushOnMessage: true,
+      pushOnLike: true,
+      pushOnConnect: true,
+    };
+
+    const userRewards = {
+      extraInterests: false,
+      extraImages: false,
+      completedBio: false,
+      maritalStatus: false,
+      drinkingHabits: false,
+      firstLikeReceived: undefined,
+      firstConnection: undefined,
+    };
+
+    const userData = {
+      ...profilingUser,
+      rewards: userRewards,
+      preferences: userPreferences,
+      filter: userFilter,
+      plan: profilingUser.plan || "free",
+      energyLevel: profilingUser.energyLevel || 50,
+    };
+
+    logEvent("basic_onboarding_completed");
+    rescheduleClaim();
+    await dispatch(updateUser(appUser._id, userData));
+    router.replace("/main/profile");
   };
 
   const onProfilingDone = async () => {
+    if (!profilingUser?.profile?.birthday) return;
     const userAge = birthdayToYearAge(profilingUser.profile.birthday);
     const userFilter = {
       showGender:
@@ -128,6 +186,7 @@ const useProfilingForm = (...fields) => {
     onChange,
     onSubmit,
     onProfilingDone,
+    onBasicOnboardingDone,
   };
 };
 
