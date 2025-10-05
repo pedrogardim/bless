@@ -1,37 +1,32 @@
-import React from 'react';
-import { View, ImageBackground } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import React from "react";
+import { View, ImageBackground } from "react-native";
+import { useTranslation } from "react-i18next";
 
 //@ts-expect-error not ts
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { birthdayToYearAge } from 'utils/index';
-import { Text } from 'uikit/foundation';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Recommendation } from '@bless/types/recommendation/type';
-import { StatusTag } from 'uikit/feedback';
+import Icon from "react-native-vector-icons/MaterialCommunityIcons";
+import { birthdayToYearAge } from "utils/index";
+import { Text } from "uikit/foundation";
+import { LinearGradient } from "expo-linear-gradient";
+import { Recommendation } from "../../../../types/recommendation/type";
+import { StatusTag } from "uikit/feedback";
 
 export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
   const { t } = useTranslation();
 
   const distance_label =
     distance > 0
-      ? t('cards.distance_prefix') +
-      Math.floor(distance) +
-      t('cards.distance_suffix')
-      : '';
+      ? t("cards.distance_prefix") + Math.floor(distance) + t("cards.distance_suffix")
+      : "";
 
   const cardImageSource = {
-    uri: profile?.images?.length ? profile.images[0] : ''
+    uri: profile?.images?.length ? profile.images[0] : "",
   };
 
   return (
     <View className="flex-1 bg-gray-2 m-0 rounded-4xl overflow-hidden">
-      <ImageBackground
-        source={cardImageSource}
-        className="flex-1 w-full rounded-3xl pb-24"
-      >
+      <ImageBackground source={cardImageSource} className="flex-1 w-full rounded-3xl pb-24">
         <LinearGradient
-          colors={['transparent', 'rgba(0,0,0,0.4)', 'rgba(0,0,0,0.7)']}
+          colors={["transparent", "rgba(0,0,0,0.4)", "rgba(0,0,0,0.7)"]}
           className="absolute bottom-0 w-full h-full"
         />
         <View className="flex-1 justify-end px-4 gap-y-1">
@@ -45,17 +40,15 @@ export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
           )}
           <View className="flex-col w-full">
             <Text bold className="text-white text-3xl mr-2" numberOfLines={1}>
-              {profile?.firstName || ''}
-              {profile?.birthday
-                ? `, ${birthdayToYearAge(profile.birthday)}`
-                : ''}
+              {profile?.firstName || ""}
+              {profile?.birthday ? `, ${birthdayToYearAge(profile.birthday)}` : ""}
             </Text>
             <View>
               {profile?.faithDescription && (
                 <View className="flex-row gap-x-1">
                   <Icon name="cross" size={18} color="white" />
                   <Text bold className="text-gray-0" numberOfLines={1}>
-                    {profile?.faithDescription || ''}
+                    {profile?.faithDescription || ""}
                   </Text>
                 </View>
               )}
@@ -72,16 +65,11 @@ export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
               {profile.church && (
                 <View className="border border-white px-2 rounded-md flex-row">
                   <Icon className="text-white mr-1 my-auto" name="church" size={16} />
-                  <Text className="text-white">
-                    {t(`churches.${profile.church}`)}
-                  </Text>
+                  <Text className="text-white">{t(`churches.${profile.church}`)}</Text>
                 </View>
               )}
-              {profile.interests.map(item => (
-                <View
-                  className="border border-white px-2 rounded-lg"
-                  key={item}
-                >
+              {profile.interests.map((item) => (
+                <View className="border border-white px-2 rounded-lg" key={item}>
                   <Text className="text-white">{t(`MyInterests.${item}`)}</Text>
                 </View>
               ))}

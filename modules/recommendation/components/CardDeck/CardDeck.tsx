@@ -1,11 +1,11 @@
-import DeckSwiper from 'react-native-deck-swiper';
-import UserCard from '../UserCard/UserCard';
+import DeckSwiper from "react-native-deck-swiper";
+import UserCard from "../UserCard/UserCard";
 
-import useSwipeCard from 'modules/relation/application/useSwipeCard';
+import useSwipeCard from "modules/relation/application/useSwipeCard";
 
-import SwipeScreenButtons from './partials/SwipeScreenButtons';
-import { Recommendation } from '@bless/types/recommendation/type';
-import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
+import SwipeScreenButtons from "./partials/SwipeScreenButtons";
+import { Recommendation } from "../../../../types/recommendation/type";
+import { UseTRPCQueryResult } from "@trpc/react-query/dist/shared";
 
 interface CardDeckProps {
   recommendationsQuery: UseTRPCQueryResult<Recommendation[], unknown>;
@@ -36,19 +36,19 @@ export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
           flex: 1,
           padding: 8,
           paddingBottom: 0,
-          backgroundColor: 'transparent',
-          height: '100%'
+          backgroundColor: "transparent",
+          height: "100%",
         }}
         cardStyle={{
           flex: 1,
           padding: 8,
           paddingBottom: 0,
-          height: '100%'
+          height: "100%",
         }}
         cards={recommendations}
         cardIndex={cardIndex}
         renderCard={
-          data =>
+          (data) =>
             // data.tutorialCard ? (
             //   <TutorialCard index={index} />
             // ) : data.adCard ? (
@@ -78,7 +78,7 @@ export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
           like: () => swiperRef.current?.swipeRight(),
           dislike: () => swiperRef.current?.swipeLeft(),
           superlike: () => swiperRef.current?.swipeTop(),
-          undo: onUndo
+          undo: onUndo,
         }}
       />
     </>

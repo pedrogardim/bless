@@ -1,28 +1,29 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'expo-router';
-import { useDispatch, useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
-import { setAppStatusVar } from 'store/appStatusSlice';
-import { updateUserEnergy } from 'store/appUserSlice';
-import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
-import { EnergyActionKey, EnergyActions } from 'types/energy';
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "expo-router";
+import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import { setAppStatusVar } from "store/appStatusSlice";
+import { updateUserEnergy } from "store/appUserSlice";
+import { scheduleDailyClaimNotifications } from "utils/notificationsUtils";
+import { EnergyActionKey, EnergyActions } from "types/energy";
 
-import { logEvent } from 'utils/analyticsUtils';
-import { isUserGold } from 'utils/planUtils';
-import useModal from './useModal';
-import { energyActions } from '@bless/settings/energy';
+import { logEvent } from "utils/analyticsUtils";
+import { isUserGold } from "utils/planUtils";
+import useModal from "./useModal";
+import { energyActions } from "../settings/energy";
 
 interface UseEnergyArgs {
   claimCheckInterval?: boolean;
 }
 
-type TipModal = 'lowEnergyGold' | 'lowEnergyFree';
+type TipModal = "lowEnergyGold" | "lowEnergyFree";
 
 const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { t } = useTranslation();
   const [isClaimReady, setIsClaimReady] = useState(false);
-  const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } =
-    useSelector(state => state.appStatus.appStatus);
+  const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } = useSelector(
+    (state) => state.appStatus.appStatus
+  );
   const { appUser } = useSelector((state: any) => state.appUser);
   const { energyLevel } = appUser;
   const { showModal } = useModal();
@@ -34,7 +35,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     let energyLeft = energyLevel;
     let shouldUpdate = true;
     switch (operation) {
-      case 'add':
+      case "add":
         energyLeft = energyLevel + value;
         if (energyLeft > 100) {
           energyLeft = 100;
@@ -44,16 +45,16 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
           shouldUpdate = !preventUpdate;
           if (shouldBlock) return energyLeft;
         }
-        logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
+        logEvent(value > 0 ? "energy_earned" : "energy_spent", {
           value,
           operation,
-          currentEnergy: energyLevel
+          currentEnergy: energyLevel,
         });
         break;
-      case 'set':
+      case "set":
         energyLeft = value;
-        logEvent('energy_recharged', {
-          currentEnergy: energyLevel
+        logEvent("energy_recharged", {
+          currentEnergy: energyLevel,
         });
     }
 
@@ -71,13 +72,13 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
       preventUpdate = true;
     } else {
       router.push({
-        pathname: '/modal/myenergy',
-        params: { lowEnergyBlocked: true }
+        pathname: "/modal/myenergy",
+        params: { lowEnergyBlocked: true },
       });
-      logEvent('energy_not_enough', {
+      logEvent("energy_not_enough", {
         value,
         operation,
-        currentEnergy: energyLevel
+        currentEnergy: energyLevel,
       });
       shouldBlock = true;
     }
@@ -88,8 +89,8 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   //gold
 
   const goldRecharge = () => {
-    updateEnergy('fullRecharge');
-    logEvent('energy_gold_recharged', {});
+    updateEnergy("fullRecharge");
+    logEvent("energy_gold_recharged", {});
     rescheduleClaim();
   };
 
@@ -97,39 +98,35 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     if (energyLevel === 0) {
       if (isUserGold(appUser)) {
         goldRecharge();
-        showTipModalIfNeeded('lowEnergyGold');
+        showTipModalIfNeeded("lowEnergyGold");
       } else {
-        showTipModalIfNeeded('lowEnergyFree');
+        showTipModalIfNeeded("lowEnergyFree");
       }
     }
   }, [energyLevel, appUser]);
 
   //daily claim
 
-  const checkIsClaimReady = useCallback(
-    () => Date.now() > nextClaim,
-    [nextClaim]
-  );
+  const checkIsClaimReady = useCallback(() => Date.now() > nextClaim, [nextClaim]);
 
   const recharge = () => {
     if (!(checkIsClaimReady() && energyLevel < 50)) return;
     rescheduleClaim();
-    updateEnergy('recharge');
+    updateEnergy("recharge");
   };
 
   const rescheduleClaim = () => {
     setIsClaimReady(false);
-    const nextClaimTimestamp =
-      Date.now() + (24 + (Math.random() * 6 - 3)) * 60 * 60 * 1000;
+    const nextClaimTimestamp = Date.now() + (24 + (Math.random() * 6 - 3)) * 60 * 60 * 1000;
 
     scheduleDailyClaimNotifications(nextClaimTimestamp);
-    dispatch(setAppStatusVar({ key: 'nextClaim', value: nextClaimTimestamp }));
+    dispatch(setAppStatusVar({ key: "nextClaim", value: nextClaimTimestamp }));
   };
 
   useEffect(() => {
     if (isClaimReady && energyLevel >= 50) {
-      logEvent('energy_claim_not_needed', {
-        currentEnergy: energyLevel
+      logEvent("energy_claim_not_needed", {
+        currentEnergy: energyLevel,
       });
       rescheduleClaim();
     }
@@ -151,19 +148,17 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   //tips
   const showTipModalIfNeeded = (type: TipModal) => {
     const haveBeenShown =
-      type === 'lowEnergyFree'
-        ? lowEnergyFreeModalShown
-        : lowEnergyGoldModalShown;
+      type === "lowEnergyFree" ? lowEnergyFreeModalShown : lowEnergyGoldModalShown;
     if (!haveBeenShown) {
       showModal({
         show: true,
         title: t(`energy.tipsModals.${type}.title`),
         text: t(`energy.tipsModals.${type}.text`),
         ctaSecondary: {
-          label: t('ui.understood')
-        }
+          label: t("ui.understood"),
+        },
       });
-      dispatch(setAppStatusVar({ key: type + 'ModalShown', value: true }));
+      dispatch(setAppStatusVar({ key: type + "ModalShown", value: true }));
     }
   };
 
@@ -172,7 +167,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     canBeClaimed: isClaimReady && energyLevel < 50,
     updateEnergy,
     rescheduleClaim,
-    recharge
+    recharge,
   };
 };
 export default useEnergy;

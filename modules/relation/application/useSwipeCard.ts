@@ -1,13 +1,12 @@
-import { useState, useRef, type MutableRefObject } from 'react';
-import { getButtonsFill } from 'utils/swipeUtils';
-import { useRouter } from 'expo-router';
-import Swiper, { type SwiperProps } from 'react-native-deck-swiper';
-import type { Recommendation } from '@bless/types/recommendation/type';
-import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
-import useRelation from './useRelation';
+import { useState, useRef, type MutableRefObject } from "react";
+import { getButtonsFill } from "utils/swipeUtils";
+import { useRouter } from "expo-router";
+import Swiper, { type SwiperProps } from "react-native-deck-swiper";
+import type { Recommendation } from "../../../types/recommendation/type";
+import { UseTRPCQueryResult } from "@trpc/react-query/dist/shared";
+import useRelation from "./useRelation";
 
-export interface UseSwipeCardReturnType
-  extends Partial<SwiperProps<Recommendation>> {
+export interface UseSwipeCardReturnType extends Partial<SwiperProps<Recommendation>> {
   recommendations: Recommendation[];
   isLoading: boolean;
   isBlocked: boolean;
@@ -25,7 +24,7 @@ const useSwipeCard = (
   const {
     data: recommendations = [],
     isFetching: isLoading,
-    refetch: refetchRecommendations
+    refetch: refetchRecommendations,
   } = recommendationsQuery;
 
   const {
@@ -33,7 +32,7 @@ const useSwipeCard = (
     onDislike,
     onInstantLike,
     onUndo: onUndoMutation,
-    isLoading: isLoadingRelation
+    isLoading: isLoadingRelation,
   } = useRelation();
 
   const swipePosition = useRef([0, 0]);
@@ -127,11 +126,11 @@ const useSwipeCard = (
 
   const onTapCard = (cardNumber: number) => {
     router.push({
-      pathname: '/modal/userprofile',
+      pathname: "/modal/userprofile",
       params: {
         userProfileId: recommendations[cardNumber]._id,
-        screen: 'discover'
-      }
+        screen: "discover",
+      },
     });
   };
 
@@ -157,7 +156,7 @@ const useSwipeCard = (
     onSwiped,
     onSwiping,
     onTapCard,
-    onSwipedAborted
+    onSwipedAborted,
     // isAdCard,
     // isTutorialCard
   };
