@@ -1,33 +1,64 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient } from '@supabase/supabase-js';
-import { Database } from '../../types/database.types';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createClient } from "@supabase/supabase-js";
+import { Database } from "../../types/database.types";
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.warn(
+    "⚠️ Supabase credentials not configured. Please set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in your .env file"
+  );
+  console.warn("📝 Copy env.example to .env and configure your Supabase credentials");
+}
+
+// Crear cliente con valores por defecto si no están configurados
+const defaultUrl = supabaseUrl || "https://placeholder.supabase.co";
+const defaultKey = supabaseAnonKey || "placeholder-key";
+
+export const supabase = createClient<Database>(defaultUrl, defaultKey, {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false
+    detectSessionInUrl: false,
   },
   realtime: {
     params: {
-      eventsPerSecond: 10
-    }
-  }
+      eventsPerSecond: 10,
+    },
+  },
 });
 
+// Función para verificar si Supabase está configurado correctamente
+export const isSupabaseConfigured = () => {
+  return !!(
+    supabaseUrl &&
+    supabaseAnonKey &&
+    supabaseUrl !== "https://placeholder.supabase.co" &&
+    supabaseAnonKey !== "placeholder-key"
+  );
+};
+
+// Función para obtener información de configuración
+export const getSupabaseConfig = () => {
+  return {
+    isConfigured: isSupabaseConfigured(),
+    url: supabaseUrl,
+    hasUrl: !!supabaseUrl,
+    hasKey: !!supabaseAnonKey,
+  };
+};
+
 // Tipos de autenticación
-export type AuthUser = Database['public']['Tables']['users']['Row'];
-export type AuthSession = Database['public']['Tables']['users']['Insert'];
+export type AuthUser = Database["public"]["Tables"]["users"]["Row"];
+export type AuthSession = Database["public"]["Tables"]["users"]["Insert"];
 
 // Funciones auxiliares de autenticación
 export const getCurrentUser = async () => {
   const {
     data: { user },
-    error
+    error,
   } = await supabase.auth.getUser();
   if (error) throw error;
   return user;
@@ -36,7 +67,7 @@ export const getCurrentUser = async () => {
 export const getCurrentSession = async () => {
   const {
     data: { session },
-    error
+    error,
   } = await supabase.auth.getSession();
   if (error) throw error;
   return session;
@@ -49,24 +80,17 @@ export const signOut = async () => {
 
 // Funciones para manejo de usuarios
 export const getUserProfile = async (userId: string) => {
-  const { data, error } = await supabase
-    .from('users')
-    .select('*')
-    .eq('id', userId)
-    .single();
+  const { data, error } = await supabase.from("users").select("*").eq("id", userId).single();
 
   if (error) throw error;
   return data;
 };
 
-export const updateUserProfile = async (
-  userId: string,
-  updates: Partial<AuthUser>
-) => {
+export const updateUserProfile = async (userId: string, updates: Partial<AuthUser>) => {
   const { data, error } = await supabase
-    .from('users')
+    .from("users")
     .update(updates)
-    .eq('id', userId)
+    .eq("id", userId)
     .select()
     .single();
 
@@ -75,18 +99,14 @@ export const updateUserProfile = async (
 };
 
 // Funciones para manejo de ubicación
-export const updateUserLocation = async (
-  userId: string,
-  latitude: number,
-  longitude: number
-) => {
+export const updateUserLocation = async (userId: string, latitude: number, longitude: number) => {
   const { data, error } = await supabase
-    .from('users')
+    .from("users")
     .update({
       location: `POINT(${longitude} ${latitude})`,
-      last_activity_at: new Date().toISOString()
+      last_activity_at: new Date().toISOString(),
     })
-    .eq('id', userId)
+    .eq("id", userId)
     .select()
     .single();
 
@@ -98,14 +118,14 @@ export const updateUserLocation = async (
 export const createSwipe = async (
   userId: string,
   targetUserId: string,
-  swipeType: 'like' | 'dislike' | 'super_like'
+  swipeType: "like" | "dislike" | "super_like"
 ) => {
   const { data, error } = await supabase
-    .from('relations')
+    .from("relations")
     .insert({
       user_id: userId,
       target_user_id: targetUserId,
-      swipe_type: swipeType
+      swipe_type: swipeType,
     })
     .select()
     .single();
@@ -116,7 +136,7 @@ export const createSwipe = async (
 
 export const getMatches = async (userId: string) => {
   const { data, error } = await supabase
-    .from('matches')
+    .from("matches")
     .select(
       `
       *,
@@ -125,8 +145,8 @@ export const getMatches = async (userId: string) => {
     `
     )
     .or(`user1_id.eq.${userId},user2_id.eq.${userId}`)
-    .eq('deleted', false)
-    .order('created_at', { ascending: false });
+    .eq("deleted", false)
+    .order("created_at", { ascending: false });
 
   if (error) throw error;
   return data;
@@ -139,15 +159,15 @@ export const getMessages = async (
   offset: number = 0
 ) => {
   const { data, error } = await supabase
-    .from('messages')
+    .from("messages")
     .select(
       `
       *,
       sender:users!messages_sender_id_fkey(*)
     `
     )
-    .eq('conversation_id', conversationId)
-    .order('created_at', { ascending: false })
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: false })
     .range(offset, offset + limit - 1);
 
   if (error) throw error;
@@ -162,14 +182,14 @@ export const sendMessage = async (
   audioUrl?: string
 ) => {
   const { data, error } = await supabase
-    .from('messages')
+    .from("messages")
     .insert({
       conversation_id: conversationId,
       sender_id: senderId,
       text,
       image_url: imageUrl,
       audio_url: audioUrl,
-      sent: true
+      sent: true,
     })
     .select()
     .single();
@@ -179,24 +199,20 @@ export const sendMessage = async (
 };
 
 // Funciones para manejo de posts
-export const getPosts = async (
-  userId?: string,
-  limit: number = 20,
-  offset: number = 0
-) => {
+export const getPosts = async (userId?: string, limit: number = 20, offset: number = 0) => {
   let query = supabase
-    .from('posts')
+    .from("posts")
     .select(
       `
       *,
       user:users!posts_user_id_fkey(*)
     `
     )
-    .order('created_at', { ascending: false })
+    .order("created_at", { ascending: false })
     .range(offset, offset + limit - 1);
 
   if (userId) {
-    query = query.eq('user_id', userId);
+    query = query.eq("user_id", userId);
   }
 
   const { data, error } = await query;
@@ -211,12 +227,12 @@ export const createPost = async (
   category?: string
 ) => {
   const { data, error } = await supabase
-    .from('posts')
+    .from("posts")
     .insert({
       user_id: userId,
       image_url: imageUrl,
       caption,
-      category
+      category,
     })
     .select()
     .single();
@@ -226,21 +242,14 @@ export const createPost = async (
 };
 
 // Funciones para recomendaciones
-export const getRecommendations = async (
-  userId: string,
-  limit: number = 10
-) => {
+export const getRecommendations = async (userId: string, limit: number = 10) => {
   // Esta función necesitará ser implementada con lógica de recomendación
   // Por ahora, retornamos usuarios que no han sido swiped por el usuario actual
   const { data, error } = await supabase
-    .from('users')
-    .select('*')
-    .neq('id', userId)
-    .not(
-      'id',
-      'in',
-      `(SELECT target_user_id FROM relations WHERE user_id = '${userId}')`
-    )
+    .from("users")
+    .select("*")
+    .neq("id", userId)
+    .not("id", "in", `(SELECT target_user_id FROM relations WHERE user_id = '${userId}')`)
     .limit(limit);
 
   if (error) throw error;
@@ -251,16 +260,16 @@ export const getRecommendations = async (
 export const setupRealtimeListeners = () => {
   // Listener para mensajes en tiempo real
   const messagesSubscription = supabase
-    .channel('messages')
+    .channel("messages")
     .on(
-      'postgres_changes',
+      "postgres_changes",
       {
-        event: 'INSERT',
-        schema: 'public',
-        table: 'messages'
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
       },
-      payload => {
-        console.log('New message received:', payload);
+      (payload) => {
+        console.log("New message received:", payload);
         // Aquí puedes actualizar el estado de la app o mostrar notificaciones
       }
     )
@@ -268,16 +277,16 @@ export const setupRealtimeListeners = () => {
 
   // Listener para matches en tiempo real
   const matchesSubscription = supabase
-    .channel('matches')
+    .channel("matches")
     .on(
-      'postgres_changes',
+      "postgres_changes",
       {
-        event: 'INSERT',
-        schema: 'public',
-        table: 'matches'
+        event: "INSERT",
+        schema: "public",
+        table: "matches",
       },
-      payload => {
-        console.log('New match received:', payload);
+      (payload) => {
+        console.log("New match received:", payload);
         // Aquí puedes mostrar notificaciones de nuevo match
       }
     )

@@ -3,8 +3,8 @@ import { getButtonsFill } from "utils/swipeUtils";
 import { useRouter } from "expo-router";
 import Swiper, { type SwiperProps } from "react-native-deck-swiper";
 import type { Recommendation } from "../../../types/recommendation/type";
-import { UseTRPCQueryResult } from "@trpc/react-query/dist/shared";
 import useRelation from "./useRelation";
+import { useRecommendations } from "../../recommendation/application/useRecommendations";
 
 export interface UseSwipeCardReturnType extends Partial<SwiperProps<Recommendation>> {
   recommendations: Recommendation[];
@@ -16,16 +16,15 @@ export interface UseSwipeCardReturnType extends Partial<SwiperProps<Recommendati
   swiperRef: MutableRefObject<Swiper<Recommendation> | null>;
 }
 
-const useSwipeCard = (
-  recommendationsQuery: UseTRPCQueryResult<Recommendation[], unknown>
-): UseSwipeCardReturnType => {
+const useSwipeCard = (): UseSwipeCardReturnType => {
   const router = useRouter();
 
   const {
-    data: recommendations = [],
-    isFetching: isLoading,
+    recommendations = [],
+    isLoading,
     refetch: refetchRecommendations,
-  } = recommendationsQuery;
+    removeRecommendation,
+  } = useRecommendations();
 
   const {
     onLike,

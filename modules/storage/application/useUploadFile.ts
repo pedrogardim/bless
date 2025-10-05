@@ -1,25 +1,19 @@
-import { trpc } from 'modules/common/trpc';
-import { putSignedUrlFile } from '../interface/s3Api';
-import { useMutation } from '@tanstack/react-query';
+import { useStorage } from "../../../src/hooks/useStorage";
 
 export const useUploadFile = () => {
-  const { storage } = trpc.useUtils();
+  const { uploadImage, deleteFile, isUploading } = useStorage();
 
-  const { mutateAsync: upload, isPending: isPutPending } = useMutation({
-    mutationFn: putSignedUrlFile
-  });
-
-  const uploadFile = async (uri: string, key: string) => {
-    const signedUrl = await storage.createSignedUrl.fetch(key);
-    return await upload({ signedUrl, fileUri: uri });
+  const uploadFile = async (uri: string, key: string, bucket: string = "user-images") => {
+    return await uploadImage(uri, bucket, key);
   };
 
-  const { mutateAsync: deleteObject, isPending: isDeletePending } =
-    trpc.storage.deleteObject.useMutation();
+  const deleteObject = async (bucket: string, path: string) => {
+    return await deleteFile(bucket, path);
+  };
 
   return {
     uploadFile,
     deleteObject,
-    isPending: isDeletePending || isPutPending
+    isPending: isUploading,
   };
 };

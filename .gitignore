@@ -1,3 +1,7 @@
 node_modules/
 .turbo
 .DS_Store
+
+.env
+.expo
+supabase/.temp

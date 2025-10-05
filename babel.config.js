@@ -1,26 +1,29 @@
 module.exports = function (api) {
   api.cache(true);
   return {
-    presets: ['babel-preset-expo'],
+    presets: ["babel-preset-expo"],
     plugins: [
-      '@babel/plugin-proposal-export-namespace-from',
-      'react-native-reanimated/plugin',
-      'nativewind/babel',
-      require.resolve('expo-router/babel'),
+      "@babel/plugin-proposal-export-namespace-from",
+      "react-native-reanimated/plugin",
+      "nativewind/babel",
+      require.resolve("expo-router/babel"),
       [
-        'module-resolver',
+        "module-resolver",
         {
           alias: {
-            uikit: './uikit',
-            components: './components',
-            store: './src/store',
-            utils: './src/utils',
-            hooks: './src/hooks',
-            assets: './assets',
-            context: './src/context'
-          }
-        }
-      ]
-    ]
+            uikit: "./uikit",
+            components: "./components",
+            store: "./src/store",
+            utils: "./src/utils",
+            hooks: "./src/hooks",
+            assets: "./assets",
+            context: "./src/context",
+            modules: "./modules",
+            types: "./types",
+            settings: "./settings",
+          },
+        },
+      ],
+    ],
   };
 };

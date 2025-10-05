@@ -1,36 +1,33 @@
-import { useState } from 'react';
-import { Platform, Alert } from 'react-native';
-import Purchases from 'react-native-purchases';
-import { useTranslation } from 'react-i18next';
-import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
+import { useState } from "react";
+import { Platform, Alert } from "react-native";
+import Purchases from "react-native-purchases";
+import { useTranslation } from "react-i18next";
+import { useSelector, useDispatch } from "react-redux";
+import { updateUser } from "store/appUserSlice";
 
-import Constants from 'expo-constants';
+import Constants from "expo-constants";
 
-const { iosRevCatKey, androidRevCatKey } =
-  Constants.expoConfig.extra.revenuecatCredentials;
+const { iosRevCatKey, androidRevCatKey } = Constants.expoConfig.extra.revenuecatCredentials;
 
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useSelector((state) => state.appUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const checkUpdateUserPlan = async customerInfo => {
+  const checkUpdateUserPlan = async (customerInfo) => {
     let planChanged = false;
     const userData = { ...appUser };
 
     const today = new Date();
 
     const isGold24hPurchaseActive =
-      customerInfo.entitlements.active['Gold24h']?.latestPurchaseDateMillis >
+      customerInfo.entitlements.active["Gold24h"]?.latestPurchaseDateMillis >
       today - 24 * 60 * 60 * 1000;
 
     if (isGold24hPurchaseActive) {
       const goldUntil = new Date(
-        parseInt(
-          customerInfo.entitlements.active['Gold24h']?.latestPurchaseDateMillis
-        ) +
+        parseInt(customerInfo.entitlements.active["Gold24h"]?.latestPurchaseDateMillis) +
           24 * 60 * 60 * 1000
       );
 
@@ -40,15 +37,14 @@ const useSubscription = () => {
       }
     }
 
-    if (customerInfo.entitlements.active['Gold']) {
-      userData.planExpirationDate =
-        customerInfo.entitlements.active['Gold'].expirationDate;
-      userData.plan = 'gold';
+    if (customerInfo.entitlements.active["Gold"]) {
+      userData.planExpirationDate = customerInfo.entitlements.active["Gold"].expirationDate;
+      userData.plan = "gold";
       planChanged = true;
     } else {
-      if (userData.plan === 'gold') {
+      if (userData.plan === "gold") {
         // plan expired
-        userData.plan = 'free';
+        userData.plan = "free";
         planChanged = true;
       }
     }
@@ -59,23 +55,30 @@ const useSubscription = () => {
   };
 
   const showErrorMessage = () => {
-    Alert.alert(t('subscription.generalError'));
+    Alert.alert(t("subscription.generalError"));
   };
 
   const purchaseLogin = async () => {
     setIsLoading(true);
     try {
-      Purchases.setLogLevel('debug');
+      // Verificar si las API keys están configuradas
+      if (!androidRevCatKey || !iosRevCatKey) {
+        console.warn("RevenueCat API keys not configured, skipping purchase login");
+        setIsLoading(false);
+        return;
+      }
 
-      if (Platform.OS === 'android') {
+      Purchases.setLogLevel("debug");
+
+      if (Platform.OS === "android") {
         await Purchases.configure({
           apiKey: androidRevCatKey,
-          appUserID: appUser._id
+          appUserID: appUser._id,
         });
       } else {
         await Purchases.configure({
           apiKey: iosRevCatKey,
-          appUserID: appUser._id
+          appUserID: appUser._id,
         });
       }
 
@@ -86,13 +89,20 @@ const useSubscription = () => {
     } catch (error) {
       showErrorMessage();
       setIsLoading(false);
-      console.log('Error on Purchase Login', error);
+      console.log("Error on Purchase Login", error);
     }
   };
 
   const fetchOfferings = async () => {
     setIsLoading(true);
     try {
+      // Verificar si las API keys están configuradas
+      if (!androidRevCatKey || !iosRevCatKey) {
+        console.warn("RevenueCat API keys not configured, skipping fetch offerings");
+        setIsLoading(false);
+        return null;
+      }
+
       const offerings = await Purchases.getOfferings();
       setIsLoading(false);
       return offerings.current;
@@ -103,14 +113,21 @@ const useSubscription = () => {
     }
   };
 
-  const buyPackage = async pack => {
+  const buyPackage = async (pack) => {
     setIsLoading(true);
+
+    // Verificar si las API keys están configuradas
+    if (!androidRevCatKey || !iosRevCatKey) {
+      console.warn("RevenueCat API keys not configured, skipping purchase");
+      setIsLoading(false);
+      return;
+    }
 
     const { customerInfo } = await Purchases.purchasePackage(pack);
     await Purchases.setAttributes({
       $displayName: `${appUser.profile.firstName} ${appUser.profile.lastName}`,
       $email: appUser.email,
-      $campaign: appUser.referrerId || null
+      $campaign: appUser.referrerId || null,
     });
     await checkUpdateUserPlan(customerInfo);
     setIsLoading(false);
@@ -122,7 +139,7 @@ const useSubscription = () => {
     fetchOfferings,
     buyPackage,
     isLoading,
-    setIsLoading
+    setIsLoading,
   };
 };
 

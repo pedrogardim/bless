@@ -1,21 +1,14 @@
-import { trpc } from "modules/common/trpc";
-import { getQueryKey } from "@trpc/react-query";
-import { useQueryClient } from "@tanstack/react-query";
-import { Recommendation } from "../../../types/recommendation/type";
-
-const recommendationsQueryKey = getQueryKey(trpc.recommendations.getForUser);
+import { useRecommendations as useSupabaseRecommendations } from "../../../src/hooks/useRecommendations";
 
 export const useRecommendations = () => {
-  const queryClient = useQueryClient();
+  const { recommendations, isLoading, error, refetch, removeRecommendation } =
+    useSupabaseRecommendations();
 
-  const removeRecommendation = (id: string) => {
-    queryClient.setQueriesData(
-      { queryKey: recommendationsQueryKey },
-      (oldData: Recommendation[] | undefined) => {
-        return oldData && oldData.filter((item: Recommendation) => item._id !== id);
-      }
-    );
+  return {
+    recommendations,
+    isLoading,
+    error,
+    refetch,
+    removeRecommendation,
   };
-
-  return { removeRecommendation };
 };

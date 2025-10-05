@@ -2,12 +2,11 @@
 -- Basado en los modelos MongoDB existentes
 
 -- Habilitar extensiones necesarias
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "postgis";
 
 -- Tabla de usuarios (equivalente a User2 en MongoDB)
 CREATE TABLE users (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email TEXT UNIQUE,
     
     -- Perfil del usuario
@@ -87,7 +86,7 @@ CREATE TABLE users (
 
 -- Tabla de posts (equivalente a Post en MongoDB)
 CREATE TABLE posts (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     image_url TEXT,
     caption TEXT,
@@ -99,7 +98,7 @@ CREATE TABLE posts (
 
 -- Tabla de relaciones/swipes (equivalente a Relation2 en MongoDB)
 CREATE TABLE relations (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     target_user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     swipe_type TEXT NOT NULL CHECK (swipe_type IN ('like', 'dislike', 'super_like')),
@@ -110,7 +109,7 @@ CREATE TABLE relations (
 
 -- Tabla de matches (equivalente a Match2 en MongoDB)
 CREATE TABLE matches (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user1_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     user2_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
@@ -123,7 +122,7 @@ CREATE TABLE matches (
 
 -- Tabla de mensajes (equivalente a Message en MongoDB)
 CREATE TABLE messages (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     conversation_id UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     sender_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     text TEXT,
@@ -137,7 +136,7 @@ CREATE TABLE messages (
 
 -- Tabla de reportes
 CREATE TABLE reports (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     reporter_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     reported_user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     reason TEXT NOT NULL,
@@ -149,7 +148,7 @@ CREATE TABLE reports (
 
 -- Tabla de anuncios
 CREATE TABLE ads (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
     description TEXT,
     image_url TEXT,
@@ -162,7 +161,7 @@ CREATE TABLE ads (
 
 -- Tabla de configuración de la app
 CREATE TABLE settings (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     key TEXT UNIQUE NOT NULL,
     value JSONB NOT NULL,
     description TEXT,
@@ -172,7 +171,7 @@ CREATE TABLE settings (
 
 -- Tabla de estadísticas
 CREATE TABLE stats (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     metric TEXT NOT NULL,
     value JSONB NOT NULL,
     date DATE DEFAULT CURRENT_DATE,
@@ -183,7 +182,7 @@ CREATE TABLE stats (
 
 -- Tabla de recompensas
 CREATE TABLE rewards (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     type TEXT NOT NULL, -- 'energy', 'premium_time', 'feature_unlock'
     amount INTEGER NOT NULL,
@@ -195,7 +194,7 @@ CREATE TABLE rewards (
 
 -- Tabla de usuarios eliminados (para auditoría)
 CREATE TABLE deleted_users (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_data JSONB NOT NULL, -- Datos del usuario eliminado
     matches_data JSONB DEFAULT '[]'::jsonb, -- Datos de matches
     relations_data JSONB DEFAULT '[]'::jsonb, -- Datos de relaciones

@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
-import type { UserRecommendation } from 'types/user';
-import { deleteMatch } from 'store/matchesSlice';
-import { Input, Modal, Text } from 'uikit';
-import { reportUser } from 'utils/reportUtils';
-import checkValidation from 'utils/checkValidation';
-import useRelation from 'modules/relation/application/useRelation';
-import { trpc } from 'modules/common/trpc';
+import React, { useState } from "react";
+import { View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import type { UserRecommendation } from "types/user";
+import { deleteMatch } from "store/matchesSlice";
+import { Input, Modal, Text } from "uikit";
+import checkValidation from "utils/checkValidation";
+import useRelation from "modules/relation/application/useRelation";
+import { useUserActions } from "../../../src/hooks/useUserActions";
 
 interface ReportUserModalProps {
   show?: boolean;
@@ -24,71 +23,76 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
   userProfile,
   onClose,
   matchId,
-  style
+  style,
 }) => {
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
-  const { matches } = useSelector(state => state.matches);
-  const [message, setMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+  const { appUser } = useSelector((state) => state.appUser);
+  const { matches } = useSelector((state) => state.matches);
+  const [message, setMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const { onDislike } = useRelation();
-  const utils = trpc.useUtils();
+  const { reportUser: reportUserSupabase, deleteMatch: deleteMatchSupabase } = useUserActions();
 
   const dispatch = useDispatch();
 
   const handleOnType = (message: string) => {
-    setErrorMessage('');
+    setErrorMessage("");
     setMessage(message);
   };
 
   const handleOnReport = async () => {
-    const error = checkValidation('reportMessage', message);
+    const error = checkValidation("reportMessage", message);
     if (error) {
-      setErrorMessage(t(`validation.${error}`) || '');
+      setErrorMessage(t(`validation.${error}`) || "");
       return;
     } else {
-      setErrorMessage('');
+      setErrorMessage("");
     }
-    await reportUser({
-      targetId: userProfile._id,
-      reporterId: appUser._id,
-      message,
-      matchId
-    });
 
-    // TODO - Revisar lógica para bloquear usuario
-    await onDislike(userProfile._id);
-    await utils.recommendations.getForUser.invalidate();
+    try {
+      // Reportar usuario en Supabase
+      await reportUserSupabase(userProfile._id, "inappropriate_behavior", message, matchId);
 
-    matches.map(match => {
-      if (match._id === matchId) {
-        dispatch(deleteMatch(match));
+      // Bloquear usuario (dislike)
+      await onDislike(userProfile._id);
+
+      // Eliminar match si existe
+      if (matchId) {
+        await deleteMatchSupabase(matchId);
+        matches.map((match) => {
+          if (match._id === matchId) {
+            dispatch(deleteMatch(match));
+          }
+        });
       }
-    });
 
-    onClose();
+      onClose();
+    } catch (error) {
+      console.error("Error reporting user:", error);
+      setErrorMessage(t("error.generic") || "Error al reportar usuario");
+    }
   };
 
   return (
     <Modal
       show={show}
-      title={t('reportModal.title')}
+      title={t("reportModal.title")}
       variant="danger"
       ctaSecondary={{
-        label: t('reportModal.cancel'),
-        onPress: onClose
+        label: t("reportModal.cancel"),
+        onPress: onClose,
       }}
       ctaPrimary={{
-        label: t('reportModal.report'),
-        onPress: () => handleOnReport()
+        label: t("reportModal.report"),
+        onPress: () => handleOnReport(),
       }}
       style={style}
     >
       <View className="justify-between items-center">
-        <Text className="text-center mb-4">{t('reportModal.text')}</Text>
+        <Text className="text-center mb-4">{t("reportModal.text")}</Text>
         <Input
-          placeholder={t('reportModal.inputPlaceholder')}
+          placeholder={t("reportModal.inputPlaceholder")}
           type="textarea"
           value={message}
           onChange={handleOnType}
@@ -97,8 +101,8 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
           className="mb-4"
         />
         <Text size="h6" className="text-gray-3 text-center">
-          {t('reportModal.disclaimer', {
-            name: userProfile.profile?.firstName
+          {t("reportModal.disclaimer", {
+            name: userProfile.profile?.firstName,
           })}
         </Text>
       </View>

@@ -5,25 +5,21 @@ import useSwipeCard from "modules/relation/application/useSwipeCard";
 
 import SwipeScreenButtons from "./partials/SwipeScreenButtons";
 import { Recommendation } from "../../../../types/recommendation/type";
-import { UseTRPCQueryResult } from "@trpc/react-query/dist/shared";
 
-interface CardDeckProps {
-  recommendationsQuery: UseTRPCQueryResult<Recommendation[], unknown>;
-}
+interface CardDeckProps {}
 
-export const CardDeck = ({ recommendationsQuery }: CardDeckProps) => {
+const CardDeck = ({}: CardDeckProps) => {
   const {
     onUndo,
     swipePosition,
     swiperRef,
     isBlocked,
     cardIndex,
+    recommendations,
     ...deckProps
     // isAdCard,
     // isTutorialCard,
-  } = useSwipeCard(recommendationsQuery);
-
-  const { data: recommendations = [] } = recommendationsQuery;
+  } = useSwipeCard();
 
   return (
     <>

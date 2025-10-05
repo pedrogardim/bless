@@ -6,11 +6,13 @@ import { setAppStatusVar } from "store/appStatusSlice";
 import { updateUserEnergy } from "store/appUserSlice";
 import { scheduleDailyClaimNotifications } from "utils/notificationsUtils";
 import { EnergyActionKey, EnergyActions } from "types/energy";
+import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import { getCurrentUser, updateUserProfile } from "../lib/supabase";
 
 import { logEvent } from "utils/analyticsUtils";
 import { isUserGold } from "utils/planUtils";
 import useModal from "./useModal";
-import { energyActions } from "../settings/energy";
+import { energyActions } from "settings/energy";
 
 interface UseEnergyArgs {
   claimCheckInterval?: boolean;
@@ -30,10 +32,11 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const updateEnergy = (action: EnergyActionKey) => {
+  const updateEnergy = async (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let energyLeft = energyLevel;
     let shouldUpdate = true;
+
     switch (operation) {
       case "add":
         energyLeft = energyLevel + value;
@@ -58,7 +61,23 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         });
     }
 
-    if (shouldUpdate) dispatch(updateUserEnergy(appUser._id, energyLeft));
+    if (shouldUpdate) {
+      // Actualizar Redux siempre
+      dispatch(updateUserEnergy(appUser._id, energyLeft));
+
+      // Intentar actualizar Supabase solo si está configurado
+      if (isSupabaseConfigured()) {
+        try {
+          const user = await getCurrentUser();
+          if (user) {
+            await updateUserProfile(user.id, { energy_level: energyLeft });
+          }
+        } catch (error) {
+          console.error("Error updating energy in Supabase:", error);
+          // Redux ya se actualizó, así que no hay problema
+        }
+      }
+    }
     return energyLeft;
   };
 
@@ -88,8 +107,8 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   //gold
 
-  const goldRecharge = () => {
-    updateEnergy("fullRecharge");
+  const goldRecharge = async () => {
+    await updateEnergy("fullRecharge");
     logEvent("energy_gold_recharged", {});
     rescheduleClaim();
   };
@@ -109,10 +128,10 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   const checkIsClaimReady = useCallback(() => Date.now() > nextClaim, [nextClaim]);
 
-  const recharge = () => {
+  const recharge = async () => {
     if (!(checkIsClaimReady() && energyLevel < 50)) return;
     rescheduleClaim();
-    updateEnergy("recharge");
+    await updateEnergy("recharge");
   };
 
   const rescheduleClaim = () => {

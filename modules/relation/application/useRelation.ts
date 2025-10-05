@@ -1,95 +1,80 @@
-import { trpc } from 'modules/common/trpc';
-import { useRouter } from 'expo-router';
-import { useSelector } from 'react-redux';
-import useEnergy from 'hooks/useEnergy';
-import { useSubscription } from 'modules/subscription/application/useSubscription';
-import { removeMatch } from 'utils/relationUtils';
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
-import {
-  useLazyGetDislikesQuery,
-  useLazyGetLikesQuery
-} from 'store/relationApi';
-import { RootState } from 'types/store';
+import { useRouter } from "expo-router";
+import { useSelector } from "react-redux";
+import useEnergy from "hooks/useEnergy";
+import { useSubscription } from "modules/subscription/application/useSubscription";
+import { useRelations } from "../../../src/hooks/useRelations";
+import { RootState } from "types/store";
 
 const useRelation = () => {
   const router = useRouter();
   const { updateEnergy } = useEnergy();
   const { appUser } = useSelector((state: RootState) => state.appUser);
   const { isUserGold, showSubscriptionModal } = useSubscription();
-
-  // TODO: Refactor to use trpc hooks
-  const [refetchMatches] = useLazyGetUserMatchesQuery();
-  const [refetchDislikes] = useLazyGetDislikesQuery();
-  const [refetchLikes] = useLazyGetLikesQuery();
-
-  const { mutateAsync: saveRelation, isPending: isLoadingRelation } =
-    trpc.relation.save.useMutation();
-
-  const { mutateAsync: undoRelation, isPending: isLoadingUndo } =
-    trpc.relation.undo.useMutation();
+  const { createSwipe, undoLastSwipe, isLoading } = useRelations();
 
   const onUndo = async (id: string) => {
     if (!isUserGold()) return { blocked: true };
-    const { blocked } = await undoRelation(id);
-    if (blocked) showSubscriptionModal();
-    return { blocked };
+    try {
+      const success = await undoLastSwipe();
+      return { blocked: !success };
+    } catch (error) {
+      console.error("Error undoing swipe:", error);
+      return { blocked: true };
+    }
   };
 
   const onInstantLike = async (id: string) => {
     if (!isUserGold()) return { blocked: true };
-    const { matchId, blocked } = await saveRelation({
-      itemId: id,
-      type: 'superlike'
-    });
-
-    refetchMatches(appUser._id);
-
-    router.replace({
-      pathname: '/modal/match',
-      params: { userProfileId: id, matchId }
-    });
-    return { blocked };
+    try {
+      const result = await createSwipe(id, "super_like");
+      if (result.isMatch && result.match) {
+        router.replace({
+          pathname: "/modal/match",
+          params: { userProfileId: id, matchId: result.match.id },
+        });
+      }
+      return { blocked: false };
+    } catch (error) {
+      console.error("Error creating super like:", error);
+      return { blocked: true };
+    }
   };
 
   const onLike = async (id: string) => {
-    const energyLeft = updateEnergy('like');
+    const energyLeft = await updateEnergy("like");
     if (energyLeft < 0) return { blocked: true };
 
-    const { likeBack, matchId, blocked } = await saveRelation({
-      itemId: id,
-      type: 'like'
-    });
-
-    if (blocked) return { blocked: true };
-    refetchLikes(appUser._id);
-
-    if (likeBack)
-      router.replace({
-        pathname: '/modal/match',
-        params: { userProfileId: id, matchId }
-      });
-
-    return { blocked, likeBack };
+    try {
+      const result = await createSwipe(id, "like");
+      if (result.isMatch && result.match) {
+        router.replace({
+          pathname: "/modal/match",
+          params: { userProfileId: id, matchId: result.match.id },
+        });
+      }
+      return { blocked: false, likeBack: result.isMatch };
+    } catch (error) {
+      console.error("Error creating like:", error);
+      return { blocked: true };
+    }
   };
 
   const onDislike = async (id: string) => {
-    const energyLeft = updateEnergy('dislike');
+    const energyLeft = await updateEnergy("dislike");
     if (energyLeft < 0) return { blocked: true };
 
-    const { blocked } = await saveRelation({ itemId: id, type: 'dislike' });
-
-    if (blocked) return { blocked: true };
-    refetchDislikes(appUser._id);
-
-    return { blocked };
+    try {
+      await createSwipe(id, "dislike");
+      return { blocked: false };
+    } catch (error) {
+      console.error("Error creating dislike:", error);
+      return { blocked: true };
+    }
   };
 
-  const onMatchRemove = async (
-    matchId: string,
-    targetUser: string
-  ) => {
-    await removeMatch(matchId, appUser._id, targetUser);
-    refetchMatches(appUser._id);
+  const onMatchRemove = async (matchId: string, targetUser: string) => {
+    // TODO: Implementar eliminación de match en Supabase
+    console.log("Remove match:", matchId, targetUser);
     return true;
   };
 
@@ -99,7 +84,7 @@ const useRelation = () => {
     onInstantLike,
     onUndo,
     onMatchRemove,
-    isLoading: isLoadingRelation || isLoadingUndo
+    isLoading,
   };
 };
 

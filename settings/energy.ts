@@ -1,4 +1,4 @@
-import { EnergyActions } from "@bless/types/energy/type";
+import { EnergyActions } from "types/energy";
 
 export const energyActions: EnergyActions = {
   like: { operation: "add", value: -10 },
