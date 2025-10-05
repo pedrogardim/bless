@@ -1,4 +1,4 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - runFlow: ../utils/LaunchApp.yaml
 - runFlow: ../auth/GoogleAuth.yaml

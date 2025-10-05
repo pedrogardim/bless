@@ -10,7 +10,7 @@ import { EnergyActionKey, EnergyActions } from 'types/energy';
 import { logEvent } from 'utils/analyticsUtils';
 import { isUserGold } from 'utils/planUtils';
 import useModal from './useModal';
-import { energyActions } from '@bless/settings/energy';
+import { energyActions } from '@vine/settings/energy';
 
 interface UseEnergyArgs {
   claimCheckInterval?: boolean;

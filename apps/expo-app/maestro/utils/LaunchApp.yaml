@@ -1,9 +1,9 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - clearState
 - launchApp
 - extendedWaitUntil:
-    visible: 'Bless'
+    visible: 'Vine'
     timeout: 60000
 - runFlow:
     when:

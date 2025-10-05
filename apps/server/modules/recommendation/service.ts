@@ -3,9 +3,9 @@ import moment from "moment";
 import { PipelineStage } from "mongoose";
 import User from "../user/model";
 import Relation from "../relation/model";
-import { User as IUser } from "@bless/types/user/type";
-import { Relation as IRelation } from "@bless/types/relation/type";
-import { Recommendation } from "@bless/types/recommendation/type";
+import { User as IUser } from "@vine/types/user/type";
+import { Relation as IRelation } from "@vine/types/relation/type";
+import { Recommendation } from "@vine/types/recommendation/type";
 
 const recommendationSize = 10;
 

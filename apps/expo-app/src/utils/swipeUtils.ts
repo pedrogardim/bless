@@ -27,7 +27,7 @@ export const tutorialMockUser = {
   profile: {
     gender: 'male',
     birthday: new Date(1995, 11, 17),
-    images: ['https://storage.googleapis.com/bless-storage/tutorial/t3.jpg'],
+    images: ['https://storage.googleapis.com/vine-storage/tutorial/t3.jpg'],
     place: 'São Paulo',
     interests: ['travel', 'beach', 'piano'],
     moreAboutMe: {

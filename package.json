@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "bless-monorepo",
+  "name": "vine",
   "version": "1.0.0",
   "packageManager": "yarn@1.22.10",
   "license": "MIT",

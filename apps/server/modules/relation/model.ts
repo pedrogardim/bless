@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { Relation } from "@bless/types/relation/type";
+import { Relation } from "@vine/types/relation/type";
 
 const relationSchema = new Schema<Relation>({
   swipes: [],

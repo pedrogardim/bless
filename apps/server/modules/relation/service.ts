@@ -4,7 +4,7 @@ import User from "../user/model";
 import Match from "../match/model";
 import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
 import { onRemoveMatch } from "../../src/controllers/matchController";
-import { SaveRelationInput } from "@bless/types/relation/schema";
+import { SaveRelationInput } from "@vine/types/relation/schema";
 import { saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../../src/controllers/pushController";
 import { checkAndUpdateEnergy } from "../energy/service";

@@ -1,8 +1,8 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - assertVisible: 'Born On'
 - tapOn: 'Continue 󰅂'
-- assertVisible: 'Only users over 18 years old can use Bless!'
+- assertVisible: 'Only users over 18 years old can use Vine!'
 - assertNotVisible: 'I Am'
 - swipe:
     from: '2024'

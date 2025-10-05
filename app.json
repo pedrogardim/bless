@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "b86314ff-cada-4ba3-9f2e-1380c5354f60"
+      }
+    },
+    "owner": "lightstand-io"
+  }
+}

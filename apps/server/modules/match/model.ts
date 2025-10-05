@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { Match } from "@bless/types/match/type";
+import { Match } from "@vine/types/match/type";
 
 const matchSchema = new Schema<Match>({
   match: Array,

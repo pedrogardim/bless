@@ -10,7 +10,7 @@ import Match from "../match/model";
 import { onRemoveMatch } from "../../src/controllers/matchController";
 import { calculateAffinity, calculateDistance } from "../../src/utils/affinityScore";
 
-import type { User as UserType } from "@bless/types/user/type";
+import type { User as UserType } from "@vine/types/user/type";
 
 import {
   GetUserProfileInput,

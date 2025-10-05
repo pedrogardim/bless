@@ -1,4 +1,4 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - extendedWaitUntil:
     visible: '*Discover'

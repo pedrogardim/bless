@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { t } from "../../trpc/trpc";
 
-import { saveRelationInput } from "@bless/types/relation/schema";
+import { saveRelationInput } from "@vine/types/relation/schema";
 import { getRelationBack, saveRelation, undoRelation } from "./service";
 
 export const relationRouter = t.router({

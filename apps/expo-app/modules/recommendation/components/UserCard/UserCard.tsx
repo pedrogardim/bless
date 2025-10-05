@@ -7,7 +7,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { birthdayToYearAge } from 'utils/index';
 import { Text } from 'uikit/foundation';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Recommendation } from '@bless/types/recommendation/type';
+import { Recommendation } from '@vine/types/recommendation/type';
 import { StatusTag } from 'uikit/feedback';
 
 export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
@@ -16,8 +16,8 @@ export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
   const distance_label =
     distance > 0
       ? t('cards.distance_prefix') +
-      Math.floor(distance) +
-      t('cards.distance_suffix')
+        Math.floor(distance) +
+        t('cards.distance_suffix')
       : '';
 
   const cardImageSource = {
@@ -71,7 +71,11 @@ export const UserCard = ({ profile, distance, affinity }: Recommendation) => {
             <View className="flex-1 flex-row flex-wrap max-h-[52px] overflow-hidden gap-1">
               {profile.church && (
                 <View className="border border-white px-2 rounded-md flex-row">
-                  <Icon className="text-white mr-1 my-auto" name="church" size={16} />
+                  <Icon
+                    className="text-white mr-1 my-auto"
+                    name="church"
+                    size={16}
+                  />
                   <Text className="text-white">
                     {t(`churches.${profile.church}`)}
                   </Text>

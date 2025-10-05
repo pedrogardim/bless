@@ -1,6 +1,6 @@
 import { t } from "../../trpc/trpc";
 
-import { saveMatchInput } from "@bless/types/match/schema";
+import { saveMatchInput } from "@vine/types/match/schema";
 import { saveMatch } from "./service";
 
 export const matchRounter = t.router({

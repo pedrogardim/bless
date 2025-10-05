@@ -14,9 +14,9 @@ export default {
 
 const Template: Story<BannerProps> = args => {
   const textDemo1 =
-    'Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Bless para sugerir suas conexões.';
+    'Escolha com cuidado seus interesses, pois eles serão usados pelo Algorítimo Vine para sugerir suas conexões.';
   const textDemo2 =
-    'Aproveite o chat do Bless para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.';
+    'Aproveite o chat do Vine para conversar e conhecer as pessoas antes de trocar contatos telefônicos. A sua segurança está nas suas mãos.';
   const textDemo3 =
     'Para que nosso algorítmo possa sugerir as melhores conexões para você.';
 

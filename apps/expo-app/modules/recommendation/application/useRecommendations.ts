@@ -1,7 +1,7 @@
 import { trpc } from 'modules/common/trpc';
 import { getQueryKey } from '@trpc/react-query';
 import { useQueryClient } from '@tanstack/react-query';
-import { Recommendation } from '@bless/types/recommendation/type';
+import { Recommendation } from '@vine/types/recommendation/type';
 
 const recommendationsQueryKey = getQueryKey(trpc.recommendations.getForUser);
 

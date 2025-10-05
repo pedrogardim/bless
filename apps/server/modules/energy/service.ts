@@ -1,6 +1,6 @@
-import { EnergyActionKey } from "@bless/types/energy/type";
-import { User as IUser } from "@bless/types/user/type";
-import { energyActions } from "@bless/settings/energy";
+import { EnergyActionKey } from "@vine/types/energy/type";
+import { User as IUser } from "@vine/types/user/type";
+import { energyActions } from "@vine/settings/energy";
 import User from "../user/model";
 import { isUserGold } from "../user/service";
 

@@ -1,4 +1,4 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - assertVisible: 'How would you describe your faith?'
 - tapOn: 'Continue 󰅂'

@@ -2,7 +2,7 @@ import { useState, useRef, type MutableRefObject } from 'react';
 import { getButtonsFill } from 'utils/swipeUtils';
 import { useRouter } from 'expo-router';
 import Swiper, { type SwiperProps } from 'react-native-deck-swiper';
-import type { Recommendation } from '@bless/types/recommendation/type';
+import type { Recommendation } from '@vine/types/recommendation/type';
 import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
 import useRelation from './useRelation';
 

@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import superjson from 'superjson';
 
 import { createTRPCReact } from '@trpc/react-query';
-import type { AppRouter } from '@bless/types/common/type';
+import type { AppRouter } from '@vine/types/common/type';
 
 export const trpc = createTRPCReact<AppRouter>();
 

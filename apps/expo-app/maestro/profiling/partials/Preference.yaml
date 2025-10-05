@@ -1,4 +1,4 @@
-appId: io.lightstand.bless
+appId: io.lightstand.vine
 ---
 - assertVisible: 'I Am Looking For'
 - assertVisible: 'Friendship'

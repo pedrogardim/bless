@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { User } from "@bless/types/user/type";
+import { User } from "@vine/types/user/type";
 
 export const userSchema = new Schema<User>({
   email: String,

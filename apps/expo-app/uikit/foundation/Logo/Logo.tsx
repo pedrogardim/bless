@@ -37,7 +37,7 @@ const Logo: React.FC<LogoProps> = ({
       </Svg>
       {label && (
         <Text bold className="mt-2 text-xl text-primary text-center">
-          Bless
+          Vine
         </Text>
       )}
     </View>

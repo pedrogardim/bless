@@ -3,7 +3,7 @@ import { View, ViewProps } from 'react-native';
 import Swiper from 'react-native-deck-swiper';
 
 import SwipeScreenButton, { SwipeScreenButtonProps } from './SwipeScreenButton';
-import type { Recommendation } from '@bless/types/recommendation/type';
+import type { Recommendation } from '@vine/types/recommendation/type';
 import { theme } from '../../../../../tailwind.config';
 
 type SwipeType = 'dislike' | 'like' | 'superlike' | 'undo';

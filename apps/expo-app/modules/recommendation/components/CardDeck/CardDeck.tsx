@@ -4,7 +4,7 @@ import UserCard from '../UserCard/UserCard';
 import useSwipeCard from 'modules/relation/application/useSwipeCard';
 
 import SwipeScreenButtons from './partials/SwipeScreenButtons';
-import { Recommendation } from '@bless/types/recommendation/type';
+import { Recommendation } from '@vine/types/recommendation/type';
 import { UseTRPCQueryResult } from '@trpc/react-query/dist/shared';
 
 interface CardDeckProps {

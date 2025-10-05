@@ -3,7 +3,7 @@ import Match from "./model";
 import User from "../user/model";
 import { energyActions } from "../../src/utils/energyActions";
 import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
-import { SaveMatchInput } from "@bless/types/match/schema";
+import { SaveMatchInput } from "@vine/types/match/schema";
 
 export const saveMatch = async (userId: string, { itemId, isInstant }: SaveMatchInput) => {
   const match = await Match.create({

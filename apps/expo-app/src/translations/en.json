@@ -4,13 +4,13 @@
 
     "Onboarding": {
       "header1": "Connecting Purposes",
-      "text1": "Find people who share your faith and values with the Bless Algorithm.",
+      "text1": "Find people who share your faith and values with the Vine Algorithm.",
       "header2": "Authentic Profiles",
       "text2": "Show your essence. Create a profile that reflects your faith and individuality.",
       "header3": "Share Your Faith",
       "text3": "Share moments and reflections. Inspire and connect with our community.",
       "header4": "Rewards",
-      "text4": "For people who help Bless grow and fulfill our mission.",
+      "text4": "For people who help Vine grow and fulfill our mission.",
       "signup": "Create an account",
       "login": "Already have an account?"
     },
@@ -198,7 +198,7 @@
         "title": "My Interests",
         "description": "Select one interest in each category so everyone can get to know you a bit better.",
         "bannerTitle": "Perfect Match!",
-        "bannerText": "Choose your interests carefully as they will be used by the Bless Algorithm to suggest your connections.",
+        "bannerText": "Choose your interests carefully as they will be used by the Vine Algorithm to suggest your connections.",
         "bannerTitleError": "Choose at least 3 interests",
         "bannerTextError": "So our algorithm can suggest the best connections for you.",
         "suggest": "Suggest another interest"
@@ -211,15 +211,15 @@
       },
       "location": {
         "title": "Where I Am",
-        "description": "If you choose not to activate location now, you can still use Bless, but we won't be able to show you people who are near you.",
+        "description": "If you choose not to activate location now, you can still use Vine, but we won't be able to show you people who are near you.",
         "bannerTitle": "It's up to you, but...",
-        "bannerText": "93.7% of our users who connected within the first 24 hours of using Bless activated location on this screen."
+        "bannerText": "93.7% of our users who connected within the first 24 hours of using Vine activated location on this screen."
       },
       "notifications": {
         "title": "Notifications",
         "description": "Someone you want to connect with responded to your message and you didn't see it. Doesn't make sense, right?\n\nActivate notifications and we'll let you know immediately when a new connection happens.",
         "bannerTitle": "12 minutes!",
-        "bannerText": "That's the average response time for connections between Bless members."
+        "bannerText": "That's the average response time for connections between Vine members."
       },
       "accept": "I accept the terms of use",
       "next": "Continue",
@@ -238,7 +238,7 @@
       "lastNameTooLong": "Your last name must be no more than 25 characters long",
       "faithDescriptionTooShort": "Your faith description must be at least 10 characters long",
       "faithDescriptionTooLong": "Your faith description must be no more than 50 characters long",
-      "only18plus": "Only users over 18 years old can use Bless!",
+      "only18plus": "Only users over 18 years old can use Vine!",
       "dateEmpty": "Please select a date",
       "atLeastOneImage": "Your profile must have at least one photo",
       "selectOneOption": "Please select an option",
@@ -273,7 +273,7 @@
       },
       "feed": {
         "title": "Invite your friends!",
-        "text": "Here you will see posts from people connected with you.\n\nThe best way to fill this wall with interesting tips on things to do and places to visit is to invite your friends to join you on Bless."
+        "text": "Here you will see posts from people connected with you.\n\nThe best way to fill this wall with interesting tips on things to do and places to visit is to invite your friends to join you on Vine."
       }
     },
     "social": {
@@ -296,7 +296,7 @@
         "goldText": "1 FREE day on the GOLD Plan.",
         "CTA": "See INVITATION link"
       },
-      "title": "Use Bless\nfor free!",
+      "title": "Use Vine\nfor free!",
       "linkText": "Send your EXCLUSIVE invitation link to friends and use the GOLD features for free*.",
       "buttonsText": "Use the buttons below, if you prefer:",
       "shareText": "I have a gift for you!",
@@ -304,11 +304,11 @@
         "title": "Frequently Asked Questions",
         "howItWorks": {
           "title": "How does it work?",
-          "text": "By sharing your exclusive link, we can detect if the person you invited created an account and became an active user on BLESS."
+          "text": "By sharing your exclusive link, we can detect if the person you invited created an account and became an active user on VINE."
         },
         "rewards": {
           "title": "What are the rewards*?",
-          "text": "You can receive up to 2 rewards for each friend invited:\n1. ONE DAY of free use* of all GOLD features for each active invitee on BLESS;\n2. ONE WEEK of free use* of all GOLD features for each active invitee who accepts the first connection with another user on BLESS."
+          "text": "You can receive up to 2 rewards for each friend invited:\n1. ONE DAY of free use* of all GOLD features for each active invitee on VINE;\n2. ONE WEEK of free use* of all GOLD features for each active invitee who accepts the first connection with another user on VINE."
         },
         "rewardTime": {
           "title": "How long before rewards are released?",
@@ -434,7 +434,7 @@
     "chat": {
       "search": "Search",
       "chatlistBannerTitle": "Careful! At least for 9 days",
-      "chatlistNumBannerText": "Take advantage of Bless chat to talk and get to know people before exchanging phone contacts. Your safety is in your hands.",
+      "chatlistNumBannerText": "Take advantage of Vine chat to talk and get to know people before exchanging phone contacts. Your safety is in your hands.",
       "inputPlaceholder": "Start typing...",
       "loadMoreMessages": "Load more messages",
       "sendAudioFreeModal": {
@@ -483,7 +483,7 @@
         "text": "This action cannot be undone.\nAll your data will be permanently deleted!\n\nDo you still want to continue?"
       },
       "deletedAccountModal": {
-        "title": "We detected that your user was removed from Bless on another device.",
+        "title": "We detected that your user was removed from Vine on another device.",
         "ctaLabel": "Create a new account"
       },
       "discardChangesModal": {
@@ -573,11 +573,11 @@
       "unlimitedRecharges": "Unlimited Recharges",
       "justClaimed": {
         "title": "Energy Recharged",
-        "text": "Your energy has been successfully recharged! \n\nRemember, ENERGY is how we reward the most engaged users on Bless. With it, you can enjoy the App's features without interruptions.\n\nDon't forget to come back tomorrow for your FREE daily recharge. Keep your notifications on to be reminded!"
+        "text": "Your energy has been successfully recharged! \n\nRemember, ENERGY is how we reward the most engaged users on Vine. With it, you can enjoy the App's features without interruptions.\n\nDon't forget to come back tomorrow for your FREE daily recharge. Keep your notifications on to be reminded!"
       },
       "avaliable": {
         "title": "Your energy reserve",
-        "text": "We want to connect as many people as possible in 2023!\n\nThat's why some actions on Bless are rewarded with ENERGY, our way of rewarding the most engaged users with the App.\n\nKeep an eye on your notifications to get your free energy recharge."
+        "text": "We want to connect as many people as possible in 2023!\n\nThat's why some actions on Vine are rewarded with ENERGY, our way of rewarding the most engaged users with the App.\n\nKeep an eye on your notifications to get your free energy recharge."
       },
       "unavaliable": {
         "title": "Free recharge not available",
@@ -586,30 +586,30 @@
       },
       "lowEnergyBlocked": {
         "title": "Insufficient energy",
-        "text": "Oops! It looks like you don't have enough energy to perform this action. \n\nOn Bless, some actions require a certain amount of ENERGY. \n\nPlease wait for the next free recharge to continue using all the App's features."
+        "text": "Oops! It looks like you don't have enough energy to perform this action. \n\nOn Vine, some actions require a certain amount of ENERGY. \n\nPlease wait for the next free recharge to continue using all the App's features."
       },
       "notifications": {
         "dailyClaim": {
           "title": "Checked your energy today?",
-          "body": "Every day Bless rewards its users with an energy “refill.”"
+          "body": "Every day Vine rewards its users with an energy “refill.”"
         },
         "2dayRemember": {
           "title": "Keep an Eye!",
-          "body": "You missed our gift yesterday! Log in to Bless and check your energy reserve now!"
+          "body": "You missed our gift yesterday! Log in to Vine and check your energy reserve now!"
         },
         "3dayRemember": {
-          "title": "There's a lot of people waiting for you on Bless!",
+          "title": "There's a lot of people waiting for you on Vine!",
           "body": "How about refilling your Energy reserve and connecting with more people"
         }
       },
       "tipsModals": {
         "lowEnergyGold": {
           "title": "Congratulations!",
-          "text": "As a special user of Bless, your energy has been automatically recharged. Keep enjoying and exploring all the features of the App without interruptions!"
+          "text": "As a special user of Vine, your energy has been automatically recharged. Keep enjoying and exploring all the features of the App without interruptions!"
         },
         "lowEnergyFree": {
           "title": "Oops...",
-          "text": "It looks like you've exhausted all your energy. As a standard Bless user, you are entitled to one free daily recharge."
+          "text": "It looks like you've exhausted all your energy. As a standard Vine user, you are entitled to one free daily recharge."
         }
       },
       "rechargeFreeModal": {
@@ -676,7 +676,7 @@
     },
     "tutorial": {
       "welcome": "Welcome!",
-      "seeIntroduction": "Would you like to see a short introduction on how Bless works or start using it right away?",
+      "seeIntroduction": "Would you like to see a short introduction on how Vine works or start using it right away?",
       "skip": "Skip",
       "seeTutorial": "See Tutorial",
       "dislikeText1": "If you don't like someone, just swipe the card to the left, or press the button",
@@ -695,7 +695,7 @@
     },
     "settings": {
       "preferences": "Preferences",
-      "showMe": "Show me on Bless",
+      "showMe": "Show me on Vine",
       "showMen": "Show Men",
       "showWomen": "Show Women",
       "discovery": "Discover",
@@ -705,7 +705,7 @@
       "age": "Age",
       "pushNotifications": "Notifications",
       "notifications": {
-        "newMatches": "New Bless",
+        "newMatches": "New Vine",
         "messages": "Messages"
       },
       "genderOpt": {
@@ -720,13 +720,13 @@
     },
 
     "subscription": {
-      "upgradeToBlessGold": "Upgrade to Bless Gold",
-      "blessGold": "Bless Gold",
+      "upgradeToBlessGold": "Upgrade to Vine Gold",
+      "blessGold": "Vine Gold",
       "features": {
         "unlimitedPeople": "See unlimited people",
         "removeAds": "Remove ads",
         "undoActions": "Undo your actions",
-        "instantBless": "Instant Bless",
+        "instantBless": "Instant Vine",
         "seeLikes": "See who liked you",
         "changeYourLocation": "Change your location"
       },
@@ -739,7 +739,7 @@
         "header1": "Be Gold",
         "text1": "Swipe unlimited times, undo actions, get the VIP Badge, and more.",
         "header2": "Undo actions",
-        "text2": "You can undo actions you regret with Bless Gold.",
+        "text2": "You can undo actions you regret with Vine Gold.",
         "header3": "VIP Badge",
         "text3": "Stand out from other users with the VIP badge.",
         "header4": "Unlimited Access",
@@ -756,19 +756,19 @@
       "peopleWhoLikeYouWillAppearHere": "The people who like you will appear here!",
       "peopleLikeYou": "people like you!",
       "personLikeYou": "One person likes you!",
-      "freeBannerText": "Someone wants to meet you! Be a Bless Gold user and find out who it is!",
-      "goldBannerText": "See who it is, and who knows... it could be a Bless!"
+      "freeBannerText": "Someone wants to meet you! Be a Vine Gold user and find out who it is!",
+      "goldBannerText": "See who it is, and who knows... it could be a Vine!"
     },
     "swipeHistory": {
       "peopleWhoYouSawWillAppearHere": "The people you've seen will appear here!",
       "freeBannerTitle": "Changed your mind?",
       "goldBannerTitle": "Review people",
-      "freeBannerText": "Regret disliking someone? With Bless Gold you can change your mind!",
+      "freeBannerText": "Regret disliking someone? With Vine Gold you can change your mind!",
       "goldBannerText": "...and change your opinion if you want!"
     },
     "notification": {
       "newBless": {
-        "title": "A new Bless!",
+        "title": "A new Vine!",
         "areNowConnected": "and you are now connected!"
       },
       "liked": "liked you!"
