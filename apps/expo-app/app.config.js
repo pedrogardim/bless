@@ -14,7 +14,12 @@ let Config = {
   googleCredentials: {
     androidClientId: process.env.GOOGLE_ANDROID_CLIENT_ID,
     iosClientId: process.env.GOOGLE_IOS_CLIENT_ID,
+    webClientId: process.env.GOOGLE_WEB_CLIENT_ID,
     expoClientId: process.env.GOOGLE_EXPO_CLIENT_ID
+  },
+  supabaseCredentials: {
+    url: process.env.EXPO_PUBLIC_SUPABASE_URL,
+    anonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY
   },
   facebookCredentials: {
     appId: process.env.FACEBOOK_APP_ID,
@@ -125,7 +130,7 @@ const config = () => {
           '@config-plugins/react-native-branch',
           {
             apiKey: 'REDACTED',
-            iosAppDomain: 'bless.direct',
+            iosAppDomain: 'bless.direct'
           }
         ]
       ],

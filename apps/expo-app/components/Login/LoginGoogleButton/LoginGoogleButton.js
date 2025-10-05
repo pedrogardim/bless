@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Constants from 'expo-constants';
-import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
+import { useAuth } from 'src/hooks/useAuth';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
@@ -11,10 +10,12 @@ import { makeRedirectUri } from 'expo-auth-session';
 
 WebBrowser.maybeCompleteAuthSession();
 
+WebBrowser.maybeCompleteAuthSession();
+
 const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
-  const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const { loginWithGoogle, isLoading } = useAuth();
 
   const { androidClientId, iosClientId } =
     Constants.expoConfig.extra.googleCredentials;
@@ -27,66 +28,25 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
     })
   });
 
-  // useEffect(() => {
-  //   const getReferrerId = async () => {
-  //     try {
-  //       const referrerId = await getReferrerId();
-  //     } catch (error) {
-  //       console.log(error);
-  //     }
-  //   };
-
-  //   getReferrerId();
-  // }, [getReferrerId]);
-
-  useEffect(() => {
-    const getUserData = async accessToken => {
-      setIsLoading(true);
-
-      try {
-        const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-          headers: { Authorization: `Bearer ${accessToken}` }
-        });
-        const data = await resp.json();
-        const referrerId = await getReferrerId();
-
-        await dispatch(
-          loginSignup({
-            key: 'email',
-            userData: {
-              email: data.email,
-              profile: {
-                firstName: data.given_name,
-                lastName: data.family_name
-              },
-              referrerId
-            }
-          })
-        );
-        setIsLoading(false);
-        onLogin('Google');
-        return;
-      } catch (error) {
-        setIsLoading(false);
-        console.log(error);
-      }
-    };
-
-    if (response?.type === 'success') {
-      setIsLoading(true);
-      getUserData(response.authentication.accessToken);
-      setIsLoading(false);
+  const handleLogin = async () => {
+    try {
+      const referrerId = await getReferrerId();
+      await loginWithGoogle(referrerId);
+      onLogin('Google');
+    } catch (error) {
+      console.error('Error during Google authentication:', error);
     }
-  }, [response, dispatch, setIsLoading, getReferrerId]);
+  };
 
   return (
     <Button
       variant={variant}
       block
       label={t('LoginScreen.googleButton')}
-      disabled={!request}
-      onPress={() => promptAsync()}
+      disabled={!request || isLoading}
+      onPress={handleLogin}
       className="mb-4"
+      loading={isLoading}
     />
   );
 };
