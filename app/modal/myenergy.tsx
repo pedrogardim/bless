@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTranslation } from 'react-i18next';
-import { Container, ScrollContainer, EnergyCircle, Text, Button } from 'uikit';
-import useEnergy from 'hooks/useEnergy';
-import { isUserGold } from 'utils/planUtils';
+import React, { useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { Container, ScrollContainer, EnergyCircle, Text, Button } from "uikit";
+import useEnergy from "hooks/useEnergy";
+import { isUserGold } from "utils/planUtils";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function MyEnergy() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { energyLevel, recharge, canBeClaimed } = useEnergy({
-    claimCheckInterval: true
+    claimCheckInterval: true,
   });
   const [hasJustClaimed, setHasJustClaimed] = useState(false);
   const { lowEnergyBlocked } = useLocalSearchParams();
@@ -22,12 +22,12 @@ export default function MyEnergy() {
   };
 
   const textType = hasJustClaimed
-    ? 'justClaimed'
+    ? "justClaimed"
     : lowEnergyBlocked
-    ? 'lowEnergyBlocked'
+    ? "lowEnergyBlocked"
     : canBeClaimed
-    ? 'avaliable'
-    : 'unavaliable';
+    ? "avaliable"
+    : "unavaliable";
 
   return (
     <Container className="p-0">
@@ -35,8 +35,8 @@ export default function MyEnergy() {
         <EnergyCircle value={energyLevel} className="w-1/2" />
         <Button
           disabled={!canBeClaimed}
-          variant={canBeClaimed ? 'success' : 'secondary'}
-          label={t('energy.recharge')}
+          variant={canBeClaimed ? "success" : "secondary"}
+          label={t("energy.recharge")}
           icon="battery-charging"
           onPress={handleRechargePress}
         />
@@ -49,15 +49,15 @@ export default function MyEnergy() {
         {!isUserGold(appUser) && (
           <Button
             block
-            label={t('energy.unlimitedRecharges')}
+            label={t("energy.unlimitedRecharges")}
             icon="chevron-right"
             onPress={() =>
               router.push({
-                pathname: '/modal/paywall',
+                pathname: "/modal/paywall",
                 params: {
-                  title: t('energy.rechargeFreeModal.title'),
-                  text: t('energy.rechargeFreeModal.text')
-                }
+                  title: t("energy.rechargeFreeModal.title"),
+                  text: t("energy.rechargeFreeModal.text"),
+                },
               })
             }
           />

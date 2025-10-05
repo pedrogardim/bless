@@ -1,9 +1,11 @@
-import { User } from 'types/user';
+import { User } from "types/user";
+import { AuthUser } from "../store/authStore";
 
-export const isUserGold = (appUser: User) => {
-  const isPaidGold = appUser.plan === 'gold';
-  const isTempGold =
-    !!appUser.goldUntil && +new Date(appUser.goldUntil) > +new Date();
+export const isUserGold = (appUser: User | AuthUser | null) => {
+  if (!appUser) return false;
+
+  const isPaidGold = appUser.plan === "gold";
+  const isTempGold = !!appUser.gold_until && +new Date(appUser.gold_until) > +new Date();
 
   return isPaidGold || isTempGold;
 };

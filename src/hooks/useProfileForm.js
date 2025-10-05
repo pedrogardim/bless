@@ -1,20 +1,21 @@
-import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'expo-router';
-import { useTranslation } from 'react-i18next';
-import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
-import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
-import checkValidation from 'utils/checkValidation';
-import { deepEqual } from 'utils/deepEqual';
-import useRewards from 'hooks/useRewards';
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { useSelector, useDispatch } from "react-redux";
+import { updateUser } from "store/appUserSlice";
+import { setProfilingUserKey, setProfilingUser } from "store/profilingSlice";
+import checkValidation from "utils/checkValidation";
+import { deepEqual } from "utils/deepEqual";
+import useRewards from "hooks/useRewards";
+import { useAppUserSelector } from "./useAppUser";
 
 const useProfileForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const { appUser } = useSelector(state => state.appUser);
-  const { profilingUser } = useSelector(state => state.profilingUser);
+  const { appUser } = useAppUserSelector();
+  const { profilingUser } = useSelector((state) => state.profilingUser);
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);
   const { checkRewards } = useRewards();
@@ -22,9 +23,7 @@ const useProfileForm = () => {
   const onSave = async () => {
     const updatedRewardsAndEnergy = checkRewards(profilingUser);
     // TODO: THIS IS NOT SAFE
-    await dispatch(
-      updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy })
-    );
+    await dispatch(updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy }));
     isModified.current = false;
     router.back();
   };
@@ -33,7 +32,7 @@ const useProfileForm = () => {
     dispatch(setProfilingUserKey({ key, value }));
     isModified.current = true;
     let error = checkValidation(key, value);
-    setErrors(prev => {
+    setErrors((prev) => {
       const newErrors = { ...prev };
       if (error) {
         newErrors[key] = t(`validation.${error}`);
@@ -57,7 +56,7 @@ const useProfileForm = () => {
     errors,
     isModified,
     onChange,
-    onSave
+    onSave,
   };
 };
 

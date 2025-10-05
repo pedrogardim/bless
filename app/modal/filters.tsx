@@ -8,12 +8,13 @@ import { updateUserProfile } from "../../src/lib/supabase";
 import { getCurrentUser } from "../../src/lib/supabase";
 
 import { Button, ButtonBar, Container, ScrollContainer, Slider, Text } from "uikit";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function Filter() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
-  const { appUser } = useSelector((state) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const [userFilter, setUserFilter] = useState(appUser.filter);
   const { relationship, children, ageRange, distance, sortMode } = userFilter;
 

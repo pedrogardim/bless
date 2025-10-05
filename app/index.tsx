@@ -1,40 +1,52 @@
 import React, { useEffect, useState } from "react";
 import { AxiosError } from "axios";
 import { useRouter } from "expo-router";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Container } from "uikit";
 import useSubscription from "hooks/useSubscription";
-import { setUser } from "store/appUserSlice";
+import { useAppUserSelector } from "hooks/useAppUser";
 import { authRequest } from "utils/http";
 
 export default function Index() {
   const [isStoreReady, setIsStoreReady] = useState(false);
-  const dispatch = useDispatch();
   const router = useRouter();
-  const { appUser } = useSelector((state) => state.appUser);
-  const { appStatus } = useSelector((state) => state.appStatus);
+  const { appUser, isLoading } = useAppUserSelector();
+  const { appStatus } = useSelector((state: any) => state.appStatus);
   const { purchaseLogin } = useSubscription();
 
   const isUserComplete = !!(
-    appUser.profile &&
-    appUser.profile.firstName &&
-    appUser.profile.lastName &&
-    appUser.profile.birthday &&
-    appUser.profile.gender &&
-    appUser.profile.faithDescription &&
-    appUser.profile.church &&
-    appUser.profile.images &&
-    appUser.profile.images[0] &&
-    !isNaN(appUser.filter.distance)
+    appUser &&
+    appUser.first_name &&
+    appUser.last_name &&
+    appUser.birthday &&
+    appUser.gender &&
+    appUser.faith_description &&
+    appUser.church &&
+    appUser.images &&
+    appUser.images[0] &&
+    !isNaN(appUser.filter_distance || 0)
   );
 
   useEffect(() => {
     // Verificar que el store esté listo
+    // El store está listo cuando appUser no es undefined (puede ser null si no hay usuario)
     if (appUser !== undefined) {
       setIsStoreReady(true);
     }
   }, [appUser]);
+
+  // Timeout de seguridad para evitar pantalla blanca indefinida
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (!isStoreReady && !isLoading) {
+        console.warn("Auth store timeout - forcing ready state");
+        setIsStoreReady(true);
+      }
+    }, 5000); // 5 segundos timeout
+
+    return () => clearTimeout(timeout);
+  }, [isStoreReady, isLoading]);
 
   useEffect(() => {
     if (!isStoreReady) return;
@@ -54,10 +66,10 @@ export default function Index() {
         //   }
         // }
       }
-      if (appUser?._id && !isUserComplete) {
+      if (appUser?.id && !isUserComplete) {
         purchaseLogin();
         router.replace("/profiling");
-      } else if (appUser?._id && !!jwtToken) {
+      } else if (appUser?.id && !!jwtToken) {
         purchaseLogin();
         router.replace("/main/discover");
       } else if (!appStatus.onboardingCompleted) {
@@ -71,7 +83,7 @@ export default function Index() {
       }
     };
     checkUserStatus();
-  }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router, isStoreReady]);
+  }, [appUser?.id, appStatus, isUserComplete, purchaseLogin, router, isStoreReady]);
 
   // No renderizar hasta que el store esté listo
   if (!isStoreReady) {

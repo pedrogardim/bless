@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Platform } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-import { GiftedChat } from 'react-native-gifted-chat';
-import { useTranslation } from 'react-i18next';
-import { Container } from 'uikit';
-import useChatConnection from 'hooks/useChatConnection';
+import React, { useState } from "react";
+import { Platform } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { GiftedChat } from "react-native-gifted-chat";
+import { useTranslation } from "react-i18next";
+import { Container } from "uikit";
+import useChatConnection from "hooks/useChatConnection";
 import {
   CustomComposer,
   CustomInputToolbox,
@@ -14,10 +14,11 @@ import {
   CustomDay,
   ChatHeader,
   CustomLoadEarlier,
-  CustomAudioMessage
-} from 'components/Chat';
-import { LoadingIndicator } from 'components/LoadingIndicator';
-import { useSelector } from 'react-redux';
+  CustomAudioMessage,
+} from "components/Chat";
+import { LoadingIndicator } from "components/LoadingIndicator";
+import { useAppUserSelector } from "hooks/useAppUser";
+import { useSelector } from "react-redux";
 
 export default function Chat() {
   const { t } = useTranslation();
@@ -26,10 +27,8 @@ export default function Chat() {
 
   const [isRecording, setIsRecording] = useState(false);
 
-  const { messages, messageCount, isLoading } = useSelector(
-    state => state.messages
-  );
-  const { appUser } = useSelector(state => state.appUser);
+  const { messages, messageCount, isLoading } = useSelector((state: any) => state.messages);
+  const { appUser } = useAppUserSelector();
 
   const { matchId, userId } = params;
 
@@ -40,19 +39,17 @@ export default function Chat() {
     sendAudio,
     isUploading,
     onLoadEarlier,
-    isLoadingEarlier
+    isLoadingEarlier,
   } = useChatConnection({
     matchId,
-    userId
+    userId,
   });
 
   return (
-    <Container
-      avoidKeyboard={Platform.OS === 'android'}
-    >
+    <Container avoidKeyboard={Platform.OS === "android"}>
       <ChatHeader
         matchId={matchId as string}
-        userId={appUser._id}
+        userId={appUser?.id || ""}
         connectedUserId={userId as string}
       />
       {(isUploading || isLoading) && <LoadingIndicator />}
@@ -60,9 +57,9 @@ export default function Chat() {
         messages={messages}
         onSend={sendMessage}
         locale="pt"
-        user={{ _id: appUser._id }}
+        user={{ _id: appUser?.id || "" }}
         renderSend={CustomSend}
-        renderComposer={props => (
+        renderComposer={(props) => (
           <CustomComposer
             {...props}
             onRecorded={sendAudio}
@@ -70,17 +67,15 @@ export default function Chat() {
             setIsRecording={setIsRecording}
           />
         )}
-        renderInputToolbar={props => <CustomInputToolbox {...props} />}
+        renderInputToolbar={(props) => <CustomInputToolbox {...props} />}
         renderBubble={CustomBubble}
-        renderActions={props => (
-          <CustomActions {...props} sendImage={sendImage} />
-        )}
+        renderActions={(props) => <CustomActions {...props} sendImage={sendImage} />}
         renderDay={CustomDay}
         renderLoadEarlier={CustomLoadEarlier}
-        renderMessageAudio={props => <CustomAudioMessage {...props} />}
+        renderMessageAudio={(props) => <CustomAudioMessage {...props} />}
         onLoadEarlier={onLoadEarlier}
         loadEarlier={messages?.length < messageCount}
-        placeholder={t('chat.inputPlaceholder') as string}
+        placeholder={t("chat.inputPlaceholder") as string}
         renderAvatar={null}
       />
     </Container>

@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Container, Toggle, Text, Button, TextLink, Modal } from 'uikit';
-import { View } from 'react-native';
-import { Stack, useNavigation, useRouter } from 'expo-router';
-import { useDispatch, useSelector } from 'react-redux';
-import { logoutUser, deleteUser, updateUser } from 'store/appUserSlice';
-import { isUserGold } from 'utils/planUtils';
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Container, Toggle, Text, Button, TextLink, Modal } from "uikit";
+import { View } from "react-native";
+import { Stack, useNavigation, useRouter } from "expo-router";
+import { useDispatch, useSelector } from "react-redux";
+import { logoutUser, deleteUser, updateUser } from "store/appUserSlice";
+import { isUserGold } from "utils/planUtils";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 const DEFAULT_PREFERENCES = {
   invisibleMode: false,
@@ -13,7 +14,7 @@ const DEFAULT_PREFERENCES = {
   blockInstant: false,
   pushOnMessage: true,
   pushOnLike: true,
-  pushOnConnect: true
+  pushOnConnect: true,
 };
 
 export default function Preferences() {
@@ -21,7 +22,7 @@ export default function Preferences() {
   const router = useRouter();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
   const [isModified, setIsModified] = useState(false);
   const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
@@ -30,31 +31,31 @@ export default function Preferences() {
     setIsModified(true);
     if (isGold && !isUserGold(appUser)) {
       router.push({
-        pathname: '/modal/paywall',
+        pathname: "/modal/paywall",
         params: {
-          title: t('preferences.setFreeModal.title'),
-          text: t('preferences.setFreeModal.text')
-        }
+          title: t("preferences.setFreeModal.title"),
+          text: t("preferences.setFreeModal.text"),
+        },
       });
       return;
     }
-    setPreferences(prev => ({ ...prev, [key]: !prev[key] }));
+    setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const onLogout = async () => {
     try {
       await dispatch(logoutUser(appUser));
-      router.replace('/login');
+      router.replace("/login");
     } catch (e) {
-      console.log('logout error', e);
-      router.replace('/login');
+      console.log("logout error", e);
+      router.replace("/login");
     }
   };
 
   const onDeleteAccount = async () => {
     setOpenDeleteAccountModal(false);
     await dispatch(deleteUser(appUser._id));
-    router.replace('/onboarding');
+    router.replace("/onboarding");
   };
 
   useEffect(() => {
@@ -64,7 +65,7 @@ export default function Preferences() {
   //save new settings on screen back
 
   useEffect(() => {
-    const event = navigation.addListener('beforeRemove', async () => {
+    const event = navigation.addListener("beforeRemove", async () => {
       if (isModified && appUser?._id) {
         await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
       }
@@ -78,24 +79,22 @@ export default function Preferences() {
     <>
       <Container safeArea="none" className="justify-between">
         <View className="gap-y-3">
-          <Stack.Screen options={{ title: t('ui.preferences') }} />
+          <Stack.Screen options={{ title: t("ui.preferences") }} />
           <View className="px-4 pt-2 pb-4 border border-gray-1 rounded-2xl gap-y-2">
-            {['invisibleMode', /* 'blockSuggestion', */ 'blockInstant'].map(
-              item => (
-                <View key={item}>
-                  <Toggle
-                    onPress={() => onToggle(item, true)}
-                    checked={preferences[item]}
-                    label={t(`preferences.${item}.label`)}
-                  />
-                  {t(`preferences.${item}.helperText`) && (
-                    <Text size="h7" className="text-gray-3">
-                      {t(`preferences.${item}.helperText`)}
-                    </Text>
-                  )}
-                </View>
-              )
-            )}
+            {["invisibleMode", /* 'blockSuggestion', */ "blockInstant"].map((item) => (
+              <View key={item}>
+                <Toggle
+                  onPress={() => onToggle(item, true)}
+                  checked={preferences[item]}
+                  label={t(`preferences.${item}.label`)}
+                />
+                {t(`preferences.${item}.helperText`) && (
+                  <Text size="h7" className="text-gray-3">
+                    {t(`preferences.${item}.helperText`)}
+                  </Text>
+                )}
+              </View>
+            ))}
           </View>
           <Text size="h7" className="text-gray-3 self-center mb-4">
             {t(`preferences.goldOnly`)}
@@ -114,7 +113,7 @@ export default function Preferences() {
         </View>
         <View className="mt-14 mb-6 items-center">
           <Button
-            label={t('profile.logout')}
+            label={t("profile.logout")}
             block
             variant="secondary"
             size="small"
@@ -122,7 +121,7 @@ export default function Preferences() {
             className="mb-6"
           />
           <TextLink
-            label={t('profile.deleteAccount')}
+            label={t("profile.deleteAccount")}
             align="center"
             className="text-danger text-h5"
             onPress={() => setOpenDeleteAccountModal(true)}
@@ -131,16 +130,16 @@ export default function Preferences() {
       </Container>
       <Modal
         show={openDeleteAccountModal}
-        title={t('profile.deleteAccountModal.title')}
-        text={t('profile.deleteAccountModal.text')}
+        title={t("profile.deleteAccountModal.title")}
+        text={t("profile.deleteAccountModal.text")}
         onClose={() => setOpenDeleteAccountModal(false)}
         ctaPrimary={{
-          label: t('ui.confirm'),
-          onPress: onDeleteAccount
+          label: t("ui.confirm"),
+          onPress: onDeleteAccount,
         }}
         ctaSecondary={{
-          label: t('ui.cancel'),
-          onPress: () => setOpenDeleteAccountModal(false)
+          label: t("ui.cancel"),
+          onPress: () => setOpenDeleteAccountModal(false),
         }}
         variant="danger"
       />

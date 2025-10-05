@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
-import { Dimensions, View } from 'react-native';
+import React, { useState } from "react";
+import { Dimensions, View } from "react-native";
 
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useSelector } from 'react-redux';
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { useSelector } from "react-redux";
 
-import Swiper from 'react-native-swiper';
+import Swiper from "react-native-swiper";
 
-import classNames from 'classnames';
-import { useTranslation } from 'react-i18next';
-import { birthdayToYearAge } from 'utils';
+import classNames from "classnames";
+import { useTranslation } from "react-i18next";
+import { birthdayToYearAge } from "utils";
 
 import {
   Container,
@@ -19,24 +19,25 @@ import {
   UserBadge,
   TagCloud,
   TextLink,
-  ButtonIcon
-} from 'uikit';
+  ButtonIcon,
+} from "uikit";
 
 import {
   BlockUserModal,
   ConnectActionBarWrapper,
   ReportUserModal,
-  LoadingIndicator
-} from 'components';
+  LoadingIndicator,
+} from "components";
 
-import { useGetUserProfileQuery } from 'store/userApi';
-import { isUserGold } from 'utils/planUtils';
+import { useGetUserProfileQuery } from "store/userApi";
+import { isUserGold } from "utils/planUtils";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function UserProfile() {
   const router = useRouter();
-  const screenHeight = Dimensions.get('screen').height;
+  const screenHeight = Dimensions.get("screen").height;
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
   // const { userProfile } = useSelector(state => state.appStatus.appStatus);
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
@@ -45,11 +46,10 @@ export default function UserProfile() {
 
   const { data: userProfile, isLoading } = useGetUserProfileQuery({
     _id: userProfileId,
-    targetId: appUser._id
+    targetId: appUser._id,
   });
 
-  const isUserOnline =
-    +new Date() - +new Date(userProfile?.lastActivityAt) <= 3600 * 1000;
+  const isUserOnline = +new Date() - +new Date(userProfile?.lastActivityAt) <= 3600 * 1000;
 
   if (isLoading || !userProfile) {
     return (
@@ -61,17 +61,12 @@ export default function UserProfile() {
 
   return (
     <>
-      <ConnectActionBarWrapper
-        itemId={userProfileId as string}
-        hideActionBar={hideActionBar}
-      >
+      <ConnectActionBarWrapper itemId={userProfileId as string} hideActionBar={hideActionBar}>
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Swiper
             loop={false}
             dot={<View className="h-2 w-2 mb-8 rounded-full bg-gray-4 mx-1" />}
-            activeDot={
-              <View className="h-2 w-2 r mb-8 rounded-full bg-primary mx-1" />
-            }
+            activeDot={<View className="h-2 w-2 r mb-8 rounded-full bg-primary mx-1" />}
             style={[{ height: screenHeight / 2 }]}
           >
             {userProfile.profile.images.map((imageUrl: string) => (
@@ -87,10 +82,10 @@ export default function UserProfile() {
           />
           <View
             className={classNames(
-              'rounded-t-[30px] bg-background',
-              '-top-10 h-full',
-              'p-4 pt-6',
-              'items-center'
+              "rounded-t-[30px] bg-background",
+              "-top-10 h-full",
+              "p-4 pt-6",
+              "items-center"
             )}
           >
             <View className="flex-row justify-center gap-x-4">
@@ -103,12 +98,12 @@ export default function UserProfile() {
                   label={Math.round(userProfile.affinity)}
                 />
               )}
-              {typeof userProfile.distance !== 'undefined' && (
+              {typeof userProfile.distance !== "undefined" && (
                 <StatusTag
                   status="primary"
                   iconName="map-marker"
                   size="medium"
-                  label={Math.floor(userProfile.distance) + 'km'}
+                  label={Math.floor(userProfile.distance) + "km"}
                 />
               )}
             </View>
@@ -123,9 +118,8 @@ export default function UserProfile() {
               <View className="flex-row items-center">
                 <Text size="h2" bold>
                   {userProfile.profile.firstName}
-                  {userProfile.profile.lastName &&
-                    ` ${userProfile.profile.lastName}`}
-                  , {birthdayToYearAge(userProfile.profile.birthday)}
+                  {userProfile.profile.lastName && ` ${userProfile.profile.lastName}`},{" "}
+                  {birthdayToYearAge(userProfile.profile.birthday)}
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
@@ -135,11 +129,7 @@ export default function UserProfile() {
                 </Text>
               )}
               {userProfile.profile.bio && (
-                <Text
-                  size="h6"
-                  className="text-gray-3 font-sans-italic mt-3"
-                  numberOfLines={3}
-                >
+                <Text size="h6" className="text-gray-3 font-sans-italic mt-3" numberOfLines={3}>
                   {userProfile.profile.bio}
                 </Text>
               )}
@@ -166,9 +156,7 @@ export default function UserProfile() {
                     <StatusTag
                       status="neutral"
                       size="small"
-                      label={t(
-                        `profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`
-                      )}
+                      label={t(`profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`)}
                     />
                   )}
                 </View>
@@ -177,14 +165,14 @@ export default function UserProfile() {
             <TagCloud
               options={userProfile.profile.interests.map((tag: string) => ({
                 value: tag,
-                label: t(`MyInterests.${tag}`)
+                label: t(`MyInterests.${tag}`),
               }))}
               selection={appUser?.profile?.interests}
               className="mt-2"
             />
             {userProfile.profile.interests.length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">
-                {t('userDetails.commonInterrests')}
+                {t("userDetails.commonInterrests")}
               </Text>
             )}
             <View className="flex-row mt-4 w-full justify-between px-4">

@@ -1,14 +1,15 @@
-import { PhotoSelector as UIPhotoSelector } from 'uikit';
-import { LoadingIndicator } from 'components/LoadingIndicator';
+import { PhotoSelector as UIPhotoSelector } from "uikit";
+import { LoadingIndicator } from "components/LoadingIndicator";
 
-import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
-import { useActionSheet } from '@expo/react-native-action-sheet';
+import { useActionSheet } from "@expo/react-native-action-sheet";
 
-import { usePickImage } from 'modules/storage/application/usePickImage';
-import { Alert } from 'react-native';
-import { RootState } from 'types/store';
+import { usePickImage } from "modules/storage/application/usePickImage";
+import { Alert } from "react-native";
+import { RootState } from "types/store";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 interface PhotoSelectorProps {
   images: string[];
@@ -23,7 +24,7 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
   const { t } = useTranslation();
   const { showActionSheetWithOptions } = useActionSheet();
   const { pickAndUploadImage, isPending, deleteObject } = usePickImage();
-  const { appUser } = useSelector((state: RootState) => state.appUser);
+  const { appUser } = useAppUserSelector();
 
   const setItemAsMain = () => {
     const newImageArray = [...images];
@@ -42,43 +43,40 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
     index < images.length ? openPhotoOptions() : openPhotoUploadOptions();
   };
 
-  const onPhotoUpload = async (method: 'camera' | 'gallery') => {
+  const onPhotoUpload = async (method: "camera" | "gallery") => {
     const url = await pickAndUploadImage({
       method,
-      folder: `users/${appUser._id as string}`
+      folder: `users/${appUser._id as string}`,
     });
-    if (!url) return Alert.alert('Error');
+    if (!url) return Alert.alert("Error");
     onChange([...images, url as string]);
   };
 
   const openPhotoUploadOptions = () => {
     const options = [
-      t('profile.photoSelector.launchCamera'),
-      t('profile.photoSelector.fromGallery'),
-      t('ui.cancel')
+      t("profile.photoSelector.launchCamera"),
+      t("profile.photoSelector.fromGallery"),
+      t("ui.cancel"),
     ];
 
-    showActionSheetWithOptions(
-      { options, cancelButtonIndex: 2 },
-      selectedIndex => {
-        if (selectedIndex === 2) {
-          return;
-        }
-        onPhotoUpload(selectedIndex === 0 ? 'camera' : 'gallery');
+    showActionSheetWithOptions({ options, cancelButtonIndex: 2 }, (selectedIndex) => {
+      if (selectedIndex === 2) {
+        return;
       }
-    );
+      onPhotoUpload(selectedIndex === 0 ? "camera" : "gallery");
+    });
   };
 
   const openPhotoOptions = () => {
     const options = [
-      t('profile.photoSelector.makeMain'),
-      t('profile.photoSelector.removePhoto'),
-      t('ui.cancel')
+      t("profile.photoSelector.makeMain"),
+      t("profile.photoSelector.removePhoto"),
+      t("ui.cancel"),
     ];
 
     showActionSheetWithOptions(
       { options, destructiveButtonIndex: 1, cancelButtonIndex: 2 },
-      selectedIndex => {
+      (selectedIndex) => {
         switch (selectedIndex) {
           case 0:
             setItemAsMain();
@@ -100,9 +98,9 @@ const PhotoSelector = ({ images, onChange, error }: PhotoSelectorProps) => {
 
       <UIPhotoSelector
         images={images}
-        onItemSelect={index => onGalleryItemPress(index)}
-        onItemAdd={index => onGalleryItemPress(index)}
-        onItemDelete={index => onGalleryItemPress(index)}
+        onItemSelect={(index) => onGalleryItemPress(index)}
+        onItemAdd={(index) => onGalleryItemPress(index)}
+        onItemDelete={(index) => onGalleryItemPress(index)}
         error={!!error}
         helperText={error}
       />

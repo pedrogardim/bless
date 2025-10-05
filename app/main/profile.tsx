@@ -1,37 +1,34 @@
-import React from 'react';
-import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
-import { Link, useRouter } from 'expo-router';
-import { Text, ButtonIcon, UserBadge, UserPhoto, Container } from 'uikit';
-import { BannerCompleteProfile, BannerReferAFriend } from 'components/Banners';
-import { birthdayToYearAge } from 'utils';
-import { isUserGold } from 'utils/planUtils';
+import React from "react";
+import { View } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Link, useRouter } from "expo-router";
+import { Text, ButtonIcon, UserBadge, UserPhoto, Container } from "uikit";
+import { BannerCompleteProfile, BannerReferAFriend } from "components/Banners";
+import { birthdayToYearAge } from "utils";
+import { isUserGold } from "utils/planUtils";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function Profile() {
   const router = useRouter();
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
 
   //to avoid error when deleting account
 
   const { plan } = appUser || {};
-  const { images, firstName, birthday } = appUser?.profile || {
+  const { images, first_name, birthday } = appUser || {
     images: [],
-    birthday: new Date()
+    birthday: new Date(),
   };
 
-  const { extraInterests, extraImages, completedBio } = appUser.rewards || {};
+  const { extraInterests, extraImages, completedBio } = appUser?.rewards || {};
 
   const profileRewardsCompleted = extraInterests && extraImages && completedBio;
 
   return (
     <Container safeArea="none">
       <View className="flex-row items-center justify-end absolute w-full z-10 right-4">
-        <ButtonIcon
-          icon="cog"
-          onPress={() => router.push('/settings/preferences')}
-        />
+        <ButtonIcon icon="cog" onPress={() => router.push("/settings/preferences")} />
       </View>
       {/*=Content=*/}
       <View className="flex-1 justify-between">
@@ -42,13 +39,13 @@ export default function Profile() {
             className="h-36 w-36 rounded-full"
             source={{ uri: images[0] }}
             buttonIcon="edit"
-            onPress={() => router.push('/settings/myphotos')}
-            onButtonPress={() => router.push('/settings/myphotos')}
+            onPress={() => router.push("/settings/myphotos")}
+            onButtonPress={() => router.push("/settings/myphotos")}
           />
           {/*=Name=*/}
           <View className="flex-row items-center">
             <Text size="h3" bold>
-              {`${firstName || ''}, ${birthday && birthdayToYearAge(birthday)}`}
+              {`${first_name || ""}, ${birthday && birthdayToYearAge(birthday)}`}
             </Text>
             {isUserGold(appUser) && <UserBadge className="m-2 ml-3" />}
           </View>
@@ -60,9 +57,9 @@ export default function Profile() {
                 size="medium"
                 variant="primary"
                 className="mb-1"
-                onPress={() => router.push('/settings/edit')}
+                onPress={() => router.push("/settings/edit")}
               />
-              <Text>{t('profile.profile')}</Text>
+              <Text>{t("profile.profile")}</Text>
             </View>
             <View className="items-center">
               <ButtonIcon
@@ -70,9 +67,9 @@ export default function Profile() {
                 size="medium"
                 variant="primary"
                 className="mb-1"
-                onPress={() => router.push('/settings/interests')}
+                onPress={() => router.push("/settings/interests")}
               />
-              <Text>{t('profile.interests')}</Text>
+              <Text>{t("profile.interests")}</Text>
             </View>
           </View>
         </View>
@@ -82,10 +79,8 @@ export default function Profile() {
         ) : (
           <BannerCompleteProfile className="mt-2 mb-auto" />
         )}
-        {appUser.energyLevel >= 80 && (
-          <Text className="text-gray-3 text-center mt-3">
-            {t('profile.congratsText')}
-          </Text>
+        {appUser?.energy_level && appUser.energy_level >= 80 && (
+          <Text className="text-gray-3 text-center mt-3">{t("profile.congratsText")}</Text>
         )}
       </View>
     </Container>

@@ -3,11 +3,9 @@ import { useRouter } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { setAppStatusVar } from "store/appStatusSlice";
-import { updateUserEnergy } from "store/appUserSlice";
 import { scheduleDailyClaimNotifications } from "utils/notificationsUtils";
 import { EnergyActionKey, EnergyActions } from "types/energy";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
-import { getCurrentUser, updateUserProfile } from "../lib/supabase";
+import { useAppUser } from "./useAppUser";
 
 import { logEvent } from "utils/analyticsUtils";
 import { isUserGold } from "utils/planUtils";
@@ -24,10 +22,10 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { t } = useTranslation();
   const [isClaimReady, setIsClaimReady] = useState(false);
   const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } = useSelector(
-    (state) => state.appStatus.appStatus
+    (state: any) => state.appStatus.appStatus
   );
-  const { appUser } = useSelector((state: any) => state.appUser);
-  const { energyLevel } = appUser;
+  const { appUser, updateUserEnergy } = useAppUser();
+  const energyLevel = appUser?.energy_level || 0;
   const { showModal } = useModal();
   const router = useRouter();
   const dispatch = useDispatch();
@@ -62,21 +60,8 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     }
 
     if (shouldUpdate) {
-      // Actualizar Redux siempre
-      dispatch(updateUserEnergy(appUser._id, energyLeft));
-
-      // Intentar actualizar Supabase solo si está configurado
-      if (isSupabaseConfigured()) {
-        try {
-          const user = await getCurrentUser();
-          if (user) {
-            await updateUserProfile(user.id, { energy_level: energyLeft });
-          }
-        } catch (error) {
-          console.error("Error updating energy in Supabase:", error);
-          // Redux ya se actualizó, así que no hay problema
-        }
-      }
+      // Actualizar energía usando el nuevo hook
+      await updateUserEnergy(energyLeft);
     }
     return energyLeft;
   };
@@ -86,7 +71,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     let shouldBlock = false;
     let preventUpdate = false;
 
-    if (isUserGold(appUser)) {
+    if (appUser && isUserGold(appUser)) {
       goldRecharge();
       preventUpdate = true;
     } else {
@@ -115,7 +100,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
 
   useEffect(() => {
     if (energyLevel === 0) {
-      if (isUserGold(appUser)) {
+      if (appUser && isUserGold(appUser)) {
         goldRecharge();
         showTipModalIfNeeded("lowEnergyGold");
       } else {
@@ -152,7 +137,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   }, [isClaimReady, energyLevel]);
 
   useEffect(() => {
-    if (!claimCheckInterval || isUserGold(appUser)) return;
+    if (!claimCheckInterval || (appUser && isUserGold(appUser))) return;
     const intervalId = setInterval(() => {
       setIsClaimReady(checkIsClaimReady());
     }, 1000);

@@ -8,6 +8,7 @@ import { Input, Modal, Text } from "uikit";
 import checkValidation from "utils/checkValidation";
 import useRelation from "modules/relation/application/useRelation";
 import { useUserActions } from "../../../src/hooks/useUserActions";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 interface ReportUserModalProps {
   show?: boolean;
@@ -26,7 +27,7 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
   style,
 }) => {
   const { t } = useTranslation();
-  const { appUser } = useSelector((state) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { matches } = useSelector((state) => state.matches);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");

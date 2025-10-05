@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Platform, Alert } from "react-native";
 import Purchases from "react-native-purchases";
 import { useTranslation } from "react-i18next";
-import { useSelector, useDispatch } from "react-redux";
-import { updateUser } from "store/appUserSlice";
+import { useAppUser } from "./useAppUser";
 
 import Constants from "expo-constants";
 
@@ -11,8 +10,7 @@ const { iosRevCatKey, androidRevCatKey } = Constants.expoConfig.extra.revenuecat
 
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { appUser } = useSelector((state) => state.appUser);
-  const dispatch = useDispatch();
+  const { appUser, updateUser } = useAppUser();
   const { t } = useTranslation();
 
   const checkUpdateUserPlan = async (customerInfo) => {
@@ -50,7 +48,7 @@ const useSubscription = () => {
     }
 
     if (planChanged) {
-      await dispatch(updateUser(userData._id, userData));
+      await updateUser(userData);
     }
   };
 
@@ -73,12 +71,12 @@ const useSubscription = () => {
       if (Platform.OS === "android") {
         await Purchases.configure({
           apiKey: androidRevCatKey,
-          appUserID: appUser._id,
+          appUserID: appUser.id,
         });
       } else {
         await Purchases.configure({
           apiKey: iosRevCatKey,
-          appUserID: appUser._id,
+          appUserID: appUser.id,
         });
       }
 
@@ -125,9 +123,9 @@ const useSubscription = () => {
 
     const { customerInfo } = await Purchases.purchasePackage(pack);
     await Purchases.setAttributes({
-      $displayName: `${appUser.profile.firstName} ${appUser.profile.lastName}`,
+      $displayName: `${appUser.first_name} ${appUser.last_name}`,
       $email: appUser.email,
-      $campaign: appUser.referrerId || null,
+      $campaign: appUser.referrer_id || null,
     });
     await checkUpdateUserPlan(customerInfo);
     setIsLoading(false);

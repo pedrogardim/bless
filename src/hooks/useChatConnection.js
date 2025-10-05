@@ -1,19 +1,15 @@
-import { useState, useContext, useEffect, useCallback } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
+import { useState, useContext, useEffect, useCallback } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
 
-import { SocketContext } from '../context/socket';
+import { SocketContext } from "../context/socket";
 
-import {
-  loadMessages,
-  addLocalMessage,
-  saveMessage,
-  loadMoreMessages
-} from 'store/messagesSlice';
-import { clearChat } from 'store/messagesSlice';
+import { loadMessages, addLocalMessage, saveMessage, loadMoreMessages } from "store/messagesSlice";
+import { clearChat } from "store/messagesSlice";
 
-import { usePickImage } from 'modules/storage/application/usePickImage';
-import { useUploadFile } from 'modules/storage/application/useUploadFile';
+import { usePickImage } from "modules/storage/application/usePickImage";
+import { useUploadFile } from "modules/storage/application/useUploadFile";
+import { useAppUserSelector } from "./useAppUser";
 
 const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
@@ -26,8 +22,8 @@ const useChatConnection = ({ matchId, userId }) => {
 
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
 
-  const { appUser } = useSelector(state => state.appUser);
-  const { messages } = useSelector(state => state.messages);
+  const { appUser } = useAppUserSelector();
+  const { messages } = useSelector((state) => state.messages);
 
   useEffect(() => {
     initConnectionChat();
@@ -40,19 +36,19 @@ const useChatConnection = ({ matchId, userId }) => {
     dispatch(clearChat());
     dispatch(loadMessages(matchId));
 
-    socket.emit('init', { roomId: matchId });
+    socket.emit("init", { roomId: matchId });
 
-    socket.on('newMessage', message => {
+    socket.on("newMessage", (message) => {
       const newMessage = {
         createdAt: message.createdAt,
         text: message.text,
         user: {
-          _id: message.senderId
+          _id: message.senderId,
         },
         _id: message.msgId,
         image: message.image,
         location: message.location,
-        audio: message.audio
+        audio: message.audio,
       };
       dispatch(addLocalMessage(newMessage));
 
@@ -70,11 +66,11 @@ const useChatConnection = ({ matchId, userId }) => {
   }, [dispatch, matchId, socket, navigation, userId]);
 
   const closeConnection = useCallback(() => {
-    socket.emit('close', { roomId: matchId });
-    socket.off('newMessage');
+    socket.emit("close", { roomId: matchId });
+    socket.off("newMessage");
   }, [matchId, socket]);
 
-  const sendMessage = message => {
+  const sendMessage = (message) => {
     const messageToSave = {
       ...message[0],
       roomId: matchId,
@@ -83,24 +79,24 @@ const useChatConnection = ({ matchId, userId }) => {
       receiverId: userId,
       createdAt: new Date(),
       msgId: message[0]._id,
-      messageType: message[0].image ? 'image' : null
+      messageType: message[0].image ? "image" : null,
     };
-    socket.emit('message', messageToSave);
+    socket.emit("message", messageToSave);
     dispatch(saveMessage(messageToSave));
 
     const messageToChat = {
       ...message[0],
       createdAt: message[0].createdAt.toISOString(),
-      messageType: message[0].image ? 'image' : null,
-      sent: true
+      messageType: message[0].image ? "image" : null,
+      sent: true,
     };
     dispatch(addLocalMessage(messageToChat));
   };
 
-  const sendImage = async isCamera => {
+  const sendImage = async (isCamera) => {
     const url = await pickAndUploadImage({
-      method: isCamera ? 'camera' : 'gallery',
-      folder: `chat/${matchId}`
+      method: isCamera ? "camera" : "gallery",
+      folder: `chat/${matchId}`,
     });
 
     sendMessage([
@@ -108,26 +104,26 @@ const useChatConnection = ({ matchId, userId }) => {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
         user: {
-          _id: appUser._id
+          _id: appUser._id,
         },
         image: url,
-        createdAt: new Date()
-      }
+        createdAt: new Date(),
+      },
     ]);
   };
 
-  const sendAudio = async uri => {
+  const sendAudio = async (uri) => {
     const url = await uploadFile(uri, `chat/${matchId}/${Date.now()}.m4a`);
     sendMessage([
       {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
         user: {
-          _id: appUser._id
+          _id: appUser._id,
         },
         audio: url,
-        createdAt: new Date()
-      }
+        createdAt: new Date(),
+      },
     ]);
   };
 
@@ -145,7 +141,7 @@ const useChatConnection = ({ matchId, userId }) => {
     sendAudio,
     isUploading: isImagePending || isAudioPending,
     onLoadEarlier,
-    isLoadingEarlier
+    isLoadingEarlier,
   };
 };
 

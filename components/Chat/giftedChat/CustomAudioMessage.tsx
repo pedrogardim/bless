@@ -1,26 +1,25 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { View, StyleSheet, Dimensions } from 'react-native';
-import { Audio } from 'expo-av';
-import { useSelector, useDispatch } from 'react-redux';
-import { MessageAudioProps, IMessage } from 'react-native-gifted-chat';
+import React, { useEffect, useState, useCallback } from "react";
+import { View, StyleSheet, Dimensions } from "react-native";
+import { Audio } from "expo-av";
+import { useSelector, useDispatch } from "react-redux";
+import { MessageAudioProps, IMessage } from "react-native-gifted-chat";
 
-import { setCurrentlyPlaying } from 'store/messagesSlice';
-import { Spinner, Slider, Text, ButtonIcon } from 'uikit';
-import classNames from 'classnames';
+import { setCurrentlyPlaying } from "store/messagesSlice";
+import { Spinner, Slider, Text, ButtonIcon } from "uikit";
+import classNames from "classnames";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 interface CustomAudioMessageProps extends MessageAudioProps<IMessage> {}
 
-const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
-  currentMessage
-}) => {
+const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({ currentMessage }) => {
   const [sound, setSound] = useState<Audio.Sound | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [audioDuration, setAudioDuration] = useState<number>(0);
 
-  const { currentlyPlaying } = useSelector(state => state.messages);
-  const { appUser } = useSelector(state => state.appUser);
+  const { currentlyPlaying } = useSelector((state) => state.messages);
+  const { appUser } = useAppUserSelector();
   const dispatch = useDispatch();
 
   const isSender = currentMessage?.user._id === appUser._id;
@@ -34,19 +33,17 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
 
     const { sound: newSound } = await Audio.Sound.createAsync(
       {
-        uri: currentMessage?.audio
+        uri: currentMessage?.audio,
       },
       { progressUpdateIntervalMillis: 150 },
-      playback => {
+      (playback) => {
         setAudioDuration(playback.durationMillis);
         if (playback.didJustFinish) {
           newSound.stopAsync();
           setIsPlaying(false);
           dispatch(setCurrentlyPlaying(null));
         }
-        let prog = playback.didJustFinish
-          ? 0
-          : playback.positionMillis / playback.durationMillis;
+        let prog = playback.didJustFinish ? 0 : playback.positionMillis / playback.durationMillis;
         setProgress(prog);
       }
     );
@@ -75,7 +72,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
 
   const onSliderChangeCompleted = (value: number) => {
     sound?.setStatusAsync({
-      positionMillis: value * audioDuration
+      positionMillis: value * audioDuration,
     });
   };
 
@@ -112,7 +109,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
         />
       ) : (
         <ButtonIcon
-          icon={isPlaying ? 'pause' : 'play'}
+          icon={isPlaying ? "pause" : "play"}
           onPress={isPlaying ? onPauseSound : onPlaySound}
         />
       )}
@@ -128,15 +125,15 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
       />
       <Text
         className={classNames(
-          'absolute -bottom-[14] right-2 text-[10px]',
-          isSender && 'left-16 text-white'
+          "absolute -bottom-[14] right-2 text-[10px]",
+          isSender && "left-16 text-white"
         )}
       >
         {audioDuration
           ? new Date(progress ? audioDuration * progress : audioDuration)
               .toISOString()
               .slice(14, 19)
-          : '--:--'}
+          : "--:--"}
       </Text>
     </View>
   );
@@ -144,12 +141,12 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
 
 const styles = StyleSheet.create({
   audioPlayerContainer: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     paddingHorizontal: 8,
     width: 250,
-    maxWidth: 0.8 * Dimensions.get('window').width
-  }
+    maxWidth: 0.8 * Dimensions.get("window").width,
+  },
 });
 
 export default CustomAudioMessage;

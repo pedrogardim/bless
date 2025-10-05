@@ -1,21 +1,21 @@
-import React from 'react';
-import { View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTranslation } from 'react-i18next';
-import { Button, Container, Image, StatusTag, Text } from 'uikit';
-import { LoadingIndicator } from 'components';
-import { useSelector } from 'react-redux';
-import { useGetUserProfileQuery } from 'store/userApi';
+import React from "react";
+import { View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { Button, Container, Image, StatusTag, Text } from "uikit";
+import { LoadingIndicator } from "components";
+import { useGetUserProfileQuery } from "store/userApi";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function Match() {
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
   const router = useRouter();
   const { userProfileId, matchId } = useLocalSearchParams();
 
   const { data: userProfile, isLoading } = useGetUserProfileQuery({
     _id: userProfileId,
-    targetId: appUser._id
+    targetId: appUser?.id,
   });
 
   if (isLoading) return <LoadingIndicator />;
@@ -26,7 +26,7 @@ export default function Match() {
       <View className="items-center">
         <Image
           source={{
-            uri: appUser.profile.images[0]
+            uri: appUser?.images?.[0],
           }}
           className="w-[200] h-[200] ml-24 rounded-full"
         />
@@ -39,43 +39,41 @@ export default function Match() {
         />
         <Image
           source={{
-            uri: userProfile?.profile?.images[0]
+            uri: userProfile?.profile?.images[0],
           }}
           className="w-[200] h-[200] mr-24 -mt-28 rounded-full"
         />
       </View>
       <View className="items-center">
         <Text size="h1" bold>
-          {t('match.connected')}
+          {t("match.connected")}
         </Text>
-        <Text className="text-gray-3 text-center">
-          {t('match.someonewaiting')}
-        </Text>
+        <Text className="text-gray-3 text-center">{t("match.someonewaiting")}</Text>
       </View>
       <View className="w-full">
         <Button
-          label={t('match.sendamessage')}
+          label={t("match.sendamessage")}
           block
           className="mb-2"
           onPress={() =>
             router.replace(
               matchId
                 ? {
-                    pathname: '/chat',
+                    pathname: "/chat",
                     params: {
                       matchId: matchId,
-                      userId: userProfile._id
-                    }
+                      userId: userProfile._id,
+                    },
                   }
-                : '/main/chatList'
+                : "/main/chatList"
             )
           }
         />
         <Button
-          label={t('match.moreconnections')}
+          label={t("match.moreconnections")}
           variant="secondary"
           block
-          onPress={() => router.replace('/main/discover')}
+          onPress={() => router.replace("/main/discover")}
         />
       </View>
     </Container>

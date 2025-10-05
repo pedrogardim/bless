@@ -6,6 +6,7 @@ import type { UserRecommendation } from "types/user";
 import { deleteMatch } from "store/matchesSlice";
 import useRelation from "modules/relation/application/useRelation";
 import { useUserActions } from "../../../src/hooks/useUserActions";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 interface BlockUserModalProps {
   show?: boolean;
@@ -24,7 +25,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
   style,
 }) => {
   const { t } = useTranslation();
-  const { appUser } = useSelector((state) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { matches } = useSelector((state) => state.matches);
   const dispatch = useDispatch();
   const { onDislike } = useRelation();

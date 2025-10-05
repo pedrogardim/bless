@@ -11,6 +11,7 @@ import { theme } from "../tailwind.config";
 import { SupabaseConfigWarning } from "../src/components/SupabaseConfigWarning";
 import { isSupabaseConfigured } from "../src/lib/supabase";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useAuth } from "../src/hooks/useAuth";
 
 import "../src/translations";
 
@@ -36,6 +37,12 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+// Componente interno para inicializar auth
+function AuthInitializer({ children }) {
+  useAuth(); // Esto inicializa la sesión automáticamente
+  return children;
+}
 
 export default function Layout() {
   const router = useRouter();
@@ -119,28 +126,30 @@ export default function Layout() {
       <ActionSheetProvider>
         <PortalProvider>
           <StoreProvider>
-            <SocketProvider>
-              <StatusBar />
-              <Stack screenOptions={stackOptions}>
-                <Stack.Screen name="index" options={{ headerShown: false }} />
-                <Stack.Screen name="login" options={{ headerShown: false }} />
-                <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-                <Stack.Screen name="oauthredirect" options={{ headerShown: false }} />
-                <Stack.Screen name="main" options={{ headerShown: false }} />
-                <Stack.Screen name="chat" options={{ headerShown: false }} />
-                <Stack.Screen name="profiling" options={{ headerShown: false }} />
-                <Stack.Screen name="settings/edit" options={screenOptions} />
-                <Stack.Screen name="settings/interests" options={screenOptions} />
-                <Stack.Screen name="settings/myphotos" options={screenOptions} />
-                <Stack.Screen name="settings/preferences" options={screenOptions} />
-                <Stack.Screen name="modal/filters" options={modalOptions} />
-                <Stack.Screen name="modal/refer" options={modalOptions} />
-                <Stack.Screen name="modal/paywall" options={modalOptions} />
-                <Stack.Screen name="modal/myenergy" options={modalOptions} />
-                <Stack.Screen name="modal/userprofile" options={{ presentation: "modal" }} />
-                <Stack.Screen name="modal/match" options={{ presentation: "modal" }} />
-              </Stack>
-            </SocketProvider>
+            <AuthInitializer>
+              <SocketProvider>
+                <StatusBar />
+                <Stack screenOptions={stackOptions}>
+                  <Stack.Screen name="index" options={{ headerShown: false }} />
+                  <Stack.Screen name="login" options={{ headerShown: false }} />
+                  <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+                  <Stack.Screen name="oauthredirect" options={{ headerShown: false }} />
+                  <Stack.Screen name="main" options={{ headerShown: false }} />
+                  <Stack.Screen name="chat" options={{ headerShown: false }} />
+                  <Stack.Screen name="profiling" options={{ headerShown: false }} />
+                  <Stack.Screen name="settings/edit" options={screenOptions} />
+                  <Stack.Screen name="settings/interests" options={screenOptions} />
+                  <Stack.Screen name="settings/myphotos" options={screenOptions} />
+                  <Stack.Screen name="settings/preferences" options={screenOptions} />
+                  <Stack.Screen name="modal/filters" options={modalOptions} />
+                  <Stack.Screen name="modal/refer" options={modalOptions} />
+                  <Stack.Screen name="modal/paywall" options={modalOptions} />
+                  <Stack.Screen name="modal/myenergy" options={modalOptions} />
+                  <Stack.Screen name="modal/userprofile" options={{ presentation: "modal" }} />
+                  <Stack.Screen name="modal/match" options={{ presentation: "modal" }} />
+                </Stack>
+              </SocketProvider>
+            </AuthInitializer>
           </StoreProvider>
         </PortalProvider>
       </ActionSheetProvider>

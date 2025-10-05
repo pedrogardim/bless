@@ -1,14 +1,13 @@
 import { useRouter } from "expo-router";
-import { useSelector } from "react-redux";
 import useEnergy from "hooks/useEnergy";
 import { useSubscription } from "modules/subscription/application/useSubscription";
 import { useRelations } from "../../../src/hooks/useRelations";
-import { RootState } from "types/store";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 const useRelation = () => {
   const router = useRouter();
   const { updateEnergy } = useEnergy();
-  const { appUser } = useSelector((state: RootState) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { isUserGold, showSubscriptionModal } = useSubscription();
   const { createSwipe, undoLastSwipe, isLoading } = useRelations();
 

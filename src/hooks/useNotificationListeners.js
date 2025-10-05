@@ -1,13 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as Notifications from "expo-notifications";
-import { useDispatch, useSelector } from "react-redux";
 import { useRouter, usePathname, useRootNavigation } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { useAppUserSelector } from "./useAppUser";
 
 const useNotificationsListeners = () => {
-  const dispatch = useDispatch();
   const router = useRouter();
-  const { appUser } = useSelector((state) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const queryClient = useQueryClient();
   const notificationListener = useRef();
   const responseListener = useRef();
@@ -66,7 +65,7 @@ const useNotificationsListeners = () => {
       Notifications.removeNotificationSubscription(notificationListener.current);
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, [dispatch, appUser._id, queryClient]);
+  }, [appUser?.id, queryClient]);
 
   useEffect(() => {
     Notifications.setNotificationHandler({

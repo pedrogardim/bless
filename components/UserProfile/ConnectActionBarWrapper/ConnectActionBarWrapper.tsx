@@ -1,35 +1,31 @@
-import { FC, ReactNode, useState } from 'react';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { View } from 'react-native';
-import { useSelector } from 'react-redux';
-import Animated from 'react-native-reanimated';
+import { FC, ReactNode, useState } from "react";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { View } from "react-native";
+import { useSelector } from "react-redux";
+import Animated from "react-native-reanimated";
 
-import { Modal } from 'uikit';
-import { LoadingIndicator } from 'components/LoadingIndicator';
+import { Modal } from "uikit";
+import { LoadingIndicator } from "components/LoadingIndicator";
 
-import useActionBarScroll from './useActionBarScroll';
+import useActionBarScroll from "./useActionBarScroll";
 
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
+import { useLazyGetUserMatchesQuery } from "store/matchApi";
 import {
   useLazyGetDislikesQuery,
   useLazyGetLikesQuery,
-  useLazyGetReceivedLikesQuery
-} from 'store/relationApi';
+  useLazyGetReceivedLikesQuery,
+} from "store/relationApi";
 
-import { useGetUserProfileQuery } from 'store/userApi';
+import { useGetUserProfileQuery } from "store/userApi";
 
-import { RootState } from 'types/store';
-import { useTranslation } from 'react-i18next';
-import SwipeScreenButtons from 'modules/recommendation/components/CardDeck/partials/SwipeScreenButtons';
-import useRelation from 'modules/relation/application/useRelation';
-import { useRecommendations } from 'modules/recommendation/application/useRecommendations';
+import { RootState } from "types/store";
+import { useTranslation } from "react-i18next";
+import SwipeScreenButtons from "modules/recommendation/components/CardDeck/partials/SwipeScreenButtons";
+import useRelation from "modules/relation/application/useRelation";
+import { useRecommendations } from "modules/recommendation/application/useRecommendations";
+import { useAppUserSelector } from "hooks/useAppUser";
 
-type ScreenType =
-  | 'discover'
-  | 'matches'
-  | 'likesReceived'
-  | 'likes'
-  | 'dislikes';
+type ScreenType = "discover" | "matches" | "likesReceived" | "likes" | "dislikes";
 interface ConnectButtonBarProps {
   itemId: string;
   hideActionBar?: boolean;
@@ -39,14 +35,13 @@ interface ConnectButtonBarProps {
 const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   itemId,
   hideActionBar = false,
-  children
+  children,
 }) => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { appUser } = useSelector((state: RootState) => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { screen, matchId, relationType } = useLocalSearchParams();
-  const { onLike, onDislike, onInstantLike, onMatchRemove, isLoading } =
-    useRelation();
+  const { onLike, onDislike, onInstantLike, onMatchRemove, isLoading } = useRelation();
   const { removeRecommendation } = useRecommendations();
 
   const screenType = screen as ScreenType;
@@ -60,7 +55,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
   const { data: userProfile } = useGetUserProfileQuery({
     _id: itemId,
-    targetId: appUser._id
+    targetId: appUser._id,
   });
 
   const [instantBlockModal, setInstantBlockModal] = useState(false);
@@ -71,11 +66,11 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     dislikes: refetchDislikes,
     likesReceived: refetchReceivedLikes,
     matches: refetchMatches,
-    discover: () => {}
+    discover: () => {},
   }[screenType];
 
   const handleDislikePress = async () => {
-    if (screenType === 'matches') {
+    if (screenType === "matches") {
       setOpenDeleteMatchModal(true);
     } else {
       const { blocked } = await onDislike(itemId);
@@ -109,12 +104,10 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     router.back();
   };
 
-  const dislikeDisabled = screenType === 'dislikes';
-  const likeDisabled = screenType === 'likes' || screenType === 'matches';
+  const dislikeDisabled = screenType === "dislikes";
+  const likeDisabled = screenType === "likes" || screenType === "matches";
   const instantLikeDisabled =
-    screenType === 'matches' ||
-    screenType === 'likesReceived' ||
-    relationType === 'superlike';
+    screenType === "matches" || screenType === "likesReceived" || relationType === "superlike";
   return (
     <>
       {isLoading && <LoadingIndicator />}
@@ -138,13 +131,13 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
                 dislike: handleDislikePress,
                 like: handleLikePress,
                 undo: () => {},
-                superlike: handleInstantLikePress
+                superlike: handleInstantLikePress,
               }}
               disabledActions={{
                 dislike: dislikeDisabled,
                 like: likeDisabled,
                 undo: false,
-                superlike: instantLikeDisabled
+                superlike: instantLikeDisabled,
               }}
             />
           </View>
@@ -153,26 +146,26 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
       <Modal
         show={instantBlockModal}
-        title={t('instantBlockModal.title')}
-        text={t('instantBlockModal.text')}
+        title={t("instantBlockModal.title")}
+        text={t("instantBlockModal.text")}
         ctaSecondary={{
-          label: t('ui.ok'),
-          onPress: () => setInstantBlockModal(false)
+          label: t("ui.ok"),
+          onPress: () => setInstantBlockModal(false),
         }}
       />
 
       <Modal
         show={openDeleteMatchModal}
-        title={t('userDetails.deleteConectionModal.title')}
-        text={t('userDetails.deleteConectionModal.text')}
+        title={t("userDetails.deleteConectionModal.title")}
+        text={t("userDetails.deleteConectionModal.text")}
         onClose={() => setOpenDeleteMatchModal(false)}
         ctaPrimary={{
-          label: t('userDetails.deleteConectionModal.ctaLabel'),
-          onPress: handleDeleteMatch
+          label: t("userDetails.deleteConectionModal.ctaLabel"),
+          onPress: handleDeleteMatch,
         }}
         ctaSecondary={{
-          label: t('ui.cancel'),
-          onPress: () => setOpenDeleteMatchModal(false)
+          label: t("ui.cancel"),
+          onPress: () => setOpenDeleteMatchModal(false),
         }}
         variant="warning"
       />

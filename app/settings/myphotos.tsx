@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Container, Text } from 'uikit';
-import { useSelector, useDispatch } from 'react-redux';
-import { Stack, useNavigation } from 'expo-router';
-import { PhotoSelector } from 'components';
-import { updateUser } from 'store/appUserSlice';
-import useRewards from 'hooks/useRewards';
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Container, Text } from "uikit";
+import { useSelector, useDispatch } from "react-redux";
+import { Stack, useNavigation } from "expo-router";
+import { PhotoSelector } from "components";
+import { updateUser } from "store/appUserSlice";
+import useRewards from "hooks/useRewards";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function MyPhotos() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
+  const { appUser } = useAppUserSelector();
   const { checkRewards } = useRewards();
   const navigation = useNavigation();
 
@@ -19,7 +20,7 @@ export default function MyPhotos() {
   const onPhotosChanged = async (images: string[]) => {
     const updatedRewardsAndEnergy = checkRewards({
       ...appUser,
-      profile: { ...appUser.profile, images }
+      profile: { ...appUser.profile, images },
     });
 
     setPhotoSelectorError(images.length === 0);
@@ -29,13 +30,13 @@ export default function MyPhotos() {
       updateUser(appUser._id, {
         ...appUser,
         ...updatedRewardsAndEnergy,
-        profile: { ...appUser.profile, images }
+        profile: { ...appUser.profile, images },
       })
     );
   };
 
   useEffect(() => {
-    const event = navigation.addListener('beforeRemove', e => {
+    const event = navigation.addListener("beforeRemove", (e) => {
       if (!photoSelectorError) {
         return;
       }
@@ -48,17 +49,13 @@ export default function MyPhotos() {
 
   return (
     <Container safeArea="none">
-      <Stack.Screen options={{ title: t('profile.images.title') }} />
+      <Stack.Screen options={{ title: t("profile.images.title") }} />
       <PhotoSelector
         images={appUser?.profile?.images}
         onChange={onPhotosChanged}
-        error={
-          photoSelectorError ? t('profile.photoSelector.error') : undefined
-        }
+        error={photoSelectorError ? t("profile.photoSelector.error") : undefined}
       />
-      <Text className="text-gray-3 text-center mt-3">
-        {t('profile.images.tip')}
-      </Text>
+      <Text className="text-gray-3 text-center mt-3">{t("profile.images.tip")}</Text>
     </Container>
   );
 }

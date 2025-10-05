@@ -1,35 +1,26 @@
-import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { useTranslation } from 'react-i18next';
-import { useRouter } from 'expo-router';
-import { ScrollContainer, Container, Input, Banner } from 'uikit';
-import {
-  ChatListItem,
-  NoResults,
-  LoadingIndicator,
-  CustomRefreshControl
-} from 'components';
-import { useGetUserMatchesQuery } from 'store/matchApi';
-import { searchValidation } from 'utils/searchUtils';
+import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "expo-router";
+import { ScrollContainer, Container, Input, Banner } from "uikit";
+import { ChatListItem, NoResults, LoadingIndicator, CustomRefreshControl } from "components";
+import { useGetUserMatchesQuery } from "store/matchApi";
+import { searchValidation } from "utils/searchUtils";
+import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function ChatList() {
   const { t } = useTranslation();
-  const [searchValue, setSearchValue] = useState<string>('');
+  const [searchValue, setSearchValue] = useState<string>("");
   const router = useRouter();
-  const { appUser } = useSelector(state => state.appUser);
-  const {
-    data: chatList,
-    isLoading,
-    refetch
-  } = useGetUserMatchesQuery(appUser._id);
+  const { appUser } = useAppUserSelector();
+  const { data: chatList, isLoading, refetch } = useGetUserMatchesQuery(appUser?.id);
 
   const onItemPress = async (chat: any) => {
     router.push({
-      pathname: '/chat',
+      pathname: "/chat",
       params: {
         matchId: chat._id,
-        userId: chat.userData._id
-      }
+        userId: chat.userData._id,
+      },
     });
   };
 
@@ -41,7 +32,7 @@ export default function ChatList() {
   return (
     <Container safeArea="none">
       <Input
-        placeholder={t('chat.search')}
+        placeholder={t("chat.search")}
         value={searchValue}
         onChange={setSearchValue}
         icon="magnify"
@@ -50,9 +41,7 @@ export default function ChatList() {
       {isLoading && <LoadingIndicator showBackground={false} />}
       {!isLoading && (
         <ScrollContainer
-          refreshControl={
-            <CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />
-          }
+          refreshControl={<CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />}
           className="flex-1"
         >
           {chatList?.length === 0 && <NoResults variant="chats" />}
@@ -60,20 +49,14 @@ export default function ChatList() {
             <>
               {/* TODO:search name from BE*/}
               {chatList
-                .filter(chat =>
-                  searchValidation(chat.userData.name, searchValue)
-                )
-                .map(chat => (
-                  <ChatListItem
-                    item={chat}
-                    key={chat._id}
-                    onPress={() => onItemPress(chat)}
-                  />
+                .filter((chat) => searchValidation(chat.userData.name, searchValue))
+                .map((chat) => (
+                  <ChatListItem item={chat} key={chat._id} onPress={() => onItemPress(chat)} />
                 ))}
               <Banner
                 variant="warning"
-                title={t('chat.chatlistBannerTitle')}
-                text={t('chat.chatlistNumBannerText')}
+                title={t("chat.chatlistBannerTitle")}
+                text={t("chat.chatlistNumBannerText")}
                 className="my-6"
               />
             </>
