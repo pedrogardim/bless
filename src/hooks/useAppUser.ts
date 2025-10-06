@@ -12,12 +12,7 @@ export const useAppUser = () => {
     loginWithGoogle,
     logout,
     loadSession,
-    updateUser,
     clearError,
-    loadUser,
-    updateUserEnergy,
-    logoutUser,
-    deleteUser,
   } = useAuthStore();
 
   return {
@@ -34,23 +29,14 @@ export const useAppUser = () => {
     loadSession,
     clearError,
 
-    // Funciones de usuario
-    loadUser,
-    updateUser,
-    updateUserEnergy,
-    logoutUser,
-    deleteUser,
-
-    // Funciones de compatibilidad con Redux
+    // Funciones de compatibilidad con Redux (deprecated - usar useCurrentUserProfile)
     setUser: (userData: AuthUser) => {
-      // Esta función se mantiene para compatibilidad pero ahora usa updateUser
-      if (user) {
-        updateUser(userData);
-      }
+      console.warn("setUser is deprecated. Use useCurrentUserProfile().updateProfile instead");
     },
     setUserEnergy: (energyLevel: number) => {
-      // Esta función se mantiene para compatibilidad pero ahora usa updateUserEnergy
-      updateUserEnergy(energyLevel);
+      console.warn(
+        "setUserEnergy is deprecated. Use useCurrentUserProfile().updateProfile instead"
+      );
     },
   };
 };

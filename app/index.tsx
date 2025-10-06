@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { AxiosError } from "axios";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Container } from "uikit";
+import { Text, View } from "react-native";
 import useSubscription from "hooks/useSubscription";
 import { useAppUserSelector } from "hooks/useAppUser";
 import { useAppStatusState } from "hooks/useAppStatus";
-import { authRequest } from "utils/http";
+import { useAuth } from "../src/hooks/useAuth";
 
 export default function Index() {
   const [isStoreReady, setIsStoreReady] = useState(false);
@@ -14,6 +13,7 @@ export default function Index() {
   const { appUser, isLoading } = useAppUserSelector();
   const { onboardingCompleted } = useAppStatusState();
   const { purchaseLogin } = useSubscription();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
   const isUserComplete = !!(
     appUser &&
@@ -24,73 +24,110 @@ export default function Index() {
     appUser.faith_description &&
     appUser.church &&
     appUser.images &&
-    appUser.images[0] &&
+    (appUser.images as string[])[0] &&
     !isNaN(appUser.filter_distance || 0)
   );
 
   const isBasicOnboardingComplete = !!(appUser && appUser.birthday && appUser.gender);
 
   useEffect(() => {
-    // Verificar que el store esté listo
+    // Verificar que tanto el store como la autenticación estén listos
     // El store está listo cuando appUser no es undefined (puede ser null si no hay usuario)
-    if (appUser !== undefined) {
+    // La autenticación está lista cuando authLoading es false
+    if (appUser !== undefined && !authLoading) {
       setIsStoreReady(true);
     }
-  }, [appUser]);
+  }, [appUser, authLoading]);
 
   // Timeout de seguridad para evitar pantalla blanca indefinida
   useEffect(() => {
     const timeout = setTimeout(() => {
-      if (!isStoreReady && !isLoading) {
+      if (!isStoreReady && !isLoading && !authLoading) {
         console.warn("Auth store timeout - forcing ready state");
         setIsStoreReady(true);
       }
     }, 5000); // 5 segundos timeout
 
     return () => clearTimeout(timeout);
-  }, [isStoreReady, isLoading]);
+  }, [isStoreReady, isLoading, authLoading]);
 
   useEffect(() => {
-    if (!isStoreReady) return;
+    if (!isStoreReady) {
+      console.log("⏳ Store not ready yet, waiting...");
+      return;
+    }
 
     const checkUserStatus = async () => {
-      const jwtToken = await AsyncStorage.getItem("jwtToken");
-      if (jwtToken) {
-        //TEST jwtToken (expired, etc)
-        // try {
-        //   await authRequest('test');
-        // } catch (err) {
-        //   if ((err as AxiosError).response?.status === 401) {
-        //     console.log('>>>>Token expired');
-        //     await AsyncStorage.removeItem('jwtToken');
-        //     dispatch(setUser({ id: null }));
-        //     router.replace('/login');
-        //   }
-        // }
-      }
-      if (appUser?.id && !isBasicOnboardingComplete) {
-        purchaseLogin();
-        router.replace("/profiling");
-      } else if (appUser?.id && !!jwtToken) {
-        purchaseLogin();
-        router.replace("/main/discover");
-      } else if (!onboardingCompleted) {
-        //TODO
-        //onboardingCompleted moved to here (see prev commit)
-        //to avoid redirecting to onboarding if user exists
-        //onboardingCompleted is not setting to true
-        router.replace("/onboarding");
-      } else {
+      console.log("🔄 Checking user status:", {
+        isAuthenticated,
+        hasUser: !!user,
+        hasAppUser: !!appUser,
+        appUserId: appUser?.id,
+        isBasicOnboardingComplete,
+        onboardingCompleted,
+        isLoading,
+        authLoading,
+      });
+
+      try {
+        if (isAuthenticated && user && appUser?.id && !isBasicOnboardingComplete) {
+          console.log("✅ User authenticated but needs onboarding");
+          await purchaseLogin();
+          router.replace("/profiling");
+        } else if (isAuthenticated && user && appUser?.id) {
+          console.log("✅ User authenticated and complete");
+          await purchaseLogin();
+          router.replace("/main/discover");
+        } else if (!onboardingCompleted) {
+          console.log("🔄 Redirecting to onboarding");
+          router.replace("/onboarding");
+        } else {
+          console.log("🔄 Redirecting to login");
+          router.replace("/login");
+        }
+      } catch (error) {
+        console.error("❌ Error in navigation logic:", error);
+        // Fallback: ir a login si hay error
         router.replace("/login");
       }
     };
+
     checkUserStatus();
-  }, [appUser?.id, appStatus, isBasicOnboardingComplete, purchaseLogin, router, isStoreReady]);
+  }, [
+    appUser?.id,
+    onboardingCompleted,
+    isBasicOnboardingComplete,
+    purchaseLogin,
+    router,
+    isStoreReady,
+    isAuthenticated,
+    user,
+    isLoading,
+    authLoading,
+  ]);
 
   // No renderizar hasta que el store esté listo
   if (!isStoreReady) {
-    return <Container />;
+    console.log("⏳ Rendering loading state - store not ready");
+    return (
+      <Container>
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <Text style={{ fontSize: 18, color: "#333" }}>Cargando...</Text>
+          <Text style={{ fontSize: 14, color: "#666", marginTop: 8 }}>
+            Inicializando aplicación...
+          </Text>
+        </View>
+      </Container>
+    );
   }
 
-  return <Container />;
+  console.log("✅ Rendering main state - store ready");
+  return (
+    <Container>
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Text style={{ fontSize: 18, color: "#333" }}>Redirigiendo...</Text>
+        <Text style={{ fontSize: 14, color: "#666", marginTop: 8 }}>Preparando navegación...</Text>
+      </View>
+    </Container>
+  );
 }

@@ -8,7 +8,6 @@ import Swiper from "react-native-swiper";
 
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
-import { birthdayToYearAge } from "utils";
 
 import {
   Container,
@@ -29,9 +28,14 @@ import {
   LoadingIndicator,
 } from "components";
 
-import { useGetUserProfileQuery } from "store/userApi";
+import {
+  useUserProfile,
+  useIsUserOnline,
+  UserProfile as UserProfileType,
+} from "../../src/hooks/useUserProfile";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
+import { birthdayToYearAge } from "utils/index";
 
 export default function UserProfile() {
   const router = useRouter();
@@ -44,14 +48,23 @@ export default function UserProfile() {
   const params = useLocalSearchParams();
   const { userProfileId, hideActionBar } = params;
 
-  const { data: userProfile, isLoading } = useGetUserProfileQuery({
-    id: userProfileId,
-    targetId: appUser.id,
+  const {
+    data: userProfile,
+    isLoading,
+    error: profileError,
+  } = useUserProfile({
+    userId: userProfileId as string,
+    targetUserId: appUser?.id,
   });
 
-  const isUserOnline = +new Date() - +new Date(userProfile?.lastActivityAt) <= 3600 * 1000;
+  const isUserOnline = +new Date() - +new Date(userProfile?.last_activity_at || "") <= 3600 * 1000;
 
-  if (isLoading || !userProfile) {
+  // Debug: mostrar errores en consola
+  if (profileError) {
+    console.error("❌ Profile error:", profileError);
+  }
+
+  if (isLoading) {
     return (
       <Container safeArea="none" className="h-full">
         <LoadingIndicator />
@@ -59,9 +72,37 @@ export default function UserProfile() {
     );
   }
 
+  if (profileError) {
+    return (
+      <Container safeArea="none" className="h-full items-center justify-center">
+        <Text size="h4" className="text-gray-4 text-center">
+          Error al cargar perfil
+        </Text>
+        <Text size="h6" className="text-gray-3 text-center mt-2">
+          {profileError.message}
+        </Text>
+        <ButtonIcon icon="chevron-left" onPress={() => router.back()} className="mt-4" />
+      </Container>
+    );
+  }
+
+  if (!userProfile) {
+    return (
+      <Container safeArea="none" className="h-full items-center justify-center">
+        <Text size="h4" className="text-gray-4 text-center">
+          Usuario no encontrado
+        </Text>
+        <ButtonIcon icon="chevron-left" onPress={() => router.back()} className="mt-4" />
+      </Container>
+    );
+  }
+
   return (
     <>
-      <ConnectActionBarWrapper itemId={userProfileId as string} hideActionBar={hideActionBar}>
+      <ConnectActionBarWrapper
+        itemId={userProfileId as string}
+        hideActionBar={hideActionBar === "true"}
+      >
         <Container safeArea="none" className="p-0 h-full mb-8">
           <Swiper
             loop={false}
@@ -69,7 +110,7 @@ export default function UserProfile() {
             activeDot={<View className="h-2 w-2 r mb-8 rounded-full bg-primary mx-1" />}
             style={[{ height: screenHeight / 2 }]}
           >
-            {userProfile.profile.images.map((imageUrl: string) => (
+            {(userProfile.images as string[])?.map((imageUrl: string) => (
               <Image source={{ uri: imageUrl }} key={imageUrl} />
             ))}
           </Swiper>
@@ -95,7 +136,7 @@ export default function UserProfile() {
                   status="primary"
                   iconName="set-center"
                   size="medium"
-                  label={Math.round(userProfile.affinity)}
+                  label={Math.round(userProfile.affinity || 0)}
                 />
               )}
               {typeof userProfile.distance !== "undefined" && (
@@ -103,7 +144,7 @@ export default function UserProfile() {
                   status="primary"
                   iconName="map-marker"
                   size="medium"
-                  label={Math.floor(userProfile.distance) + "km"}
+                  label={Math.floor(userProfile.distance || 0) + "km"}
                 />
               )}
             </View>
@@ -117,60 +158,62 @@ export default function UserProfile() {
               <UserStatus showLabel isOnline={isUserOnline} />
               <View className="flex-row items-center">
                 <Text size="h2" bold>
-                  {userProfile.profile.firstName}
-                  {userProfile.profile.lastName && ` ${userProfile.profile.lastName}`},{" "}
-                  {birthdayToYearAge(userProfile.profile.birthday)}
+                  {userProfile.first_name}
+                  {userProfile.last_name && ` ${userProfile.last_name}`},{" "}
+                  {birthdayToYearAge(new Date(userProfile.birthday || ""))}
                 </Text>
                 {isUserGold(userProfile) && <UserBadge className="m-2" />}
               </View>
-              {userProfile.profile.faithDescription && (
+              {userProfile.faith_description && (
                 <Text size="h6" className="text-gray-5" numberOfLines={1}>
-                  {userProfile.profile.faithDescription}
+                  {userProfile.faith_description}
                 </Text>
               )}
-              {userProfile.profile.bio && (
+              {userProfile.bio && (
                 <Text size="h6" className="text-gray-3 font-sans-italic mt-3" numberOfLines={3}>
-                  {userProfile.profile.bio}
+                  {userProfile.bio}
                 </Text>
               )}
               {
                 <View className="flex-row justify-center flex-wrap px-1 gap-1 mt-1">
-                  {!!userProfile.profile.church && (
+                  {!!userProfile.church && (
                     <StatusTag
                       status="primary"
                       size="small"
                       iconName="church"
-                      label={t(`churches.${userProfile.profile.church}`)}
+                      label={t(`churches.${userProfile.church}`)}
                     />
                   )}
-                  {!!userProfile.profile.maritalStatus && (
+                  {!!userProfile.marital_status && (
                     <StatusTag
                       status="neutral"
                       size="small"
                       label={t(
-                        `profiling.maritalStatus.${userProfile.profile.gender}.${userProfile.profile.maritalStatus}`
+                        `profiling.maritalStatus.${userProfile.gender}.${userProfile.marital_status}`
                       )}
                     />
                   )}
-                  {!!userProfile.profile.drinkingHabits && (
+                  {!!userProfile.drinking_habits && (
                     <StatusTag
                       status="neutral"
                       size="small"
-                      label={t(`profiling.drinkingHabits.${userProfile.profile.drinkingHabits}`)}
+                      label={t(`profiling.drinkingHabits.${userProfile.drinking_habits}`)}
                     />
                   )}
                 </View>
               }
             </View>
             <TagCloud
-              options={userProfile.profile.interests.map((tag: string) => ({
-                value: tag,
-                label: t(`MyInterests.${tag}`),
-              }))}
-              selection={appUser?.profile?.interests}
+              options={
+                (userProfile.interests as string[])?.map((tag: string) => ({
+                  value: tag,
+                  label: t(`MyInterests.${tag}`),
+                })) || []
+              }
+              selection={appUser?.interests as string[]}
               className="mt-2"
             />
-            {userProfile.profile.interests.length > 0 && (
+            {userProfile.interests && (userProfile.interests as string[]).length > 0 && (
               <Text size="h7" className="text-gray-3 mt-2 mb-4">
                 {t("userDetails.commonInterrests")}
               </Text>
@@ -192,7 +235,7 @@ export default function UserProfile() {
       </ConnectActionBarWrapper>
       <BlockUserModal
         show={openBlockModal}
-        userProfile={userProfile}
+        userProfile={userProfile as any}
         onClose={() => {
           setOpenBlockModal(false);
           router.back();
@@ -201,7 +244,7 @@ export default function UserProfile() {
       />
       <ReportUserModal
         show={openReportModal}
-        userProfile={userProfile}
+        userProfile={userProfile as any}
         onClose={() => {
           setOpenReportModal(false);
           router.back();

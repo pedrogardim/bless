@@ -19,19 +19,12 @@ interface AuthState {
   isAuthenticated: boolean;
   error: string | null;
 
-  // Acciones básicas
+  // Acciones básicas de autenticación
   loginWithGoogle: (referrerId?: string) => Promise<void>;
   loginSignup: (params: { key: string; userData: any }) => Promise<void>;
   logout: () => Promise<void>;
   loadSession: () => Promise<void>;
-  updateUser: (updates: Partial<AuthUser>) => Promise<void>;
   clearError: () => void;
-
-  // Acciones del appUserSlice migradas
-  loadUser: (userId: string) => Promise<void>;
-  updateUserEnergy: (energyLevel: number) => Promise<void>;
-  logoutUser: () => Promise<void>;
-  deleteUser: () => Promise<void>;
 }
 
 // Función para obtener información del usuario de Google
@@ -321,28 +314,40 @@ export const useAuthStore = create<AuthState>()(
       },
 
       loadSession: async () => {
+        console.log("🔄 AuthStore: Starting loadSession");
         set({ isLoading: true });
 
         try {
           // Intentar obtener sesión de Supabase
+          console.log("🔄 AuthStore: Getting Supabase session");
           const { data: supabaseSession, error } = await supabase.auth.getSession();
 
           if (error) {
-            console.error("Error getting Supabase session:", error);
+            console.error("❌ AuthStore: Error getting Supabase session:", error);
             set({ isLoading: false, isAuthenticated: false, user: null });
             return;
           }
 
+          console.log("🔄 AuthStore: Supabase session result:", {
+            hasSession: !!supabaseSession.session,
+            userId: supabaseSession.session?.user?.id,
+          });
+
           if (supabaseSession.session) {
             // Si hay sesión de Supabase, obtener datos del usuario
+            console.log("🔄 AuthStore: Fetching user data from database");
             const { data: user, error: userError } = await (supabase as any)
               .from("users")
               .select("*")
               .eq("id", supabaseSession.session.user.id)
               .single();
 
-            if (userError) throw userError;
+            if (userError) {
+              console.error("❌ AuthStore: Error fetching user data:", userError);
+              throw userError;
+            }
 
+            console.log("✅ AuthStore: User data loaded successfully:", user?.id);
             set({
               user,
               isAuthenticated: true,
@@ -351,6 +356,7 @@ export const useAuthStore = create<AuthState>()(
             });
           } else {
             // No hay sesión activa
+            console.log("ℹ️ AuthStore: No active session found");
             set({
               isLoading: false,
               isAuthenticated: false,
@@ -359,7 +365,7 @@ export const useAuthStore = create<AuthState>()(
             });
           }
         } catch (error) {
-          console.error("Error in loadSession:", error);
+          console.error("❌ AuthStore: Error in loadSession:", error);
           set({
             isLoading: false,
             isAuthenticated: false,
@@ -369,174 +375,9 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      updateUser: async (updates: Partial<AuthUser>) => {
-        const { user } = get();
-        if (!user) throw new Error("No user logged in");
-
-        set({ isLoading: true });
-
-        try {
-          const { data, error } = await (supabase as any)
-            .from("users")
-            .update({
-              ...updates,
-              last_activity_at: new Date().toISOString(),
-            })
-            .eq("id", user.id)
-            .select()
-            .single();
-
-          if (error) throw error;
-
-          set({
-            user: data,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error) {
-          set({
-            isLoading: false,
-            error: error instanceof Error ? error.message : "Failed to update user",
-          });
-          throw error;
-        }
-      },
-
       clearError: () => set({ error: null }),
 
       // Funciones migradas del appUserSlice
-      loadUser: async (userId: string) => {
-        set({ isLoading: true, error: null });
-
-        try {
-          const { data, error } = await (supabase as any)
-            .from("users")
-            .select("*")
-            .eq("id", userId)
-            .single();
-
-          if (error) throw error;
-
-          set({
-            user: data,
-            isAuthenticated: true,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error) {
-          set({
-            isLoading: false,
-            error: error instanceof Error ? error.message : "Failed to load user",
-          });
-          throw error;
-        }
-      },
-
-      updateUserEnergy: async (energyLevel: number) => {
-        const { user } = get();
-        if (!user) throw new Error("No user logged in");
-
-        set({ isLoading: true });
-
-        try {
-          const { data, error } = await (supabase as any)
-            .from("users")
-            .update({
-              energy_level: energyLevel,
-              last_activity_at: new Date().toISOString(),
-            })
-            .eq("id", user.id)
-            .select()
-            .single();
-
-          if (error) throw error;
-
-          set({
-            user: data,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error) {
-          set({
-            isLoading: false,
-            error: error instanceof Error ? error.message : "Failed to update energy",
-          });
-          throw error;
-        }
-      },
-
-      logoutUser: async () => {
-        const { user } = get();
-        if (!user) return;
-
-        set({ isLoading: true });
-
-        try {
-          // Remover token de push notifications del usuario
-          const token = await getExpoPushToken();
-          const currentTokens = (user.expo_push_tokens as string[]) || [];
-          const updatedTokens = currentTokens.filter((t) => t !== token);
-
-          // Actualizar usuario en Supabase
-          await (supabase as any)
-            .from("users")
-            .update({
-              expo_push_tokens: updatedTokens,
-              last_activity_at: new Date().toISOString(),
-            })
-            .eq("id", user.id);
-
-          // Cancelar todas las notificaciones programadas
-          await Notifications.cancelAllScheduledNotificationsAsync();
-
-          // Limpiar sesión de Supabase
-          const { error } = await supabase.auth.signOut();
-          if (error) throw error;
-
-          set({
-            user: null,
-            isAuthenticated: false,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error) {
-          set({
-            isLoading: false,
-            error: error instanceof Error ? error.message : "Logout failed",
-          });
-          throw error;
-        }
-      },
-
-      deleteUser: async () => {
-        const { user } = get();
-        if (!user) throw new Error("No user logged in");
-
-        set({ isLoading: true });
-
-        try {
-          // Eliminar usuario de Supabase
-          const { error } = await (supabase as any).from("users").delete().eq("id", user.id);
-
-          if (error) throw error;
-
-          // Cancelar todas las notificaciones programadas
-          await Notifications.cancelAllScheduledNotificationsAsync();
-
-          set({
-            user: null,
-            isAuthenticated: false,
-            isLoading: false,
-            error: null,
-          });
-        } catch (error) {
-          set({
-            isLoading: false,
-            error: error instanceof Error ? error.message : "Failed to delete user",
-          });
-          throw error;
-        }
-      },
     }),
     {
       name: "auth-storage",

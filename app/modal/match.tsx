@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Button, Container, Image, StatusTag, Text } from "uikit";
 import { LoadingIndicator } from "components";
-import { useGetUserProfileQuery } from "store/userApi";
+import { useUserProfile } from "../../src/hooks/useUserProfile";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function Match() {
@@ -13,9 +13,9 @@ export default function Match() {
   const router = useRouter();
   const { userProfileId, matchId } = useLocalSearchParams();
 
-  const { data: userProfile, isLoading } = useGetUserProfileQuery({
-    id: userProfileId,
-    targetId: appUser?.id,
+  const { data: userProfile, isLoading } = useUserProfile({
+    userId: userProfileId as string,
+    targetUserId: appUser?.id,
   });
 
   if (isLoading) return <LoadingIndicator />;

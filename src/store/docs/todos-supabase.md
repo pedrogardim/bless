@@ -5,18 +5,18 @@
 #### **Slices principales:**
 
 1. [MIGRATED TO ZUSTAND!] **`src/store/appUserSlice.js`** - Usuario principal ✅
-2. **`src/store/appStatusSlice.ts`** - Estado de la aplicación
-3. **`src/store/appSettingsSlice.js`** - Configuraciones
+2. [MIGRATED TO ZUSTAND!] **`src/store/appStatusSlice.ts`** - Estado de la aplicación
+3. [ELIMINATED] **`src/store/appSettingsSlice.js`** - Configuraciones
 4. **`src/store/messagesSlice.js`** - Mensajes de chat
 5. **`src/store/matchesSlice.js`** - Matches/coincidencias
 6. **`src/store/cardsSlice.js`** - Tarjetas de recomendaciones
-7. **`src/store/adsSlice.js`** - Anuncios
+7. [ELIMINATED] **`src/store/adsSlice.js`** - Anuncios
 8. **`src/store/relationsSlice.js`** - Relaciones (likes/dislikes)
 9. **`src/store/profilingSlice.js`** - Perfil de usuario
 
 #### **RTK Query APIs:**
 
-10. **`src/store/userApi.js`** - API de usuarios
+10. [ELIMINATED] **`src/store/userApi.js`** - API de usuarios
 11. **`src/store/matchApi.js`** - API de matches
 12. **`src/store/relationApi.js`** - API de relaciones
 13. **`src/store/referralListApi.js`** - API de referidos

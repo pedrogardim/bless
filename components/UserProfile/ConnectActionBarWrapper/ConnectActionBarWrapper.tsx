@@ -16,7 +16,7 @@ import {
   useLazyGetReceivedLikesQuery,
 } from "store/relationApi";
 
-import { useGetUserProfileQuery } from "store/userApi";
+import { useUserProfile } from "../../../src/hooks/useUserProfile";
 
 import { RootState } from "types/store";
 import { useTranslation } from "react-i18next";
@@ -53,9 +53,9 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const [refetchLikes] = useLazyGetLikesQuery();
   const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();
 
-  const { data: userProfile } = useGetUserProfileQuery({
-    _id: itemId,
-    targetId: appUser.id,
+  const { data: userProfile } = useUserProfile({
+    userId: itemId,
+    targetUserId: appUser.id,
   });
 
   const [instantBlockModal, setInstantBlockModal] = useState(false);
