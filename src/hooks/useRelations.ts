@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../lib/supabase";
 import { getCurrentUser } from "../lib/supabase";
 
@@ -15,45 +15,119 @@ export interface Match {
 }
 
 export const useRelations = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const queryClient = useQueryClient();
 
-  const createSwipe = async (
-    targetUserId: string,
-    swipeType: SwipeType
-  ): Promise<{ isMatch: boolean; match?: Match }> => {
-    try {
-      setIsLoading(true);
+  // Query para obtener likes recibidos
+  const { data: receivedLikes, isLoading: isLoadingReceivedLikes } = useQuery({
+    queryKey: ["relations", "receivedLikes"],
+    queryFn: async () => {
+      const user = await getCurrentUser();
+      if (!user) return [];
 
+      const { data, error } = await supabase
+        .from("relations")
+        .select(
+          `
+          *,
+          user:users!relations_user_id_fkey(*)
+        `
+        )
+        .eq("target_user_id", user.id)
+        .in("swipe_type", ["like", "super_like"]);
+
+      if (error) throw error;
+      return data || [];
+    },
+    staleTime: 2 * 60 * 1000, // 2 minutos
+  });
+
+  // Query para obtener likes dados
+  const { data: likes, isLoading: isLoadingLikes } = useQuery({
+    queryKey: ["relations", "likes"],
+    queryFn: async () => {
+      const user = await getCurrentUser();
+      if (!user) return [];
+
+      const { data, error } = await supabase
+        .from("relations")
+        .select(
+          `
+          *,
+          target_user:users!relations_target_user_id_fkey(*)
+        `
+        )
+        .eq("user_id", user.id)
+        .eq("swipe_type", "like");
+
+      if (error) throw error;
+      return data || [];
+    },
+    staleTime: 2 * 60 * 1000,
+  });
+
+  // Query para obtener dislikes dados
+  const { data: dislikes, isLoading: isLoadingDislikes } = useQuery({
+    queryKey: ["relations", "dislikes"],
+    queryFn: async () => {
+      const user = await getCurrentUser();
+      if (!user) return [];
+
+      const { data, error } = await supabase
+        .from("relations")
+        .select(
+          `
+          *,
+          target_user:users!relations_target_user_id_fkey(*)
+        `
+        )
+        .eq("user_id", user.id)
+        .eq("swipe_type", "dislike");
+
+      if (error) throw error;
+      return data || [];
+    },
+    staleTime: 2 * 60 * 1000,
+  });
+
+  // Mutación para crear swipe
+  const createSwipeMutation = useMutation({
+    mutationFn: async ({
+      targetUserId,
+      swipeType,
+    }: {
+      targetUserId: string;
+      swipeType: SwipeType;
+    }) => {
       const user = await getCurrentUser();
       if (!user) {
         throw new Error("Usuario no autenticado");
       }
 
-      // Crear la relación (swipe)
-      const { data: relation, error: relationError } = await supabase
+      // Usar la función helper existente de supabase.ts
+      const relation = await supabase
         .from("relations")
         .insert({
           user_id: user.id,
           target_user_id: targetUserId,
           swipe_type: swipeType,
-        })
+        } as any)
         .select()
         .single();
 
-      if (relationError) {
+      if (relation.error) {
         // Si ya existe la relación, actualizar
-        if (relationError.code === "23505") {
-          const { data: updatedRelation, error: updateError } = await supabase
+        if (relation.error.code === "23505") {
+          const updatedRelation = await supabase
             .from("relations")
-            .update({ swipe_type: swipeType })
+            .update({ swipe_type: swipeType } as any)
             .eq("user_id", user.id)
             .eq("target_user_id", targetUserId)
             .select()
             .single();
 
-          if (updateError) throw updateError;
+          if (updatedRelation.error) throw updatedRelation.error;
         } else {
-          throw relationError;
+          throw relation.error;
         }
       }
 
@@ -73,25 +147,26 @@ export const useRelations = () => {
 
         // Si hay like mutuo, crear match
         if (mutualLike) {
-          const { data: match, error: matchError } = await supabase
+          const match = await supabase
             .from("matches")
             .insert({
               user1_id: user.id < targetUserId ? user.id : targetUserId,
               user2_id: user.id < targetUserId ? targetUserId : user.id,
-              is_instant: swipeType === "super_like" || mutualLike.swipe_type === "super_like",
-            })
+              is_instant:
+                swipeType === "super_like" || (mutualLike as any).swipe_type === "super_like",
+            } as any)
             .select(
               `
-              *,
-              user1:users!matches_user1_id_fkey(*),
-              user2:users!matches_user2_id_fkey(*)
-            `
+            *,
+            user1:users!matches_user1_id_fkey(*),
+            user2:users!matches_user2_id_fkey(*)
+          `
             )
             .single();
 
-          if (matchError) {
+          if (match.error) {
             // Si el match ya existe, obtenerlo
-            if (matchError.code === "23505") {
+            if (match.error.code === "23505") {
               const { data: existingMatch, error: getMatchError } = await supabase
                 .from("matches")
                 .select(
@@ -110,81 +185,25 @@ export const useRelations = () => {
               if (getMatchError) throw getMatchError;
               return { isMatch: true, match: existingMatch };
             }
-            throw matchError;
+            throw match.error;
           }
 
-          return { isMatch: true, match };
+          return { isMatch: true, match: match.data };
         }
       }
 
       return { isMatch: false };
-    } catch (error) {
-      console.error("Error creating swipe:", error);
-      throw error;
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    },
+    onSuccess: () => {
+      // Invalidar queries relacionadas
+      queryClient.invalidateQueries({ queryKey: ["relations"] });
+      queryClient.invalidateQueries({ queryKey: ["matches"] });
+    },
+  });
 
-  const getMatches = async (): Promise<Match[]> => {
-    try {
-      const user = await getCurrentUser();
-      if (!user) {
-        throw new Error("Usuario no autenticado");
-      }
-
-      const { data: matches, error } = await supabase
-        .from("matches")
-        .select(
-          `
-          *,
-          user1:users!matches_user1_id_fkey(*),
-          user2:users!matches_user2_id_fkey(*)
-        `
-        )
-        .or(`user1_id.eq.${user.id},user2_id.eq.${user.id}`)
-        .eq("deleted", false)
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-
-      return matches || [];
-    } catch (error) {
-      console.error("Error fetching matches:", error);
-      throw error;
-    }
-  };
-
-  const getLikes = async (): Promise<any[]> => {
-    try {
-      const user = await getCurrentUser();
-      if (!user) {
-        throw new Error("Usuario no autenticado");
-      }
-
-      // Obtener usuarios que le dieron like al usuario actual
-      const { data: likes, error } = await supabase
-        .from("relations")
-        .select(
-          `
-          *,
-          user:users!relations_user_id_fkey(*)
-        `
-        )
-        .eq("target_user_id", user.id)
-        .in("swipe_type", ["like", "super_like"]);
-
-      if (error) throw error;
-
-      return likes || [];
-    } catch (error) {
-      console.error("Error fetching likes:", error);
-      throw error;
-    }
-  };
-
-  const undoLastSwipe = async (): Promise<boolean> => {
-    try {
+  // Mutación para deshacer último swipe
+  const undoLastSwipeMutation = useMutation({
+    mutationFn: async (): Promise<boolean> => {
       const user = await getCurrentUser();
       if (!user) {
         throw new Error("Usuario no autenticado");
@@ -210,17 +229,22 @@ export const useRelations = () => {
       const { error: deleteError } = await supabase
         .from("relations")
         .delete()
-        .eq("id", lastSwipe.id);
+        .eq("id", (lastSwipe as any).id);
 
       if (deleteError) throw deleteError;
 
       // Si había un match, eliminarlo también
-      if (lastSwipe.swipe_type === "like" || lastSwipe.swipe_type === "super_like") {
+      if (
+        (lastSwipe as any).swipe_type === "like" ||
+        (lastSwipe as any).swipe_type === "super_like"
+      ) {
         const { error: matchDeleteError } = await supabase
           .from("matches")
           .delete()
           .or(
-            `and(user1_id.eq.${user.id},user2_id.eq.${lastSwipe.target_user_id}),and(user1_id.eq.${lastSwipe.target_user_id},user2_id.eq.${user.id})`
+            `and(user1_id.eq.${user.id},user2_id.eq.${
+              (lastSwipe as any).target_user_id
+            }),and(user1_id.eq.${(lastSwipe as any).target_user_id},user2_id.eq.${user.id})`
           );
 
         if (matchDeleteError && matchDeleteError.code !== "PGRST116") {
@@ -229,17 +253,45 @@ export const useRelations = () => {
       }
 
       return true;
-    } catch (error) {
-      console.error("Error undoing swipe:", error);
-      throw error;
-    }
+    },
+    onSuccess: () => {
+      // Invalidar queries relacionadas
+      queryClient.invalidateQueries({ queryKey: ["relations"] });
+      queryClient.invalidateQueries({ queryKey: ["matches"] });
+    },
+  });
+
+  // Funciones helper para compatibilidad con el código existente
+  const createSwipe = async (targetUserId: string, swipeType: SwipeType) => {
+    return createSwipeMutation.mutateAsync({ targetUserId, swipeType });
+  };
+
+  const undoLastSwipe = async () => {
+    return undoLastSwipeMutation.mutateAsync();
   };
 
   return {
+    // Datos de las queries
+    receivedLikes,
+    likes,
+    dislikes,
+
+    // Estados de carga
+    isLoading: isLoadingReceivedLikes || isLoadingLikes || isLoadingDislikes,
+    isLoadingReceivedLikes,
+    isLoadingLikes,
+    isLoadingDislikes,
+
+    // Funciones de mutación
     createSwipe,
-    getMatches,
-    getLikes,
     undoLastSwipe,
-    isLoading,
+
+    // Mutaciones directas para uso avanzado
+    createSwipeMutation,
+    undoLastSwipeMutation,
+
+    // Estados de mutación
+    isCreatingSwipe: createSwipeMutation.isPending,
+    isUndoingSwipe: undoLastSwipeMutation.isPending,
   };
 };

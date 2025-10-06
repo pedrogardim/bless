@@ -11,10 +11,10 @@ import { persistReducer, persistStore } from "redux-persist";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import relationsReducer from "./relationsSlice";
-import profilingReducer from "./profilingSlice";
-
-import { relationApi } from "./relationApi";
+// Reducers migrados a Supabase + React Query:
+// - relationsReducer -> useRelations hook
+// - profilingReducer -> useProfiling hook
+// - relationApi -> useRelations hook
 
 const persistConfig = {
   key: "root",
@@ -22,9 +22,10 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  relations: relationsReducer,
-  profilingUser: profilingReducer,
-  [relationApi.reducerPath]: relationApi.reducer,
+  // Reducers migrados a Supabase + React Query
+  // relations: relationsReducer, -> useRelations hook
+  // profilingUser: profilingReducer, -> useProfiling hook
+  // [relationApi.reducerPath]: relationApi.reducer, -> useRelations hook
 });
 
 export const store = configureStore({
@@ -35,7 +36,8 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: ["persist/PERSIST"],
       },
-    }).concat(relationApi.middleware),
+    }),
+  // relationApi.middleware removido - migrado a useRelations hook
 });
 
 setupListeners(store.dispatch);
