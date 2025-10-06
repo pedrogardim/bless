@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { setAppStatusVar } from "store/appStatusSlice";
 import { scheduleDailyClaimNotifications } from "utils/notificationsUtils";
 import { EnergyActionKey, EnergyActions } from "types/energy";
 import { useAppUser } from "./useAppUser";
+import { useEnergyStatus } from "./useAppStatus";
 
 import { logEvent } from "utils/analyticsUtils";
 import { isUserGold } from "utils/planUtils";
@@ -21,14 +20,18 @@ type TipModal = "lowEnergyGold" | "lowEnergyFree";
 const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { t } = useTranslation();
   const [isClaimReady, setIsClaimReady] = useState(false);
-  const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } = useSelector(
-    (state: any) => state.appStatus.appStatus
-  );
+  const {
+    nextClaim,
+    lowEnergyFreeModalShown,
+    lowEnergyGoldModalShown,
+    setNextClaim,
+    markFreeModalShown,
+    markGoldModalShown,
+  } = useEnergyStatus();
   const { appUser, updateUserEnergy } = useAppUser();
   const energyLevel = appUser?.energy_level || 0;
   const { showModal } = useModal();
   const router = useRouter();
-  const dispatch = useDispatch();
 
   const updateEnergy = async (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
@@ -124,7 +127,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
     const nextClaimTimestamp = Date.now() + (24 + (Math.random() * 6 - 3)) * 60 * 60 * 1000;
 
     scheduleDailyClaimNotifications(nextClaimTimestamp);
-    dispatch(setAppStatusVar({ key: "nextClaim", value: nextClaimTimestamp }));
+    setNextClaim(nextClaimTimestamp);
   };
 
   useEffect(() => {
@@ -162,7 +165,11 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
           label: t("ui.understood"),
         },
       });
-      dispatch(setAppStatusVar({ key: type + "ModalShown", value: true }));
+      if (type === "lowEnergyFree") {
+        markFreeModalShown();
+      } else if (type === "lowEnergyGold") {
+        markGoldModalShown();
+      }
     }
   };
 

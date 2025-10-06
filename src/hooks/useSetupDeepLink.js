@@ -1,28 +1,25 @@
-import { useEffect } from 'react';
-import * as Linking from 'expo-linking';
-import { useDispatch } from 'react-redux';
-import { setAppStatusVar } from 'store/appStatusSlice';
+import { useEffect } from "react";
+import * as Linking from "expo-linking";
+import { useAppStatusActions } from "./useAppStatus";
 
 const useSetupDeepLink = () => {
-  const dispatch = useDispatch();
+  const { setAppStatusVar } = useAppStatusActions();
 
-  const linkParse = url => {
-    console.log('>>>>> Linking.parse url', url);
+  const linkParse = (url) => {
+    console.log(">>>>> Linking.parse url", url);
     const data = Linking.parse(url);
-    console.log('>>>>> Linking.parse data', data);
+    console.log(">>>>> Linking.parse data", data);
 
-    if (data?.path?.includes('affiliate') && data?.queryParams?.id) {
-      dispatch(
-        setAppStatusVar({
-          key: 'affiliateId',
-          value: data?.queryParams?.id
-        })
-      );
+    if (data?.path?.includes("affiliate") && data?.queryParams?.id) {
+      setAppStatusVar({
+        key: "affiliateId",
+        value: data?.queryParams?.id,
+      });
     }
   };
 
-  const handleDeepLink = event => {
-    console.log('>>>>> Linking Listener', event.url);
+  const handleDeepLink = (event) => {
+    console.log(">>>>> Linking Listener", event.url);
     linkParse(event.url);
   };
 
@@ -33,15 +30,15 @@ const useSetupDeepLink = () => {
       if (initialURL) {
         linkParse(initialURL);
       } else {
-        console.log('no initial URL');
+        console.log("no initial URL");
       }
     };
     getInitialURL();
 
     // for foreground events
-    Linking.addEventListener('url', handleDeepLink);
+    Linking.addEventListener("url", handleDeepLink);
     return () => {
-      Linking.removeEventListener('url');
+      Linking.removeEventListener("url");
     };
   }, []);
 };

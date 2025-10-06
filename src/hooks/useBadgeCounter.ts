@@ -1,17 +1,15 @@
 import { usePathname } from "expo-router";
 import { useCallback, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { checkScreenAsSeen, updateBadgeCounter } from "store/appStatusSlice";
 import { useLazyGetUserMatchesQuery } from "store/matchApi";
 import { useLazyGetReceivedLikesQuery } from "store/relationApi";
 import { useAppUserSelector } from "./useAppUser";
+import { useBadgeSystem } from "./useAppStatus";
 
 const screensToCheck = ["matches", "likesReceived", "feed"];
 
 const useBadgeCounter = () => {
-  const dispatch = useDispatch();
   const pathname = usePathname();
-  const { lastSeenTimestamps } = useSelector((state: any) => state.appStatus.appStatus);
+  const { lastSeenTimestamps, markScreenAsSeen, updateBadgeCounter } = useBadgeSystem();
   const { appUser } = useAppUserSelector();
 
   const [refetchMatches, matches] = useLazyGetUserMatchesQuery();
@@ -22,7 +20,7 @@ const useBadgeCounter = () => {
       const lastSeen = lastSeenTimestamps || {};
       if (!arr) return;
       const count = arr.filter((item) => +new Date(item.createdAt) > lastSeen[type]).length;
-      dispatch(updateBadgeCounter({ badge: type, count }));
+      updateBadgeCounter(type, count);
     },
     [lastSeenTimestamps]
   );
@@ -45,10 +43,10 @@ const useBadgeCounter = () => {
   useEffect(() => {
     screensToCheck.forEach((screen) => {
       if (pathname.includes(screen)) {
-        dispatch(checkScreenAsSeen(screen));
+        markScreenAsSeen(screen);
       }
     });
-  }, [pathname]);
+  }, [pathname, markScreenAsSeen]);
 };
 
 export default useBadgeCounter;

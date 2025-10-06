@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { AxiosError } from "axios";
 import { useRouter } from "expo-router";
-import { useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Container } from "uikit";
 import useSubscription from "hooks/useSubscription";
 import { useAppUserSelector } from "hooks/useAppUser";
+import { useAppStatusState } from "hooks/useAppStatus";
 import { authRequest } from "utils/http";
 
 export default function Index() {
   const [isStoreReady, setIsStoreReady] = useState(false);
   const router = useRouter();
   const { appUser, isLoading } = useAppUserSelector();
-  const { appStatus } = useSelector((state: any) => state.appStatus);
+  const { onboardingCompleted } = useAppStatusState();
   const { purchaseLogin } = useSubscription();
 
   const isUserComplete = !!(
@@ -74,11 +74,11 @@ export default function Index() {
       } else if (appUser?.id && !!jwtToken) {
         purchaseLogin();
         router.replace("/main/discover");
-      } else if (!appStatus.onboardingCompleted) {
+      } else if (!onboardingCompleted) {
         //TODO
         //onboardingCompleted moved to here (see prev commit)
         //to avoid redirecting to onboarding if user exists
-        //appStatus.onboardingCompleted is not setting to true
+        //onboardingCompleted is not setting to true
         router.replace("/onboarding");
       } else {
         router.replace("/login");

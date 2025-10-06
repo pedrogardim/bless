@@ -3,7 +3,6 @@ import { useDispatch } from "react-redux";
 import { Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { clearAppStatus } from "store/appStatusSlice";
 import { deepEqual } from "utils/deepEqual";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -17,7 +16,7 @@ import useNotificationsListeners from "./useNotificationListeners";
 import useBadgeCounter from "./useBadgeCounter";
 
 const useAppInit = () => {
-  const dispatch = useDispatch();
+  const { clearAppStatus } = useAppStatusActions();
   const { t } = useTranslation();
   const router = useRouter();
   const { appUser, updateUser, setUser } = useAppUser();
@@ -43,7 +42,7 @@ const useAppInit = () => {
     if (dbUser === null) {
       setUser({});
       await AsyncStorage.removeItem("jwtToken");
-      dispatch(clearAppStatus());
+      clearAppStatus();
       router.replace("/login");
       Alert.alert(t("profile.deletedAccountModal.title"), undefined, [
         {

@@ -11,11 +11,9 @@ import { persistReducer, persistStore } from "redux-persist";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import appStatusReducer from "./appStatusSlice";
 import appSettingsReducer from "./appSettingsSlice";
 import messagesReducer from "./messagesSlice";
 import matchesReducer from "./matchesSlice";
-import cardsReducer from "./cardsSlice";
 import adsReducer from "./adsSlice";
 import relationsReducer from "./relationsSlice";
 import profilingReducer from "./profilingSlice";
@@ -31,11 +29,9 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  appStatus: persistReducer(persistConfig, appStatusReducer),
   appSettings: persistReducer(persistConfig, appSettingsReducer),
   messages: messagesReducer,
   matches: matchesReducer,
-  cards: cardsReducer,
   ads: adsReducer,
   relations: relationsReducer,
   profilingUser: profilingReducer,
