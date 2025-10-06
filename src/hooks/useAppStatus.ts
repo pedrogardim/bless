@@ -82,7 +82,6 @@ export const useOnboarding = () => {
   };
 };
 
-
 export const useBadgeSystem = () => {
   const { lastSeenTimestamps, badgeCounters } = useAppStatusStore();
   const { checkScreenAsSeen, updateBadgeCounter } = useAppStatusStore();

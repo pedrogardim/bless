@@ -76,9 +76,6 @@ export default function Profile() {
         ) : (
           <BannerCompleteProfile className="mt-2 mb-auto" />
         )}
-        {appUser?.energy_level && appUser.energy_level >= 80 && (
-          <Text className="text-gray-3 text-center mt-3">{t("profile.congratsText")}</Text>
-        )}
       </View>
     </Container>
   );

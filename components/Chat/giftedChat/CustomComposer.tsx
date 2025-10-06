@@ -1,39 +1,23 @@
-import { View } from 'react-native';
-import { ComposerProps, Composer } from 'react-native-gifted-chat';
-import { Input } from 'uikit';
-import AudioRecorder, { AudioRecorderProps } from './AudioRecorder';
+import { View } from "react-native";
+import { ComposerProps } from "react-native-gifted-chat";
+import { Input } from "uikit";
 
-interface CustomComoserProps extends ComposerProps, AudioRecorderProps {
+interface CustomComoserProps extends ComposerProps {
   onFocus?: () => void;
   onBlur?: () => void;
 }
 
 const CustomComposer = (props: CustomComoserProps) => {
-  const {
-    text,
-    onTextChanged,
-    onRecorded,
-    isRecording,
-    setIsRecording,
-    onFocus = () => {},
-    onBlur = () => {},
-  } = props;
+  const { text, onTextChanged, onFocus = () => {}, onBlur = () => {} } = props;
   return (
     <View className="flex-row items-end flex-1">
       <Input
-        className="flex-shrink mx-2"
+        className="flex-1 mx-2"
         value={text as string}
         onChange={onTextChanged}
         onFocus={onFocus}
         onBlur={onBlur}
       />
-      {(props.text as string).trim().length === 0 && (
-        <AudioRecorder
-          onRecorded={onRecorded}
-          isRecording={isRecording}
-          setIsRecording={setIsRecording}
-        />
-      )}
     </View>
   );
 };

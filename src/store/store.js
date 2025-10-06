@@ -11,7 +11,6 @@ import { persistReducer, persistStore } from "redux-persist";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import messagesReducer from "./messagesSlice";
 import matchesReducer from "./matchesSlice";
 import relationsReducer from "./relationsSlice";
 import profilingReducer from "./profilingSlice";
@@ -26,7 +25,6 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  messages: messagesReducer,
   matches: matchesReducer,
   relations: relationsReducer,
   profilingUser: profilingReducer,

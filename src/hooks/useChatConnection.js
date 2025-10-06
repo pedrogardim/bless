@@ -1,96 +1,38 @@
-import { useState, useContext, useEffect, useCallback } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
-
-import { SocketContext } from "../context/socket";
-
-import { loadMessages, addLocalMessage, saveMessage, loadMoreMessages } from "store/messagesSlice";
-import { clearChat } from "store/messagesSlice";
+import { useState, useCallback } from "react";
 
 import { usePickImage } from "modules/storage/application/usePickImage";
-import { useUploadFile } from "modules/storage/application/useUploadFile";
 import { useAppUserSelector } from "./useAppUser";
+import { useMessages } from "./useMessages";
 
 const useChatConnection = ({ matchId, userId }) => {
-  const dispatch = useDispatch();
-  const navigation = useNavigation();
-  const socket = useContext(SocketContext);
   const { pickAndUploadImage, isPending: isImagePending } = usePickImage();
-  const { uploadFile, isPending: isAudioPending } = useUploadFile();
 
   const [typingText, setTypingText] = useState(false);
 
-  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
-
   const { appUser } = useAppUserSelector();
-  const { messages } = useSelector((state) => state.messages);
 
-  useEffect(() => {
-    initConnectionChat();
-    return () => {
-      closeConnection();
-    };
-  }, [initConnectionChat, closeConnection, appUser]);
+  // Usar el nuevo hook de mensajes (ya incluye realtime de Supabase)
+  const {
+    messages,
+    sendMessage: sendMessageHook,
+    loadEarlierMessages,
+    clearMessages,
+  } = useMessages(matchId);
 
-  const initConnectionChat = useCallback(() => {
-    dispatch(clearChat());
-    dispatch(loadMessages(matchId));
+  const sendMessage = async (message) => {
+    const messageData = message[0];
 
-    socket.emit("init", { roomId: matchId });
-
-    socket.on("newMessage", (message) => {
-      const newMessage = {
-        createdAt: message.createdAt,
-        text: message.text,
-        user: {
-          _id: message.senderId,
-        },
-        _id: message.msgId,
-        image: message.image,
-        location: message.location,
-        audio: message.audio,
-      };
-      dispatch(addLocalMessage(newMessage));
-
-      setTypingText(null);
-    });
-
-    // socket.on('newCall', () => {
-    //   console.log(userData.name.padStart(20, ' '), '>>> newCall');
-    //   navigation.navigate('VideoChat', {
-    //     initialCallState: 'INCOMING_CALL',
-    //     matchId,
-    //     userData
-    //   });
-    // });
-  }, [dispatch, matchId, socket, navigation, userId]);
-
-  const closeConnection = useCallback(() => {
-    socket.emit("close", { roomId: matchId });
-    socket.off("newMessage");
-  }, [matchId, socket]);
-
-  const sendMessage = (message) => {
-    const messageToSave = {
-      ...message[0],
-      roomId: matchId,
-      conversationId: matchId,
-      senderId: appUser.id,
-      receiverId: userId,
-      createdAt: new Date(),
-      msgId: message[0].id,
-      messageType: message[0].image ? "image" : null,
-    };
-    socket.emit("message", messageToSave);
-    dispatch(saveMessage(messageToSave));
-
-    const messageToChat = {
-      ...message[0],
-      createdAt: message[0].createdAt.toISOString(),
-      messageType: message[0].image ? "image" : null,
-      sent: true,
-    };
-    dispatch(addLocalMessage(messageToChat));
+    // Enviar usando el hook de Supabase (incluye realtime automático)
+    try {
+      await sendMessageHook(
+        messageData.text,
+        messageData.image,
+        undefined, // audio removido
+        messageData.location
+      );
+    } catch (error) {
+      console.error("Error sending message:", error);
+    }
   };
 
   const sendImage = async (isCamera) => {
@@ -112,36 +54,17 @@ const useChatConnection = ({ matchId, userId }) => {
     ]);
   };
 
-  const sendAudio = async (uri) => {
-    const url = await uploadFile(uri, `chat/${matchId}/${Date.now()}.m4a`);
-    sendMessage([
-      {
-        //this id is temp, only for the sender, on reload, message will take MongoDB id
-        _id: Math.random(),
-        user: {
-          _id: appUser.id,
-        },
-        audio: url,
-        createdAt: new Date(),
-      },
-    ]);
-  };
-
   const onLoadEarlier = async () => {
-    setIsLoadingEarlier(true);
-    await dispatch(loadMoreMessages(matchId, messages.length));
-    setIsLoadingEarlier(false);
+    await loadEarlierMessages();
   };
 
   return {
-    socket,
     sendMessage,
     typingText,
     sendImage,
-    sendAudio,
-    isUploading: isImagePending || isAudioPending,
+    isUploading: isImagePending,
     onLoadEarlier,
-    isLoadingEarlier,
+    isLoadingEarlier: false, // Ahora se maneja en el hook de mensajes
   };
 };
 

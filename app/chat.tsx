@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Platform } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { GiftedChat } from "react-native-gifted-chat";
@@ -14,36 +14,63 @@ import {
   CustomDay,
   ChatHeader,
   CustomLoadEarlier,
-  CustomAudioMessage,
 } from "components/Chat";
 import { LoadingIndicator } from "components/LoadingIndicator";
 import { useAppUserSelector } from "hooks/useAppUser";
-import { useSelector } from "react-redux";
+import { useMessages, useMessagesRealtime } from "hooks/useMessages";
 
 export default function Chat() {
   const { t } = useTranslation();
 
   const params = useLocalSearchParams();
 
-  const [isRecording, setIsRecording] = useState(false);
-
-  const { messages, messageCount, isLoading } = useSelector((state: any) => state.messages);
   const { appUser } = useAppUserSelector();
-
   const { matchId, userId } = params;
 
+  // Usar el nuevo hook de mensajes
   const {
-    sendMessage,
+    messages,
+    messageCount,
+    isLoading,
+    sendMessage: sendMessageHook,
+    loadEarlierMessages,
+    hasMoreMessages,
+    isLoadingMore,
+  } = useMessages(matchId as string);
+
+  // Hook para tiempo real
+  const { setupRealtimeListener } = useMessagesRealtime(matchId as string);
+
+  // Configurar listener en tiempo real
+  useEffect(() => {
+    const cleanup = setupRealtimeListener();
+    return cleanup;
+  }, [matchId, setupRealtimeListener]);
+
+  const {
+    sendMessage: sendMessageConnection,
     typingText,
     sendImage,
-    sendAudio,
     isUploading,
-    onLoadEarlier,
-    isLoadingEarlier,
   } = useChatConnection({
     matchId,
     userId,
   });
+
+  // Función para enviar mensajes
+  const handleSendMessage = async (messages: any[]) => {
+    if (messages.length === 0) return;
+
+    // Usar la función del hook de conexión que ya maneja Supabase
+    await sendMessageConnection(messages);
+  };
+
+  // Función para cargar mensajes anteriores
+  const handleLoadEarlier = async () => {
+    if (hasMoreMessages && !isLoadingMore) {
+      await loadEarlierMessages();
+    }
+  };
 
   return (
     <Container avoidKeyboard={Platform.OS === "android"}>
@@ -55,26 +82,18 @@ export default function Chat() {
       {(isUploading || isLoading) && <LoadingIndicator />}
       <GiftedChat
         messages={messages}
-        onSend={sendMessage}
+        onSend={handleSendMessage}
         locale="pt"
-        user={{ id: appUser?.id || "" }}
+        user={{ _id: appUser?.id || "" }}
         renderSend={CustomSend}
-        renderComposer={(props) => (
-          <CustomComposer
-            {...props}
-            onRecorded={sendAudio}
-            isRecording={isRecording}
-            setIsRecording={setIsRecording}
-          />
-        )}
+        renderComposer={(props) => <CustomComposer {...props} />}
         renderInputToolbar={(props) => <CustomInputToolbox {...props} />}
         renderBubble={CustomBubble}
         renderActions={(props) => <CustomActions {...props} sendImage={sendImage} />}
         renderDay={CustomDay}
         renderLoadEarlier={CustomLoadEarlier}
-        renderMessageAudio={(props) => <CustomAudioMessage {...props} />}
-        onLoadEarlier={onLoadEarlier}
-        loadEarlier={messages?.length < messageCount}
+        onLoadEarlier={handleLoadEarlier}
+        loadEarlier={hasMoreMessages}
         placeholder={t("chat.inputPlaceholder") as string}
         renderAvatar={null}
       />

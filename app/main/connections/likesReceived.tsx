@@ -19,7 +19,7 @@ export default function LikesReceived() {
   const [openAlertModal, setOpenAlertModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser?.id || '');
+  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser?.id || "");
 
   const onItemPress = (userId: string) => {
     if (!isUserGold(appUser)) {
