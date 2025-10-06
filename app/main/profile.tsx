@@ -71,10 +71,7 @@ export default function Profile() {
           </View>
         </View>
         {/*==*/}
-        {profileRewardsCompleted ? (
-        ) : (
-          <BannerCompleteProfile className="mt-2 mb-auto" />
-        )}
+        {profileRewardsCompleted ? null : <BannerCompleteProfile className="mt-2 mb-auto" />}
       </View>
     </Container>
   );

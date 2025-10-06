@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Container, Text } from "uikit";
-import { useSelector, useDispatch } from "react-redux";
 import { Stack, useNavigation } from "expo-router";
 import { PhotoSelector } from "components";
 import { useAuthStore } from "store/authStore";

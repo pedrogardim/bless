@@ -1,11 +1,11 @@
-import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
-import { Message, ChatItem } from 'types/chat';
+import React from "react";
+import { View, TouchableOpacity } from "react-native";
+import { ChatMessage, ChatItem } from "types";
 
-import moment from 'moment';
-import 'moment/locale/es.js';
-import 'moment/locale/pt.js';
-import { BadgeCounter, Text, UserPhoto } from 'uikit';
+import moment from "moment";
+import "moment/locale/es.js";
+import "moment/locale/pt.js";
+import { BadgeCounter, Text, UserPhoto } from "uikit";
 
 interface ChatListItemProps {
   item: ChatItem;
@@ -20,11 +20,7 @@ const _sentDate = (lastMessage: Message) => {
   }
 };
 
-const ChatListItem: React.FC<ChatListItemProps> = ({
-  item,
-  onPress,
-  style
-}) => {
+const ChatListItem: React.FC<ChatListItemProps> = ({ item, onPress, style }) => {
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={style} className="flex-row items-center">

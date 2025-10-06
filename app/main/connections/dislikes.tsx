@@ -1,22 +1,19 @@
 import React from "react";
 import { View } from "react-native";
-import { useSelector, useDispatch } from "react-redux";
 import moment from "moment";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ScrollContainer, Text, UserPhoto } from "uikit";
 import { NoResults, LoadingIndicator, CustomRefreshControl } from "components";
-import { undoRelation } from "store/relationsSlice";
-import { useGetDislikesQuery } from "store/relationApi";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
+import { useRelations } from "hooks/useRelations";
 
 export default function Dislikes() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const router = useRouter();
   const { appUser } = useAppUserSelector();
-  const { data: dislikes, isLoading, refetch } = useGetDislikesQuery(appUser.id);
+  const { dislikes, isLoadingDislikes, undoLastSwipe } = useRelations();
 
   const onItemPress = async (id: string) => {
     router.push({
@@ -36,33 +33,38 @@ export default function Dislikes() {
       });
       return;
     }
-    await dispatch(undoRelation(appUser.id, userId, "dislikes"));
-    refetch();
+    try {
+      await undoLastSwipe();
+    } catch (error) {
+      console.error("Error undoing swipe:", error);
+    }
   };
 
-  if (isLoading) {
+  if (isLoadingDislikes) {
     return <LoadingIndicator showBackground={false} />;
   }
 
   return (
     <ScrollContainer
-      refreshControl={<CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />}
+      refreshControl={<CustomRefreshControl refreshing={isLoadingDislikes} onRefresh={() => {}} />}
       className="p-4"
     >
-      {dislikes?.length === 0 && <NoResults variant="dislikes" />}
-      {dislikes?.length > 0 && (
+      {(!dislikes || dislikes.length === 0) && <NoResults variant="dislikes" />}
+      {dislikes && dislikes.length > 0 && (
         <>
           <Text className="text-gray-3 text-center mb-4">{t("connections.dislikes")}</Text>
           <View className="flex-row flex-wrap">
-            {dislikes.map(({ userData }) => (
+            {(dislikes as any[]).map((relation: any) => (
               <UserPhoto
-                key={userDataid}
-                source={{ uri: userData.profileImage }}
-                label={moment(userData.createdAt).format("DD/MM/YYYY")}
+                key={relation.id}
+                source={{
+                  uri: relation.target_user?.images?.[0] || relation.target_user?.profileImage,
+                }}
+                label={moment(relation.created_at).format("DD/MM/YYYY")}
                 className="mb-6 basis-1/3 px-1"
                 buttonIcon="undo"
-                onPress={() => onItemPress(userDataid)}
-                onButtonPress={() => onUndoPress(userDataid)}
+                onPress={() => onItemPress(relation.target_user_id)}
+                onButtonPress={() => onUndoPress(relation.target_user_id)}
               />
             ))}
           </View>

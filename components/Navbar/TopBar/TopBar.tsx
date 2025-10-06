@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { NavBar } from "uikit";
-import { useSelector } from "react-redux";
+import { useBadgeCounters } from "store/appStatusStore";
 
 const TopBar = () => {
   const { t } = useTranslation();

@@ -1,7 +1,7 @@
 import { usePathname } from "expo-router";
 import { useCallback, useEffect } from "react";
 import { useMatches } from "./useMatches";
-import { useLazyGetReceivedLikesQuery } from "store/relationApi";
+import { useRelations } from "./useRelations";
 import { useAppUserSelector } from "./useAppUser";
 import { useBadgeSystem } from "./useAppStatus";
 
@@ -13,7 +13,7 @@ const useBadgeCounter = () => {
   const { appUser } = useAppUserSelector();
 
   const { matches, refetch: refetchMatches } = useMatches();
-  const [refetchRecevedLikes, likesReceived] = useLazyGetReceivedLikesQuery();
+  const { receivedLikes } = useRelations();
 
   const checkNew = useCallback(
     (arr: any[], type: string) => {
@@ -28,17 +28,17 @@ const useBadgeCounter = () => {
   useEffect(() => {
     if (appUser?.id) {
       refetchMatches();
-      refetchRecevedLikes(appUser.id);
+      // React Query maneja la invalidación automáticamente para receivedLikes
     }
-  }, [appUser?.id]);
+  }, [appUser?.id, refetchMatches]);
 
   useEffect(() => {
     checkNew(matches as any[], "matches");
-  }, [matches]);
+  }, [matches, checkNew]);
 
   useEffect(() => {
-    checkNew(likesReceived?.currentData as any[], "likesReceived");
-  }, [likesReceived]);
+    checkNew(receivedLikes as any[], "likesReceived");
+  }, [receivedLikes, checkNew]);
 
   useEffect(() => {
     screensToCheck.forEach((screen) => {

@@ -55,9 +55,6 @@ const useNotificationsListeners = () => {
         case "likeReceived":
           router.push("/main/connections/likesReceived");
           break;
-        case "dailyClaim":
-          router.push("/modal/myenergy");
-          break;
       }
     });
 

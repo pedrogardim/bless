@@ -20,7 +20,7 @@ interface AuthState {
   error: string | null;
 
   // Acciones básicas de autenticación
-  loginWithGoogle: () => Promise<void>;
+  loginWithGoogle: (googleAuthResult: any) => Promise<void>;
   loginSignup: (params: { key: string; userData: any }) => Promise<void>;
   logout: () => Promise<void>;
   loadSession: () => Promise<void>;
@@ -41,7 +41,7 @@ const getGoogleUserInfo = async (accessToken: string) => {
 };
 
 // Función para crear/actualizar usuario en Supabase
-const createOrUpdateUser = async (googleUserData: any): Promise<AuthUser> => {
+const createOrUpdateUser = async (googleUserData: any, referrerId?: string): Promise<AuthUser> => {
   console.log("🔄 createOrUpdateUser called with:", { email: googleUserData.email, referrerId });
 
   // Verificar configuración de Supabase
@@ -132,7 +132,7 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
-      isLoading: false,
+      isLoading: false, // Iniciar como false para evitar bucles infinitos
       isAuthenticated: false,
       error: null,
 
@@ -191,7 +191,7 @@ export const useAuthStore = create<AuthState>()(
                 email: authData.user?.email || null,
                 first_name: "Google",
                 last_name: "User",
-                created_at: authData.user?.created_at,
+                created_at: authData.user?.created_at || new Date().toISOString(),
                 last_login_at: new Date().toISOString(),
                 platform: Platform.OS,
                 // Campos adicionales que la app espera
@@ -231,6 +231,7 @@ export const useAuthStore = create<AuthState>()(
                 matches_count: 0,
                 location: null,
                 recommendations: null,
+                energy_level: null,
               };
 
               console.log("✅ User data prepared for app:", userData);
@@ -312,15 +313,56 @@ export const useAuthStore = create<AuthState>()(
 
       loadSession: async () => {
         console.log("🔄 AuthStore: Starting loadSession");
-        set({ isLoading: true });
+
+        // Verificar si ya estamos cargando para evitar llamadas múltiples
+        const currentState = get();
+        if (currentState.isLoading) {
+          console.log("🔄 AuthStore: Already loading, skipping duplicate call");
+          return;
+        }
+
+        set({ isLoading: true, error: null });
+
+        // Timeout de seguridad para evitar que se quede cargando indefinidamente
+        const timeoutId = setTimeout(() => {
+          console.warn("⚠️ AuthStore: loadSession timeout, forcing completion");
+          set({
+            isLoading: false,
+            isAuthenticated: false,
+            user: null,
+            error: null,
+          });
+        }, 8000); // 8 segundos timeout (reducido)
 
         try {
+          // Verificar si Supabase está configurado
+          const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+          const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+          if (
+            !supabaseUrl ||
+            !supabaseKey ||
+            supabaseUrl === "https://placeholder.supabase.co" ||
+            supabaseKey === "placeholder-key"
+          ) {
+            console.warn("⚠️ AuthStore: Supabase not configured, skipping session load");
+            clearTimeout(timeoutId);
+            set({
+              isLoading: false,
+              isAuthenticated: false,
+              user: null,
+              error: null,
+            });
+            return;
+          }
+
           // Intentar obtener sesión de Supabase
           console.log("🔄 AuthStore: Getting Supabase session");
           const { data: supabaseSession, error } = await supabase.auth.getSession();
 
           if (error) {
             console.error("❌ AuthStore: Error getting Supabase session:", error);
+            clearTimeout(timeoutId);
             set({ isLoading: false, isAuthenticated: false, user: null });
             return;
           }
@@ -345,6 +387,7 @@ export const useAuthStore = create<AuthState>()(
             }
 
             console.log("✅ AuthStore: User data loaded successfully:", user?.id);
+            clearTimeout(timeoutId);
             set({
               user,
               isAuthenticated: true,
@@ -354,6 +397,7 @@ export const useAuthStore = create<AuthState>()(
           } else {
             // No hay sesión activa
             console.log("ℹ️ AuthStore: No active session found");
+            clearTimeout(timeoutId);
             set({
               isLoading: false,
               isAuthenticated: false,
@@ -363,6 +407,7 @@ export const useAuthStore = create<AuthState>()(
           }
         } catch (error) {
           console.error("❌ AuthStore: Error in loadSession:", error);
+          clearTimeout(timeoutId);
           set({
             isLoading: false,
             isAuthenticated: false,

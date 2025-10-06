@@ -2,9 +2,7 @@ import "react-native-url-polyfill/auto";
 import React, { useEffect } from "react";
 import { Platform, StatusBar } from "react-native";
 import { SplashScreen, Stack, useRouter, usePathname, useSearchParams } from "expo-router";
-import Constants from "expo-constants";
 import { logEvent } from "utils/analyticsUtils";
-import { StoreProvider } from "../src/store/store";
 import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { ButtonIcon } from "uikit";
 import { theme } from "../tailwind.config";
@@ -125,32 +123,28 @@ export default function Layout() {
     <QueryClientProvider client={queryClient}>
       <ActionSheetProvider>
         <PortalProvider>
-          <StoreProvider>
-            <AuthInitializer>
-              <SocketProvider>
-                <StatusBar />
-                <Stack screenOptions={stackOptions}>
-                  <Stack.Screen name="index" options={{ headerShown: false }} />
-                  <Stack.Screen name="login" options={{ headerShown: false }} />
-                  <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-                  <Stack.Screen name="oauthredirect" options={{ headerShown: false }} />
-                  <Stack.Screen name="main" options={{ headerShown: false }} />
-                  <Stack.Screen name="chat" options={{ headerShown: false }} />
-                  <Stack.Screen name="profiling" options={{ headerShown: false }} />
-                  <Stack.Screen name="settings/edit" options={screenOptions} />
-                  <Stack.Screen name="settings/interests" options={screenOptions} />
-                  <Stack.Screen name="settings/myphotos" options={screenOptions} />
-                  <Stack.Screen name="settings/preferences" options={screenOptions} />
-                  <Stack.Screen name="modal/filters" options={modalOptions} />
-                  <Stack.Screen name="modal/refer" options={modalOptions} />
-                  <Stack.Screen name="modal/paywall" options={modalOptions} />
-                  <Stack.Screen name="modal/myenergy" options={modalOptions} />
-                  <Stack.Screen name="modal/userprofile" options={{ presentation: "modal" }} />
-                  <Stack.Screen name="modal/match" options={{ presentation: "modal" }} />
-                </Stack>
-              </SocketProvider>
-            </AuthInitializer>
-          </StoreProvider>
+          <AuthInitializer>
+            <SocketProvider>
+              <StatusBar />
+              <Stack screenOptions={stackOptions}>
+                <Stack.Screen name="index" options={{ headerShown: false }} />
+                <Stack.Screen name="login" options={{ headerShown: false }} />
+                <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+                <Stack.Screen name="oauthredirect" options={{ headerShown: false }} />
+                <Stack.Screen name="main" options={{ headerShown: false }} />
+                <Stack.Screen name="chat" options={{ headerShown: false }} />
+                <Stack.Screen name="profiling" options={{ headerShown: false }} />
+                <Stack.Screen name="settings/edit" options={screenOptions} />
+                <Stack.Screen name="settings/interests" options={screenOptions} />
+                <Stack.Screen name="settings/myphotos" options={screenOptions} />
+                <Stack.Screen name="settings/preferences" options={screenOptions} />
+                <Stack.Screen name="modal/filters" options={modalOptions} />
+                <Stack.Screen name="modal/paywall" options={modalOptions} />
+                <Stack.Screen name="modal/userprofile" options={{ presentation: "modal" }} />
+                <Stack.Screen name="modal/match" options={{ presentation: "modal" }} />
+              </Stack>
+            </SocketProvider>
+          </AuthInitializer>
         </PortalProvider>
       </ActionSheetProvider>
     </QueryClientProvider>

@@ -3,7 +3,6 @@ import { useRouter, usePathname } from "expo-router";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { NavBar } from "uikit";
-import { useSelector } from "react-redux";
 import { NavBarOption } from "uikit/navigation/NavBar/NavBar";
 import { useBadgeCounters } from "store/appStatusStore";
 

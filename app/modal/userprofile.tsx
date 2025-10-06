@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Dimensions, View } from "react-native";
 
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useSelector } from "react-redux";
 
 import Swiper from "react-native-swiper";
 
@@ -42,7 +41,6 @@ export default function UserProfile() {
   const screenHeight = Dimensions.get("screen").height;
   const { t } = useTranslation();
   const { appUser } = useAppUserSelector();
-  // const { userProfile } = useSelector(state => state.appStatus.appStatus);
   const [openBlockModal, setOpenBlockModal] = useState(false);
   const [openReportModal, setOpenReportModal] = useState(false);
   const params = useLocalSearchParams();

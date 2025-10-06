@@ -2,13 +2,11 @@ import { PhotoSelector as UIPhotoSelector } from "uikit";
 import { LoadingIndicator } from "components/LoadingIndicator";
 
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 import { useActionSheet } from "@expo/react-native-action-sheet";
 
 import { usePickImage } from "modules/storage/application/usePickImage";
 import { Alert } from "react-native";
-import { RootState } from "types/store";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 interface PhotoSelectorProps {

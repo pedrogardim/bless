@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuthStore } from "../store/authStore";
 import { useUserProfile, useUpdateUserProfile } from "./useUserProfile";
 
@@ -14,16 +14,49 @@ export const useAuth = () => {
     clearError,
   } = useAuthStore();
 
-  // Cargar sesión al inicializar
+  const hasInitialized = useRef(false);
+  const [isInitializing, setIsInitializing] = useState(true);
+
+  // Cargar sesión al inicializar (solo una vez)
   useEffect(() => {
-    console.log("🔄 useAuth: Loading session on mount");
-    loadSession();
+    if (!hasInitialized.current) {
+      console.log("🔄 useAuth: Loading session on mount");
+      hasInitialized.current = true;
+
+      // Ejecutar loadSession con timeout de seguridad
+      const initializeAuth = async () => {
+        try {
+          await loadSession();
+        } catch (error) {
+          console.error("❌ useAuth: Error loading session:", error);
+        } finally {
+          setIsInitializing(false);
+        }
+      };
+
+      // Usar setTimeout para evitar bloqueos en el render inicial
+      const initTimeout = setTimeout(initializeAuth, 100);
+
+      return () => clearTimeout(initTimeout);
+    }
   }, [loadSession]);
+
+  // Fallback: si después de 15 segundos aún está cargando, forzar resolución
+  useEffect(() => {
+    const fallbackTimeout = setTimeout(() => {
+      if (isLoading && isInitializing) {
+        console.warn("⚠️ useAuth: Fallback timeout, forcing auth resolution");
+        setIsInitializing(false);
+      }
+    }, 15000);
+
+    return () => clearTimeout(fallbackTimeout);
+  }, [isLoading, isInitializing]);
 
   return {
     // Estado de autenticación
     user,
-    isLoading,
+    isLoading: isLoading && isInitializing, // Solo mostrar loading si está inicializando
     isAuthenticated,
     error,
 

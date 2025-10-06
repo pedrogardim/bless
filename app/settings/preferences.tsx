@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Container, Toggle, Text, Button, TextLink, Modal } from "uikit";
 import { View } from "react-native";
 import { Stack, useNavigation, useRouter } from "expo-router";
-import { useDispatch, useSelector } from "react-redux";
 import { useAuthStore } from "store/authStore";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";

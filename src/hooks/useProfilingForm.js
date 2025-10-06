@@ -1,10 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useSelector, useDispatch } from "react-redux";
 import { logEvent } from "utils/analyticsUtils";
 import { useAuthStore } from "store/authStore";
-import { setProfilingUserKey } from "store/profilingSlice";
+import { useProfiling } from "./useProfiling";
 import { birthdayToYearAge } from "utils";
 import checkValidation from "utils/checkValidation";
 import { useAppUserSelector } from "./useAppUser";
@@ -14,8 +13,7 @@ const useProfilingForm = (...fields) => {
   const [errors, setErrors] = useState({});
   const [isModified, setIsModified] = useState({});
   const { appUser } = useAppUserSelector();
-  const { profilingUser } = useSelector((state) => state.profilingUser);
-  const dispatch = useDispatch();
+  const { profilingUser, setProfilingUserKey } = useProfiling();
   const { t } = useTranslation();
   const { updateUser } = useAuthStore();
 
@@ -31,7 +29,7 @@ const useProfilingForm = (...fields) => {
 
   const onChange = (field, newValue) => {
     validate(field, newValue);
-    dispatch(setProfilingUserKey({ key: field, value: newValue }));
+    setProfilingUserKey(field, newValue);
     if (
       (field === "firstName" || field === "lastName" || field === "faithDescription") &&
       newValue.length <= 3

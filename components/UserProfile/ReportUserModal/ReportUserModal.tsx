@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import type { UserRecommendation } from "types/user";
+import type { UserRecommendation, VoidFunction } from "types";
 import { Input, Modal, Text } from "uikit";
 import checkValidation from "utils/checkValidation";
 import useRelation from "modules/relation/application/useRelation";

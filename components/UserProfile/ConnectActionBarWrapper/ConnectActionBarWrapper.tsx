@@ -1,7 +1,6 @@
 import { FC, ReactNode, useState } from "react";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
-import { useSelector } from "react-redux";
 import Animated from "react-native-reanimated";
 
 import { Modal } from "uikit";
@@ -10,15 +9,10 @@ import { LoadingIndicator } from "components/LoadingIndicator";
 import useActionBarScroll from "./useActionBarScroll";
 
 import { useMatches } from "../../../src/hooks/useMatches";
-import {
-  useLazyGetDislikesQuery,
-  useLazyGetLikesQuery,
-  useLazyGetReceivedLikesQuery,
-} from "store/relationApi";
+import { useRelations } from "../../../src/hooks/useRelations";
 
 import { useUserProfile } from "../../../src/hooks/useUserProfile";
 
-import { RootState } from "types/store";
 import { useTranslation } from "react-i18next";
 import SwipeScreenButtons from "modules/recommendation/components/CardDeck/partials/SwipeScreenButtons";
 import useRelation from "modules/relation/application/useRelation";
@@ -49,9 +43,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const { scrollHandler, actionBarStyle } = useActionBarScroll();
 
   const { refetch: refetchMatches } = useMatches();
-  const [refetchDislikes] = useLazyGetDislikesQuery();
-  const [refetchLikes] = useLazyGetLikesQuery();
-  const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();
+  const relations = useRelations();
 
   const { data: userProfile } = useUserProfile({
     userId: itemId,
@@ -62,9 +54,9 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
   const [openDeleteMatchModal, setOpenDeleteMatchModal] = useState(false);
 
   const refetchCurrentScreen = {
-    likes: refetchLikes,
-    dislikes: refetchDislikes,
-    likesReceived: refetchReceivedLikes,
+    likes: () => {}, // React Query maneja la invalidación automáticamente
+    dislikes: () => {}, // React Query maneja la invalidación automáticamente
+    likesReceived: () => {}, // React Query maneja la invalidación automáticamente
     matches: refetchMatches,
     discover: () => {},
   }[screenType];
@@ -76,7 +68,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       const { blocked } = await onDislike(itemId);
       if (blocked) return;
       removeRecommendation(itemId);
-      refetchCurrentScreen(appUser?.id);
+      refetchCurrentScreen?.();
       router.back();
     }
   };
@@ -85,7 +77,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const { blocked, likeBack } = await onLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser?.id);
+    refetchCurrentScreen?.();
     if (!likeBack) router.back();
   };
 
@@ -96,7 +88,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const { blocked } = await onInstantLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser?.id);
+    refetchCurrentScreen?.();
   };
 
   const handleDeleteMatch = async () => {

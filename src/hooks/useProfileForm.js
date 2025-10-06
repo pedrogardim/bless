@@ -1,20 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useSelector, useDispatch } from "react-redux";
 import { useCurrentUserProfile } from "./useAuth";
-import { setProfilingUserKey, setProfilingUser } from "store/profilingSlice";
+import { useProfiling } from "./useProfiling";
 import checkValidation from "utils/checkValidation";
 import { deepEqual } from "utils/deepEqual";
 import { useAppUserSelector } from "./useAppUser";
 
 const useProfileForm = () => {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const router = useRouter();
 
   const { appUser } = useAppUserSelector();
-  const { profilingUser } = useSelector((state) => state.profilingUser);
+  const { profilingUser, setProfilingUserKey, setProfilingUser } = useProfiling();
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);
   const { updateProfile } = useCurrentUserProfile();
@@ -27,7 +25,7 @@ const useProfileForm = () => {
   };
 
   const onChange = (key, value) => {
-    dispatch(setProfilingUserKey({ key, value }));
+    setProfilingUserKey(key, value);
     isModified.current = true;
     let error = checkValidation(key, value);
     setErrors((prev) => {
@@ -46,8 +44,10 @@ const useProfileForm = () => {
   }, [profilingUser, appUser]);
 
   useEffect(() => {
-    dispatch(setProfilingUser(appUser));
-  }, [appUser]);
+    if (appUser) {
+      setProfilingUser(appUser);
+    }
+  }, [appUser, setProfilingUser]);
 
   return {
     user: profilingUser,

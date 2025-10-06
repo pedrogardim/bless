@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Modal } from "uikit";
-import type { UserRecommendation } from "types/user";
+import type { UserRecommendation, VoidFunction } from "types";
 import useRelation from "modules/relation/application/useRelation";
 import { useUserActions } from "../../../src/hooks/useUserActions";
 import { useMatches } from "../../../src/hooks/useMatches";

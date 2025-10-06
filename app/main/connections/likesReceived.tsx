@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
-import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { Modal, ScrollContainer, Text, UserPhoto } from "uikit";
 import { NoResults, LoadingIndicator, CustomRefreshControl } from "components";
 import useSwipeLimit from "hooks/useSwipeLimit";
-import { useGetReceivedLikesQuery } from "store/relationApi";
+import { useRelations } from "hooks/useRelations";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
 
@@ -19,7 +18,7 @@ export default function LikesReceived() {
   const [openAlertModal, setOpenAlertModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser?.id || "");
+  const { receivedLikes, isLoadingReceivedLikes } = useRelations();
 
   const onItemPress = (userId: string) => {
     if (!isUserGold(appUser)) {
@@ -39,31 +38,33 @@ export default function LikesReceived() {
     });
   };
 
-  if (isLoading) {
+  if (isLoadingReceivedLikes) {
     return <LoadingIndicator showBackground={false} />;
   }
 
   return (
     <>
       <ScrollContainer
-        refreshControl={<CustomRefreshControl refreshing={isLoading} onRefresh={refetch} />}
+        refreshControl={
+          <CustomRefreshControl refreshing={isLoadingReceivedLikes} onRefresh={() => {}} />
+        }
         className="p-4"
       >
-        {receivedLikes?.length === 0 && <NoResults variant="likesReceived" />}
-        {receivedLikes?.length > 0 && (
+        {(!receivedLikes || receivedLikes.length === 0) && <NoResults variant="likesReceived" />}
+        {receivedLikes && receivedLikes.length > 0 && (
           <>
             <Text className="text-gray-3 text-center mb-4">{t("connections.likesReceived")}</Text>
             <View className="flex-row flex-wrap">
-              {receivedLikes.map(({ userData, relation }: any) => (
+              {(receivedLikes as any[]).map((relation: any) => (
                 <UserPhoto
                   blur={!isUserGold(appUser)}
-                  instantConnect={relation.type === "superlike"}
-                  isOnline={userData.isOnline}
-                  key={userData.id}
-                  source={{ uri: userData.profileImage }}
-                  label={isUserGold(appUser) && userData.name}
+                  instantConnect={relation.swipe_type === "super_like"}
+                  isOnline={relation.user?.isOnline}
+                  key={relation.user?.id}
+                  source={{ uri: relation.user?.images?.[0] || relation.user?.profileImage }}
+                  label={isUserGold(appUser) && relation.user?.name}
                   className="mb-6 basis-1/2 px-1"
-                  onPress={() => onItemPress(userData.id)}
+                  onPress={() => onItemPress(relation.user?.id)}
                 />
               ))}
             </View>

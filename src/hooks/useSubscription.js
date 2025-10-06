@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Platform, Alert } from "react-native";
 import Purchases from "react-native-purchases";
 import { useTranslation } from "react-i18next";
-import { useAppUser } from "./useAppUser";
+import { useCurrentUserProfile } from "./useAuth";
 
 import Constants from "expo-constants";
 
@@ -10,7 +10,7 @@ const { iosRevCatKey, androidRevCatKey } = Constants.expoConfig.extra.revenuecat
 
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { appUser, updateUser } = useAppUser();
+  const { userProfile: appUser, updateProfile: updateUser } = useCurrentUserProfile();
   const { t } = useTranslation();
 
   const checkUpdateUserPlan = async (customerInfo) => {

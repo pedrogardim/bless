@@ -1,4 +1,4 @@
-import { User } from "types/user";
+import { User } from "types";
 import { AuthUser } from "../store/authStore";
 
 export const isUserGold = (appUser: User | AuthUser | null) => {

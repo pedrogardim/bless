@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "expo-router";
 import { Container } from "uikit";
 import { Text, View } from "react-native";
@@ -29,6 +29,15 @@ export default function Index() {
   );
 
   const isBasicOnboardingComplete = !!(appUser && appUser.birthday && appUser.gender);
+
+  // Memoizar purchaseLogin para evitar re-renderizados innecesarios
+  const memoizedPurchaseLogin = useCallback(async () => {
+    try {
+      await purchaseLogin();
+    } catch (error) {
+      console.error("Error in purchaseLogin:", error);
+    }
+  }, [purchaseLogin]);
 
   useEffect(() => {
     // Verificar que tanto el store como la autenticación estén listos
@@ -72,11 +81,11 @@ export default function Index() {
       try {
         if (isAuthenticated && user && appUser?.id && !isBasicOnboardingComplete) {
           console.log("✅ User authenticated but needs onboarding");
-          await purchaseLogin();
+          await memoizedPurchaseLogin();
           router.replace("/profiling");
         } else if (isAuthenticated && user && appUser?.id) {
           console.log("✅ User authenticated and complete");
-          await purchaseLogin();
+          await memoizedPurchaseLogin();
           router.replace("/main/discover");
         } else if (!onboardingCompleted) {
           console.log("🔄 Redirecting to onboarding");
@@ -94,16 +103,13 @@ export default function Index() {
 
     checkUserStatus();
   }, [
-    appUser?.id,
-    onboardingCompleted,
-    isBasicOnboardingComplete,
-    purchaseLogin,
-    router,
     isStoreReady,
     isAuthenticated,
-    user,
-    isLoading,
-    authLoading,
+    appUser?.id,
+    isBasicOnboardingComplete,
+    onboardingCompleted,
+    memoizedPurchaseLogin,
+    router,
   ]);
 
   // No renderizar hasta que el store esté listo

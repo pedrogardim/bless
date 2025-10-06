@@ -2,13 +2,10 @@ import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
-import { useAuthStore } from "store/authStore";
-import { updateUserProfile } from "../../src/lib/supabase";
-import { getCurrentUser } from "../../src/lib/supabase";
-
 import { Button, ButtonBar, Container, ScrollContainer, Slider, Text } from "uikit";
 import { useAppUserSelector } from "hooks/useAppUser";
+import { useAuthStore } from "../../src/store/authStore";
+import { getCurrentUser, updateUserProfile } from "../../src/lib/supabase";
 
 export default function Filter() {
   const { t } = useTranslation();
