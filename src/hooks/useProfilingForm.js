@@ -7,7 +7,6 @@ import { useAuthStore } from "store/authStore";
 import { setProfilingUserKey } from "store/profilingSlice";
 import { birthdayToYearAge } from "utils";
 import checkValidation from "utils/checkValidation";
-import useEnergy from "./useEnergy";
 import { useAppUserSelector } from "./useAppUser";
 
 const useProfilingForm = (...fields) => {
@@ -18,7 +17,6 @@ const useProfilingForm = (...fields) => {
   const { profilingUser } = useSelector((state) => state.profilingUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { rescheduleClaim } = useEnergy();
   const { updateUser } = useAuthStore();
 
   useEffect(() => {
@@ -100,11 +98,9 @@ const useProfilingForm = (...fields) => {
       preferences: userPreferences,
       filter: userFilter,
       plan: profilingUser.plan || "free",
-      energyLevel: profilingUser.energyLevel || 50,
     };
 
     logEvent("basic_onboarding_completed");
-    rescheduleClaim();
     await updateUser(userData);
     router.replace("/main/profile");
   };
@@ -152,12 +148,10 @@ const useProfilingForm = (...fields) => {
       preferences: userPreferences,
       filter: userFilter,
       plan: profilingUser.plan || "free",
-      energyLevel: profilingUser.energyLevel || 50,
     };
 
     logEvent("profiling_completed");
 
-    rescheduleClaim();
     await updateUser(userData);
     router.replace("/main/discover");
   };

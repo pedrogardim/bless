@@ -6,7 +6,6 @@ import { useCurrentUserProfile } from "./useAuth";
 import { setProfilingUserKey, setProfilingUser } from "store/profilingSlice";
 import checkValidation from "utils/checkValidation";
 import { deepEqual } from "utils/deepEqual";
-import useRewards from "hooks/useRewards";
 import { useAppUserSelector } from "./useAppUser";
 
 const useProfileForm = () => {
@@ -18,13 +17,11 @@ const useProfileForm = () => {
   const { profilingUser } = useSelector((state) => state.profilingUser);
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);
-  const { checkRewards } = useRewards();
   const { updateProfile } = useCurrentUserProfile();
 
   const onSave = async () => {
-    const updatedRewardsAndEnergy = checkRewards(profilingUser);
     // TODO: THIS IS NOT SAFE
-    await updateProfile({ ...profilingUser, ...updatedRewardsAndEnergy });
+    await updateProfile({ ...profilingUser });
     isModified.current = false;
     router.back();
   };

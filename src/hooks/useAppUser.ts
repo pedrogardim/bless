@@ -33,11 +33,6 @@ export const useAppUser = () => {
     setUser: (userData: AuthUser) => {
       console.warn("setUser is deprecated. Use useCurrentUserProfile().updateProfile instead");
     },
-    setUserEnergy: (energyLevel: number) => {
-      console.warn(
-        "setUserEnergy is deprecated. Use useCurrentUserProfile().updateProfile instead"
-      );
-    },
   };
 };
 

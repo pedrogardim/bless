@@ -1,12 +1,12 @@
 import { useRouter } from "expo-router";
-import useEnergy from "hooks/useEnergy";
+import useSwipeLimit from "hooks/useSwipeLimit";
 import { useSubscription } from "modules/subscription/application/useSubscription";
 import { useRelations } from "../../../src/hooks/useRelations";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 const useRelation = () => {
   const router = useRouter();
-  const { updateEnergy } = useEnergy();
+  const { consumeSwipe } = useSwipeLimit();
   const { appUser } = useAppUserSelector();
   const { isUserGold, showSubscriptionModal } = useSubscription();
   const { createSwipe, undoLastSwipe, isLoading } = useRelations();
@@ -40,8 +40,7 @@ const useRelation = () => {
   };
 
   const onLike = async (id: string) => {
-    const energyLeft = await updateEnergy("like");
-    if (energyLeft < 0) return { blocked: true };
+    if (!consumeSwipe()) return { blocked: true };
 
     try {
       const result = await createSwipe(id, "like");
@@ -59,8 +58,7 @@ const useRelation = () => {
   };
 
   const onDislike = async (id: string) => {
-    const energyLeft = await updateEnergy("dislike");
-    if (energyLeft < 0) return { blocked: true };
+    if (!consumeSwipe()) return { blocked: true };
 
     try {
       await createSwipe(id, "dislike");

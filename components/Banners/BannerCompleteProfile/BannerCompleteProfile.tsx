@@ -2,7 +2,6 @@ import React from "react";
 import { ScrollView, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Text, Icon } from "uikit";
-import { energyRewards } from "hooks/useRewards";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 interface BannerCompleteProfileProps {
@@ -13,7 +12,6 @@ interface BannerCompleteProfileProps {
 const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({ style }) => {
   const { t } = useTranslation();
   const { appUser } = useAppUserSelector();
-  const userRewards = appUser.rewards || {};
 
   return (
     <ScrollView
@@ -24,7 +22,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({ style }) 
       <Text size="h5" bold className="text-center mb-1">
         {t("profile.completeProfileBanner.title")}
       </Text>
-      {Object.keys(energyRewards).map((key) => {
+      {/* {Object.keys(energyRewards).map((key) => {
         return (
           <View key={key} className="flex-row justify-between items-center w-full px-8">
             <Text>{t(`profile.completeProfileBanner.${key}`)}</Text>
@@ -34,7 +32,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({ style }) 
             />
           </View>
         );
-      })}
+      })} */}
     </ScrollView>
   );
 };

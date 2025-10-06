@@ -1,7 +1,5 @@
 export * from './BadgeCounter';
 export * from './Banner';
-export * from './EnergyBar';
-export * from './EnergyCircle';
 export * from './Modal';
 export * from './Spinner';
 export * from './StatusTag';

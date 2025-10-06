@@ -227,7 +227,6 @@ export const useAuthStore = create<AuthState>()(
                 referrer_id: referrerId,
                 affiliate_url: null,
                 last_activity_at: new Date().toISOString(),
-                energy_level: 100,
                 affinity: null,
                 distance: null,
                 posts_count: 0,

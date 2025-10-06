@@ -4,9 +4,6 @@ import { useAppStatusStore } from "../store/appStatusStore";
 export const useAppStatus = () => {
   const {
     onboardingCompleted,
-    nextClaim,
-    lowEnergyFreeModalShown,
-    lowEnergyGoldModalShown,
     lastSeenTimestamps,
     badgeCounters,
     setAppStatusVar,
@@ -14,17 +11,12 @@ export const useAppStatus = () => {
     updateBadgeCounter,
     clearAppStatus,
     setOnboardingCompleted,
-    setNextClaim,
-    setLowEnergyModalsShown,
   } = useAppStatusStore();
 
   return {
     // Estado (compatible con la estructura anterior)
     appStatus: {
       onboardingCompleted,
-      nextClaim,
-      lowEnergyFreeModalShown,
-      lowEnergyGoldModalShown,
       lastSeenTimestamps,
       badgeCounters,
     },
@@ -42,8 +34,6 @@ export const useAppStatus = () => {
 
     // Acciones específicas con mejor tipado
     setOnboardingCompleted,
-    setNextClaim,
-    setLowEnergyModalsShown,
   };
 };
 
@@ -51,9 +41,6 @@ export const useAppStatus = () => {
 export const useAppStatusState = () => {
   return useAppStatusStore((state) => ({
     onboardingCompleted: state.onboardingCompleted,
-    nextClaim: state.nextClaim,
-    lowEnergyFreeModalShown: state.lowEnergyFreeModalShown,
-    lowEnergyGoldModalShown: state.lowEnergyGoldModalShown,
     lastSeenTimestamps: state.lastSeenTimestamps,
     badgeCounters: state.badgeCounters,
   }));
@@ -67,8 +54,6 @@ export const useAppStatusActions = () => {
     updateBadgeCounter,
     clearAppStatus,
     setOnboardingCompleted,
-    setNextClaim,
-    setLowEnergyModalsShown,
   } = useAppStatusStore();
 
   return {
@@ -81,8 +66,6 @@ export const useAppStatusActions = () => {
     },
     clearAppStatus,
     setOnboardingCompleted,
-    setNextClaim,
-    setLowEnergyModalsShown,
   };
 };
 
@@ -99,20 +82,6 @@ export const useOnboarding = () => {
   };
 };
 
-export const useEnergyStatus = () => {
-  const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } = useAppStatusStore();
-  const { setNextClaim, setLowEnergyModalsShown } = useAppStatusStore();
-
-  return {
-    nextClaim,
-    lowEnergyFreeModalShown,
-    lowEnergyGoldModalShown,
-    setNextClaim,
-    setLowEnergyModalsShown,
-    markFreeModalShown: () => setLowEnergyModalsShown(true, lowEnergyGoldModalShown),
-    markGoldModalShown: () => setLowEnergyModalsShown(lowEnergyFreeModalShown, true),
-  };
-};
 
 export const useBadgeSystem = () => {
   const { lastSeenTimestamps, badgeCounters } = useAppStatusStore();

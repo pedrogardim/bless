@@ -33,7 +33,7 @@
 19. **`src/hooks/useProfileForm.js`** - Formulario de perfil
 20. **`src/hooks/useProfilingForm.js`** - Formulario de profiling
 21. **`src/hooks/useSetupDeepLink.js`** - Deep links
-22. **`src/hooks/useVideoChatConnection.js`** - Video llamadas
+22. [ELIMINATED]**`src/hooks/useVideoChatConnection.js`** - Video llamadas
 23. **`src/hooks/useNotificationListeners.js`** - Notificaciones
 
 #### **Hooks que usan Supabase/React Query:**

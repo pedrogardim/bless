@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { Modal, ScrollContainer, Text, UserPhoto } from "uikit";
 import { NoResults, LoadingIndicator, CustomRefreshControl } from "components";
-import useEnergy from "hooks/useEnergy";
+import useSwipeLimit from "hooks/useSwipeLimit";
 import { useGetReceivedLikesQuery } from "store/relationApi";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
@@ -13,13 +13,13 @@ import { useAppUserSelector } from "hooks/useAppUser";
 export default function LikesReceived() {
   const router = useRouter();
   const { t } = useTranslation();
-  const { updateEnergy } = useEnergy();
+  const { consumeSwipe } = useSwipeLimit();
   const { appUser } = useAppUserSelector();
 
   const [openAlertModal, setOpenAlertModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser.id);
+  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser?.id || '');
 
   const onItemPress = (userId: string) => {
     if (!isUserGold(appUser)) {
@@ -31,8 +31,7 @@ export default function LikesReceived() {
   };
 
   const openUserProfile = (userId: string) => {
-    const energyLeft = updateEnergy("revealLike");
-    if (energyLeft < 0) return;
+    if (!consumeSwipe()) return;
     setOpenAlertModal(false);
     router.push({
       pathname: "/modal/userprofile",
@@ -55,16 +54,16 @@ export default function LikesReceived() {
           <>
             <Text className="text-gray-3 text-center mb-4">{t("connections.likesReceived")}</Text>
             <View className="flex-row flex-wrap">
-              {receivedLikes.map(({ userData, relation }) => (
+              {receivedLikes.map(({ userData, relation }: any) => (
                 <UserPhoto
                   blur={!isUserGold(appUser)}
                   instantConnect={relation.type === "superlike"}
                   isOnline={userData.isOnline}
-                  key={userDataid}
+                  key={userData.id}
                   source={{ uri: userData.profileImage }}
                   label={isUserGold(appUser) && userData.name}
                   className="mb-6 basis-1/2 px-1"
-                  onPress={() => onItemPress(userDataid)}
+                  onPress={() => onItemPress(userData.id)}
                 />
               ))}
             </View>
