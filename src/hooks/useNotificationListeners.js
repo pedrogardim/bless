@@ -23,12 +23,12 @@ const useNotificationsListeners = () => {
       if (type === "match") {
         router.replace({
           pathname: "/modal/match",
-          params: { userProfileId: userData._id, matchId: conversationId },
+          params: { userProfileId: userDataid, matchId: conversationId },
         });
         // Remover recomendación usando React Query
         queryClient.setQueryData(["recommendations"], (oldData) => {
           if (!oldData) return [];
-          return oldData.filter((rec) => rec._id !== userData._id);
+          return oldData.filter((rec) => recid !== userDataid);
         });
       }
     });
@@ -42,14 +42,14 @@ const useNotificationsListeners = () => {
             pathname: "/chat",
             params: {
               matchId: conversationId,
-              userId: userData._id,
+              userId: userDataid,
             },
           });
           break;
         case "match":
           router.push({
             pathname: "/modal/match",
-            params: { userProfileId: userData._id, matchId: conversationId },
+            params: { userProfileId: userDataid, matchId: conversationId },
           });
           break;
         case "likeReceived":

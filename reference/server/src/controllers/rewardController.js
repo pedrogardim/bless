@@ -43,7 +43,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
 
   if (rewardType === "firstLikeReceived") {
     const daysToReward = 1;
-    await incrementDaysOfGold(user._id, daysToReward);
+    await incrementDaysOfGold(userid, daysToReward);
     await incrementDaysOfGold(user.referrerId, daysToReward);
   }
 
@@ -53,7 +53,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
   }
 
   await User.updateOne(
-    { _id: user._id },
+    { _id: userid },
     {
       $set: {
         [`rewards.${rewardType}`]: new Date(),

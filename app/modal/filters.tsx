@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
-import { updateUser } from "store/appUserSlice";
+import { useAuthStore } from "store/authStore";
 import { updateUserProfile } from "../../src/lib/supabase";
 import { getCurrentUser } from "../../src/lib/supabase";
 
@@ -12,9 +12,9 @@ import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function Filter() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const router = useRouter();
   const { appUser } = useAppUserSelector();
+  const { updateUser } = useAuthStore();
   const [userFilter, setUserFilter] = useState(appUser.filter);
   const { relationship, children, ageRange, distance, sortMode } = userFilter;
 
@@ -65,26 +65,22 @@ export default function Filter() {
         });
       }
 
-      // Actualizar en Redux
-      await dispatch(
-        updateUser(appUser._id, {
-          ...appUser,
-          filter: userFilter,
-          recommendations: [],
-        })
-      );
+      // Actualizar en AuthStore
+      await updateUser({
+        ...appUser,
+        filter: userFilter,
+        recommendations: [],
+      });
 
       router.back();
     } catch (error) {
       console.error("Error saving filters:", error);
-      // Fallback: solo actualizar Redux
-      await dispatch(
-        updateUser(appUser._id, {
-          ...appUser,
-          filter: userFilter,
-          recommendations: [],
-        })
-      );
+      // Fallback: solo actualizar AuthStore
+      await updateUser({
+        ...appUser,
+        filter: userFilter,
+        recommendations: [],
+      });
       router.back();
     }
   };

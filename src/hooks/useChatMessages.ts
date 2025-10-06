@@ -38,11 +38,11 @@ export const useChatMessages = (conversationId?: string) => {
 
   // Transformar mensajes al formato esperado por GiftedChat
   const transformedMessages: ChatMessage[] = messages.map((msg) => ({
-    _id: msg._id,
+    _id: msgid,
     text: msg.text,
     createdAt: new Date(msg.createdAt),
     user: {
-      _id: msg.user._id,
+      _id: msg.userid,
       name: msg.user.name,
       avatar: msg.user.avatar,
     },
@@ -79,11 +79,11 @@ export const useChatMessages = (conversationId?: string) => {
     try {
       const newMessages = await fetchMessages(conversationId, 20, messages.length);
       return newMessages.map((msg) => ({
-        _id: msg._id,
+        _id: msgid,
         text: msg.text,
         createdAt: new Date(msg.createdAt),
         user: {
-          _id: msg.user._id,
+          _id: msg.userid,
           name: msg.user.name,
           avatar: msg.user.avatar,
         },

@@ -73,7 +73,7 @@ export const saveRelation = async (
 
     if (relationBack === "like" || relationBack === "superlike") {
       const match = await saveMatch(userId, { itemId, isInstant: false });
-      return { likeBack: true, matchId: match._id, energyLeft };
+      return { likeBack: true, matchId: matchid, energyLeft };
     }
   }
 
@@ -102,7 +102,7 @@ export const saveRelation = async (
       },
     });
 
-    return { likeBack: true, matchId: match._id, energyLeft };
+    return { likeBack: true, matchId: matchid, energyLeft };
   }
 
   return { likeBack: false, matchId: null, energyLeft };
@@ -137,7 +137,7 @@ export const undoRelation = async (userId: string, itemId: string) => {
 
   // Check match existance
   const match = await Match.findOne({ match: { $all: [userId, itemId] } });
-  if (match) await onRemoveMatch(match._id);
+  if (match) await onRemoveMatch(matchid);
 
   return { ...relation, blocked: false };
 };

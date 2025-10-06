@@ -273,7 +273,7 @@ export const useChat = (conversationId?: string) => {
       if (error) throw error;
 
       setMessages((prev) =>
-        prev.map((msg) => (msg._id === messageId ? { ...msg, received: true } : msg))
+        prev.map((msg) => (msgid === messageId ? { ...msg, received: true } : msg))
       );
     } catch (err) {
       console.error("Error marking message as received:", err);

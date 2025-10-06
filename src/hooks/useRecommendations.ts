@@ -161,7 +161,7 @@ export const useRecommendations = () => {
   const removeRecommendation = (userId: string) => {
     queryClient.setQueryData(["recommendations"], (oldData: Recommendation[] | undefined) => {
       if (!oldData) return [];
-      return oldData.filter((rec) => rec._id !== userId);
+      return oldData.filter((rec) => recid !== userId);
     });
   };
 

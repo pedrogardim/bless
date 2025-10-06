@@ -1,16 +1,16 @@
-import React from 'react';
-import { Buffer } from 'buffer';
-import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
-import * as AppleAuthentication from 'expo-apple-authentication';
-import useBranchDeepLink from 'hooks/useBranchDeepLink';
-import { useTranslation } from 'react-i18next';
-import { Button } from 'uikit';
+import React from "react";
+import { Buffer } from "buffer";
+import { useDispatch } from "react-redux";
+import { useAuthStore } from "store/authStore";
+import * as AppleAuthentication from "expo-apple-authentication";
+import useBranchDeepLink from "hooks/useBranchDeepLink";
+import { useTranslation } from "react-i18next";
+import { Button } from "uikit";
 
-const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
-  const dispatch = useDispatch();
+const LoginAppleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const { loginSignup } = useAuthStore();
 
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
@@ -18,41 +18,36 @@ const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-          AppleAuthentication.AppleAuthenticationScope.EMAIL
-        ]
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
       });
 
       const parts = credential?.identityToken
-        .split('.')
-        .map(part =>
-          Buffer.from(
-            part.replace(/-/g, '+').replace(/_/g, '/'),
-            'base64'
-          ).toString()
+        .split(".")
+        .map((part) =>
+          Buffer.from(part.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString()
         );
 
       const payload = JSON.parse(parts[1]);
       const referrerId = await getReferrerId();
 
-      await dispatch(
-        loginSignup({
-          key: 'email',
-          userData: {
-            email: credential?.email || payload.email,
-            profile: {
-              firstName: credential?.fullName.givenName || '',
-              lastName: credential?.fullName.familyName || ''
-            },
-            referrerId
-          }
-        })
-      );
+      await loginSignup({
+        key: "email",
+        userData: {
+          email: credential?.email || payload.email,
+          profile: {
+            firstName: credential?.fullName.givenName || "",
+            lastName: credential?.fullName.familyName || "",
+          },
+          referrerId,
+        },
+      });
       setIsLoading(false);
-      onLogin('Apple');
+      onLogin("Apple");
     } catch (error) {
       setIsLoading(false);
-      if (error.code === 'ERR_REQUEST_CANCELED') {
-        console.log('login canceled');
+      if (error.code === "ERR_REQUEST_CANCELED") {
+        console.log("login canceled");
       } else {
         console.log(error);
       }
@@ -63,7 +58,7 @@ const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
     <Button
       variant={variant}
       block
-      label={t('LoginScreen.appleButton')}
+      label={t("LoginScreen.appleButton")}
       onPress={() => onAppleLoginSubmit()}
       className="mb-4"
     />

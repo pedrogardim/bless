@@ -75,10 +75,10 @@ const useChatConnection = ({ matchId, userId }) => {
       ...message[0],
       roomId: matchId,
       conversationId: matchId,
-      senderId: appUser._id,
+      senderId: appUser.id,
       receiverId: userId,
       createdAt: new Date(),
-      msgId: message[0]._id,
+      msgId: message[0].id,
       messageType: message[0].image ? "image" : null,
     };
     socket.emit("message", messageToSave);
@@ -104,7 +104,7 @@ const useChatConnection = ({ matchId, userId }) => {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
         user: {
-          _id: appUser._id,
+          _id: appUser.id,
         },
         image: url,
         createdAt: new Date(),
@@ -119,7 +119,7 @@ const useChatConnection = ({ matchId, userId }) => {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
         user: {
-          _id: appUser._id,
+          _id: appUser.id,
         },
         audio: url,
         createdAt: new Date(),

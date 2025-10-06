@@ -19,7 +19,7 @@ export default function LikesReceived() {
   const [openAlertModal, setOpenAlertModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser._id);
+  const { data: receivedLikes, isLoading, refetch } = useGetReceivedLikesQuery(appUser.id);
 
   const onItemPress = (userId: string) => {
     if (!isUserGold(appUser)) {
@@ -60,11 +60,11 @@ export default function LikesReceived() {
                   blur={!isUserGold(appUser)}
                   instantConnect={relation.type === "superlike"}
                   isOnline={userData.isOnline}
-                  key={userData._id}
+                  key={userDataid}
                   source={{ uri: userData.profileImage }}
                   label={isUserGold(appUser) && userData.name}
                   className="mb-6 basis-1/2 px-1"
-                  onPress={() => onItemPress(userData._id)}
+                  onPress={() => onItemPress(userDataid)}
                 />
               ))}
             </View>

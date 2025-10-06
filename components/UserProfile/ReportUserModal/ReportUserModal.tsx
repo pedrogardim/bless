@@ -53,16 +53,16 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
 
     try {
       // Reportar usuario en Supabase
-      await reportUserSupabase(userProfile._id, "inappropriate_behavior", message, matchId);
+      await reportUserSupabase(userProfileid, "inappropriate_behavior", message, matchId);
 
       // Bloquear usuario (dislike)
-      await onDislike(userProfile._id);
+      await onDislike(userProfileid);
 
       // Eliminar match si existe
       if (matchId) {
         await deleteMatchSupabase(matchId);
         matches.map((match) => {
-          if (match._id === matchId) {
+          if (matchid === matchId) {
             dispatch(deleteMatch(match));
           }
         });

@@ -1,11 +1,11 @@
-import boom from 'boom';
-import mongoose from 'mongoose';
-import Message from '../models/messageModel.js';
-import Match from '../../modules/match/model';
-import User from '../../modules/user/model';
-import { updateUserActivity } from './userController.js';
-import { sendExpoPushNotification } from './pushController.js';
-import { t } from '../../assets/translations/index.js';
+import boom from "boom";
+import mongoose from "mongoose";
+import Message from "../models/messageModel.js";
+import Match from "../../modules/match/model";
+import User from "../../modules/user/model";
+import { updateUserActivity } from "./userController.js";
+import { sendExpoPushNotification } from "./pushController.js";
+import { t } from "../../assets/translations/index.js";
 
 export const addMessage = async (req, reply) => {
   try {
@@ -17,7 +17,7 @@ export const addMessage = async (req, reply) => {
   }
 };
 
-export const onAddMessage = async message => {
+export const onAddMessage = async (message) => {
   try {
     // console.log("saving message...", message);
 
@@ -38,10 +38,10 @@ export const onAddMessage = async message => {
             createdAt: new Date(createdAt),
           },
         },
-      },
+      }
     );
 
-    const sender = await User.findById(senderId)
+    const sender = await User.findById(senderId);
 
     await sendExpoPushNotification({
       receiverId,
@@ -49,14 +49,14 @@ export const onAddMessage = async message => {
       text: image
         ? t(sender.language)["notifications"]["photo"]
         : audio
-          ? t(sender.language)["notifications"]["audio"]
-          : text,
+        ? t(sender.language)["notifications"]["audio"]
+        : text,
       data: {
-        type: 'message',
+        type: "message",
         conversationId,
-        userData: sender
-      }
-    })
+        userData: sender,
+      },
+    });
 
     // add message to collection
     const response2 = await Message.create({
@@ -92,8 +92,8 @@ export const getMessages = async (req, reply) => {
         image: 1,
         createdAt: 1,
         audio: 1,
-        'user._id': '$userId',
-      },
+        userid: "$userId",
+      }
     )
       .sort({ createdAt: -1 })
       .skip(skip)
@@ -108,8 +108,8 @@ export const getMessages = async (req, reply) => {
         image: 1,
         createdAt: 1,
         audio: 1,
-        'user._id': '$userId',
-      },
+        userid: "$userId",
+      }
     ).count();
 
     return { messages, messageCount };

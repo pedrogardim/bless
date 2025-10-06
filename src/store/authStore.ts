@@ -7,58 +7,11 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import { getExpoPushToken } from "../utils/notificationsUtils";
-
+import { Database } from "../../types/database.types";
 // Configurar WebBrowser para OAuth
 WebBrowser.maybeCompleteAuthSession();
 
-export interface AuthUser {
-  id: string;
-  email: string | null;
-  first_name: string | null;
-  last_name: string | null;
-  bio?: string | null;
-  faith_description?: string | null;
-  images?: any;
-  gender?: string | null;
-  birthday?: string | null;
-  children?: boolean | null;
-  interests?: any;
-  church?: string | null;
-  marital_status?: string | null;
-  drinking_habits?: string | null;
-  invisible_mode?: boolean | null;
-  block_suggestion?: boolean | null;
-  block_instant?: boolean | null;
-  push_on_message?: boolean | null;
-  push_on_like?: boolean | null;
-  push_on_connect?: boolean | null;
-  filter_distance?: number | null;
-  filter_age_range?: any;
-  filter_relationship?: string | null;
-  filter_show_gender?: string | null;
-  filter_children?: string | null;
-  filter_sort_mode?: string | null;
-  rewards?: any;
-  gold_until?: string | null;
-  plan?: string | null;
-  plan_expiration_date?: string | null;
-  expo_push_tokens?: any;
-  fb_id?: string | null;
-  social_auth_type?: string | null;
-  referrer_id?: string | null;
-  affiliate_url?: string | null;
-  platform?: string | null;
-  created_at?: string | null;
-  last_login_at?: string | null;
-  last_activity_at?: string | null;
-  energy_level?: number | null;
-  affinity?: number | null;
-  distance?: number | null;
-  posts_count?: number | null;
-  matches_count?: number | null;
-  location?: any;
-  recommendations?: any;
-}
+export type AuthUser = Database["public"]["Tables"]["users"]["Row"];
 
 interface AuthState {
   user: AuthUser | null;
@@ -68,6 +21,7 @@ interface AuthState {
 
   // Acciones básicas
   loginWithGoogle: (referrerId?: string) => Promise<void>;
+  loginSignup: (params: { key: string; userData: any }) => Promise<void>;
   logout: () => Promise<void>;
   loadSession: () => Promise<void>;
   updateUser: (updates: Partial<AuthUser>) => Promise<void>;
@@ -79,37 +33,6 @@ interface AuthState {
   logoutUser: () => Promise<void>;
   deleteUser: () => Promise<void>;
 }
-
-// Función para intercambiar código por token de acceso usando PKCE
-const exchangeCodeForToken = async (code: string, codeVerifier?: string) => {
-  const params = new URLSearchParams({
-    client_id: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID || "",
-    code: code,
-    grant_type: "authorization_code",
-    redirect_uri: "io.lightstand.bless://",
-  });
-
-  // Agregar code_verifier si está disponible (PKCE)
-  if (codeVerifier) {
-    params.append("code_verifier", codeVerifier);
-  }
-
-  const response = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: params.toString(),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to exchange code for token: ${errorText}`);
-  }
-
-  const tokenData = await response.json();
-  return tokenData.access_token;
-};
 
 // Función para obtener información del usuario de Google
 const getGoogleUserInfo = async (accessToken: string) => {
@@ -366,6 +289,12 @@ export const useAuthStore = create<AuthState>()(
           });
           throw error;
         }
+      },
+
+      loginSignup: async (params: { key: string; userData: any }) => {
+        // TODO: Implementar loginSignup para Facebook/Apple
+        console.log("loginSignup called with:", params);
+        throw new Error("loginSignup not implemented yet");
       },
 
       logout: async () => {

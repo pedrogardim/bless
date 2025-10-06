@@ -57,13 +57,13 @@ export default function Likes() {
           <View className="flex-row flex-wrap">
             {likes.map(({ userData, type, createdAt }) => (
               <UserPhoto
-                key={userData._id}
+                key={userDataid}
                 source={{ uri: userData.profileImage }}
                 label={moment(createdAt).format("DD/MM/YYYY")}
                 className="mb-6 basis-1/3 px-1"
                 buttonIcon="undo"
-                onPress={() => onItemPress(userData._id, type)}
-                onButtonPress={() => onUndoPress(userData._id)}
+                onPress={() => onItemPress(userDataid, type)}
+                onButtonPress={() => onUndoPress(userDataid)}
               />
             ))}
           </View>

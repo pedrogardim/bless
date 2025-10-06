@@ -38,7 +38,7 @@ export const getRecommendations = async (userId: string) => {
 };
 
 export const regenerateRecommendations = async (user: IUser) => {
-  const relatedUsers = await Relation.findOne({ _id: user._id });
+  const relatedUsers = await Relation.findOne({ _id: userid });
 
   let swipes: mongoose.Types.ObjectId[] = [];
   if (relatedUsers !== null) {
@@ -47,7 +47,7 @@ export const regenerateRecommendations = async (user: IUser) => {
       (swipe: IRelation["swipes"][number]) => new mongoose.Types.ObjectId(swipe.uid)
     );
   }
-  swipes = swipes.concat(new mongoose.Types.ObjectId(user._id));
+  swipes = swipes.concat(new mongoose.Types.ObjectId(userid));
 
   const ageRange0 = user.filter.ageRange[0] || 18;
   const ageRange1 = user.filter.ageRange[1] || 100;
@@ -108,8 +108,8 @@ export const regenerateRecommendations = async (user: IUser) => {
   const recommendations: Recommendation[] = await User.aggregate(pipeline);
 
   await User.updateOne(
-    { _id: user._id },
-    { recommendations: recommendations.map((r: Recommendation) => r._id) }
+    { _id: userid },
+    { recommendations: recommendations.map((r: Recommendation) => rid) }
   );
 
   return recommendations;

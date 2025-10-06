@@ -4,7 +4,7 @@
 
 #### **Slices principales:**
 
-1. **`src/store/appUserSlice.js`** - Usuario principal
+1. [MIGRATED TO ZUSTAND!] **`src/store/appUserSlice.js`** - Usuario principal ✅
 2. **`src/store/appStatusSlice.ts`** - Estado de la aplicación
 3. **`src/store/appSettingsSlice.js`** - Configuraciones
 4. **`src/store/messagesSlice.js`** - Mensajes de chat

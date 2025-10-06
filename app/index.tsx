@@ -63,7 +63,7 @@ export default function Index() {
         //   if ((err as AxiosError).response?.status === 401) {
         //     console.log('>>>>Token expired');
         //     await AsyncStorage.removeItem('jwtToken');
-        //     dispatch(setUser({ _id: null }));
+        //     dispatch(setUser({ id: null }));
         //     router.replace('/login');
         //   }
         // }

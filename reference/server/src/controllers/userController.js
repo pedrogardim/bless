@@ -1,23 +1,20 @@
-import boom from 'boom';
-import util from 'util';
-import mongoose from 'mongoose';
+import boom from "boom";
+import util from "util";
+import mongoose from "mongoose";
 import * as dotenv from "dotenv";
 dotenv.config();
 
-import User from '../../modules/user/model';
-import DeletedUser from '../models/deletedUserModel.js';
-import Relation from '../../modules/relation/model';
-import Match from '../../modules/match/model';
-import Post from '../models/postsModel.js';
+import User from "../../modules/user/model";
+import DeletedUser from "../models/deletedUserModel.js";
+import Relation from "../../modules/relation/model";
+import Match from "../../modules/match/model";
+import Post from "../models/postsModel.js";
 
-import { onRemoveMatch } from './matchController.js';
-import {
-  calculateAffinity,
-  calculateDistance,
-} from '../utils/affinityScore.js';
+import { onRemoveMatch } from "./matchController.js";
+import { calculateAffinity, calculateDistance } from "../utils/affinityScore.js";
 
-import branchio from 'branchio-sdk';
-import { deleteFolder } from '../../modules/storage/service';
+import branchio from "branchio-sdk";
+import { deleteFolder } from "../../modules/storage/service";
 
 const client = branchio({
   key: process.env.BRANCHIO_KEY,
@@ -30,10 +27,10 @@ export const getUsers = async (req, reply) => {
     let {
       page = 0,
       limit = 15,
-      value = '',
-      sortField = 'name',
+      value = "",
+      sortField = "name",
       sortOrder = 1,
-      filter = '',
+      filter = "",
     } = req.query;
 
     page = parseInt(page);
@@ -48,13 +45,13 @@ export const getUsers = async (req, reply) => {
         }
       : {
           $or: [
-            { name: { $regex: new RegExp(value, 'i') } },
-            { email: { $regex: new RegExp(value, 'i') } },
+            { name: { $regex: new RegExp(value, "i") } },
+            { email: { $regex: new RegExp(value, "i") } },
           ],
         };
 
-    if (filter === 'plan') {
-      query = { $and: [query, { plan: 'gold' }] };
+    if (filter === "plan") {
+      query = { $and: [query, { plan: "gold" }] };
     }
 
     const results = await User.find(query)
@@ -72,7 +69,7 @@ export const getUsers = async (req, reply) => {
 
 export const getUserById = async (req, reply) => {
   try {
-    const user = await User.findById(req.params._id);
+    const user = await User.findById(req.paramsid);
     return user;
   } catch (err) {
     throw boom.boomify(err);
@@ -81,18 +78,15 @@ export const getUserById = async (req, reply) => {
 
 export const getUserProfile = async (req, reply) => {
   try {
-    const user = await User.findById(req.params._id);
+    const user = await User.findById(req.paramsid);
     const targetUser = await User.findById(req.params.targetId);
     user.affinity = calculateAffinity(targetUser, user);
     if (user.location?.coordinates && targetUser.location?.coordinates) {
-      user.distance = calculateDistance(
-        user.location.coordinates,
-        targetUser.location.coordinates,
-      );
+      user.distance = calculateDistance(user.location.coordinates, targetUser.location.coordinates);
     }
 
-    user.postsCount = await Post.count({ userId: req.params._id });
-    user.matchesCount = await Match.count({ match: req.params._id });
+    user.postsCount = await Post.count({ userId: req.paramsid });
+    user.matchesCount = await Match.count({ match: req.paramsid });
 
     return user;
   } catch (err) {
@@ -103,10 +97,10 @@ export const getUserProfile = async (req, reply) => {
 export const addUser = async (req, reply) => {
   try {
     const { userData } = req.body;
-    console.log('Received:', userData);
+    console.log("Received:", userData);
     userData.createdAt = new Date();
     const user = await User.create(userData);
-    console.log('user', user);
+    console.log("user", user);
     return user;
   } catch (err) {
     throw boom.boomify(err);
@@ -126,18 +120,14 @@ export const getUserBy = async (req, reply) => {
 
 export const updateUser = async (req, reply) => {
   try {
-    const _id = req.params._id;
+    const _id = req.paramsid;
     const userData = req.body.userData;
     userData.lastActivityAt = new Date();
     // console.log('>>>>>>> updateUser', _id, userData);
     const upsert = req.body.upsert || false;
 
     // console.log(_id, userData, upsert);
-    const user = await User.updateOne(
-      { _id: _id.toString() },
-      { $set: userData },
-      { upsert },
-    );
+    const user = await User.updateOne({ _id: _id.toString() }, { $set: userData }, { upsert });
     return user;
   } catch (err) {
     throw boom.boomify(err);
@@ -146,14 +136,14 @@ export const updateUser = async (req, reply) => {
 
 export const updateUserEnergy = async (req, reply) => {
   try {
-    const _id = req.params._id;
+    const _id = req.paramsid;
     const energyLevel = req.body.energyLevel;
     const lastActivityAt = new Date();
     const upsert = req.body.upsert || false;
     const user = await User.updateOne(
       { _id: _id.toString() },
       { $set: { energyLevel, lastActivityAt } },
-      { upsert },
+      { upsert }
     );
     return user;
   } catch (err) {
@@ -163,14 +153,14 @@ export const updateUserEnergy = async (req, reply) => {
 
 export const deleteUser = async (req, reply) => {
   try {
-    const userId = mongoose.Types.ObjectId(req.params._id);
+    const userId = mongoose.Types.ObjectId(req.paramsid);
 
     let isDashboard = req.body?.isDashboard;
 
-    console.log('>>>deleting', userId);
+    console.log(">>>deleting", userId);
     const pipeline = [
       { $match: { match: userId } },
-      { $unwind: '$match' },
+      { $unwind: "$match" },
       { $match: { match: { $ne: userId } } },
       {
         $project: {
@@ -181,9 +171,7 @@ export const deleteUser = async (req, reply) => {
 
     const matches = await Match.aggregate(pipeline);
 
-    const removedMatches = await Promise.all(
-      matches.map(m => onRemoveMatch(m._id)),
-    );
+    const removedMatches = await Promise.all(matches.map((m) => onRemoveMatch(mid)));
 
     const removedRelation = await Relation.findOneAndDelete({ _id: userId });
     const removedUser = await User.findOneAndDelete({ _id: userId });
@@ -192,12 +180,12 @@ export const deleteUser = async (req, reply) => {
     await DeletedUser.create({
       _id: userId,
       user: removedUser,
-      matches: removedMatches.map(match => ({
+      matches: removedMatches.map((match) => ({
         data: match.deletedMatch,
         messages: match.deletedMessages,
       })),
       relations: removedRelation?.swipes,
-      deletedBy: isDashboard ? 'admin' : 'user',
+      deletedBy: isDashboard ? "admin" : "user",
       deletedAt: new Date(),
     });
 
@@ -212,11 +200,11 @@ export const deleteUser = async (req, reply) => {
   }
 };
 
-export const updateUserActivity = async _id => {
+export const updateUserActivity = async (_id) => {
   try {
     const result = await User.updateOne(
       { _id: mongoose.Types.ObjectId(_id) },
-      { $set: { lastActivityAt: new Date() } },
+      { $set: { lastActivityAt: new Date() } }
     );
     return result;
   } catch (err) {
@@ -224,9 +212,9 @@ export const updateUserActivity = async _id => {
   }
 };
 
-export const checkUserPlan = async userId => {
+export const checkUserPlan = async (userId) => {
   try {
-    const result = await User.findOne({ _id: userId }).select('plan');
+    const result = await User.findOne({ _id: userId }).select("plan");
     return result.plan;
   } catch (err) {
     throw boom.boomify(err);
@@ -235,18 +223,18 @@ export const checkUserPlan = async userId => {
 
 export const getRefererLink = async (req, reply) => {
   try {
-    const _id = req.params._id;
+    const _id = req.paramsid;
 
     const { url } = await client.link({
-      channel: 'applink',
-      feature: 'refer a friend',
+      channel: "applink",
+      feature: "refer a friend",
       campaign: _id,
       custom: _id,
       data: {
-        $desktop_deepviewinfo_outline: 'agape_deepview_g3td',
-        $ios_deepview: 'agape_deepview_g3td',
-        $android_deepview: 'agape_deepview_g3td',
-        $deeplink_path: '/login',
+        $desktop_deepviewinfo_outline: "agape_deepview_g3td",
+        $ios_deepview: "agape_deepview_g3td",
+        $android_deepview: "agape_deepview_g3td",
+        $deeplink_path: "/login",
       },
     });
     return url;

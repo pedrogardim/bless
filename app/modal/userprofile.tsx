@@ -45,8 +45,8 @@ export default function UserProfile() {
   const { userProfileId, hideActionBar } = params;
 
   const { data: userProfile, isLoading } = useGetUserProfileQuery({
-    _id: userProfileId,
-    targetId: appUser._id,
+    id: userProfileId,
+    targetId: appUser.id,
   });
 
   const isUserOnline = +new Date() - +new Date(userProfile?.lastActivityAt) <= 3600 * 1000;

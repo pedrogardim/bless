@@ -114,7 +114,7 @@ export const deleteUser = async (id: string) => {
 
   const matches = await Match.aggregate(pipeline);
 
-  const removedMatches = await Promise.all(matches.map((m) => onRemoveMatch(m._id)));
+  const removedMatches = await Promise.all(matches.map((m) => onRemoveMatch(mid)));
 
   const removedRelation = await Relation.findOneAndDelete({ _id: userId });
   const removedUser = await User.findOneAndDelete({ _id: userId });

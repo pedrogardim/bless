@@ -1,35 +1,34 @@
-import React, { useEffect } from 'react';
-import Constants from 'expo-constants';
-import { Button } from 'uikit';
-import * as Facebook from 'expo-auth-session/providers/facebook';
-import { ResponseType } from 'expo-auth-session';
-import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
-import { useTranslation } from 'react-i18next';
-import useBranchDeepLink from 'hooks/useBranchDeepLink';
+import React, { useEffect } from "react";
+import Constants from "expo-constants";
+import { Button } from "uikit";
+import * as Facebook from "expo-auth-session/providers/facebook";
+import { ResponseType } from "expo-auth-session";
+import { useDispatch } from "react-redux";
+import { useAuthStore } from "store/authStore";
+import { useTranslation } from "react-i18next";
+import useBranchDeepLink from "hooks/useBranchDeepLink";
 
 const LoginFacebookButton = () => {
-  const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const { loginSignup } = useAuthStore();
 
-  const { appId, clientSecret, redirectURI } =
-    Constants.expoConfig.extra.facebookCredentials;
+  const { appId, clientSecret, redirectURI } = Constants.expoConfig.extra.facebookCredentials;
 
   const [request, response, promptAsync] = Facebook.useAuthRequest({
     clientId: appId,
-    responseType: ResponseType.Code
+    responseType: ResponseType.Code,
   });
 
   useEffect(() => {
     //if (response?.type !== 'success'){}
-    const getUserData = async code => {
+    const getUserData = async (code) => {
       const link =
-        'https://graph.facebook.com/v16.0/oauth/access_token' +
+        "https://graph.facebook.com/v16.0/oauth/access_token" +
         `?client_id=${appId}` +
         `&redirect_uri=${redirectURI}` +
         `&client_secret=${clientSecret}` +
-        '&grant_type=authorization_code' +
+        "&grant_type=authorization_code" +
         `&code_verifier=${request?.codeVerifier}` +
         `&code=${code}`;
 
@@ -43,12 +42,10 @@ const LoginFacebookButton = () => {
       const data = await userInfoResponse.json();
       const referrerId = await getReferrerId();
 
-      dispatch(
-        loginSignup({
-          key: 'email',
-          userData: { email: data.email, name: data.name, referrerId }
-        })
-      );
+      await loginSignup({
+        key: "email",
+        userData: { email: data.email, name: data.name, referrerId },
+      });
     };
 
     if (response?.params?.code) {
@@ -57,18 +54,18 @@ const LoginFacebookButton = () => {
   }, [
     response,
     request?.codeVerifier,
-    dispatch,
+    loginSignup,
     appId,
     redirectURI,
     clientSecret,
-    getReferrerId
+    getReferrerId,
   ]);
 
   return (
     <Button
       variant="secondary"
       block
-      label={t('LoginScreen.facebookButton')}
+      label={t("LoginScreen.facebookButton")}
       onPress={() => promptAsync()}
       className="mb-4"
     />

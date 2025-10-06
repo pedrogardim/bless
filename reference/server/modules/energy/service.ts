@@ -13,7 +13,7 @@ export const checkAndUpdateEnergy = async (user: IUser, action: EnergyActionKey)
       if (energyLeft > energyActions.fullRecharge.value) {
         energyLeft = energyActions.fullRecharge.value;
       }
-      const isGold = await isUserGold(user._id);
+      const isGold = await isUserGold(userid);
       if (energyLeft < 0 && !isGold) {
         return { blocked: true };
       }
@@ -24,7 +24,7 @@ export const checkAndUpdateEnergy = async (user: IUser, action: EnergyActionKey)
     case "set":
       energyLeft = value;
   }
-  await User.updateOne({ _id: user._id }, { $set: { energyLevel: energyLeft } });
+  await User.updateOne({ _id: userid }, { $set: { energyLevel: energyLeft } });
 
   return { energyLeft };
 };

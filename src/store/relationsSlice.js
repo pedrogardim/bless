@@ -1,15 +1,15 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from 'utils/http';
+import { createSlice } from "@reduxjs/toolkit";
+import { authRequest } from "utils/http";
 
 export const matchesSlice = createSlice({
-  name: 'relations',
+  name: "relations",
   initialState: {
     receivedLikes: [],
     likes: [],
     dislikes: [],
     isLoading: true,
     isSaving: false,
-    userDetails: null
+    userDetails: null,
   },
   reducers: {
     setReceivedLikes(state, action) {
@@ -37,25 +37,21 @@ export const matchesSlice = createSlice({
       state.isSaving = false;
     },
     removeReceivedLikesItem(state, action) {
-      state.receivedLikes = state.receivedLikes.filter(
-        item => item._id !== action.payload
-      );
+      state.receivedLikes = state.receivedLikes.filter((item) => itemid !== action.payload);
     },
     removeSwipeHistoryItem(state, action) {
       const { type, itemId } = action.payload;
-      state[type] = state[type].filter(item => item.userData._id !== itemId);
+      state[type] = state[type].filter((item) => item.userDataid !== itemId);
     },
     changeRelationType(state, action) {
       const { userId, newType } = action.payload;
-      const targetIndex = state.swipeHistory.findIndex(
-        item => item.userData._id === userId
-      );
+      const targetIndex = state.swipeHistory.findIndex((item) => item.userDataid === userId);
       state.swipeHistory[targetIndex].type = newType;
-    }
-  }
+    },
+  },
 });
 
-export const loadReceivedLikes = (_id, matches) => async dispatch => {
+export const loadReceivedLikes = (_id, matches) => async (dispatch) => {
   try {
     dispatch(startLoading());
     const response = await authRequest(`relations/getReceivedLikes/${_id}`);
@@ -67,11 +63,11 @@ export const loadReceivedLikes = (_id, matches) => async dispatch => {
   }
 };
 
-export const loadSwipeHistory = (_id, type) => async dispatch => {
+export const loadSwipeHistory = (_id, type) => async (dispatch) => {
   try {
     dispatch(startLoading());
     const response = await authRequest(`relations/${_id}/${type}`);
-    if (type === 'like') {
+    if (type === "like") {
       dispatch(setLikes(response.data));
     } else {
       dispatch(setDislikes(response.data));
@@ -85,14 +81,10 @@ export const loadSwipeHistory = (_id, type) => async dispatch => {
 
 export const switchRelationType =
   ({ relationId, userId, newType }) =>
-  async dispatch => {
+  async (dispatch) => {
     try {
       dispatch(startSaving());
-      await authRequest(
-        'relations/switchRelationType',
-        { relationId, userId, newType },
-        'PUT'
-      );
+      await authRequest("relations/switchRelationType", { relationId, userId, newType }, "PUT");
       dispatch(changeRelationType({ relationId, userId, newType }));
       dispatch(stopSaving());
     } catch (err) {
@@ -101,23 +93,22 @@ export const switchRelationType =
     }
   };
 
-export const undoRelation =
-  (userId, itemId, type, matchId) => async dispatch => {
-    try {
-      const response = await authRequest(
-        'relations/undoRelation',
-        { userId, itemId, matchId },
-        'PUT'
-      );
-      dispatch(removeSwipeHistoryItem({ type, itemId }));
-      if (matchId) {
-        dispatch(loadMatches(userId));
-      }
-      return response;
-    } catch (err) {
-      throw new Error(err);
+export const undoRelation = (userId, itemId, type, matchId) => async (dispatch) => {
+  try {
+    const response = await authRequest(
+      "relations/undoRelation",
+      { userId, itemId, matchId },
+      "PUT"
+    );
+    dispatch(removeSwipeHistoryItem({ type, itemId }));
+    if (matchId) {
+      dispatch(loadMatches(userId));
     }
-  };
+    return response;
+  } catch (err) {
+    throw new Error(err);
+  }
+};
 
 export const {
   setReceivedLikes,
@@ -130,6 +121,6 @@ export const {
   setUserDetails,
   removeSwipeHistoryItem,
   removeReceivedLikesItem,
-  changeRelationType
+  changeRelationType,
 } = matchesSlice.actions;
 export default matchesSlice.reducer;

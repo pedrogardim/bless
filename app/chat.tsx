@@ -57,7 +57,7 @@ export default function Chat() {
         messages={messages}
         onSend={sendMessage}
         locale="pt"
-        user={{ _id: appUser?.id || "" }}
+        user={{ id: appUser?.id || "" }}
         renderSend={CustomSend}
         renderComposer={(props) => (
           <CustomComposer

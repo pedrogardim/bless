@@ -1,8 +1,8 @@
-import boom from 'boom';
-import mongoose from 'mongoose';
-import { sendTelegramNotification } from '../utils/telegram.js';
-import twilio from 'twilio';
-import User from '../../modules/user/model';
+import boom from "boom";
+import mongoose from "mongoose";
+import { sendTelegramNotification } from "../utils/telegram.js";
+import twilio from "twilio";
+import User from "../../modules/user/model";
 
 const AccessToken = twilio.jwt.AccessToken;
 const VideoGrant = AccessToken.VideoGrant;
@@ -20,11 +20,11 @@ export const loginSignup = async (fastify, req, reply) => {
       userData.lastActivityAt = new Date();
       const createdUser = await User.create(userData);
       const tokenPayload = {
-        userId: createdUser._id,
+        userId: createdUser.id,
         email: createdUser.email,
       };
       const jwtToken = fastify.jwt.sign(tokenPayload, {
-        expiresIn: '90 days',
+        expiresIn: "90 days",
       });
 
       const notificationMessage = `🟢 New user created
@@ -37,13 +37,13 @@ Email: ${createdUser.email}`;
     } else {
       user.lastLoginAt = new Date();
       user.lastActivityAt = new Date();
-      await User.updateOne({ _id: user._id }, { $set: user });
+      await User.updateOne({ _id: userid }, { $set: user });
       const tokenPayload = {
-        userId: user._id,
+        userId: userid,
         email: user.email,
       };
       const jwtToken = fastify.jwt.sign(tokenPayload, {
-        expiresIn: '90 days',
+        expiresIn: "90 days",
       });
       return { user, jwtToken };
     }
@@ -52,11 +52,11 @@ Email: ${createdUser.email}`;
   }
 };
 
-export const updateUserActivity = async _id => {
+export const updateUserActivity = async (_id) => {
   try {
     const result = await User.updateOne(
       { _id: mongoose.Types.ObjectId(_id) },
-      { $set: { lastActivityAt: new Date() } },
+      { $set: { lastActivityAt: new Date() } }
     );
     return result;
   } catch (err) {
@@ -64,13 +64,11 @@ export const updateUserActivity = async _id => {
   }
 };
 
-const twilioClient = twilio(
-  process.env.TWILIO_API_KEY_SID,
-  process.env.TWILIO_API_KEY_SECRET,
-  { accountSid: process.env.TWILIO_ACCOUNT_SID },
-);
+const twilioClient = twilio(process.env.TWILIO_API_KEY_SID, process.env.TWILIO_API_KEY_SECRET, {
+  accountSid: process.env.TWILIO_ACCOUNT_SID,
+});
 
-const findOrCreateRoom = async roomId => {
+const findOrCreateRoom = async (roomId) => {
   try {
     // see if the room exists already. If it doesn't, this will throw
     // error 20404.
@@ -81,7 +79,7 @@ const findOrCreateRoom = async roomId => {
       try {
         await twilioClient.video.v1.rooms.create({
           uniqueName: roomId,
-          type: 'go',
+          type: "go",
         });
       } catch (error) {
         console.log(error);
@@ -93,10 +91,10 @@ const findOrCreateRoom = async roomId => {
   }
 };
 
-export const completeRoom = async roomId => {
+export const completeRoom = async (roomId) => {
   try {
     // close room and disconnectes all participants
-    await twilioClient.video.v1.rooms(roomId).update({ status: 'completed' });
+    await twilioClient.video.v1.rooms(roomId).update({ status: "completed" });
   } catch (error) {
     console.log(error);
   }
@@ -107,7 +105,7 @@ const getAccessToken = (roomId, userId) => {
     process.env.TWILIO_ACCOUNT_SID,
     process.env.TWILIO_API_KEY_SID,
     process.env.TWILIO_API_KEY_SECRET,
-    { identity: userId },
+    { identity: userId }
   ); // Set the Identity of this token
 
   const videoGrant = new VideoGrant({
@@ -123,7 +121,7 @@ export const joinVideoRoom = async (req, reply) => {
     let { roomId, userId } = req.params;
 
     if (!roomId || !userId) {
-      return reply.status(500).send('Username and room parameter is required');
+      return reply.status(500).send("Username and room parameter is required");
     }
 
     findOrCreateRoom(roomId);

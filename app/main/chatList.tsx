@@ -18,8 +18,8 @@ export default function ChatList() {
     router.push({
       pathname: "/chat",
       params: {
-        matchId: chat._id,
-        userId: chat.userData._id,
+        matchId: chatid,
+        userId: chat.userDataid,
       },
     });
   };
@@ -51,7 +51,7 @@ export default function ChatList() {
               {chatList
                 .filter((chat) => searchValidation(chat.userData.name, searchValue))
                 .map((chat) => (
-                  <ChatListItem item={chat} key={chat._id} onPress={() => onItemPress(chat)} />
+                  <ChatListItem item={chat} key={chatid} onPress={() => onItemPress(chat)} />
                 ))}
               <Banner
                 variant="warning"

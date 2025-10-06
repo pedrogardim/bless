@@ -34,15 +34,15 @@ export default function Matches() {
         <>
           <Text className="text-gray-3 text-center mb-4">{t("connections.match")}</Text>
           <View className="flex-row flex-wrap">
-            {matches.map(({ userData, _id, isInstant }) => (
+            {matches.map(({ userData, id, isInstant }) => (
               <UserPhoto
                 instantConnect={isInstant}
                 isOnline={userData.isOnline}
-                key={userData._id}
+                key={userDataid}
                 source={{ uri: userData.profileImage }}
                 label={userData.name}
                 className="mb-6 basis-1/2 px-1"
-                onPress={() => onItemPress(userData._id, _id)}
+                onPress={() => onItemPress(userDataid, id)}
               />
             ))}
           </View>

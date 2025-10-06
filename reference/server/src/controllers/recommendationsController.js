@@ -1,11 +1,11 @@
-import mongoose from 'mongoose';
-import boom from 'boom';
-import moment from 'moment';
+import mongoose from "mongoose";
+import boom from "boom";
+import moment from "moment";
 
-import User from '../../modules/user/model';
-import Relation from '../../modules/relation/model';
+import User from "../../modules/user/model";
+import Relation from "../../modules/relation/model";
 
-import { updateUserActivity } from './userController.js';
+import { updateUserActivity } from "./userController.js";
 
 const recommendationSize = +process.env.RECOMMENDATION_SIZE;
 
@@ -15,30 +15,30 @@ export const getRecommendations = async (req, reply) => {
 
     const sortMode = req.body.sortMode;
 
-    const userId = mongoose.Types.ObjectId(user._id);
+    const userId = mongoose.Types.ObjectId(userid);
     updateUserActivity(userId);
 
     // swipes dados pelo user - para nao aparecer novamente
-    const relatedUsers = await Relation.findOne({ _id: user._id });
+    const relatedUsers = await Relation.findOne({ _id: userid });
 
     let swipes = [];
     if (relatedUsers !== null) {
       const relatedUsers2 = relatedUsers.toObject();
-      swipes = relatedUsers2.swipes.map(swipe => swipe.uid);
+      swipes = relatedUsers2.swipes.map((swipe) => swipe.uid);
     }
     swipes = swipes.concat(userId);
 
     const ageRange0 = user.filter.ageRange[0] || 18;
     const ageRange1 = user.filter.ageRange[1] || 100;
 
-    const dateRange0 = moment().subtract(ageRange0, 'years').toDate();
-    const dateRange1 = moment().subtract(ageRange1, 'years').toDate();
+    const dateRange0 = moment().subtract(ageRange0, "years").toDate();
+    const dateRange1 = moment().subtract(ageRange1, "years").toDate();
 
     const pipeline = [
       user.location?.coordinates && {
         $geoNear: {
           near: user.location,
-          distanceField: 'distance_in_meters',
+          distanceField: "distance_in_meters",
           maxDistance: user.filter.distance * 1000,
           spherical: true,
         },
@@ -46,26 +46,25 @@ export const getRecommendations = async (req, reply) => {
       {
         $match: {
           _id: { $nin: swipes },
-          'profile.images': { $exists: true, $type: 'array', $ne: [] },
-          'preferences.invisibleMode': false,
-          'profile.gender': { $in: [user.filter.showGender, 'any'] },
-          'profile.birthday': {
+          "profile.images": { $exists: true, $type: "array", $ne: [] },
+          "preferences.invisibleMode": false,
+          "profile.gender": { $in: [user.filter.showGender, "any"] },
+          "profile.birthday": {
             $gte: dateRange1,
             $lte: dateRange0,
           },
-          ...(user.filter.showGender !== 'any' && {
-            'profile.gender': user.filter.showGender,
+          ...(user.filter.showGender !== "any" && {
+            "profile.gender": user.filter.showGender,
           }),
-          'filter.showGender': {
-            $in: ['any', user.profile.gender],
+          "filter.showGender": {
+            $in: ["any", user.profile.gender],
           },
-          ...(user.filter.children !== 'any' && {
-            'profile.children':
-              user.filter.children === 'children' ? true : false,
+          ...(user.filter.children !== "any" && {
+            "profile.children": user.filter.children === "children" ? true : false,
           }),
-          ...(user.filter.relationship !== 'any' && {
-            'filter.relationship': {
-              $in: [user.filter.relationship, 'any'],
+          ...(user.filter.relationship !== "any" && {
+            "filter.relationship": {
+              $in: [user.filter.relationship, "any"],
             },
           }),
         },
@@ -77,7 +76,7 @@ export const getRecommendations = async (req, reply) => {
               0.5,
               {
                 $cond: {
-                  if: { $eq: ['profile.church', user.profile.church] },
+                  if: { $eq: ["profile.church", user.profile.church] },
                   then: 0.1,
                   else: 0,
                 },
@@ -88,10 +87,7 @@ export const getRecommendations = async (req, reply) => {
                     $multiply: [
                       {
                         $size: {
-                          $setIntersection: [
-                            '$profile.interests',
-                            user.profile.interests,
-                          ],
+                          $setIntersection: ["$profile.interests", user.profile.interests],
                         },
                       },
                       0.4,
@@ -104,25 +100,25 @@ export const getRecommendations = async (req, reply) => {
           },
         },
       },
-      sortMode === 'affinity' && { $sample: { size: recommendationSize } },
-      sortMode === 'distance' && { $sort: { distance_in_meters: 1 } },
+      sortMode === "affinity" && { $sample: { size: recommendationSize } },
+      sortMode === "distance" && { $sort: { distance_in_meters: 1 } },
       {
         $limit: recommendationSize,
       },
       {
         $project: {
-          distance: { $divide: ['$distance_in_meters', 1000] },
+          distance: { $divide: ["$distance_in_meters", 1000] },
           affinity: 1,
           profile: 1,
         },
       },
-    ].filter(stage => !!stage);
+    ].filter((stage) => !!stage);
 
     let recommendations = await User.aggregate(pipeline);
     //TODO: Remove after QA
     // console.log(user.filter);
     // recommendations.forEach(async r => {
-    //   const recUser = await User.findById(r._id);
+    //   const recUser = await User.findById(rid);
     //   let calculatedAffinity = calculateAffinity(user, recUser) / 100;
     //   if (r.affinity.toFixed(4) !== calculatedAffinity.toFixed(4)) {
     //     console.log(

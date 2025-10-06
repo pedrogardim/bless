@@ -4,16 +4,16 @@ import { Container, Text } from "uikit";
 import { useSelector, useDispatch } from "react-redux";
 import { Stack, useNavigation } from "expo-router";
 import { PhotoSelector } from "components";
-import { updateUser } from "store/appUserSlice";
+import { useAuthStore } from "store/authStore";
 import useRewards from "hooks/useRewards";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 export default function MyPhotos() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { appUser } = useAppUserSelector();
   const { checkRewards } = useRewards();
   const navigation = useNavigation();
+  const { updateUser } = useAuthStore();
 
   const [photoSelectorError, setPhotoSelectorError] = useState<boolean>(false);
 
@@ -26,13 +26,11 @@ export default function MyPhotos() {
     setPhotoSelectorError(images.length === 0);
 
     //save on photo change to avoid discart changes and having unused photos on GCS
-    await dispatch(
-      updateUser(appUser._id, {
-        ...appUser,
-        ...updatedRewardsAndEnergy,
-        profile: { ...appUser.profile, images },
-      })
-    );
+    await updateUser({
+      ...appUser,
+      ...updatedRewardsAndEnergy,
+      profile: { ...appUser.profile, images },
+    });
   };
 
   useEffect(() => {

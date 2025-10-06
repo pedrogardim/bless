@@ -43,7 +43,7 @@ export const getRelations = async (req, res) => {
       {
         $lookup: {
           from: "matches",
-          let: { userId: "$userData._id" },
+          let: { userId: "$userDataid" },
           pipeline: [
             {
               $match: {
@@ -67,7 +67,7 @@ export const getRelations = async (req, res) => {
           type: 1,
           matches: 1,
           createdAt: 1,
-          "userData._id": 1,
+          userDataid: 1,
           "userData.name": 1,
           "userData.profileImage": { $first: "$userData.profile.images" },
         },
@@ -200,7 +200,7 @@ export const getReceivedLikes = async (req, res) => {
       {
         $lookup: {
           from: "matches",
-          let: { userId: "$userData._id" },
+          let: { userId: "$userDataid" },
           pipeline: [
             {
               $match: {
@@ -223,7 +223,7 @@ export const getReceivedLikes = async (req, res) => {
           _id: 1,
           createdAt: "$swipes.createdAt",
           relation: 1,
-          "userData._id": 1,
+          userDataid: 1,
           "userData.name": "$userData.profile.firstName",
           "userData.profileImage": {
             $arrayElemAt: ["$userData.profile.images", 0],

@@ -69,7 +69,7 @@ const useSwipeCard = (): UseSwipeCardReturnType => {
     const previousCardIndex = cardIndex - 1;
     const cardUser = recommendations[previousCardIndex];
 
-    const { blocked } = await onUndoMutation(cardUser._id);
+    const { blocked } = await onUndoMutation(cardUser.id);
     if (blocked) return;
 
     swiperRef.current.swipeBack();
@@ -88,7 +88,7 @@ const useSwipeCard = (): UseSwipeCardReturnType => {
     const cardUser = recommendations[index];
     // if (isAdCard || isTutorialCard) return;
 
-    const { blocked } = await onInstantLike(cardUser._id);
+    const { blocked } = await onInstantLike(cardUser.id);
     if (blocked) {
       swiperRef.current?.swipeBack();
       setCardIndex(index);
@@ -102,7 +102,7 @@ const useSwipeCard = (): UseSwipeCardReturnType => {
 
     // if (isAdCard || isTutorialCard) return;
 
-    const { blocked } = await onLike(cardUser._id);
+    const { blocked } = await onLike(cardUser.id);
     if (blocked) {
       swiperRef.current?.swipeBack();
       setCardIndex(index);
@@ -115,7 +115,7 @@ const useSwipeCard = (): UseSwipeCardReturnType => {
     const cardUser = recommendations[index];
     // if (isAdCard || isTutorialCard) return;
 
-    const { blocked } = await onDislike(cardUser._id);
+    const { blocked } = await onDislike(cardUser.id);
     if (blocked) {
       swiperRef.current?.swipeBack();
       setCardIndex(index);
@@ -127,7 +127,7 @@ const useSwipeCard = (): UseSwipeCardReturnType => {
     router.push({
       pathname: "/modal/userprofile",
       params: {
-        userProfileId: recommendations[cardNumber]._id,
+        userProfileId: recommendations[cardNumber].id,
         screen: "discover",
       },
     });

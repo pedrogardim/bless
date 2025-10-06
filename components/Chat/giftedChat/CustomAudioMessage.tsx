@@ -22,7 +22,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({ currentMessage 
   const { appUser } = useAppUserSelector();
   const dispatch = useDispatch();
 
-  const isSender = currentMessage?.user._id === appUser._id;
+  const isSender = currentMessage?.userid === appUser.id;
 
   const loadSound = useCallback(async () => {
     if (!currentMessage?.audio) {
@@ -53,7 +53,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({ currentMessage 
   }, [currentMessage, dispatch]);
 
   const onPlaySound = () => {
-    dispatch(setCurrentlyPlaying(currentMessage?._id));
+    dispatch(setCurrentlyPlaying(currentMessage?.id));
     sound?.playAsync();
     setIsPlaying(true);
   };
@@ -92,11 +92,11 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({ currentMessage 
 
   useEffect(() => {
     //reset
-    if (currentlyPlaying !== currentMessage?._id && isPlaying) {
+    if (currentlyPlaying !== currentMessage?.id && isPlaying) {
       sound?.stopAsync();
       setIsPlaying(false);
     }
-  }, [currentlyPlaying, sound, currentMessage?._id, onPauseSound, isPlaying]);
+  }, [currentlyPlaying, sound, currentMessage?.id, onPauseSound, isPlaying]);
 
   return (
     <View style={styles.audioPlayerContainer}>

@@ -16,7 +16,7 @@ export default function Dislikes() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { appUser } = useAppUserSelector();
-  const { data: dislikes, isLoading, refetch } = useGetDislikesQuery(appUser._id);
+  const { data: dislikes, isLoading, refetch } = useGetDislikesQuery(appUser.id);
 
   const onItemPress = async (id: string) => {
     router.push({
@@ -36,7 +36,7 @@ export default function Dislikes() {
       });
       return;
     }
-    await dispatch(undoRelation(appUser._id, userId, "dislikes"));
+    await dispatch(undoRelation(appUser.id, userId, "dislikes"));
     refetch();
   };
 
@@ -56,13 +56,13 @@ export default function Dislikes() {
           <View className="flex-row flex-wrap">
             {dislikes.map(({ userData }) => (
               <UserPhoto
-                key={userData._id}
+                key={userDataid}
                 source={{ uri: userData.profileImage }}
                 label={moment(userData.createdAt).format("DD/MM/YYYY")}
                 className="mb-6 basis-1/3 px-1"
                 buttonIcon="undo"
-                onPress={() => onItemPress(userData._id)}
-                onButtonPress={() => onUndoPress(userData._id)}
+                onPress={() => onItemPress(userDataid)}
+                onButtonPress={() => onUndoPress(userDataid)}
               />
             ))}
           </View>

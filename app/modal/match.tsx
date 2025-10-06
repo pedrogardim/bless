@@ -14,7 +14,7 @@ export default function Match() {
   const { userProfileId, matchId } = useLocalSearchParams();
 
   const { data: userProfile, isLoading } = useGetUserProfileQuery({
-    _id: userProfileId,
+    id: userProfileId,
     targetId: appUser?.id,
   });
 
@@ -62,7 +62,7 @@ export default function Match() {
                     pathname: "/chat",
                     params: {
                       matchId: matchId,
-                      userId: userProfile._id,
+                      userId: userProfileid,
                     },
                   }
                 : "/main/chatList"

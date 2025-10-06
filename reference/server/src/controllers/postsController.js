@@ -1,16 +1,13 @@
-import boom from 'boom';
-import mongoose from 'mongoose';
+import boom from "boom";
+import mongoose from "mongoose";
 
-import Post from '../models/postsModel.js';
-import Match from '../models/matchModel.js';
-import {
-  addPostUserInfo,
-  addPostReactionsUserPicture,
-} from '../utils/pipelines.js';
+import Post from "../models/postsModel.js";
+import Match from "../models/matchModel.js";
+import { addPostUserInfo, addPostReactionsUserPicture } from "../utils/pipelines.js";
 
 export const getPostById = async (req, reply) => {
   try {
-    let postId = mongoose.Types.ObjectId(req.params._id);
+    let postId = mongoose.Types.ObjectId(req.paramsid);
     const postPipeline = [
       { $match: { _id: postId } },
       ...addPostUserInfo,
@@ -35,12 +32,12 @@ export const getPostsMyFeed = async (req, reply) => {
 
     const matchesPipeline = [
       { $match: { match: userId } },
-      { $unwind: '$match' },
+      { $unwind: "$match" },
       { $match: { match: { $ne: userId } } },
       {
         $group: {
           _id: null,
-          matches: { $push: '$match' },
+          matches: { $push: "$match" },
         },
       },
     ];
@@ -103,7 +100,7 @@ export const addPost = async (req, reply) => {
 
 export const updatePost = async (req, reply) => {
   try {
-    const _id = req.params._id;
+    const _id = req.paramsid;
     const postData = req.body.postData;
     const post = await Post.updateOne({ _id }, { $set: postData });
     return post;
@@ -114,7 +111,7 @@ export const updatePost = async (req, reply) => {
 
 export const deletePost = async (req, reply) => {
   try {
-    const postId = mongoose.Types.ObjectId(req.params._id);
+    const postId = mongoose.Types.ObjectId(req.paramsid);
     const removedPost = await Post.findOneAndDelete({ _id: postId });
     return removedPost;
   } catch (err) {
@@ -137,23 +134,23 @@ export const toggleReaction = async (req, reply) => {
           $elemMatch: { userId: userId, type: reaction },
         },
       },
-      { $pull: { reactions: { userId: userId } } },
+      { $pull: { reactions: { userId: userId } } }
     );
 
     if (pullResult.matchedCount === 0) {
       updateResult = await Post.updateOne(
-        { _id: postId, 'reactions.userId': userId },
-        { $set: { 'reactions.$.type': reaction } },
+        { _id: postId, "reactions.userId": userId },
+        { $set: { "reactions.$.type": reaction } }
       );
 
       if (updateResult.matchedCount === 0) {
         addResult = await Post.updateOne(
-          { _id: postId, 'reactions.userId': { $ne: userId } },
+          { _id: postId, "reactions.userId": { $ne: userId } },
           {
             $addToSet: {
               reactions: { userId: userId, type: reaction },
             },
-          },
+          }
         );
       }
     }

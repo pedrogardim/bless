@@ -1,5 +1,5 @@
-import boom from 'boom';
-import User from '../models/userModel.js';
+import boom from "boom";
+import User from "../models/userModel.js";
 
 export const getStats = async (req, reply) => {
   try {
@@ -15,24 +15,24 @@ export const getStats = async (req, reply) => {
     });
 
     const goldUserCount = await User.countDocuments({
-      plan: 'gold',
+      plan: "gold",
     });
 
     const platformUserCount = (
       await User.aggregate([
         {
           $group: {
-            _id: '$platform',
+            _id: "$platform",
             count: { $sum: 1 },
           },
         },
       ])
-    ).reduce((obj, item) => Object.assign(obj, { [item._id]: item.count }), {});
+    ).reduce((obj, item) => Object.assign(obj, { [itemid]: item.count }), {});
 
     const dailyUserReport = await User.aggregate([
       {
         $group: {
-          _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },
+          _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
           count: { $sum: 1 },
         },
       },

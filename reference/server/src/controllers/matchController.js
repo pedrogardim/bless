@@ -43,7 +43,7 @@ export const addMatch = async (req, reply) => {
 
 export const removeMatch = async (req, reply) => {
   try {
-    const _id = mongoose.Types.ObjectId(req.params._id);
+    const _id = mongoose.Types.ObjectId(req.paramsid);
     const { sourceUser, targetUser } = req.body;
     const deletedMatch = await onRemoveMatch(_id, sourceUser, targetUser);
     return deletedMatch;
@@ -68,7 +68,7 @@ export const resetUserMatches = async (req, reply) => {
 
     const userMatches = await Match.aggregate(pipeline);
 
-    await Promise.all(userMatches.map((match) => onRemoveMatch(match._id)));
+    await Promise.all(userMatches.map((match) => onRemoveMatch(matchid)));
 
     // const deletedMatches = await onRemoveMatch(_id);
 
@@ -128,7 +128,7 @@ export const getByUserId = async (req, reply) => {
           lastMessage: 1,
           isInstant: 1,
           createdAt: 1,
-          "userData._id": 1,
+          userDataid: 1,
           "userData.name": "$userData.profile.firstName",
           "userData.profileImage": { $first: "$userData.profile.images" },
         },

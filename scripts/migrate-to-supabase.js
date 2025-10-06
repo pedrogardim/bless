@@ -84,7 +84,7 @@ async function migrateUsers() {
       for (const user of batch) {
         try {
           const supabaseUser = {
-            id: user._id.toString(),
+            id: userid.toString(),
             email: user.email || null,
             first_name: user.profile?.firstName || null,
             last_name: user.profile?.lastName || null,
@@ -135,13 +135,13 @@ async function migrateUsers() {
           const { error } = await supabase.from("users").upsert(supabaseUser, { onConflict: "id" });
 
           if (error) {
-            log(`Error migrando usuario ${user._id}: ${error.message}`, "error");
+            log(`Error migrando usuario ${userid}: ${error.message}`, "error");
             errors++;
           } else {
             processed++;
           }
         } catch (error) {
-          log(`Error procesando usuario ${user._id}: ${error.message}`, "error");
+          log(`Error procesando usuario ${userid}: ${error.message}`, "error");
           errors++;
         }
       }
@@ -188,7 +188,7 @@ async function migratePosts() {
       for (const post of batch) {
         try {
           const supabasePost = {
-            id: post._id.toString(),
+            id: postid.toString(),
             user_id: post.userId.toString(),
             image_url: post.imageUrl || null,
             caption: post.caption || null,
@@ -201,13 +201,13 @@ async function migratePosts() {
           const { error } = await supabase.from("posts").upsert(supabasePost, { onConflict: "id" });
 
           if (error) {
-            log(`Error migrando post ${post._id}: ${error.message}`, "error");
+            log(`Error migrando post ${postid}: ${error.message}`, "error");
             errors++;
           } else {
             processed++;
           }
         } catch (error) {
-          log(`Error procesando post ${post._id}: ${error.message}`, "error");
+          log(`Error procesando post ${postid}: ${error.message}`, "error");
           errors++;
         }
       }
@@ -257,7 +257,7 @@ async function migrateRelations() {
           if (relation.swipes && Array.isArray(relation.swipes)) {
             for (const swipe of relation.swipes) {
               const supabaseRelation = {
-                id: `${relation._id}_${swipe.userId}_${swipe.targetUserId}`,
+                id: `${relationid}_${swipe.userId}_${swipe.targetUserId}`,
                 user_id: swipe.userId.toString(),
                 target_user_id: swipe.targetUserId.toString(),
                 swipe_type: swipe.type || "like",
@@ -269,7 +269,7 @@ async function migrateRelations() {
                 .upsert(supabaseRelation, { onConflict: "id" });
 
               if (error) {
-                log(`Error migrando relación ${relation._id}: ${error.message}`, "error");
+                log(`Error migrando relación ${relationid}: ${error.message}`, "error");
                 errors++;
               } else {
                 processed++;
@@ -277,7 +277,7 @@ async function migrateRelations() {
             }
           }
         } catch (error) {
-          log(`Error procesando relación ${relation._id}: ${error.message}`, "error");
+          log(`Error procesando relación ${relationid}: ${error.message}`, "error");
           errors++;
         }
       }
@@ -325,7 +325,7 @@ async function migrateMatches() {
         try {
           if (match.match && Array.isArray(match.match) && match.match.length >= 2) {
             const supabaseMatch = {
-              id: match._id.toString(),
+              id: matchid.toString(),
               user1_id: match.match[0].toString(),
               user2_id: match.match[1].toString(),
               created_at: convertDate(match.createdAt),
@@ -338,14 +338,14 @@ async function migrateMatches() {
               .upsert(supabaseMatch, { onConflict: "id" });
 
             if (error) {
-              log(`Error migrando match ${match._id}: ${error.message}`, "error");
+              log(`Error migrando match ${matchid}: ${error.message}`, "error");
               errors++;
             } else {
               processed++;
             }
           }
         } catch (error) {
-          log(`Error procesando match ${match._id}: ${error.message}`, "error");
+          log(`Error procesando match ${matchid}: ${error.message}`, "error");
           errors++;
         }
       }
@@ -392,7 +392,7 @@ async function migrateMessages() {
       for (const message of batch) {
         try {
           const supabaseMessage = {
-            id: message._id.toString(),
+            id: messageid.toString(),
             conversation_id: message.conversationId.toString(),
             sender_id: message.userId.toString(),
             text: message.text || null,
@@ -409,13 +409,13 @@ async function migrateMessages() {
             .upsert(supabaseMessage, { onConflict: "id" });
 
           if (error) {
-            log(`Error migrando mensaje ${message._id}: ${error.message}`, "error");
+            log(`Error migrando mensaje ${messageid}: ${error.message}`, "error");
             errors++;
           } else {
             processed++;
           }
         } catch (error) {
-          log(`Error procesando mensaje ${message._id}: ${error.message}`, "error");
+          log(`Error procesando mensaje ${messageid}: ${error.message}`, "error");
           errors++;
         }
       }

@@ -4,7 +4,7 @@ import { Container, Toggle, Text, Button, TextLink, Modal } from "uikit";
 import { View } from "react-native";
 import { Stack, useNavigation, useRouter } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
-import { logoutUser, deleteUser, updateUser } from "store/appUserSlice";
+import { useAuthStore } from "store/authStore";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
 
@@ -21,8 +21,8 @@ export default function Preferences() {
   const { t } = useTranslation();
   const router = useRouter();
   const navigation = useNavigation();
-  const dispatch = useDispatch();
   const { appUser } = useAppUserSelector();
+  const { logoutUser, deleteUser, updateUser } = useAuthStore();
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
   const [isModified, setIsModified] = useState(false);
   const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
@@ -44,7 +44,7 @@ export default function Preferences() {
 
   const onLogout = async () => {
     try {
-      await dispatch(logoutUser(appUser));
+      await logoutUser();
       router.replace("/login");
     } catch (e) {
       console.log("logout error", e);
@@ -54,7 +54,7 @@ export default function Preferences() {
 
   const onDeleteAccount = async () => {
     setOpenDeleteAccountModal(false);
-    await dispatch(deleteUser(appUser._id));
+    await deleteUser();
     router.replace("/onboarding");
   };
 
@@ -66,8 +66,8 @@ export default function Preferences() {
 
   useEffect(() => {
     const event = navigation.addListener("beforeRemove", async () => {
-      if (isModified && appUser?._id) {
-        await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
+      if (isModified && appUser?.id) {
+        await updateUser({ ...appUser, preferences });
       }
     });
     return () => {

@@ -55,7 +55,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
   const { data: userProfile } = useGetUserProfileQuery({
     _id: itemId,
-    targetId: appUser._id,
+    targetId: appUser.id,
   });
 
   const [instantBlockModal, setInstantBlockModal] = useState(false);
@@ -76,7 +76,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       const { blocked } = await onDislike(itemId);
       if (blocked) return;
       removeRecommendation(itemId);
-      refetchCurrentScreen(appUser._id);
+      refetchCurrentScreen(appUser.id);
       router.back();
     }
   };
@@ -85,7 +85,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const { blocked, likeBack } = await onLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser._id);
+    refetchCurrentScreen(appUser.id);
     if (!likeBack) router.back();
   };
 
@@ -95,11 +95,11 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const { blocked } = await onInstantLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser._id);
+    refetchCurrentScreen(appUser.id);
   };
 
   const handleDeleteMatch = async () => {
-    await onMatchRemove(matchId as string, appUser._id, itemId as string);
+    await onMatchRemove(matchId as string, appUser.id, itemId as string);
     setOpenDeleteMatchModal(false);
     router.back();
   };
@@ -118,7 +118,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       >
         {children}
       </Animated.ScrollView>
-      {itemId !== appUser._id && !hideActionBar && (
+      {itemId !== appUser.id && !hideActionBar && (
         <Animated.View
           className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
           style={actionBarStyle}

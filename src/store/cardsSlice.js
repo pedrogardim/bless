@@ -1,21 +1,17 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { authRequest } from 'utils/http';
-import { tutorialMockUser } from 'utils/swipeUtils';
+import { createSlice } from "@reduxjs/toolkit";
+import { authRequest } from "utils/http";
+import { tutorialMockUser } from "utils/swipeUtils";
 
-import {
-  setAppStatusVar,
-  updateSwipesLeft,
-  decrementSwipeCount
-} from './appStatusSlice';
-import { loadMatches } from './matchesSlice';
+import { setAppStatusVar, updateSwipesLeft, decrementSwipeCount } from "./appStatusSlice";
+import { loadMatches } from "./matchesSlice";
 
 export const cardsSlice = createSlice({
-  name: 'cards',
+  name: "cards",
   initialState: {
     cards: { items: [] },
     isBlockedByAd: false,
     adTimerProgress: 0,
-    isLoading: false
+    isLoading: false,
   },
   reducers: {
     setCards: (state, action) => {
@@ -28,52 +24,48 @@ export const cardsSlice = createSlice({
       state.cards.items = [...Array(4)].map((_, i) => ({
         tutorialCard: true,
         index: i,
-        ...(i === 2 && tutorialMockUser)
+        ...(i === 2 && tutorialMockUser),
       }));
     },
     removeCard(state, action) {
-      state.cards.items = state.cards.items.filter(
-        card => card._id !== action.payload
-      );
+      state.cards.items = state.cards.items.filter((card) => cardid !== action.payload);
     },
     setIsBlocked(state, action) {
       state.isBlockedByAd = action.payload;
     },
     setProgress(state, action) {
       state.adTimerProgress = action.payload;
-    }
-  }
+    },
+  },
 });
 
-export const getRelationBack = (userId, targetUserId) => async dispatch => {
+export const getRelationBack = (userId, targetUserId) => async (dispatch) => {
   try {
-    const response = await authRequest(
-      `relations/getRelationBack/${userId}/${targetUserId}`
-    );
+    const response = await authRequest(`relations/getRelationBack/${userId}/${targetUserId}`);
     return response.data;
   } catch (err) {
     throw new Error(err);
   }
 };
 
-export const saveRelation = (userId, itemId, type) => async dispatch => {
+export const saveRelation = (userId, itemId, type) => async (dispatch) => {
   try {
     dispatch(decrementSwipeCount());
     const res = await authRequest(
-      'relations',
+      "relations",
       {
         userId,
         itemId,
-        type
+        type,
       },
-      'POST'
+      "POST"
     );
   } catch (err) {
     throw new Error(err);
   }
 };
 
-export const triggerAdCardBlock = () => async dispatch => {
+export const triggerAdCardBlock = () => async (dispatch) => {
   const blockingDuration = 8;
   const timerFps = 1;
 
@@ -89,12 +81,6 @@ export const triggerAdCardBlock = () => async dispatch => {
   }, 1000 / timerFps);
 };
 
-export const {
-  setCards,
-  loadTutorialCards,
-  removeCard,
-  setIsBlocked,
-  setIsLoading,
-  setProgress
-} = cardsSlice.actions;
+export const { setCards, loadTutorialCards, removeCard, setIsBlocked, setIsLoading, setProgress } =
+  cardsSlice.actions;
 export default cardsSlice.reducer;

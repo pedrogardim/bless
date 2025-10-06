@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
 import { logEvent } from "utils/analyticsUtils";
-import { updateUser } from "store/appUserSlice";
+import { useAuthStore } from "store/authStore";
 import { setProfilingUserKey } from "store/profilingSlice";
 import { birthdayToYearAge } from "utils";
 import checkValidation from "utils/checkValidation";
@@ -19,6 +19,7 @@ const useProfilingForm = (...fields) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { rescheduleClaim } = useEnergy();
+  const { updateUser } = useAuthStore();
 
   useEffect(() => {
     if (!profilingUser) return;
@@ -104,7 +105,7 @@ const useProfilingForm = (...fields) => {
 
     logEvent("basic_onboarding_completed");
     rescheduleClaim();
-    await dispatch(updateUser(appUser._id, userData));
+    await updateUser(userData);
     router.replace("/main/profile");
   };
 
@@ -157,7 +158,7 @@ const useProfilingForm = (...fields) => {
     logEvent("profiling_completed");
 
     rescheduleClaim();
-    await dispatch(updateUser(appUser._id, userData));
+    await updateUser(userData);
     router.replace("/main/discover");
   };
 

@@ -34,16 +34,16 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
   const handleOnBlock = async () => {
     try {
       // Bloquear usuario en Supabase
-      await blockUserSupabase(userProfile._id);
+      await blockUserSupabase(userProfileid);
 
       // También usar el sistema existente
-      await onDislike(userProfile._id);
+      await onDislike(userProfileid);
 
       // Eliminar match si existe
       if (matchId) {
         await deleteMatchSupabase(matchId.toString());
         matches.map((match) => {
-          if (match._id === matchId) {
+          if (matchid === matchId) {
             dispatch(deleteMatch(match));
           }
         });
@@ -53,7 +53,7 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
     } catch (error) {
       console.error("Error blocking user:", error);
       // Fallback: usar solo el sistema existente
-      await onDislike(userProfile._id);
+      await onDislike(userProfileid);
       onClose();
     }
   };
