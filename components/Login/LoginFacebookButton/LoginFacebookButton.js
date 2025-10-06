@@ -10,7 +10,6 @@ import useBranchDeepLink from "hooks/useBranchDeepLink";
 
 const LoginFacebookButton = () => {
   const { t } = useTranslation();
-  const { getReferrerId } = useBranchDeepLink();
   const { loginSignup } = useAuthStore();
 
   const { appId, clientSecret, redirectURI } = Constants.expoConfig.extra.facebookCredentials;
@@ -40,11 +39,10 @@ const LoginFacebookButton = () => {
       );
 
       const data = await userInfoResponse.json();
-      const referrerId = await getReferrerId();
 
       await loginSignup({
         key: "email",
-        userData: { email: data.email, name: data.name, referrerId },
+        userData: { email: data.email, name: data.name },
       });
     };
 

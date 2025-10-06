@@ -62,8 +62,6 @@ export const userSchema = z.object({
   expoPushTokens: z.array(z.string()),
   fbId: z.string().optional(),
   socialAuthType: z.string().optional(),
-  referrerId: z.string(),
-  affiliateUrl: z.string().url().optional(),
   platform: z.string().optional(),
   createdAt: z.date(),
   lastLoginAt: z.date().optional(),
@@ -74,5 +72,5 @@ export const userSchema = z.object({
   postsCount: z.number().optional(),
   matchesCount: z.number().optional(),
   recommendations: z.array(z.string()).optional(),
-  language: z.string().optional()
+  language: z.string().optional(),
 });

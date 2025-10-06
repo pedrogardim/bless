@@ -1,22 +1,14 @@
-import React, { type ReactNode } from 'react';
-import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { BannerReferAFriend } from '../Banners';
-import Message from './partials/Message';
-import FilterButton from './partials/FilterButton';
+import React, { type ReactNode } from "react";
+import { View } from "react-native";
+import { useTranslation } from "react-i18next";
+import Message from "./partials/Message";
+import FilterButton from "./partials/FilterButton";
 
 type BottomComponentType = {
   [key in Variant]: ReactNode | null;
 };
 
-type Variant =
-  | 'discover'
-  | 'matches'
-  | 'likesReceived'
-  | 'likes'
-  | 'dislikes'
-  | 'chats'
-  | 'feed';
+type Variant = "discover" | "matches" | "likesReceived" | "likes" | "dislikes" | "chats" | "feed";
 
 export interface NoResultsProps {
   variant: Variant;
@@ -25,23 +17,23 @@ export interface NoResultsProps {
 }
 
 const imagesVariants = {
-  discover: require('assets/images/noresults-discover.jpg'),
-  matches: require('assets/images/noresults-matches.jpg'),
-  likesReceived: require('assets/images/noresults-receivedLikes.jpg'),
-  likes: require('assets/images/noresults-likes.jpg'),
-  dislikes: require('assets/images/noresults-dislikes.jpg'),
-  chats: require('assets/images/noresults-chats.jpg'),
-  feed: require('assets/images/noresults-feed2.jpg')
+  discover: require("assets/images/noresults-discover.jpg"),
+  matches: require("assets/images/noresults-matches.jpg"),
+  likesReceived: require("assets/images/noresults-receivedLikes.jpg"),
+  likes: require("assets/images/noresults-likes.jpg"),
+  dislikes: require("assets/images/noresults-dislikes.jpg"),
+  chats: require("assets/images/noresults-chats.jpg"),
+  feed: require("assets/images/noresults-feed2.jpg"),
 };
 
 const bottomComponent: BottomComponentType = {
   discover: <FilterButton />,
-  matches: <BannerReferAFriend />,
-  likesReceived: <BannerReferAFriend />,
-  likes: <BannerReferAFriend />,
-  dislikes: <BannerReferAFriend />,
+  matches: null,
+  likesReceived: null,
+  likes: null,
+  dislikes: null,
   feed: null,
-  chats: null
+  chats: null,
 };
 
 const NoResults: React.FC<NoResultsProps> = ({ style, variant }) => {

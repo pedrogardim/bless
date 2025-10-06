@@ -19,7 +19,7 @@
 10. [ELIMINATED] **`src/store/userApi.js`** - API de usuarios
 11. [MIGRATED TO SUPABASE!] **`src/store/matchApi.js`** - API de matches ✅
 12. **`src/store/relationApi.js`** - API de relaciones
-13. **`src/store/referralListApi.js`** - API de referidos
+13. [ELIMINATED] **`src/store/referralListApi.js`** - API de referidos
 
 ### **🎣 HOOKS PERSONALIZADOS**
 

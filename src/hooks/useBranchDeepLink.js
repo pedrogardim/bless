@@ -1,7 +1,7 @@
-import branch from 'react-native-branch';
-import { authRequest } from 'utils/http';
+import branch from "react-native-branch";
+import { authRequest } from "utils/http";
 
-const useBranchDeepLink = userId => {
+const useBranchDeepLink = (userId) => {
   // const linkParse = uri => {
   //   const parsed = queryString.parseUrl(uri);
   //   //URI contem deeplink que não passa por branch.io
@@ -54,34 +54,7 @@ const useBranchDeepLink = userId => {
   });
 */
 
-  const getReferrerId = async () => {
-    let latestParams = await branch.getLatestReferringParams(); // params from last open
-    // console.log('>>> latestParams', latestParams);
-
-    let installParams = await branch.getFirstReferringParams(); // params from original install
-    // console.log('>>> installParams ', installParams);
-    // console.log(
-    //   '>>> installParams AffiliateId: ',
-    //   installParams?.['~campaign']
-    // );
-
-    return installParams?.['~campaign'];
-
-    // if (installParams?.['~campaign']) {
-    //   Alert.alert('useBranch', installParams?.['~campaign']);
-    //   await AsyncStorage.setItem('affiliateId', installParams?.['~campaign']);
-    // }
-  };
-
-  const getAffiliateUrl = async () => {
-    const response = await authRequest(`users/getReferrerLink/${userId}`);
-    return response.data;
-  };
-
-  return {
-    getReferrerId,
-    getAffiliateUrl
-  };
+  return {};
 };
 
 export default useBranchDeepLink;

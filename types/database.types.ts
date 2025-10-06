@@ -1,10 +1,4 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export interface Database {
   public: {
@@ -44,8 +38,6 @@ export interface Database {
           expo_push_tokens: Json | null;
           fb_id: string | null;
           social_auth_type: string | null;
-          referrer_id: string | null;
-          affiliate_url: string | null;
           platform: string | null;
           created_at: string | null;
           last_login_at: string | null;
@@ -92,8 +84,6 @@ export interface Database {
           expo_push_tokens?: Json | null;
           fb_id?: string | null;
           social_auth_type?: string | null;
-          referrer_id?: string | null;
-          affiliate_url?: string | null;
           platform?: string | null;
           created_at?: string | null;
           last_login_at?: string | null;
@@ -140,8 +130,6 @@ export interface Database {
           expo_push_tokens?: Json | null;
           fb_id?: string | null;
           social_auth_type?: string | null;
-          referrer_id?: string | null;
-          affiliate_url?: string | null;
           platform?: string | null;
           created_at?: string | null;
           last_login_at?: string | null;

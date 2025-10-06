@@ -15,7 +15,6 @@ import relationsReducer from "./relationsSlice";
 import profilingReducer from "./profilingSlice";
 
 import { relationApi } from "./relationApi";
-import { referralListApi } from "./referralListApi";
 
 const persistConfig = {
   key: "root",
@@ -26,7 +25,6 @@ const rootReducer = combineReducers({
   relations: relationsReducer,
   profilingUser: profilingReducer,
   [relationApi.reducerPath]: relationApi.reducer,
-  [referralListApi.reducerPath]: referralListApi.reducer,
 });
 
 export const store = configureStore({
@@ -37,9 +35,7 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: ["persist/PERSIST"],
       },
-    })
-      .concat(relationApi.middleware)
-      .concat(referralListApi.middleware),
+    }).concat(relationApi.middleware),
 });
 
 setupListeners(store.dispatch);

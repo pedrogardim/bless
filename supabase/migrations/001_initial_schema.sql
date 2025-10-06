@@ -59,8 +59,6 @@ CREATE TABLE users (
     expo_push_tokens JSONB DEFAULT '[]'::jsonb,
     fb_id TEXT UNIQUE,
     social_auth_type TEXT,
-    referrer_id UUID REFERENCES users(id),
-    affiliate_url TEXT,
     platform TEXT,
     
     -- Metadatos

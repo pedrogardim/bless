@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Link, useRouter } from "expo-router";
 import { Text, ButtonIcon, UserBadge, UserPhoto, Container } from "uikit";
-import { BannerCompleteProfile, BannerReferAFriend } from "components/Banners";
+import { BannerCompleteProfile } from "components/Banners";
 import { birthdayToYearAge } from "../../src/utils";
 import { isUserGold } from "utils/planUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
@@ -72,7 +72,6 @@ export default function Profile() {
         </View>
         {/*==*/}
         {profileRewardsCompleted ? (
-          <BannerReferAFriend className="mt-2 mb-auto" />
         ) : (
           <BannerCompleteProfile className="mt-2 mb-auto" />
         )}

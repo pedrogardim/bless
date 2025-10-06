@@ -15,7 +15,6 @@ WebBrowser.maybeCompleteAuthSession();
 
 const LoginGoogleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
   const { t } = useTranslation();
-  const { getReferrerId } = useBranchDeepLink();
   const { loginWithGoogle, isLoading } = useAuth();
 
   const { androidClientId, iosClientId } = Constants.expoConfig.extra.googleCredentials;
@@ -43,8 +42,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
         return;
       }
 
-      const referrerId = await getReferrerId();
-
       console.log("Google credentials:", { androidClientId, iosClientId });
       console.log("Google request ready:", !!request);
 
@@ -56,7 +53,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
       if (result.type === "success") {
         console.log("Google auth success, access token:", !!result.authentication?.accessToken);
         // Pasar el resultado al store
-        await loginWithGoogle(result, referrerId);
+        await loginWithGoogle(result);
         onLogin("Google");
       } else {
         console.error("Google authentication cancelled or failed:", result.type);

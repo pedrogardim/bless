@@ -1,2 +1,1 @@
-export * from './BannerReferAFriend';
-export * from './BannerCompleteProfile';
+export * from "./BannerCompleteProfile";

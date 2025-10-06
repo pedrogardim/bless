@@ -9,7 +9,6 @@ import { Button } from "uikit";
 
 const LoginAppleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
   const { t } = useTranslation();
-  const { getReferrerId } = useBranchDeepLink();
   const { loginSignup } = useAuthStore();
 
   const onAppleLoginSubmit = async () => {
@@ -29,7 +28,6 @@ const LoginAppleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
         );
 
       const payload = JSON.parse(parts[1]);
-      const referrerId = await getReferrerId();
 
       await loginSignup({
         key: "email",
@@ -39,7 +37,6 @@ const LoginAppleButton = ({ setIsLoading, onLogin, variant = "primary" }) => {
             firstName: credential?.fullName.givenName || "",
             lastName: credential?.fullName.familyName || "",
           },
-          referrerId,
         },
       });
       setIsLoading(false);

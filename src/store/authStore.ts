@@ -20,7 +20,7 @@ interface AuthState {
   error: string | null;
 
   // Acciones básicas de autenticación
-  loginWithGoogle: (referrerId?: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
   loginSignup: (params: { key: string; userData: any }) => Promise<void>;
   logout: () => Promise<void>;
   loadSession: () => Promise<void>;
@@ -41,7 +41,7 @@ const getGoogleUserInfo = async (accessToken: string) => {
 };
 
 // Función para crear/actualizar usuario en Supabase
-const createOrUpdateUser = async (googleUserData: any, referrerId?: string): Promise<AuthUser> => {
+const createOrUpdateUser = async (googleUserData: any): Promise<AuthUser> => {
   console.log("🔄 createOrUpdateUser called with:", { email: googleUserData.email, referrerId });
 
   // Verificar configuración de Supabase
@@ -136,7 +136,7 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       error: null,
 
-      loginWithGoogle: async (googleAuthResult: any, referrerId?: string) => {
+      loginWithGoogle: async (googleAuthResult: any) => {
         set({ isLoading: true, error: null });
 
         try {
@@ -224,8 +224,6 @@ export const useAuthStore = create<AuthState>()(
                 expo_push_tokens: null,
                 fb_id: null,
                 social_auth_type: "google",
-                referrer_id: referrerId,
-                affiliate_url: null,
                 last_activity_at: new Date().toISOString(),
                 affinity: null,
                 distance: null,
@@ -259,7 +257,7 @@ export const useAuthStore = create<AuthState>()(
 
             console.log("✅ Google user data received:", googleUserData);
 
-            const user = await createOrUpdateUser(googleUserData, referrerId);
+            const user = await createOrUpdateUser(googleUserData);
             console.log("✅ User created/updated successfully:", user);
 
             set({

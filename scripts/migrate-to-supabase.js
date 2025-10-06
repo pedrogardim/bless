@@ -117,8 +117,6 @@ async function migrateUsers() {
             expo_push_tokens: user.expoPushTokens || [],
             fb_id: user.fbId || null,
             social_auth_type: user.socialAuthType || null,
-            referrer_id: user.referrerId?.toString() || null,
-            affiliate_url: user.affiliateUrl || null,
             platform: user.platform || null,
             created_at: convertDate(user.createdAt),
             last_login_at: convertDate(user.lastLoginAt),
