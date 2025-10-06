@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import type { UserRecommendation } from "types/user";
-import { deleteMatch } from "store/matchesSlice";
 import { Input, Modal, Text } from "uikit";
 import checkValidation from "utils/checkValidation";
 import useRelation from "modules/relation/application/useRelation";
 import { useUserActions } from "../../../src/hooks/useUserActions";
+import { useMatches } from "../../../src/hooks/useMatches";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 interface ReportUserModalProps {
@@ -28,14 +27,12 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const { appUser } = useAppUserSelector();
-  const { matches } = useSelector((state) => state.matches);
+  const { removeMatch } = useMatches();
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
   const { onDislike } = useRelation();
   const { reportUser: reportUserSupabase, deleteMatch: deleteMatchSupabase } = useUserActions();
-
-  const dispatch = useDispatch();
 
   const handleOnType = (message: string) => {
     setErrorMessage("");
@@ -53,19 +50,16 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
 
     try {
       // Reportar usuario en Supabase
-      await reportUserSupabase(userProfileid, "inappropriate_behavior", message, matchId);
+      await reportUserSupabase(userProfile.id, "inappropriate_behavior", message, matchId);
 
       // Bloquear usuario (dislike)
-      await onDislike(userProfileid);
+      await onDislike(userProfile.id);
 
       // Eliminar match si existe
       if (matchId) {
         await deleteMatchSupabase(matchId);
-        matches.map((match) => {
-          if (matchid === matchId) {
-            dispatch(deleteMatch(match));
-          }
-        });
+        // Usar el hook useMatches para remover el match
+        removeMatch(matchId);
       }
 
       onClose();

@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import { ButtonIcon, Modal, Text, UserPhoto } from "uikit";
 
 import { useUserProfile } from "../../../src/hooks/useUserProfile";
-import { useLazyGetUserMatchesQuery } from "store/matchApi";
+import { useMatches } from "../../../src/hooks/useMatches";
 import useRelation from "modules/relation/application/useRelation";
 
 interface ChatHeaderProps {
@@ -21,7 +21,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ matchId, userId, connectedUserI
   const { showActionSheetWithOptions } = useActionSheet();
   const { onMatchRemove } = useRelation();
   const [openDeleteChatModal, setOpenDeleteChatModal] = useState(false);
-  const [refetchMatches] = useLazyGetUserMatchesQuery();
+  const { refetch: refetchMatches } = useMatches();
 
   const { data: userProfile } = useUserProfile({
     userId: connectedUserId,
@@ -84,7 +84,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({ matchId, userId, connectedUserI
           label: t("chat.deleteChatModal.ctaLabel"),
           onPress: async () => {
             await onMatchRemove(matchId, connectedUserId);
-            refetchMatches(userId);
+            refetchMatches();
             setOpenDeleteChatModal(false);
             router.back();
           },

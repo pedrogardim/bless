@@ -1,11 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "uikit";
 import type { UserRecommendation } from "types/user";
-import { deleteMatch } from "store/matchesSlice";
 import useRelation from "modules/relation/application/useRelation";
 import { useUserActions } from "../../../src/hooks/useUserActions";
+import { useMatches } from "../../../src/hooks/useMatches";
 import { useAppUserSelector } from "hooks/useAppUser";
 
 interface BlockUserModalProps {
@@ -26,34 +25,30 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const { appUser } = useAppUserSelector();
-  const { matches } = useSelector((state) => state.matches);
-  const dispatch = useDispatch();
+  const { removeMatch } = useMatches();
   const { onDislike } = useRelation();
   const { blockUser: blockUserSupabase, deleteMatch: deleteMatchSupabase } = useUserActions();
 
   const handleOnBlock = async () => {
     try {
       // Bloquear usuario en Supabase
-      await blockUserSupabase(userProfileid);
+      await blockUserSupabase(userProfile.id);
 
       // También usar el sistema existente
-      await onDislike(userProfileid);
+      await onDislike(userProfile.id);
 
       // Eliminar match si existe
       if (matchId) {
         await deleteMatchSupabase(matchId.toString());
-        matches.map((match) => {
-          if (matchid === matchId) {
-            dispatch(deleteMatch(match));
-          }
-        });
+        // Usar el hook useMatches para remover el match
+        removeMatch(matchId.toString());
       }
 
       onClose();
     } catch (error) {
       console.error("Error blocking user:", error);
       // Fallback: usar solo el sistema existente
-      await onDislike(userProfileid);
+      await onDislike(userProfile.id);
       onClose();
     }
   };

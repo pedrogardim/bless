@@ -196,7 +196,7 @@ export const useMessages = (conversationId?: string) => {
         const newPages = oldData.pages.map((page: any) => ({
           ...page,
           messages: page.messages.map((msg: ChatMessage) =>
-            msg._id === messageId ? { ...msg, received: true } : msg
+            msg.id === messageId ? { ...msg, received: true } : msg
           ),
         }));
 

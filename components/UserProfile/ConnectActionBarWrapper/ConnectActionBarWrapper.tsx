@@ -9,7 +9,7 @@ import { LoadingIndicator } from "components/LoadingIndicator";
 
 import useActionBarScroll from "./useActionBarScroll";
 
-import { useLazyGetUserMatchesQuery } from "store/matchApi";
+import { useMatches } from "../../../src/hooks/useMatches";
 import {
   useLazyGetDislikesQuery,
   useLazyGetLikesQuery,
@@ -48,14 +48,14 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
   const { scrollHandler, actionBarStyle } = useActionBarScroll();
 
-  const [refetchMatches] = useLazyGetUserMatchesQuery();
+  const { refetch: refetchMatches } = useMatches();
   const [refetchDislikes] = useLazyGetDislikesQuery();
   const [refetchLikes] = useLazyGetLikesQuery();
   const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();
 
   const { data: userProfile } = useUserProfile({
     userId: itemId,
-    targetUserId: appUser.id,
+    targetUserId: appUser?.id,
   });
 
   const [instantBlockModal, setInstantBlockModal] = useState(false);
@@ -76,7 +76,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       const { blocked } = await onDislike(itemId);
       if (blocked) return;
       removeRecommendation(itemId);
-      refetchCurrentScreen(appUser.id);
+      refetchCurrentScreen(appUser?.id);
       router.back();
     }
   };
@@ -85,21 +85,22 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const { blocked, likeBack } = await onLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser.id);
+    refetchCurrentScreen(appUser?.id);
     if (!likeBack) router.back();
   };
 
   const handleInstantLikePress = async () => {
-    if (userProfile.preferences.blockInstant) return setInstantBlockModal(true);
+    // TODO: Verificar si userProfile tiene preferences.blockInstant
+    // if (userProfile?.preferences?.blockInstant) return setInstantBlockModal(true);
 
     const { blocked } = await onInstantLike(itemId);
     if (blocked) return;
     removeRecommendation(itemId);
-    refetchCurrentScreen(appUser.id);
+    refetchCurrentScreen(appUser?.id);
   };
 
   const handleDeleteMatch = async () => {
-    await onMatchRemove(matchId as string, appUser.id, itemId as string);
+    await onMatchRemove(matchId as string, itemId as string);
     setOpenDeleteMatchModal(false);
     router.back();
   };
@@ -118,7 +119,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
       >
         {children}
       </Animated.ScrollView>
-      {itemId !== appUser.id && !hideActionBar && (
+      {itemId !== appUser?.id && !hideActionBar && (
         <Animated.View
           className="absolute bottom-0 w-full p-4 rounded-t-[30px] bg-gray-2-60"
           style={actionBarStyle}

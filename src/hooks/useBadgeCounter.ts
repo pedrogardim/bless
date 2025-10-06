@@ -1,6 +1,6 @@
 import { usePathname } from "expo-router";
 import { useCallback, useEffect } from "react";
-import { useLazyGetUserMatchesQuery } from "store/matchApi";
+import { useMatches } from "./useMatches";
 import { useLazyGetReceivedLikesQuery } from "store/relationApi";
 import { useAppUserSelector } from "./useAppUser";
 import { useBadgeSystem } from "./useAppStatus";
@@ -12,7 +12,7 @@ const useBadgeCounter = () => {
   const { lastSeenTimestamps, markScreenAsSeen, updateBadgeCounter } = useBadgeSystem();
   const { appUser } = useAppUserSelector();
 
-  const [refetchMatches, matches] = useLazyGetUserMatchesQuery();
+  const { matches, refetch: refetchMatches } = useMatches();
   const [refetchRecevedLikes, likesReceived] = useLazyGetReceivedLikesQuery();
 
   const checkNew = useCallback(
@@ -27,13 +27,13 @@ const useBadgeCounter = () => {
 
   useEffect(() => {
     if (appUser?.id) {
-      refetchMatches(appUser.id);
+      refetchMatches();
       refetchRecevedLikes(appUser.id);
     }
   }, [appUser?.id]);
 
   useEffect(() => {
-    checkNew(matches?.currentData as any[], "matches");
+    checkNew(matches as any[], "matches");
   }, [matches]);
 
   useEffect(() => {

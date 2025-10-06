@@ -119,7 +119,7 @@ export const useMatches = () => {
       // Actualizar cache local
       queryClient.setQueryData(["matches"], (oldData: Match[] | undefined) => {
         if (!oldData) return [];
-        return oldData.filter((match) => matchid !== matchId);
+        return oldData.filter((match) => match.id !== matchId);
       });
     },
   });
@@ -131,7 +131,7 @@ export const useMatches = () => {
   };
 
   const getMatchByUserId = (userId: string) => {
-    return matches.find((match) => match.user1id === userId || match.user2id === userId);
+    return matches.find((match) => match.user1.id === userId || match.user2.id === userId);
   };
 
   return {

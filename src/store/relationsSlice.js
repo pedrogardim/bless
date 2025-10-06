@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { authRequest } from "utils/http";
 
-export const matchesSlice = createSlice({
+export const relationsSlice = createSlice({
   name: "relations",
   initialState: {
     receivedLikes: [],
@@ -122,5 +122,5 @@ export const {
   removeSwipeHistoryItem,
   removeReceivedLikesItem,
   changeRelationType,
-} = matchesSlice.actions;
-export default matchesSlice.reducer;
+} = relationsSlice.actions;
+export default relationsSlice.reducer;

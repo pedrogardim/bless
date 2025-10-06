@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { ScrollContainer, Container, Input, Banner } from "uikit";
 import { ChatListItem, NoResults, LoadingIndicator, CustomRefreshControl } from "components";
-import { useGetUserMatchesQuery } from "store/matchApi";
+import { useMatches } from "hooks/useMatches";
 import { searchValidation } from "utils/searchUtils";
 import { useAppUserSelector } from "hooks/useAppUser";
 
@@ -12,14 +12,15 @@ export default function ChatList() {
   const [searchValue, setSearchValue] = useState<string>("");
   const router = useRouter();
   const { appUser } = useAppUserSelector();
-  const { data: chatList, isLoading, refetch } = useGetUserMatchesQuery(appUser?.id);
+  const { matches: chatList, isLoading, refetch } = useMatches();
 
-  const onItemPress = async (chat: any) => {
+  const onItemPress = async (match: any) => {
+    const otherUser = appUser?.id === match.user1.id ? match.user2 : match.user1;
     router.push({
       pathname: "/chat",
       params: {
-        matchId: chatid,
-        userId: chat.userDataid,
+        matchId: match.id,
+        userId: otherUser.id,
       },
     });
   };
@@ -49,9 +50,13 @@ export default function ChatList() {
             <>
               {/* TODO:search name from BE*/}
               {chatList
-                .filter((chat) => searchValidation(chat.userData.name, searchValue))
-                .map((chat) => (
-                  <ChatListItem item={chat} key={chatid} onPress={() => onItemPress(chat)} />
+                .filter((match) => {
+                  const otherUser = appUser?.id === match.user1.id ? match.user2 : match.user1;
+                  const userName = `${otherUser.firstName} ${otherUser.lastName || ""}`.trim();
+                  return searchValidation(userName, searchValue);
+                })
+                .map((match) => (
+                  <ChatListItem item={match} key={match.id} onPress={() => onItemPress(match)} />
                 ))}
               <Banner
                 variant="warning"

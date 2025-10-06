@@ -11,11 +11,9 @@ import { persistReducer, persistStore } from "redux-persist";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import matchesReducer from "./matchesSlice";
 import relationsReducer from "./relationsSlice";
 import profilingReducer from "./profilingSlice";
 
-import { matchApi } from "./matchApi";
 import { relationApi } from "./relationApi";
 import { referralListApi } from "./referralListApi";
 
@@ -25,10 +23,8 @@ const persistConfig = {
 };
 
 const rootReducer = combineReducers({
-  matches: matchesReducer,
   relations: relationsReducer,
   profilingUser: profilingReducer,
-  [matchApi.reducerPath]: matchApi.reducer,
   [relationApi.reducerPath]: relationApi.reducer,
   [referralListApi.reducerPath]: referralListApi.reducer,
 });
@@ -42,7 +38,6 @@ export const store = configureStore({
         ignoredActions: ["persist/PERSIST"],
       },
     })
-      .concat(matchApi.middleware)
       .concat(relationApi.middleware)
       .concat(referralListApi.middleware),
 });
