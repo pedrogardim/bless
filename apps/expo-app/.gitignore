@@ -1,7 +1,8 @@
 node_modules/
 .expo/
 dist/
-# credentials/
+credentials/google-services.json
+credentials/google-services.plist
 npm-debug.*
 *.jks
 *.p8

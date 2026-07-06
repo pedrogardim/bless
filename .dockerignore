@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+.git
+.turbo
+**/.env
+!**/.env.example
+**/.DS_Store
+apps/expo-app
+**/*.md
+**/dump
+**/mongodb-playground
