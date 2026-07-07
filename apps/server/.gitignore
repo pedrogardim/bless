@@ -7,3 +7,5 @@ mongodb-playground
 
 .env
 src/config/gcs-credentials.json
+
+/dist

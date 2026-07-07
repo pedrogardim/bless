@@ -1,5 +1,10 @@
 import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
 import packagejson from './package.json';
+
+const googleServicesPlist = './credentials/google-services.plist';
+const googleServicesJson = './credentials/google-services.json';
 
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
@@ -54,7 +59,9 @@ const config = () => {
       },
 
       ios: {
-        googleServicesFile: './credentials/google-services.plist',
+        ...(fs.existsSync(path.join(__dirname, googleServicesPlist))
+          ? { googleServicesFile: googleServicesPlist }
+          : {}),
         supportsTablet: false,
         bundleIdentifier: 'io.lightstand.bless',
         buildNumber: '16',
@@ -82,7 +89,9 @@ const config = () => {
           foregroundImage: './assets/images/adaptive-icon.png',
           backgroundColor: '#FFFFFF'
         },
-        googleServicesFile: './credentials/google-services.json',
+        ...(fs.existsSync(path.join(__dirname, googleServicesJson))
+          ? { googleServicesFile: googleServicesJson }
+          : {}),
         package: 'io.lightstand.bless',
         versionCode: 16,
         intentFilters: [
@@ -110,24 +119,20 @@ const config = () => {
           'expo-build-properties',
           {
             android: {
-              compileSdkVersion: 33
+              compileSdkVersion: 35,
+              targetSdkVersion: 35,
+              minSdkVersion: 24
             },
             ios: {
-              useFrameworks: 'static'
+              useFrameworks: 'static',
+              deploymentTarget: '15.1'
             }
           }
         ],
         'expo-router',
         'expo-localization',
         'expo-av',
-        'expo-apple-authentication',
-        [
-          '@config-plugins/react-native-branch',
-          {
-            apiKey: process.env.BRANCHIO_KEY,
-            iosAppDomain: 'bless.direct',
-          }
-        ]
+        'expo-apple-authentication'
       ],
       extra: {
         eas: {
