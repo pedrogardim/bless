@@ -1,7 +1,5 @@
 import { useState, useContext, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
-
 import { SocketContext } from '../context/socket';
 
 import {
@@ -17,7 +15,6 @@ import { useUploadFile } from 'modules/storage/application/useUploadFile';
 
 const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
-  const navigation = useNavigation();
   const socket = useContext(SocketContext);
   const { pickAndUploadImage, isPending: isImagePending } = usePickImage();
   const { uploadFile, isPending: isAudioPending } = useUploadFile();
@@ -58,16 +55,7 @@ const useChatConnection = ({ matchId, userId }) => {
 
       setTypingText(null);
     });
-
-    // socket.on('newCall', () => {
-    //   console.log(userData.name.padStart(20, ' '), '>>> newCall');
-    //   navigation.navigate('VideoChat', {
-    //     initialCallState: 'INCOMING_CALL',
-    //     matchId,
-    //     userData
-    //   });
-    // });
-  }, [dispatch, matchId, socket, navigation, userId]);
+  }, [dispatch, matchId, socket, userId]);
 
   const closeConnection = useCallback(() => {
     socket.emit('close', { roomId: matchId });

@@ -1,5 +1,3 @@
-import { completeRoom } from '../utils/twilio.js';
-
 const sockets = {};
 export const socketMiddleware = (socket, next) => {
   if (socket.handshake.query) {
@@ -28,32 +26,11 @@ export const socketHandler = async socket => {
       // onAddMessage(message);
     });
 
-    // VideoChat
-    socket.on('newCall', ({ roomId }) => {
-      // console.log('>>>>>>>> newCall', roomId);
-      socket.to(roomId).emit('newCall');
-    });
-
-    socket.on('endCall', ({ roomId }) => {
-      // console.log('>>>>>>>> endCall', roomId);
-      socket.to(roomId).emit('endCall');
-      completeRoom(roomId);
-    });
-
-    socket.on('answerCall', ({ roomId }) => {
-      socket.to(roomId).emit('callAnswered');
-    });
-
-    socket.on('setRemoteCam', ({ roomId, remoteCamState }) => {
-      // console.log('>>>>>>>> setRemoteCam', remoteCamState);
-      socket.to(roomId).emit('setRemoteCam', remoteCamState);
-    });
-
     socket.on('close', ({ roomId }) => {
       console.log('>>>>>>>> socket leave', roomId);
       socket.leave(roomId);
     });
   } catch (err) {
-    throw boom.boomify(err);
+    console.log(err);
   }
 };

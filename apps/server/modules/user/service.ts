@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 //@ts-ignore
-import branchio from "branchio-sdk";
+// import branchio from "branchio-sdk";
 
 import User from "../user/model";
 import DeletedUser from "../../src/models/deletedUserModel";
@@ -21,10 +21,10 @@ import {
 } from "./schema";
 import { deleteFolder } from "../storage/service";
 
-const branchioClient = branchio({
-  key: process.env.BRANCHIO_KEY,
-  secret: process.env.BRANCHIO_SECRET,
-});
+// const branchioClient = branchio({
+//   key: process.env.BRANCHIO_KEY,
+//   secret: process.env.BRANCHIO_SECRET,
+// });
 
 // Get all users
 export const getUsers = async ({
@@ -96,7 +96,7 @@ export const updateUserEnergy = ({ id, energy, upsert = false }: UpdateEnergyInp
   User.updateOne(
     { _id: id.toString() },
     { $set: { energyLevel: energy, lastActivityAt: new Date() } },
-    { upsert }
+    { upsert },
   );
 
 export const deleteUser = async (id: string) => {
@@ -143,7 +143,7 @@ export const deleteUser = async (id: string) => {
 export const updateUserActivity = async (id: string) => {
   const result = await User.updateOne(
     { _id: new mongoose.Types.ObjectId(id) },
-    { $set: { lastActivityAt: new Date() } }
+    { $set: { lastActivityAt: new Date() } },
   );
   return result;
 };
@@ -153,18 +153,19 @@ export const checkUserPlan = async (id: string) => {
 };
 
 export const getRefererLink = async (id: string) => {
-  const { url } = await branchioClient.link({
-    channel: "applink",
-    feature: "refer a friend",
-    campaign: id,
-    custom: id,
-    data: {
-      $desktop_deepviewinfo_outline: "agape_deepview_g3td",
-      $ios_deepview: "agape_deepview_g3td",
-      $android_deepview: "agape_deepview_g3td",
-      $deeplink_path: "/login",
-    },
-  });
+  //   const { url } = await branchioClient.link({
+  //     channel: "applink",
+  //     feature: "refer a friend",
+  //     campaign: id,
+  //     custom: id,
+  //     data: {
+  //       $desktop_deepviewinfo_outline: "agape_deepview_g3td",
+  //       $ios_deepview: "agape_deepview_g3td",
+  //       $android_deepview: "agape_deepview_g3td",
+  //       $deeplink_path: "/login",
+  //     },
+  //   });
+  const url = `https://bless.direct/login?referral=${id}`;
   return url;
 };
 

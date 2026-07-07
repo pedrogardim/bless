@@ -36,17 +36,19 @@ export const start = async () => {
   app.register(jwt, { secret: JWT_SECRET });
 
   app.register(socketio);
+
+  app.register(user, { prefix: "/api/v1/users" });
+  app.register(recommendation, { prefix: "/api/v1/recommendations" });
+  app.register(relation, { prefix: "/api/v1/relations" });
+
   app.register(multipart, { attachFieldsToBody: true });
   app.register(ad, { prefix: "/api/v1/ads" });
   app.register(auth, { prefix: "/api/v1/auth" });
   app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
-  app.register(relation, { prefix: "/api/v1/relations" });
-  app.register(recommendation, { prefix: "/api/v1/recommendations" });
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });
   app.register(stats, { prefix: "/api/v1/stats" });
-  app.register(user, { prefix: "/api/v1/users" });
   app.register(rewards, { prefix: "/api/v1/rewards" });
 
   app.register(fastifyTRPCPlugin, {
