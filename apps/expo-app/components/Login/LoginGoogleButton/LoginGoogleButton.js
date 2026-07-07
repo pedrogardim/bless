@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import Constants from 'expo-constants';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
 import { makeRedirectUri } from 'expo-auth-session';
+import { useLoginSignup } from 'modules/auth/useLoginSignup';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -15,6 +15,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const loginSignup = useLoginSignup();
 
   const { androidClientId, iosClientId } =
     Constants.expoConfig.extra.googleCredentials;
@@ -50,19 +51,18 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
         const data = await resp.json();
         const referrerId = await getReferrerId();
 
-        await dispatch(
-          loginSignup({
-            key: 'email',
-            userData: {
-              email: data.email,
-              profile: {
-                firstName: data.given_name,
-                lastName: data.family_name
-              },
-              referrerId
-            }
-          })
-        );
+        await loginSignup({
+          key: 'email',
+          userData: {
+            email: data.email,
+            profile: {
+              firstName: data.given_name,
+              lastName: data.family_name
+            },
+            referrerId
+          }
+        });
+
         setIsLoading(false);
         onLogin('Google');
         return;

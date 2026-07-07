@@ -1,10 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 import { createSlice } from '@reduxjs/toolkit';
 import * as Notifications from 'expo-notifications';
 import { getExpoPushToken } from 'utils/notificationsUtils';
-import { httpRequest, authRequest } from 'utils/http';
-import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
+import { authRequest } from 'utils/http';
+import { clearAppStatus } from './appStatusSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -27,25 +26,6 @@ export const loadUser = _id => async dispatch => {
     throw new Error(err);
   }
 };
-
-export const loginSignup =
-  ({ key, userData }) =>
-  async dispatch => {
-    try {
-      const response = await httpRequest(
-        'auth/loginSignup',
-        { key, userData: { ...userData, platform: Platform.OS } },
-        'POST'
-      );
-
-      await AsyncStorage.setItem('jwtToken', response.data.jwtToken);
-      if (response.data?.user) {
-        await dispatch(setUser(response.data.user));
-      }
-    } catch (err) {
-      throw new Error(err);
-    }
-  };
 
 export const updateUser = (_id, userData) => async dispatch => {
   try {

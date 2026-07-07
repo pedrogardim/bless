@@ -4,7 +4,6 @@ import { Button } from 'uikit';
 import * as Facebook from 'expo-auth-session/providers/facebook';
 import { ResponseType } from 'expo-auth-session';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
 import { useTranslation } from 'react-i18next';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 
@@ -12,6 +11,7 @@ const LoginFacebookButton = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const loginSignup = useLoginSignup();
 
   const { appId, clientSecret, redirectURI } =
     Constants.expoConfig.extra.facebookCredentials;
@@ -43,12 +43,10 @@ const LoginFacebookButton = () => {
       const data = await userInfoResponse.json();
       const referrerId = await getReferrerId();
 
-      dispatch(
-        loginSignup({
-          key: 'email',
-          userData: { email: data.email, name: data.name, referrerId }
-        })
-      );
+      await loginSignup({
+        key: 'email',
+        userData: { email: data.email, name: data.name, referrerId }
+      });
     };
 
     if (response?.params?.code) {

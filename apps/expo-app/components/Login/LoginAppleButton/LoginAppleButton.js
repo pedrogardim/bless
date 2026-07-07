@@ -1,16 +1,17 @@
 import React from 'react';
 import { Buffer } from 'buffer';
 import { useDispatch } from 'react-redux';
-import { loginSignup } from 'store/appUserSlice';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'uikit';
+import { useLoginSignup } from 'modules/auth/useLoginSignup';
 
 const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { getReferrerId } = useBranchDeepLink();
+  const loginSignup = useLoginSignup();
 
   const onAppleLoginSubmit = async () => {
     setIsLoading(true);
@@ -34,19 +35,18 @@ const LoginAppleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
       const payload = JSON.parse(parts[1]);
       const referrerId = await getReferrerId();
 
-      await dispatch(
-        loginSignup({
-          key: 'email',
-          userData: {
-            email: credential?.email || payload.email,
-            profile: {
-              firstName: credential?.fullName.givenName || '',
-              lastName: credential?.fullName.familyName || ''
-            },
-            referrerId
-          }
-        })
-      );
+      await loginSignup({
+        key: 'email',
+        userData: {
+          email: credential?.email || payload.email,
+          profile: {
+            firstName: credential?.fullName.givenName || '',
+            lastName: credential?.fullName.familyName || ''
+          },
+          referrerId
+        }
+      });
+
       setIsLoading(false);
       onLogin('Apple');
     } catch (error) {
