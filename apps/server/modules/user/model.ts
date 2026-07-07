@@ -1,5 +1,7 @@
-import { Schema, model } from "mongoose";
+import { HydratedDocument, Schema, model } from "mongoose";
 import { User } from "@bless/types/user/type";
+
+export type UserDocument = HydratedDocument<User>;
 
 export const userSchema = new Schema<User>({
   email: String,
@@ -62,4 +64,4 @@ export const userSchema = new Schema<User>({
   recommendations: Array,
 });
 
-export default model("User", userSchema);
+export default model<User>("User", userSchema);

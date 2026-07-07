@@ -1,5 +1,7 @@
-import { Schema, model } from "mongoose";
+import { HydratedDocument, Schema, model } from "mongoose";
 import { Match } from "@bless/types/match/type";
+
+export type MatchDocument = HydratedDocument<Match>;
 
 const matchSchema = new Schema<Match>({
   match: Array,
@@ -9,4 +11,4 @@ const matchSchema = new Schema<Match>({
   isInstant: Boolean,
 });
 
-export default model("Match", matchSchema);
+export default model<Match>("Match", matchSchema);

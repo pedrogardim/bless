@@ -6,7 +6,8 @@ export type EnergyActionKey =
   | "recharge"
   | "fullRecharge"
   | "reloadRecomendations"
-  | "changeSortMode";
+  | "changeSortMode"
+  | "newConnection";
 
 export interface EnergyAction {
   operation: "add" | "set";

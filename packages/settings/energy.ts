@@ -9,4 +9,5 @@ export const energyActions: EnergyActions = {
   reloadRecomendations: { operation: "add", value: -10 },
   recharge: { operation: "set", value: 50 },
   fullRecharge: { operation: "set", value: 100 },
+  newConnection: { operation: "add", value: 10 },
 };

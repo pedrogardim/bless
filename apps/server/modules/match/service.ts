@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 import Match from "./model";
 import User from "../user/model";
-import { energyActions } from "../../src/utils/energyActions";
 import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
 import { SaveMatchInput } from "@bless/types/match/schema";
+import { energyActions } from "@bless/settings/energy";
 
 export const saveMatch = async (userId: string, { itemId, isInstant }: SaveMatchInput) => {
   const match = await Match.create({
@@ -18,11 +18,11 @@ export const saveMatch = async (userId: string, { itemId, isInstant }: SaveMatch
 
   await User.updateMany(
     { _id: { $in: [userId, itemId] } },
-    { $inc: { energyLevel: energyActions.newConnection } }
+    { $inc: { energyLevel: energyActions.newConnection.value } },
   );
 
-  checkAndRewardAffiliate("firstConnection", userId);
-  checkAndRewardAffiliate("firstConnection", itemId);
+  await checkAndRewardAffiliate("firstConnection", userId);
+  await checkAndRewardAffiliate("firstConnection", itemId);
 
   return match;
 };
