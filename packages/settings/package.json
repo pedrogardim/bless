@@ -4,7 +4,7 @@
   "main": "./index.ts",
   "types": "./index.ts",
   "dependencies": {
-    "@bless/types": "*"
+    "@bless/types": "workspace:*"
   },
   "scripts": {
     "type-check": "tsc"

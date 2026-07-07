@@ -17,8 +17,8 @@
     "lint-fix": "eslint . --fix"
   },
   "dependencies": {
-    "@bless/settings": "*",
-    "@bless/types": "*",
+    "@bless/settings": "workspace:*",
+    "@bless/types": "workspace:*",
     "@config-plugins/react-native-branch": "^5.0.0",
     "@expo-google-fonts/nunito": "^0.2.3",
     "@expo/config-plugins": "~7.2.2",

@@ -16,8 +16,8 @@ This repository houses the Monorepo containing the Fastify/tRPC server backend a
 You can spin up the entire development infrastructure (Database, Redis, and Web Database Explorer) with a single command via Docker.
 
 ### Prerequisites
-- Node.js (v18+)
-- Yarn or Bun
+- Node.js (v20+)
+- pnpm (`corepack enable`)
 - Docker & Docker Compose
 
 ### Step-by-Step Onboarding
@@ -39,10 +39,10 @@ docker compose up -d
 *Note: You can access the local MongoDB visual explorer at `http://localhost:8081*`
 4. **Install dependencies:**
 ```bash
-yarn install
+pnpm install
 ```
 
 5. **Run the development servers:**
 ```bash
-yarn dev
+pnpm dev
 ```
