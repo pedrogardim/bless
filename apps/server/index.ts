@@ -15,7 +15,6 @@ import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
 import { ad } from "./src/routes/adRoute.js";
-import { auth } from "./src/routes/authRoute.js";
 import { match } from "./src/routes/matchRoute.js";
 import { message } from "./src/routes/messageRoute.js";
 import { relation } from "./src/routes/relationRoute.js";
@@ -40,7 +39,6 @@ export const start = async () => {
 
   app.register(multipart, { attachFieldsToBody: true });
   app.register(ad, { prefix: "/api/v1/ads" });
-  app.register(auth, { prefix: "/api/v1/auth" });
   app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(report, { prefix: "/api/v1/report" });

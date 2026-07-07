@@ -177,3 +177,10 @@ export const isUserGold = async (id: string) => {
 
   return isPaidGold || isTempGold;
 };
+
+export const getCurrentUser = async (token: string, jwtDecode: (token: string) => any) => {
+  const decoded = jwtDecode(token);
+  const user = await User.findById(decoded.userId);
+  if (!user) return {};
+  return user;
+};

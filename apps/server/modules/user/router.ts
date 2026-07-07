@@ -10,6 +10,7 @@ import {
   updateUserEnergy,
   deleteUser,
   getRefererLink,
+  getCurrentUser,
 } from "./service";
 
 import {
@@ -34,4 +35,7 @@ export const userRouter = t.router({
     .mutation(({ input }) => updateUserEnergy(input)),
   delete: procedure.input(z.string()).mutation(({ input, ctx }) => deleteUser(input)),
   getRefererLink: procedure.input(z.string()).query(({ input }) => getRefererLink(input)),
+  getCurrent: procedure.query(({ ctx }) =>
+    getCurrentUser(ctx.req.headers.authorization ?? "", ctx.req.server.jwt.decode),
+  ),
 });
