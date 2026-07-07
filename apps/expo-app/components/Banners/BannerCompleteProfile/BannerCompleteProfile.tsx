@@ -2,8 +2,8 @@ import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, Icon } from 'uikit';
-import { useSelector } from 'react-redux';
 import { energyRewards } from 'hooks/useRewards';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 interface BannerCompleteProfileProps {
   style?: object[];
@@ -14,7 +14,7 @@ const BannerCompleteProfile: React.FC<BannerCompleteProfileProps> = ({
   style
 }) => {
   const { t } = useTranslation();
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const userRewards = appUser.rewards || {};
 
   return (

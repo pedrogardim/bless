@@ -7,13 +7,14 @@ import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
 import { deepEqual } from 'utils/deepEqual';
 import useRewards from 'hooks/useRewards';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useProfileForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { profilingUser } = useSelector(state => state.profilingUser);
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);

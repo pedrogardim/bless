@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { checkScreenAsSeen, updateBadgeCounter } from 'store/appStatusSlice';
 import { useLazyGetUserMatchesQuery } from 'store/matchApi';
 import { useLazyGetReceivedLikesQuery } from 'store/relationApi';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const screensToCheck = ['matches', 'likesReceived', 'feed'];
 
@@ -13,7 +14,7 @@ const useBadgeCounter = () => {
   const { lastSeenTimestamps } = useSelector(
     (state: any) => state.appStatus.appStatus
   );
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
 
   const [refetchMatches, matches] = useLazyGetUserMatchesQuery();
   const [refetchRecevedLikes, likesReceived] = useLazyGetReceivedLikesQuery();

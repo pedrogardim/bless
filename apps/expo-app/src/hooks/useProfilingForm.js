@@ -8,12 +8,13 @@ import { setProfilingUserKey } from 'store/profilingSlice';
 import { birthdayToYearAge } from 'utils';
 import checkValidation from 'utils/checkValidation';
 import useEnergy from './useEnergy';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useProfilingForm = (...fields) => {
   const router = useRouter();
   const [errors, setErrors] = useState({});
   const [isModified, setIsModified] = useState({});
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { profilingUser } = useSelector(state => state.profilingUser);
   const dispatch = useDispatch();
   const { t } = useTranslation();

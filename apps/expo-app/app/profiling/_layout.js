@@ -8,12 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { ButtonIcon } from 'uikit';
 import { logEvent } from 'utils/analyticsUtils';
 import { theme } from '../../tailwind.config';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const OnboardingStack = () => {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { colors } = theme.extend;
 
   const loadAppUserData = useCallback(() => {

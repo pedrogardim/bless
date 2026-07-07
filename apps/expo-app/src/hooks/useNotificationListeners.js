@@ -5,13 +5,14 @@ import { useRouter, usePathname, useRootNavigation } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { getQueryKey } from '@trpc/react-query';
 import { trpc } from 'modules/common/trpc';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const recommendationsQueryKey = getQueryKey(trpc.recommendations.getForUser);
 
 const useNotificationsListeners = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const notificationListener = useRef();
   const responseListener = useRef();
   const navigation = useRootNavigation();
@@ -33,8 +34,7 @@ const useNotificationsListeners = () => {
           });
           queryClient.setQueriesData(
             { queryKey: recommendationsQueryKey },
-            (oldData) =>
-              oldData?.filter(item => item._id !== userData._id)
+            oldData => oldData?.filter(item => item._id !== userData._id)
           );
         }
       });

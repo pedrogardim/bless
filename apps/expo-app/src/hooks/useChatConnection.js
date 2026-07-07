@@ -12,6 +12,7 @@ import { clearChat } from 'store/messagesSlice';
 
 import { usePickImage } from 'modules/storage/application/usePickImage';
 import { useUploadFile } from 'modules/storage/application/useUploadFile';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
@@ -23,7 +24,7 @@ const useChatConnection = ({ matchId, userId }) => {
 
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
 
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { messages } = useSelector(state => state.messages);
 
   useEffect(() => {

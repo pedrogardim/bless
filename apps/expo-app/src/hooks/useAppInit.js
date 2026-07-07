@@ -20,7 +20,7 @@ const useAppInit = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const router = useRouter();
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
   useNotificationsListeners();

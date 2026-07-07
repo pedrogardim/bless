@@ -6,11 +6,12 @@ import { Stack, useNavigation } from 'expo-router';
 import { PhotoSelector } from 'components';
 import { updateUser } from 'store/appUserSlice';
 import useRewards from 'hooks/useRewards';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 export default function MyPhotos() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const { checkRewards } = useRewards();
   const navigation = useNavigation();
 

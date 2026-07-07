@@ -4,7 +4,7 @@ import Purchases from 'react-native-purchases';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateUser } from 'store/appUserSlice';
-
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 import Constants from 'expo-constants';
 
 const { iosRevCatKey, androidRevCatKey } =
@@ -12,7 +12,7 @@ const { iosRevCatKey, androidRevCatKey } =
 
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { appUser } = useSelector(state => state.appUser);
+  const appUser = useCurrentUser();
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
