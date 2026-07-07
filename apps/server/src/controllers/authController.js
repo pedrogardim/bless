@@ -1,5 +1,4 @@
 import boom from 'boom';
-import mongoose from 'mongoose';
 import { sendTelegramNotification } from '../utils/telegram.js';
 import User from '../../modules/user/model';
 
@@ -43,18 +42,6 @@ Email: ${createdUser.email}`;
       });
       return { user, jwtToken };
     }
-  } catch (err) {
-    throw boom.boomify(err);
-  }
-};
-
-export const updateUserActivity = async _id => {
-  try {
-    const result = await User.updateOne(
-      { _id: mongoose.Types.ObjectId(_id) },
-      { $set: { lastActivityAt: new Date() } },
-    );
-    return result;
   } catch (err) {
     throw boom.boomify(err);
   }

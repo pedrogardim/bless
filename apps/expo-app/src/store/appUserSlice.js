@@ -5,7 +5,6 @@ import * as Notifications from 'expo-notifications';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { httpRequest, authRequest } from 'utils/http';
 import { setAppStatusVar, clearAppStatus } from './appStatusSlice';
-import { resetRecommendationsSlice } from './recommendationsSlice';
 
 export const appUserSlice = createSlice({
   name: 'appUser',
@@ -79,7 +78,6 @@ export const logoutUser = userData => async dispatch => {
     await authRequest(`users/${userData._id}`, { userData: newUser }, 'PUT');
     await AsyncStorage.removeItem('jwtToken');
     await Notifications.cancelAllScheduledNotificationsAsync();
-    dispatch(resetRecommendationsSlice());
   } catch (err) {
     throw new Error(err);
   }
@@ -93,7 +91,6 @@ export const deleteUser = userId => async dispatch => {
     await AsyncStorage.removeItem('jwtToken');
     await Notifications.cancelAllScheduledNotificationsAsync();
     dispatch(clearAppStatus());
-    dispatch(resetRecommendationsSlice());
     return response.data;
   } catch (err) {
     throw new Error(err);

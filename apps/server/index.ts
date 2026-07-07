@@ -18,11 +18,9 @@ import { ad } from "./src/routes/adRoute.js";
 import { auth } from "./src/routes/authRoute.js";
 import { match } from "./src/routes/matchRoute.js";
 import { message } from "./src/routes/messageRoute.js";
-import { recommendation } from "./src/routes/recommendationsRoute.js";
 import { relation } from "./src/routes/relationRoute.js";
 import { report } from "./src/routes/reportRoute.js";
 import { settings } from "./src/routes/settingsRoute.js";
-import { stats } from "./src/routes/statsRoute.js";
 import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
@@ -38,7 +36,6 @@ export const start = async () => {
   app.register(socketio);
 
   app.register(user, { prefix: "/api/v1/users" });
-  app.register(recommendation, { prefix: "/api/v1/recommendations" });
   app.register(relation, { prefix: "/api/v1/relations" });
 
   app.register(multipart, { attachFieldsToBody: true });
@@ -48,7 +45,6 @@ export const start = async () => {
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });
-  app.register(stats, { prefix: "/api/v1/stats" });
   app.register(rewards, { prefix: "/api/v1/rewards" });
 
   app.register(fastifyTRPCPlugin, {

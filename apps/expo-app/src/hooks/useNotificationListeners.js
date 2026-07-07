@@ -1,11 +1,15 @@
 import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter, usePathname, useRootNavigation } from 'expo-router';
-import { removeRecommendation } from 'store/recommendationsSlice';
+import { useQueryClient } from '@tanstack/react-query';
+import { getQueryKey } from '@trpc/react-query';
+import { trpc } from 'modules/common/trpc';
+
+const recommendationsQueryKey = getQueryKey(trpc.recommendations.getForUser);
 
 const useNotificationsListeners = () => {
-  const dispatch = useDispatch();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const { appUser } = useSelector(state => state.appUser);
   const notificationListener = useRef();
@@ -27,7 +31,11 @@ const useNotificationsListeners = () => {
             pathname: '/modal/match',
             params: { userProfileId: userData._id, matchId: conversationId }
           });
-          dispatch(removeRecommendation(userData._id));
+          queryClient.setQueriesData(
+            { queryKey: recommendationsQueryKey },
+            (oldData) =>
+              oldData?.filter(item => item._id !== userData._id)
+          );
         }
       });
 
@@ -67,7 +75,7 @@ const useNotificationsListeners = () => {
       );
       Notifications.removeNotificationSubscription(responseListener.current);
     };
-  }, [dispatch, appUser._id]);
+  }, [queryClient, router, appUser._id]);
 
   useEffect(() => {
     Notifications.setNotificationHandler({

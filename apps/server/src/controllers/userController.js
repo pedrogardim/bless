@@ -212,15 +212,6 @@ export const updateUserActivity = async (_id) => {
   }
 };
 
-export const checkUserPlan = async (userId) => {
-  try {
-    const result = await User.findOne({ _id: userId }).select("plan");
-    return result.plan;
-  } catch (err) {
-    throw boom.boomify(err);
-  }
-};
-
 export const getRefererLink = async (req, reply) => {
   try {
     const _id = req.params._id;
