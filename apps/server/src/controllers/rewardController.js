@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import User from "../../modules/user/model";
-import { sendExpoPushNotification } from "./pushController.js";
 
 export const getUserReferrals = async (req, reply) => {
   let userId = req.params.id;
@@ -58,7 +57,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
       $set: {
         [`rewards.${rewardType}`]: new Date(),
       },
-    }
+    },
   );
 
   return;

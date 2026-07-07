@@ -6,7 +6,7 @@ import { checkAndRewardAffiliate } from "../../src/controllers/rewardController"
 import { onRemoveMatch } from "../../src/controllers/matchController";
 import { SaveRelationInput } from "@bless/types/relation/schema";
 import { saveMatch } from "../match/service";
-import { sendExpoPushNotification } from "../../src/controllers/pushController";
+import { sendExpoPushNotification } from "../notification/service";
 import { checkAndUpdateEnergy } from "../energy/service";
 import { isUserGold } from "../user/service";
 import { t } from "../../assets/translations";
@@ -14,7 +14,7 @@ import { t } from "../../assets/translations";
 export const saveRelation = async (
   userId: string,
   itemId: string,
-  type: SaveRelationInput["type"]
+  type: SaveRelationInput["type"],
 ) => {
   const user = await User.findById(userId);
   if (!user) return {};
@@ -41,7 +41,7 @@ export const saveRelation = async (
           "swipes.$.createdAt": new Date(),
         },
       },
-      { upsert: true }
+      { upsert: true },
     );
   } else {
     await Relation.updateOne(
@@ -51,7 +51,7 @@ export const saveRelation = async (
           swipes: { uid: itemOid, type, createdAt: new Date() },
         },
       },
-      { upsert: true }
+      { upsert: true },
     );
   }
 
@@ -86,7 +86,7 @@ export const saveRelation = async (
           swipes: { uid: userOid, type, createdAt: new Date() },
         },
       },
-      { upsert: true }
+      { upsert: true },
     );
 
     const match = await saveMatch(userId, { itemId, isInstant: false });
@@ -119,7 +119,7 @@ export const getRelationBack = async (userId: string, itemId: string) => {
     {
       "swipes.type": 1,
       _id: 0,
-    }
+    },
   );
   return relation?.swipes[0]?.type;
 };
@@ -130,7 +130,7 @@ export const undoRelation = async (userId: string, itemId: string) => {
 
   const relation = await Relation.updateOne(
     { _id: new mongoose.Types.ObjectId(userId) },
-    { $pull: { swipes: { uid: new mongoose.Types.ObjectId(itemId) } } }
+    { $pull: { swipes: { uid: new mongoose.Types.ObjectId(itemId) } } },
   );
 
   await User.updateOne({ _id: userId }, { $push: { recommendations: itemId } });
