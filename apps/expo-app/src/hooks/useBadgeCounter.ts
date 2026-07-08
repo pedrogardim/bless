@@ -2,9 +2,9 @@ import { usePathname } from 'expo-router';
 import { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkScreenAsSeen, updateBadgeCounter } from 'store/appStatusSlice';
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
 import { useLazyGetReceivedLikesQuery } from 'store/relationApi';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 const screensToCheck = ['matches', 'likesReceived', 'feed'];
 
@@ -16,7 +16,8 @@ const useBadgeCounter = () => {
   );
   const appUser = useCurrentUser();
 
-  const [refetchMatches, matches] = useLazyGetUserMatchesQuery();
+  const { refetch: refetchMatches, data: matches } =
+    trpc.match.getByUserId.useQuery(appUser._id);
   const [refetchRecevedLikes, likesReceived] = useLazyGetReceivedLikesQuery();
 
   const checkNew = useCallback(

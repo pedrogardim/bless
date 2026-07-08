@@ -7,7 +7,6 @@ import {
   updateSwipesLeft,
   decrementSwipeCount
 } from './appStatusSlice';
-import { loadMatches } from './matchesSlice';
 
 export const cardsSlice = createSlice({
   name: 'cards',

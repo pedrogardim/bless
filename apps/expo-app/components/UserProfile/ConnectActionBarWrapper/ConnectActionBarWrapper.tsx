@@ -8,7 +8,6 @@ import { LoadingIndicator } from 'components/LoadingIndicator';
 
 import useActionBarScroll from './useActionBarScroll';
 
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
 import {
     useLazyGetDislikesQuery,
     useLazyGetLikesQuery,
@@ -51,7 +50,7 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
     const { scrollHandler, actionBarStyle } = useActionBarScroll();
 
-    const [refetchMatches] = useLazyGetUserMatchesQuery();
+    const { refetch: refetchMatches } = trpc.match.getByUserId.useQuery(appUser._id);
     const [refetchDislikes] = useLazyGetDislikesQuery();
     const [refetchLikes] = useLazyGetLikesQuery();
     const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();

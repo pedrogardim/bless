@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import useEnergy from 'hooks/useEnergy';
 import { useSubscription } from 'modules/subscription/application/useSubscription';
 import { removeMatch } from 'utils/relationUtils';
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
 import {
   useLazyGetDislikesQuery,
   useLazyGetLikesQuery
@@ -17,7 +16,10 @@ const useRelation = () => {
   const { isUserGold, showSubscriptionModal } = useSubscription();
 
   // TODO: Refactor to use trpc hooks
-  const [refetchMatches] = useLazyGetUserMatchesQuery();
+  const { refetch: refetchMatches } = trpc.match.getByUserId.useQuery(
+    appUser._id
+  );
+
   const [refetchDislikes] = useLazyGetDislikesQuery();
   const [refetchLikes] = useLazyGetLikesQuery();
 
@@ -41,7 +43,7 @@ const useRelation = () => {
       type: 'superlike'
     });
 
-    refetchMatches(appUser._id);
+    appUser._id;
 
     router.replace({
       pathname: '/modal/match',
@@ -85,7 +87,7 @@ const useRelation = () => {
 
   const onMatchRemove = async (matchId: string, targetUser: string) => {
     await removeMatch(matchId, appUser._id, targetUser);
-    refetchMatches(appUser._id);
+    refetchMatches();
     return true;
   };
 

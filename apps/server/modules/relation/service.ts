@@ -141,3 +141,97 @@ export const undoRelation = async (userId: string, itemId: string) => {
 
   return { ...relation, blocked: false };
 };
+
+export const getReceivedLikes = async (userId: string) => {
+  const userIdO = new mongoose.Types.ObjectId(userId);
+
+  const likes = await Relation.aggregate([
+    { $unwind: "$swipes" },
+    {
+      $match: {
+        $and: [
+          {
+            "swipes.uid": userIdO,
+            "swipes.type": { $in: ["like"] },
+          },
+        ],
+      },
+    },
+    {
+      $lookup: {
+        from: "users",
+        localField: "_id",
+        foreignField: "_id",
+        as: "userDetails",
+      },
+    },
+    {
+      $addFields: {
+        userData: { $arrayElemAt: ["$userDetails", 0] },
+        relation: "$swipes",
+      },
+    },
+    {
+      $match: {
+        userData: { $exists: true },
+      },
+    },
+    {
+      $lookup: {
+        from: "matches",
+        let: { userId: "$userData._id" },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $and: [{ $in: ["$$userId", "$match"] }, { $in: [userIdO, "$match"] }],
+              },
+            },
+          },
+        ],
+        as: "matches",
+      },
+    },
+    {
+      $match: {
+        matches: [],
+      },
+    },
+    {
+      $project: {
+        _id: 1,
+        createdAt: "$swipes.createdAt",
+        relation: 1,
+        "userData._id": 1,
+        "userData.name": "$userData.profile.firstName",
+        "userData.profileImage": {
+          $arrayElemAt: ["$userData.profile.images", 0],
+        },
+      },
+    },
+  ]);
+
+  return likes;
+};
+
+export const switchRelationType = async (relationId: string, userId: string, newType: string) => {
+  const relationIdO = new mongoose.Types.ObjectId(relationId);
+  const userIdO = new mongoose.Types.ObjectId(userId);
+  const relation = await Relation.updateOne(
+    { _id: relationIdO, "swipes.uid": userIdO },
+    { $set: { "swipes.$.type": newType } },
+    { upsert: true },
+  );
+  return relation;
+};
+
+export const onSwitchRelationType = async (relationId: string, userId: string, newType: string) => {
+  const relationIdO = new mongoose.Types.ObjectId(relationId);
+  const userIdO = new mongoose.Types.ObjectId(userId);
+  const relation = await Relation.updateOne(
+    { _id: relationIdO, "swipes.uid": userIdO },
+    { $set: { "swipes.$.type": newType } },
+    { upsert: true },
+  );
+  return relation;
+};

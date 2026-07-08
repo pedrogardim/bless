@@ -9,9 +9,9 @@ import {
     LoadingIndicator,
     CustomRefreshControl
 } from 'components';
-import { useGetUserMatchesQuery } from 'store/matchApi';
 import { searchValidation } from 'utils/searchUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function ChatList() {
     const { t } = useTranslation();
@@ -22,7 +22,7 @@ export default function ChatList() {
         data: chatList,
         isLoading,
         refetch
-    } = useGetUserMatchesQuery(appUser._id);
+    } = trpc.match.getByUserId.useQuery(appUser._id);
 
     const onItemPress = async (chat: any) => {
         router.push({

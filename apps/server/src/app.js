@@ -11,7 +11,6 @@ import mongoose from "mongoose";
 
 import { ad } from "./routes/adRoute.js";
 // import { auth } from "./routes/authRoute.js";
-import { match } from "./routes/matchRoute.js";
 import { message } from "./routes/messageRoute.js";
 import { relation } from "./routes/relationRoute.js";
 import { report } from "./routes/reportRoute.js";

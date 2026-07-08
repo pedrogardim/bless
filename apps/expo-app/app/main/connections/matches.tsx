@@ -1,12 +1,11 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { useGetUserMatchesQuery } from 'store/matchApi';
 import { NoResults, LoadingIndicator, CustomRefreshControl } from 'components';
 import { ScrollContainer, Text, UserPhoto } from 'uikit';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function Matches() {
     const { t } = useTranslation();
@@ -16,7 +15,7 @@ export default function Matches() {
         data: matches,
         isLoading,
         refetch
-    } = useGetUserMatchesQuery(appUser._id);
+    } = trpc.match.getByUserId.useQuery(appUser._id);
 
     const onItemPress = async (id: string, matchId: string) => {
         router.push({
@@ -37,7 +36,7 @@ export default function Matches() {
             className="p-4"
         >
             {matches?.length === 0 && <NoResults variant="matches" />}
-            {matches?.length > 0 && (
+            {matches && matches.length > 0 && (
                 <>
                     <Text className="text-gray-3 text-center mb-4">
                         {t('connections.match')}

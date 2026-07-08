@@ -15,12 +15,10 @@ import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
 import { ad } from "./src/routes/adRoute.js";
-import { match } from "./src/routes/matchRoute.js";
 import { message } from "./src/routes/messageRoute.js";
 import { relation } from "./src/routes/relationRoute.js";
 import { report } from "./src/routes/reportRoute.js";
 import { settings } from "./src/routes/settingsRoute.js";
-import { user } from "./src/routes/userRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
 import { socketHandler } from "./src/controllers/socketController.js";
 
@@ -38,7 +36,6 @@ export const start = async () => {
 
   app.register(multipart, { attachFieldsToBody: true });
   app.register(ad, { prefix: "/api/v1/ads" });
-  app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });

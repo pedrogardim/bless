@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import type { UserRecommendation } from 'types/user';
-import { deleteMatch } from 'store/matchesSlice';
 import { Input, Modal, Text } from 'uikit';
 import { reportUser } from 'utils/reportUtils';
 import checkValidation from 'utils/checkValidation';
 import useRelation from 'modules/relation/application/useRelation';
 import { trpc } from 'modules/common/trpc';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 interface ReportUserModalProps {
     show?: boolean;
@@ -28,14 +27,17 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
 }) => {
     const { t } = useTranslation();
     const appUser = useCurrentUser();
-    const { matches } = useSelector(state => state.matches);
     const [message, setMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
     const { onDislike } = useRelation();
     const utils = trpc.useUtils();
 
-    const dispatch = useDispatch();
+    const { mutate: deleteMatch } = trpc.match.delete.useMutation({
+        onSuccess: () => {
+            utils.recommendations.getForUser.invalidate();
+        }
+    });
 
     const handleOnType = (message: string) => {
         setErrorMessage('');
@@ -61,11 +63,7 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
         await onDislike(userProfile._id);
         await utils.recommendations.getForUser.invalidate();
 
-        matches.map(match => {
-            if (match._id === matchId) {
-                dispatch(deleteMatch(match));
-            }
-        });
+        if (matchId) deleteMatch({ matchId: matchId.toString() });
 
         onClose();
     };

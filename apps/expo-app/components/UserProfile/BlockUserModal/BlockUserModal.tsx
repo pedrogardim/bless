@@ -1,12 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
 import { Modal } from 'uikit';
 import type { UserRecommendation } from 'types/user';
-import { deleteMatch } from 'store/matchesSlice';
 import { trpc } from 'modules/common/trpc';
 import useRelation from 'modules/relation/application/useRelation';
-import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 interface BlockUserModalProps {
     show?: boolean;
@@ -25,22 +22,18 @@ const BlockUserModal: React.FC<BlockUserModalProps> = ({
     style
 }) => {
     const { t } = useTranslation();
-    const appUser = useCurrentUser();
-    const { matches } = useSelector(state => state.matches);
-    const dispatch = useDispatch();
     const { onDislike } = useRelation();
     const utils = trpc.useUtils();
+    const { mutate: deleteMatch } = trpc.match.delete.useMutation({
+        onSuccess: () => {
+            utils.recommendations.getForUser.invalidate();
+        }
+    });
 
     const handleOnBlock = async () => {
         // TODO - Revisar lógica para bloquear usuario
         await onDislike(userProfile._id);
-        await utils.recommendations.getForUser.invalidate();
-
-        matches.map(match => {
-            if (match._id === matchId) {
-                dispatch(deleteMatch(match));
-            }
-        });
+        if (matchId) deleteMatch({ matchId: matchId.toString() });
         onClose();
     };
 

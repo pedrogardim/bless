@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { ButtonIcon, Modal, Text, UserPhoto } from 'uikit';
 
-import { useLazyGetUserMatchesQuery } from 'store/matchApi';
 import useRelation from 'modules/relation/application/useRelation';
 import { trpc } from 'modules/common/trpc';
 
@@ -25,7 +24,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({
     const { showActionSheetWithOptions } = useActionSheet();
     const { onMatchRemove } = useRelation();
     const [openDeleteChatModal, setOpenDeleteChatModal] = useState(false);
-    const [refetchMatches] = useLazyGetUserMatchesQuery();
+    const { refetch: refetchMatches } = trpc.match.getByUserId.useQuery(userId);
 
     const { data: userProfile } = trpc.user.getProfile.useQuery({
         id: connectedUserId as string,
