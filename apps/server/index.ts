@@ -34,7 +34,6 @@ export const start = async () => {
 
   app.register(socketio);
 
-  app.register(user, { prefix: "/api/v1/users" });
   app.register(relation, { prefix: "/api/v1/relations" });
 
   app.register(multipart, { attachFieldsToBody: true });

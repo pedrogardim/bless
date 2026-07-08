@@ -10,7 +10,6 @@ import {
   updateUserEnergy,
   deleteUser,
   getRefererLink,
-  getCurrentUser,
 } from "./service";
 
 import {
@@ -22,6 +21,7 @@ import {
 } from "./schema";
 
 import { userSchema } from "@bless/types/user/schema";
+import { getUserIdFromCtx } from "../../utils/jwt";
 
 export const userRouter = t.router({
   get: procedure.input(getUserSchema).query(({ input }) => getUsers(input)),
@@ -33,9 +33,7 @@ export const userRouter = t.router({
   updateEnergy: procedure
     .input(updateEnergySchema)
     .mutation(({ input }) => updateUserEnergy(input)),
-  delete: procedure.input(z.string()).mutation(({ input, ctx }) => deleteUser(input)),
+  delete: procedure.mutation(({ ctx }) => deleteUser(getUserIdFromCtx(ctx))),
   getRefererLink: procedure.input(z.string()).query(({ input }) => getRefererLink(input)),
-  getCurrent: procedure.query(({ ctx }) =>
-    getCurrentUser(ctx.req.headers.authorization ?? "", ctx.req.server.jwt.decode),
-  ),
+  getCurrent: procedure.query(({ ctx }) => getUserById(getUserIdFromCtx(ctx))),
 });

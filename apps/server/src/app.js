@@ -16,7 +16,6 @@ import { message } from "./routes/messageRoute.js";
 import { relation } from "./routes/relationRoute.js";
 import { report } from "./routes/reportRoute.js";
 import { settings } from "./routes/settingsRoute.js";
-import { storage } from "./routes/storageRoute.js";
 // import { user } from './routes/userRoute.js';
 import { rewards } from "./routes/rewardsRoute.js";
 import { test } from "./routes/testRoute.js";

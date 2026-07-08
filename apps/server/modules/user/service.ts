@@ -105,11 +105,7 @@ export const deleteUser = async (id: string) => {
     { $match: { match: userId } },
     { $unwind: "$match" },
     { $match: { match: { $ne: userId } } },
-    {
-      $project: {
-        _id: 1,
-      },
-    },
+    { $project: { _id: 1 } },
   ];
 
   const matches = await Match.aggregate(pipeline);
@@ -176,11 +172,4 @@ export const isUserGold = async (id: string) => {
   const isTempGold = !!user.goldUntil && +new Date(user.goldUntil) > +new Date();
 
   return isPaidGold || isTempGold;
-};
-
-export const getCurrentUser = async (token: string, jwtDecode: (token: string) => any) => {
-  const decoded = jwtDecode(token);
-  const user = await User.findById(decoded.userId);
-  if (!user) return {};
-  return user;
 };
