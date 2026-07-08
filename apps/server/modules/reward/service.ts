@@ -1,15 +1,18 @@
 import mongoose from "mongoose";
-import User from "../../modules/user/model";
+import User from "../user/model";
 
-export const getUserReferrals = async (req, reply) => {
-  let userId = req.params.id;
+type AffiliateRewardType = "firstLikeReceived" | "firstConnection";
 
-  userId = mongoose.Types.ObjectId(userId);
+const isAffiliateRewardType = (rewardType: string): rewardType is AffiliateRewardType =>
+  rewardType === "firstLikeReceived" || rewardType === "firstConnection";
+
+export const getUserReferrals = async (userId: string) => {
+  const userIdObjectId = new mongoose.Types.ObjectId(userId);
 
   const referrals = await User.aggregate([
     {
       $match: {
-        referrerId: userId,
+        referrerId: userIdObjectId,
       },
     },
     {
@@ -30,15 +33,15 @@ export const getUserReferrals = async (req, reply) => {
   return referrals;
 };
 
-export const checkAndRewardAffiliate = async (rewardType, userId) => {
+export const checkAndRewardAffiliate = async (rewardType: string, userId: string) => {
+  if (!isAffiliateRewardType(rewardType)) return;
+
   const user = await User.findById(userId, {
-    isRewardCompleted: `$rewards.${rewardType}`,
     referrerId: 1,
+    rewards: 1,
   });
 
-  if (user.isRewardCompleted || !user.referrerId) return;
-
-  if (!(rewardType === "firstLikeReceived" || rewardType === "firstConnection")) return;
+  if (!user?.referrerId || user.rewards?.[rewardType]) return;
 
   if (rewardType === "firstLikeReceived") {
     const daysToReward = 1;
@@ -63,7 +66,7 @@ export const checkAndRewardAffiliate = async (rewardType, userId) => {
   return;
 };
 
-export const incrementDaysOfGold = async (userId, numberOfDays) => {
+export const incrementDaysOfGold = async (userId: string, numberOfDays: number) => {
   //aggregate for calculating the new goldUntil.
   //updateOne doesn't allow $ifNull
   // const aggregatedResults = await User.aggregate([

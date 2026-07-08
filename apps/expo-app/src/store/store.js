@@ -14,8 +14,6 @@ import { PersistGate } from 'redux-persist/integration/react';
 import appStatusReducer from './appStatusSlice';
 import profilingReducer from './profilingSlice';
 
-import { referralListApi } from './referralListApi';
-
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage
@@ -23,8 +21,7 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   appStatus: persistReducer(persistConfig, appStatusReducer),
-  profilingUser: profilingReducer,
-  [referralListApi.reducerPath]: referralListApi.reducer
+  profilingUser: profilingReducer
 });
 
 export const store = configureStore({
@@ -35,7 +32,7 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: ['persist/PERSIST']
       }
-    }).concat(referralListApi.middleware)
+    })
 });
 
 setupListeners(store.dispatch);

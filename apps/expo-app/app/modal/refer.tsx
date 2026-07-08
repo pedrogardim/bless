@@ -3,7 +3,6 @@ import { View, Share } from 'react-native';
 import { openURL } from 'expo-linking';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
-import { useGetReferralListQuery } from 'store/referralListApi';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { Container, Text, ScrollContainer, Button, ButtonIcon } from 'uikit';
 import {
@@ -14,6 +13,7 @@ import {
 import { LoadingIndicator } from 'components/LoadingIndicator';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 import { useUpdateUser } from 'modules/user/useUpdateUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function Refer() {
     const { t } = useTranslation();
@@ -22,7 +22,7 @@ export default function Refer() {
 
     const [affiliateUrl, setAffiliateUrl] = useState(appUser.affiliateUrl);
     const { getAffiliateUrl } = useBranchDeepLink(appUser._id);
-    const { data: referralItems, isLoading } = useGetReferralListQuery(appUser._id);
+    const { data: referralItems, isLoading } = trpc.reward.getUserReferrals.useQuery(appUser._id as string);
 
     const fetchAffiliateUrl = async () => {
         try {

@@ -14,13 +14,15 @@ import { appRouter } from "./trpc/router";
 import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
-import { report } from "./src/routes/reportRoute.js";
-import { rewards } from "./src/routes/rewardsRoute.js";
 import { socketHandler } from "./modules/socket/service";
 
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
 export const start = async () => {
+  await mongoose.connect(MONGODB_URI);
+
+  console.log("MongoDB connected...");
+
   const app = fastify({ logger });
 
   app.register(cookie);
@@ -28,17 +30,10 @@ export const start = async () => {
   app.register(socketio);
   app.register(multipart, { attachFieldsToBody: true });
 
-  app.register(report, { prefix: "/api/v1/report" });
-  app.register(rewards, { prefix: "/api/v1/rewards" });
-
   app.register(fastifyTRPCPlugin, {
     prefix: "/trpc",
     trpcOptions: { router: appRouter, createContext },
   });
-
-  await mongoose.connect(MONGODB_URI);
-
-  console.log("MongoDB connected...");
 
   await app.ready();
 
