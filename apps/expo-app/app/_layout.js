@@ -5,7 +5,7 @@ import {
   Stack,
   useRouter,
   usePathname,
-  useSearchParams
+  useGlobalSearchParams
 } from 'expo-router';
 import Constants from 'expo-constants';
 import { logEvent } from 'utils/analyticsUtils';
@@ -31,7 +31,7 @@ SplashScreen.preventAutoHideAsync();
 export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
+  const params = useGlobalSearchParams();
   const { background, gray } = theme.extend.colors;
 
   const [fontsLoaded, fontError] = useFonts({

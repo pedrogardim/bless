@@ -1,5 +1,5 @@
 import { BannerReferAFriend } from 'components/Banners';
-import { useRouter, useSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { openURL } from 'expo-linking';
 import Constants from 'expo-constants';
 import useSubscription from 'hooks/useSubscription';
@@ -25,7 +25,7 @@ const Feature: React.FC<{ label: string }> = ({ label }) => {
 export default function Paywall() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useSearchParams();
+  const params = useLocalSearchParams();
   const [currentOffering, setCurrentOffering] = useState(undefined);
   const [showModal, setShowModal] = useState(true);
   const [modalParams, setModalParams] = useState(params);
