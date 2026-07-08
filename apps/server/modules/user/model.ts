@@ -65,3 +65,15 @@ export const userSchema = new Schema<User>({
 });
 
 export default model<User>("User", userSchema);
+
+// Setup schema
+const deletedUserSchema = new Schema({
+  user: userSchema,
+  matches: [Object],
+  relations: [Object],
+  deletedBy: String,
+  deletedAt: Date,
+});
+
+// Export Contact model
+export const DeletedUser = model('DeletedUser', deletedUserSchema);

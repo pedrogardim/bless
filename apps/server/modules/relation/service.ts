@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import Relation from "./model";
 import User from "../user/model";
 import Match from "../match/model";
-import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
+import { checkAndRewardAffiliate } from "../reward/service";
 import { SaveRelationInput } from "@bless/types/relation/schema";
 import { deleteMatch, saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../notification/service";
@@ -10,7 +10,12 @@ import { checkAndUpdateEnergy } from "../energy/service";
 import { isUserGold } from "../user/service";
 import { t } from "../../assets/translations";
 
-export const listRelations = async (userId: string, type: string, limit?: number, skip?: number) => {
+export const listRelations = async (
+  userId: string,
+  type: string,
+  limit?: number,
+  skip?: number,
+) => {
   const typeQuery = {
     "swipes.type": type === "like" ? { $in: ["like", "superlike"] } : type,
   };

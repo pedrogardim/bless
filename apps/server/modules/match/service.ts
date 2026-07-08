@@ -2,11 +2,11 @@ import mongoose, { PipelineStage } from "mongoose";
 import Match from "./model";
 import User from "../user/model";
 import Message from "../message/model";
-import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
 import { SaveMatchInput } from "@bless/types/match/schema";
 import { energyActions } from "@bless/settings/energy";
 import { onSwitchRelationType } from "../relation/service";
 import { deleteFolder } from "../storage/service";
+import { checkAndRewardAffiliate } from "../reward/service";
 
 export const saveMatch = async (userId: string, { itemId, isInstant }: SaveMatchInput) => {
   const match = await Match.create({

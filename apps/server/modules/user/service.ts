@@ -2,13 +2,12 @@ import mongoose from "mongoose";
 //@ts-ignore
 // import branchio from "branchio-sdk";
 
-import User from "../user/model";
-import DeletedUser from "../../src/models/deletedUserModel";
+import User, { DeletedUser } from "../user/model";
 import Relation from "../relation/model";
 import Match from "../match/model";
 
-import { onRemoveMatch } from "../../src/controllers/matchController";
-import { calculateAffinity, calculateDistance } from "../../src/utils/affinityScore";
+import { deleteMatch } from "../match/service";
+import { calculateAffinity, calculateDistance } from "../../utils/affinityScore";
 
 import type { User as UserType } from "@bless/types/user/type";
 
@@ -110,7 +109,7 @@ export const deleteUser = async (id: string) => {
 
   const matches = await Match.aggregate(pipeline);
 
-  const removedMatches = await Promise.all(matches.map((m) => onRemoveMatch(m._id)));
+  const removedMatches = await Promise.all(matches.map((m) => deleteMatch(m._id)));
 
   const removedRelation = await Relation.findOneAndDelete({ _id: userId });
   const removedUser = await User.findOneAndDelete({ _id: userId });
