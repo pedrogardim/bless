@@ -12,8 +12,6 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import appStatusReducer from './appStatusSlice';
-import appSettingsReducer from './appSettingsSlice';
-import adsReducer from './adsSlice';
 import profilingReducer from './profilingSlice';
 
 import { referralListApi } from './referralListApi';
@@ -25,8 +23,6 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   appStatus: persistReducer(persistConfig, appStatusReducer),
-  appSettings: persistReducer(persistConfig, appSettingsReducer),
-  ads: adsReducer,
   profilingUser: profilingReducer,
   [referralListApi.reducerPath]: referralListApi.reducer
 });
