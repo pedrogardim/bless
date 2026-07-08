@@ -14,9 +14,7 @@ import { appRouter } from "./trpc/router";
 import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
-import { ad } from "./src/routes/adRoute.js";
 import { message } from "./src/routes/messageRoute.js";
-import { relation } from "./src/routes/relationRoute.js";
 import { report } from "./src/routes/reportRoute.js";
 import { settings } from "./src/routes/settingsRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
@@ -32,10 +30,7 @@ export const start = async () => {
 
   app.register(socketio);
 
-  app.register(relation, { prefix: "/api/v1/relations" });
-
   app.register(multipart, { attachFieldsToBody: true });
-  app.register(ad, { prefix: "/api/v1/ads" });
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });

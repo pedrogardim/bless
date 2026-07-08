@@ -9,7 +9,6 @@ import cors from "@fastify/cors";
 
 import mongoose from "mongoose";
 
-import { ad } from "./routes/adRoute.js";
 // import { auth } from "./routes/authRoute.js";
 import { message } from "./routes/messageRoute.js";
 import { relation } from "./routes/relationRoute.js";
@@ -39,7 +38,6 @@ export const build = async (opts = {}) => {
   app.register(jwt, { secret: process.env.JWT_SECRET });
   app.register(socketio);
   app.register(multipart, { attachFieldsToBody: true });
-  app.register(ad, { prefix: "/api/v1/ads" });
   //   app.register(auth, { prefix: "/api/v1/auth" });
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(relation, { prefix: "/api/v1/relations" });
