@@ -3,10 +3,6 @@ import { useRouter } from 'expo-router';
 import useEnergy from 'hooks/useEnergy';
 import { useSubscription } from 'modules/subscription/application/useSubscription';
 import { removeMatch } from 'utils/relationUtils';
-import {
-  useLazyGetDislikesQuery,
-  useLazyGetLikesQuery
-} from 'store/relationApi';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useRelation = () => {
@@ -14,20 +10,21 @@ const useRelation = () => {
   const { updateEnergy } = useEnergy();
   const appUser = useCurrentUser();
   const { isUserGold, showSubscriptionModal } = useSubscription();
-
-  // TODO: Refactor to use trpc hooks
-  const { refetch: refetchMatches } = trpc.match.getByUserId.useQuery(
-    appUser._id
-  );
-
-  const [refetchDislikes] = useLazyGetDislikesQuery();
-  const [refetchLikes] = useLazyGetLikesQuery();
+  const utils = trpc.useUtils();
 
   const { mutateAsync: saveRelation, isPending: isLoadingRelation } =
     trpc.relation.save.useMutation();
 
   const { mutateAsync: undoRelation, isPending: isLoadingUndo } =
     trpc.relation.undo.useMutation();
+
+  const invalidateRelationQueries = async () => {
+    await Promise.all([
+      utils.relation.list.invalidate(),
+      utils.relation.getReceivedLikes.invalidate(),
+      utils.match.getByUserId.invalidate(appUser._id)
+    ]);
+  };
 
   const onUndo = async (id: string) => {
     if (!isUserGold()) return { blocked: true };
@@ -42,12 +39,11 @@ const useRelation = () => {
       itemId: id,
       type: 'superlike'
     });
-
-    appUser._id;
+    await invalidateRelationQueries();
 
     router.replace({
       pathname: '/modal/match',
-      params: { userProfileId: id, matchId }
+      params: { userProfileId: id, matchId: matchId?.toString() }
     });
     return { blocked };
   };
@@ -62,12 +58,12 @@ const useRelation = () => {
     });
 
     if (blocked) return { blocked: true };
-    refetchLikes(appUser._id);
+    await invalidateRelationQueries();
 
     if (likeBack)
       router.replace({
         pathname: '/modal/match',
-        params: { userProfileId: id, matchId }
+        params: { userProfileId: id, matchId: matchId?.toString() }
       });
 
     return { blocked, likeBack };
@@ -80,14 +76,14 @@ const useRelation = () => {
     const { blocked } = await saveRelation({ itemId: id, type: 'dislike' });
 
     if (blocked) return { blocked: true };
-    refetchDislikes(appUser._id);
+    await invalidateRelationQueries();
 
     return { blocked };
   };
 
   const onMatchRemove = async (matchId: string, targetUser: string) => {
     await removeMatch(matchId, appUser._id, targetUser);
-    refetchMatches();
+    await utils.match.getByUserId.invalidate(appUser._id);
     return true;
   };
 

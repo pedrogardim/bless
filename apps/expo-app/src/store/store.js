@@ -14,12 +14,9 @@ import { PersistGate } from 'redux-persist/integration/react';
 import appStatusReducer from './appStatusSlice';
 import appSettingsReducer from './appSettingsSlice';
 import messagesReducer from './messagesSlice';
-import cardsReducer from './cardsSlice';
 import adsReducer from './adsSlice';
-import relationsReducer from './relationsSlice';
 import profilingReducer from './profilingSlice';
 
-import { relationApi } from './relationApi';
 import { referralListApi } from './referralListApi';
 
 const persistConfig = {
@@ -32,11 +29,8 @@ const rootReducer = combineReducers({
   appUser: persistReducer(persistConfig, appUserReducer),
   appSettings: persistReducer(persistConfig, appSettingsReducer),
   messages: messagesReducer,
-  cards: cardsReducer,
   ads: adsReducer,
-  relations: relationsReducer,
   profilingUser: profilingReducer,
-  [relationApi.reducerPath]: relationApi.reducer,
   [referralListApi.reducerPath]: referralListApi.reducer
 });
 
@@ -48,9 +42,7 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: ['persist/PERSIST']
       }
-    })
-      .concat(relationApi.middleware)
-      .concat(referralListApi.middleware)
+    }).concat(referralListApi.middleware)
 });
 
 setupListeners(store.dispatch);

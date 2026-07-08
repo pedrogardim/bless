@@ -41,7 +41,6 @@ export const build = async (opts = {}) => {
   app.register(multipart, { attachFieldsToBody: true });
   app.register(ad, { prefix: "/api/v1/ads" });
   //   app.register(auth, { prefix: "/api/v1/auth" });
-  app.register(match, { prefix: "/api/v1/matches" });
   app.register(message, { prefix: "/api/v1/messages" });
   app.register(relation, { prefix: "/api/v1/relations" });
   app.register(report, { prefix: "/api/v1/report" });

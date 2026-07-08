@@ -6,9 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { Modal, ScrollContainer, Text, UserPhoto } from 'uikit';
 import { NoResults, LoadingIndicator, CustomRefreshControl } from 'components';
 import useEnergy from 'hooks/useEnergy';
-import { useGetReceivedLikesQuery } from 'store/relationApi';
 import { isUserGold } from 'utils/planUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function LikesReceived() {
     const router = useRouter();
@@ -23,7 +23,7 @@ export default function LikesReceived() {
         data: receivedLikes,
         isLoading,
         refetch
-    } = useGetReceivedLikesQuery(appUser._id);
+    } = trpc.relation.getReceivedLikes.useQuery();
 
     const onItemPress = (userId: string) => {
         if (!isUserGold(appUser)) {
@@ -57,7 +57,7 @@ export default function LikesReceived() {
                 className="p-4"
             >
                 {receivedLikes?.length === 0 && <NoResults variant="likesReceived" />}
-                {receivedLikes?.length > 0 && (
+                {receivedLikes && receivedLikes.length > 0 && (
                     <>
                         <Text className="text-gray-3 text-center mb-4">
                             {t('connections.likesReceived')}

@@ -1,26 +1,24 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useSelector, useDispatch } from 'react-redux';
 import moment from 'moment';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollContainer, Text, UserPhoto } from 'uikit';
 import { NoResults, LoadingIndicator, CustomRefreshControl } from 'components';
-import { undoRelation } from 'store/relationsSlice';
-import { useGetDislikesQuery } from 'store/relationApi';
 import { isUserGold } from 'utils/planUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function Dislikes() {
     const { t } = useTranslation();
-    const dispatch = useDispatch();
     const router = useRouter();
     const appUser = useCurrentUser();
     const {
         data: dislikes,
         isLoading,
         refetch
-    } = useGetDislikesQuery(appUser._id);
+    } = trpc.relation.list.useQuery({ userId: appUser._id, type: 'dislikes' });
+    const { mutateAsync: undoRelation } = trpc.relation.undo.useMutation();
 
     const onItemPress = async (id: string) => {
         router.push({
@@ -40,7 +38,7 @@ export default function Dislikes() {
             });
             return;
         }
-        await dispatch(undoRelation(appUser._id, userId, 'dislikes'));
+        await undoRelation(userId);
         refetch();
     };
 
@@ -56,7 +54,7 @@ export default function Dislikes() {
             className="p-4"
         >
             {dislikes?.length === 0 && <NoResults variant="dislikes" />}
-            {dislikes?.length > 0 && (
+            {dislikes && dislikes.length > 0 && (
                 <>
                     <Text className="text-gray-3 text-center mb-4">
                         {t('connections.dislikes')}

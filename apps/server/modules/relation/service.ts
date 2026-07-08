@@ -3,13 +3,82 @@ import Relation from "./model";
 import User from "../user/model";
 import Match from "../match/model";
 import { checkAndRewardAffiliate } from "../../src/controllers/rewardController";
-import { onRemoveMatch } from "../../src/controllers/matchController";
 import { SaveRelationInput } from "@bless/types/relation/schema";
-import { saveMatch } from "../match/service";
+import { deleteMatch, saveMatch } from "../match/service";
 import { sendExpoPushNotification } from "../notification/service";
 import { checkAndUpdateEnergy } from "../energy/service";
 import { isUserGold } from "../user/service";
 import { t } from "../../assets/translations";
+
+export const listRelations = async (userId: string, type: string, limit?: number, skip?: number) => {
+  const typeQuery = {
+    "swipes.type": type === "like" ? { $in: ["like", "superlike"] } : type,
+  };
+
+  const userIdO = new mongoose.Types.ObjectId(userId);
+
+  const relations = await Relation.aggregate([
+    { $match: { _id: userIdO } },
+    { $unwind: "$swipes" },
+    { $match: typeQuery },
+    {
+      $lookup: {
+        from: "users",
+        localField: "swipes.uid",
+        foreignField: "_id",
+        as: "userDetails",
+      },
+    },
+    {
+      $addFields: {
+        type: "$swipes.type",
+        createdAt: "$swipes.createdAt",
+        userData: { $arrayElemAt: ["$userDetails", 0] },
+      },
+    },
+    {
+      $match: {
+        userData: { $exists: true },
+      },
+    },
+    {
+      $lookup: {
+        from: "matches",
+        let: { userId: "$userData._id" },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $and: [{ $in: ["$$userId", "$match"] }, { $in: [userIdO, "$match"] }],
+              },
+            },
+          },
+        ],
+        as: "matches",
+      },
+    },
+    {
+      $match: {
+        matches: [],
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        type: 1,
+        matches: 1,
+        createdAt: 1,
+        "userData._id": 1,
+        "userData.name": 1,
+        "userData.profileImage": { $first: "$userData.profile.images" },
+      },
+    },
+    { $sort: { createdAt: -1 } },
+    { $skip: skip ? skip : 0 },
+    { $limit: limit ? limit : 10 },
+  ]);
+  return relations || [];
+};
 
 export const saveRelation = async (
   userId: string,
@@ -137,7 +206,7 @@ export const undoRelation = async (userId: string, itemId: string) => {
 
   // Check match existance
   const match = await Match.findOne({ match: { $all: [userId, itemId] } });
-  if (match) await onRemoveMatch(match._id);
+  if (match) await deleteMatch(match._id.toString(), userId, itemId);
 
   return { ...relation, blocked: false };
 };

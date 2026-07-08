@@ -8,12 +8,6 @@ import { LoadingIndicator } from 'components/LoadingIndicator';
 
 import useActionBarScroll from './useActionBarScroll';
 
-import {
-    useLazyGetDislikesQuery,
-    useLazyGetLikesQuery,
-    useLazyGetReceivedLikesQuery
-} from 'store/relationApi';
-
 import { useTranslation } from 'react-i18next';
 import SwipeScreenButtons from 'modules/recommendation/components/CardDeck/partials/SwipeScreenButtons';
 import useRelation from 'modules/relation/application/useRelation';
@@ -50,11 +44,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
 
     const { scrollHandler, actionBarStyle } = useActionBarScroll();
 
-    const { refetch: refetchMatches } = trpc.match.getByUserId.useQuery(appUser._id);
-    const [refetchDislikes] = useLazyGetDislikesQuery();
-    const [refetchLikes] = useLazyGetLikesQuery();
-    const [refetchReceivedLikes] = useLazyGetReceivedLikesQuery();
-
     const { data: userProfile } = trpc.user.getProfile.useQuery({
         id: itemId as string,
         targetId: appUser._id as string
@@ -63,14 +52,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
     const [instantBlockModal, setInstantBlockModal] = useState(false);
     const [openDeleteMatchModal, setOpenDeleteMatchModal] = useState(false);
 
-    const refetchCurrentScreen = {
-        likes: refetchLikes,
-        dislikes: refetchDislikes,
-        likesReceived: refetchReceivedLikes,
-        matches: refetchMatches,
-        discover: () => { }
-    }[screenType];
-
     const handleDislikePress = async () => {
         if (screenType === 'matches') {
             setOpenDeleteMatchModal(true);
@@ -78,7 +59,6 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
             const { blocked } = await onDislike(itemId);
             if (blocked) return;
             removeRecommendation(itemId);
-            refetchCurrentScreen(appUser._id);
             router.back();
         }
     };
@@ -87,21 +67,19 @@ const ConnectActionBarWrapper: FC<ConnectButtonBarProps> = ({
         const { blocked, likeBack } = await onLike(itemId);
         if (blocked) return;
         removeRecommendation(itemId);
-        refetchCurrentScreen(appUser._id);
         if (!likeBack) router.back();
     };
 
     const handleInstantLikePress = async () => {
-        if (userProfile.preferences.blockInstant) return setInstantBlockModal(true);
+        if (userProfile?.preferences?.blockInstant) return setInstantBlockModal(true);
 
         const { blocked } = await onInstantLike(itemId);
         if (blocked) return;
         removeRecommendation(itemId);
-        refetchCurrentScreen(appUser._id);
     };
 
     const handleDeleteMatch = async () => {
-        await onMatchRemove(matchId as string, appUser._id, itemId as string);
+        await onMatchRemove(matchId as string, itemId as string);
         setOpenDeleteMatchModal(false);
         router.back();
     };
