@@ -31,16 +31,7 @@ export default function Index() {
         const checkUserStatus = async () => {
             const jwtToken = await AsyncStorage.getItem('jwtToken');
             if (jwtToken) {
-                //TEST jwtToken (expired, etc)
-                // try {
-                //   await authRequest('test');
-                // } catch (err) {
-                //   if ((err as AxiosError).response?.status === 401) {
-                //     console.log('>>>>Token expired');
-                //     await AsyncStorage.removeItem('jwtToken');
-                //     router.replace('/login');
-                //   }
-                // }
+                // TODO: Check JWT token
             }
             if (appUser?._id && !isUserComplete) {
                 purchaseLogin();

@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { UserRecommendation } from 'types/user';
 import { Input, Modal, Text } from 'uikit';
-import { reportUser } from 'utils/reportUtils';
 import checkValidation from 'utils/checkValidation';
 import useRelation from 'modules/relation/application/useRelation';
 import { trpc } from 'modules/common/trpc';
@@ -32,6 +31,12 @@ const ReportUserModal: React.FC<ReportUserModalProps> = ({
 
     const { onDislike } = useRelation();
     const utils = trpc.useUtils();
+
+    const { mutateAsync: reportUser } = trpc.report.reportUser.useMutation({
+        onSuccess: () => {
+            utils.recommendations.getForUser.invalidate();
+        }
+    });
 
     const { mutate: deleteMatch } = trpc.match.delete.useMutation({
         onSuccess: () => {

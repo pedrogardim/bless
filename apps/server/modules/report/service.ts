@@ -1,8 +1,12 @@
-import Report from '../models/reportModel.js';
-import Match from '../models/matchModel.js';
+import Report from "./model";
+import Match from "../match/model";
 
-export const reportUser = async (req, res) => {
-  const { targetId, reporterId, message, matchId } = req.body;
+export const reportUser = async (
+  targetId: string,
+  reporterId: string,
+  message: string,
+  matchId?: string,
+) => {
   const report = await Report.create({
     targetId,
     reporterId,

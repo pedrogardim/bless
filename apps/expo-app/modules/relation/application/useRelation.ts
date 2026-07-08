@@ -2,7 +2,6 @@ import { trpc } from 'modules/common/trpc';
 import { useRouter } from 'expo-router';
 import useEnergy from 'hooks/useEnergy';
 import { useSubscription } from 'modules/subscription/application/useSubscription';
-import { removeMatch } from 'utils/relationUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useRelation = () => {
@@ -17,6 +16,9 @@ const useRelation = () => {
 
   const { mutateAsync: undoRelation, isPending: isLoadingUndo } =
     trpc.relation.undo.useMutation();
+
+  const { mutateAsync: deleteMatch, isPending: isLoadingDeleteMatch } =
+    trpc.match.delete.useMutation();
 
   const invalidateRelationQueries = async () => {
     await Promise.all([
@@ -82,7 +84,11 @@ const useRelation = () => {
   };
 
   const onMatchRemove = async (matchId: string, targetUser: string) => {
-    await removeMatch(matchId, appUser._id, targetUser);
+    await deleteMatch({
+      matchId,
+      sourceUserId: appUser._id,
+      targetUserId: targetUser
+    });
     await utils.match.getByUserId.invalidate(appUser._id);
     return true;
   };

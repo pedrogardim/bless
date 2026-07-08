@@ -1,7 +1,6 @@
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { t } from 'i18next';
-import { authRequest } from './http';
 import Constants from 'expo-constants';
 
 export const getExpoPushToken = async () => {
