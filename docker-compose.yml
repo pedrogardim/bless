@@ -3,6 +3,7 @@ services:
     build: .
     ports:
       - "3000:3000"
+    working_dir: /app/apps/server
     volumes:
       - .:/app
       - /app/node_modules
@@ -11,7 +12,7 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - PORT=${PORT}
       - NODE_ENV=development
-    command: pnpm dev
+    command: corepack pnpm dev
 
   mongo-express:
     image: mongo-express:latest
