@@ -1,6 +1,5 @@
 import { trpc } from 'modules/common/trpc';
 import { useRouter } from 'expo-router';
-import { useSelector } from 'react-redux';
 import useEnergy from 'hooks/useEnergy';
 import { useSubscription } from 'modules/subscription/application/useSubscription';
 import { removeMatch } from 'utils/relationUtils';
@@ -9,12 +8,12 @@ import {
   useLazyGetDislikesQuery,
   useLazyGetLikesQuery
 } from 'store/relationApi';
-import { RootState } from 'types/store';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useRelation = () => {
   const router = useRouter();
   const { updateEnergy } = useEnergy();
-  const { appUser } = useSelector((state: RootState) => state.appUser);
+  const appUser = useCurrentUser();
   const { isUserGold, showSubscriptionModal } = useSubscription();
 
   // TODO: Refactor to use trpc hooks
@@ -84,10 +83,7 @@ const useRelation = () => {
     return { blocked };
   };
 
-  const onMatchRemove = async (
-    matchId: string,
-    targetUser: string
-  ) => {
+  const onMatchRemove = async (matchId: string, targetUser: string) => {
     await removeMatch(matchId, appUser._id, targetUser);
     refetchMatches(appUser._id);
     return true;

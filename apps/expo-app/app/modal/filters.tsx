@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
 
 import {
     Button,
@@ -16,12 +14,13 @@ import {
 
 import { trpc } from 'modules/common/trpc';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 
 export default function Filter() {
     const { t } = useTranslation();
-    const dispatch = useDispatch();
     const router = useRouter();
     const appUser = useCurrentUser();
+    const { mutateAsync: updateUser } = useUpdateUser();
     const [userFilter, setUserFilter] = useState(appUser.filter);
     const { relationship, children, ageRange, distance, sortMode } = userFilter;
     const utils = trpc.useUtils();
@@ -60,13 +59,14 @@ export default function Filter() {
     ];
 
     const onSave = async () => {
-        await dispatch(
-            updateUser(appUser._id, {
+        await updateUser({
+            id: appUser._id,
+            data: {
                 ...appUser,
                 filter: userFilter,
                 recommendations: []
-            })
-        );
+            }
+        });
 
         await utils.recommendations.getForUser.invalidate();
         router.back();

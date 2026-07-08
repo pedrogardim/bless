@@ -4,9 +4,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Container, Image, StatusTag, Text } from 'uikit';
 import { LoadingIndicator } from 'components';
-import { useSelector } from 'react-redux';
-import { useGetUserProfileQuery } from 'store/userApi';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function Match() {
     const { t } = useTranslation();
@@ -14,9 +13,9 @@ export default function Match() {
     const router = useRouter();
     const { userProfileId, matchId } = useLocalSearchParams();
 
-    const { data: userProfile, isLoading } = useGetUserProfileQuery({
-        _id: userProfileId,
-        targetId: appUser._id
+    const { data: userProfile, isLoading } = trpc.user.getProfile.useQuery({
+        id: userProfileId as string,
+        targetId: appUser._id as string
     });
 
     if (isLoading) return <LoadingIndicator />;

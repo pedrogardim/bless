@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Platform, Alert } from 'react-native';
 import Purchases from 'react-native-purchases';
 import { useTranslation } from 'react-i18next';
-import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 import Constants from 'expo-constants';
 
@@ -13,7 +12,7 @@ const { iosRevCatKey, androidRevCatKey } =
 const useSubscription = () => {
   const [isLoading, setIsLoading] = useState(false);
   const appUser = useCurrentUser();
-  const dispatch = useDispatch();
+  const { mutateAsync: updateUser } = useUpdateUser();
   const { t } = useTranslation();
 
   const checkUpdateUserPlan = async customerInfo => {

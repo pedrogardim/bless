@@ -1,26 +1,27 @@
 import { useEffect, useCallback } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { updateUser, setUser } from 'store/appUserSlice';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { clearAppStatus } from 'store/appStatusSlice';
 import { deepEqual } from 'utils/deepEqual';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { authRequest } from 'utils/http';
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
 import { updateUserId } from 'utils/analyticsUtils';
 
 import useNotificationsListeners from './useNotificationListeners';
 import useBadgeCounter from './useBadgeCounter';
+import { trpc } from 'modules/common/trpc';
 
 const useAppInit = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const router = useRouter();
   const appUser = useCurrentUser();
+  const { mutateAsync: updateUser } = useUpdateUser();
+
   const { location: currentLocation, expoPushTokens: currentPushTokens } =
     appUser;
   useNotificationsListeners();
@@ -34,11 +35,11 @@ const useAppInit = () => {
     const [location, token, { data: dbUser }] = await Promise.all([
       getLocation(),
       getExpoPushToken(),
-      authRequest(`users/${appUser._id}`)
+      trpc.user.getById.query({ id: appUser._id })
     ]);
 
     if (dbUser === null) {
-      dispatch(setUser({}));
+      // TODO: dispatch(setUser({}));
       await AsyncStorage.removeItem('jwtToken');
       dispatch(clearAppStatus());
       router.replace('/login');
@@ -80,7 +81,7 @@ const useAppInit = () => {
       })
     };
 
-    dispatch(updateUser(appUser._id, updatedUser));
+    updateUser({ id: appUser._id, data: updatedUser });
     return true;
     //TODO: revisar dependecias
   }, [dispatch]);

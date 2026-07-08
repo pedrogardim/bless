@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, Share } from 'react-native';
-import { useSelector, useDispatch } from 'react-redux';
 import { openURL } from 'expo-linking';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
-import { updateUser } from 'store/appUserSlice';
 import { useGetReferralListQuery } from 'store/referralListApi';
 import useBranchDeepLink from 'hooks/useBranchDeepLink';
 import { Container, Text, ScrollContainer, Button, ButtonIcon } from 'uikit';
@@ -14,27 +12,24 @@ import {
     HeaderImage
 } from 'components/Refer/partials';
 import { LoadingIndicator } from 'components/LoadingIndicator';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 
 export default function Refer() {
     const { t } = useTranslation();
-    const dispatch = useDispatch();
-
     const appUser = useCurrentUser();
+    const { mutateAsync: updateUser } = useUpdateUser();
 
     const [affiliateUrl, setAffiliateUrl] = useState(appUser.affiliateUrl);
     const { getAffiliateUrl } = useBranchDeepLink(appUser._id);
-    const { data: referralItems, isLoading } = useGetReferralListQuery(
-        appUser._id
-    );
+    const { data: referralItems, isLoading } = useGetReferralListQuery(appUser._id);
 
     const fetchAffiliateUrl = async () => {
         try {
             const url = await getAffiliateUrl();
             if (url) {
                 setAffiliateUrl(url);
-                await dispatch(
-                    updateUser(appUser._id, { ...appUser, affiliateUrl: url })
-                );
+                await updateUser({ id: appUser._id, data: { ...appUser, affiliateUrl: url } })
             }
         } catch (error) {
             console.error('Error fetching affiliate URL:', error);

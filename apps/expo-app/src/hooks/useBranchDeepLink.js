@@ -1,10 +1,10 @@
-import { authRequest } from 'utils/http';
+import { trpc } from 'modules/common/trpc';
 
 const useBranchDeepLink = userId => {
   const getReferrerId = async () => null;
 
   const getAffiliateUrl = async () => {
-    const response = await authRequest(`users/getReferrerLink/${userId}`);
+    const response = await trpc.user.getRefererLink.query({ id: userId });
     return response.data;
   };
 

@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { setAppStatusVar } from 'store/appStatusSlice';
-import { updateUserEnergy } from 'store/appUserSlice';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
@@ -28,6 +28,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { showModal } = useModal();
   const router = useRouter();
   const dispatch = useDispatch();
+  const { mutateAsync: updateUser } = useUpdateUser();
 
   const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];

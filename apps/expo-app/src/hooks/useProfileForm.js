@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUser } from 'store/appUserSlice';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { setProfilingUserKey, setProfilingUser } from 'store/profilingSlice';
 import checkValidation from 'utils/checkValidation';
 import { deepEqual } from 'utils/deepEqual';
@@ -15,6 +15,8 @@ const useProfileForm = () => {
   const router = useRouter();
 
   const appUser = useCurrentUser();
+  const { mutateAsync: updateUser } = useUpdateUser();
+
   const { profilingUser } = useSelector(state => state.profilingUser);
   const [errors, setErrors] = useState({});
   const isModified = useRef(false);
@@ -23,9 +25,11 @@ const useProfileForm = () => {
   const onSave = async () => {
     const updatedRewardsAndEnergy = checkRewards(profilingUser);
     // TODO: THIS IS NOT SAFE
-    await dispatch(
-      updateUser(appUser._id, { ...profilingUser, ...updatedRewardsAndEnergy })
-    );
+    await updateUser({
+      id: appUser._id,
+      data: { ...profilingUser, ...updatedRewardsAndEnergy }
+    });
+
     isModified.current = false;
     router.back();
   };

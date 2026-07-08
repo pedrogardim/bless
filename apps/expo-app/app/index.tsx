@@ -5,8 +5,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Container } from 'uikit';
 import useSubscription from 'hooks/useSubscription';
-import { setUser } from 'store/appUserSlice';
-import { authRequest } from 'utils/http';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 export default function Index() {
@@ -40,7 +38,6 @@ export default function Index() {
                 //   if ((err as AxiosError).response?.status === 401) {
                 //     console.log('>>>>Token expired');
                 //     await AsyncStorage.removeItem('jwtToken');
-                //     dispatch(setUser({ _id: null }));
                 //     router.replace('/login');
                 //   }
                 // }

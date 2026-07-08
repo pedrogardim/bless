@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Dimensions, View } from 'react-native';
 
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useSelector } from 'react-redux';
 
 import Swiper from 'react-native-swiper';
 
@@ -29,24 +28,23 @@ import {
     LoadingIndicator
 } from 'components';
 
-import { useGetUserProfileQuery } from 'store/userApi';
 import { isUserGold } from 'utils/planUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
 
 export default function UserProfile() {
     const router = useRouter();
     const screenHeight = Dimensions.get('screen').height;
     const { t } = useTranslation();
     const appUser = useCurrentUser();
-    // const { userProfile } = useSelector(state => state.appStatus.appStatus);
     const [openBlockModal, setOpenBlockModal] = useState(false);
     const [openReportModal, setOpenReportModal] = useState(false);
     const params = useLocalSearchParams();
     const { userProfileId, hideActionBar } = params;
 
-    const { data: userProfile, isLoading } = useGetUserProfileQuery({
-        _id: userProfileId,
-        targetId: appUser._id
+    const { data: userProfile, isLoading } = trpc.user.getProfile.useQuery({
+        id: userProfileId as string,
+        targetId: appUser._id as string
     });
 
     const isUserOnline =

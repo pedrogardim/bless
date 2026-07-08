@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Container, Toggle, Text, Button, TextLink, Modal } from 'uikit';
 import { View } from 'react-native';
 import { Stack, useNavigation, useRouter } from 'expo-router';
-import { useDispatch } from 'react-redux';
-import { logoutUser, deleteUser, updateUser } from 'store/appUserSlice';
 import { isUserGold } from 'utils/planUtils';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { useUpdateUser } from 'modules/user/useUpdateUser';
+import { useLogout } from 'modules/auth/useLogout';
+import { useDeleteUser } from 'modules/user/useDeleteUser';
 
 const DEFAULT_PREFERENCES = {
     invisibleMode: false,
@@ -21,8 +22,11 @@ export default function Preferences() {
     const { t } = useTranslation();
     const router = useRouter();
     const navigation = useNavigation();
-    const dispatch = useDispatch();
     const appUser = useCurrentUser();
+    const { mutateAsync: updateUser } = useUpdateUser();
+    const logoutUser = useLogout();
+    const deleteUser = useDeleteUser();
+
     const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
     const [isModified, setIsModified] = useState(false);
     const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
@@ -44,7 +48,7 @@ export default function Preferences() {
 
     const onLogout = async () => {
         try {
-            await dispatch(logoutUser(appUser));
+            await logoutUser();
             router.replace('/login');
         } catch (e) {
             console.log('logout error', e);
@@ -54,7 +58,7 @@ export default function Preferences() {
 
     const onDeleteAccount = async () => {
         setOpenDeleteAccountModal(false);
-        await dispatch(deleteUser(appUser._id));
+        await deleteUser();
         router.replace('/onboarding');
     };
 
@@ -67,7 +71,7 @@ export default function Preferences() {
     useEffect(() => {
         const event = navigation.addListener('beforeRemove', async () => {
             if (isModified && appUser?._id) {
-                await dispatch(updateUser(appUser._id, { ...appUser, preferences }));
+                await updateUser({ id: appUser._id, data: { ...appUser, preferences } });
             }
         });
         return () => {

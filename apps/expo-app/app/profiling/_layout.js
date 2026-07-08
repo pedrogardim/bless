@@ -2,8 +2,6 @@ import React, { useEffect, useCallback } from 'react';
 import { useRouter, Stack } from 'expo-router';
 import { Alert } from 'react-native';
 import { setProfilingUser } from 'store/profilingSlice';
-import { setUser } from 'store/appUserSlice';
-import { useSelector, useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { ButtonIcon } from 'uikit';
 import { logEvent } from 'utils/analyticsUtils';
@@ -13,7 +11,6 @@ import { useCurrentUser } from 'modules/user/useCurrentUser';
 const OnboardingStack = () => {
   const router = useRouter();
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const appUser = useCurrentUser();
   const { colors } = theme.extend;
 
@@ -54,7 +51,7 @@ const OnboardingStack = () => {
         {
           text: t('auth.logout'),
           onPress: () => {
-            dispatch(setUser({}));
+            // TODO: dispatch(setUser({}));
             router.replace('/login');
           }
         }
