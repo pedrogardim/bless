@@ -1,31 +1,60 @@
 import { useState, useContext, useEffect, useCallback } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { SocketContext } from '../context/socket';
+import { useDispatch } from 'react-redux';
+import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 
-import {
-  loadMessages,
-  addLocalMessage,
-  saveMessage,
-  loadMoreMessages
-} from 'store/messagesSlice';
-import { clearChat } from 'store/messagesSlice';
-
+import { trpc } from 'modules/common/trpc';
 import { usePickImage } from 'modules/storage/application/usePickImage';
 import { useUploadFile } from 'modules/storage/application/useUploadFile';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { SocketContext } from '../context/socket';
 
 const useChatConnection = ({ matchId, userId }) => {
   const dispatch = useDispatch();
   const socket = useContext(SocketContext);
+  const queryClient = useQueryClient();
+  const appUser = useCurrentUser();
+  const trpcClient = trpc.useUtils().client;
+
   const { pickAndUploadImage, isPending: isImagePending } = usePickImage();
   const { uploadFile, isPending: isAudioPending } = useUploadFile();
 
+  const { mutateAsync: saveMessage } = trpc.message.send.useMutation();
+
   const [typingText, setTypingText] = useState(false);
 
-  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+  const {
+    data: { messages = [] },
+    fetchNextPage,
+    hasNextPage,
+    isLoading,
+    isFetchingNextPage,
+    refetch: refetchMessages
+  } = useInfiniteQuery({
+    queryKey: ['messages'],
+    queryFn: ({ pageParam }) =>
+      trpcClient.message.list.query({
+        conversationId: matchId,
+        limit: 20,
+        skip: pageParam * 20
+      }),
+    initialPageParam: 1,
+    getNextPageParam: lastPage => lastPage.nextPage ?? undefined,
+    initialData: {
+      pages: [
+        {
+          messages: [],
+          nextPage: 1
+        }
+      ]
+    }
+  });
 
-  const appUser = useCurrentUser();
-  const { messages } = useSelector(state => state.messages);
+  const addLocalMessage = useCallback(
+    message => {
+      queryClient.setQueryData(['messages'], old => [...old, message]);
+    },
+    [queryClient]
+  );
 
   useEffect(() => {
     initConnectionChat();
@@ -34,9 +63,8 @@ const useChatConnection = ({ matchId, userId }) => {
     };
   }, [initConnectionChat, closeConnection, appUser]);
 
-  const initConnectionChat = useCallback(() => {
-    dispatch(clearChat());
-    dispatch(loadMessages(matchId));
+  const initConnectionChat = useCallback(async () => {
+    await refetchMessages();
 
     socket.emit('init', { roomId: matchId });
 
@@ -63,7 +91,7 @@ const useChatConnection = ({ matchId, userId }) => {
     socket.off('newMessage');
   }, [matchId, socket]);
 
-  const sendMessage = message => {
+  const sendMessage = async message => {
     const messageToSave = {
       ...message[0],
       roomId: matchId,
@@ -75,7 +103,7 @@ const useChatConnection = ({ matchId, userId }) => {
       messageType: message[0].image ? 'image' : null
     };
     socket.emit('message', messageToSave);
-    dispatch(saveMessage(messageToSave));
+    await saveMessage(messageToSave);
 
     const messageToChat = {
       ...message[0],
@@ -83,7 +111,7 @@ const useChatConnection = ({ matchId, userId }) => {
       messageType: message[0].image ? 'image' : null,
       sent: true
     };
-    dispatch(addLocalMessage(messageToChat));
+    addLocalMessage(messageToChat);
   };
 
   const sendImage = async isCamera => {
@@ -92,7 +120,7 @@ const useChatConnection = ({ matchId, userId }) => {
       folder: `chat/${matchId}`
     });
 
-    sendMessage([
+    await sendMessage([
       {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
@@ -107,7 +135,7 @@ const useChatConnection = ({ matchId, userId }) => {
 
   const sendAudio = async uri => {
     const url = await uploadFile(uri, `chat/${matchId}/${Date.now()}.m4a`);
-    sendMessage([
+    await sendMessage([
       {
         //this id is temp, only for the sender, on reload, message will take MongoDB id
         _id: Math.random(),
@@ -121,12 +149,13 @@ const useChatConnection = ({ matchId, userId }) => {
   };
 
   const onLoadEarlier = async () => {
-    setIsLoadingEarlier(true);
-    await dispatch(loadMoreMessages(matchId, messages.length));
-    setIsLoadingEarlier(false);
+    if (hasNextPage) await fetchNextPage();
   };
 
   return {
+    messages,
+    hasNextPage,
+    isLoading,
     socket,
     sendMessage,
     typingText,
@@ -134,7 +163,7 @@ const useChatConnection = ({ matchId, userId }) => {
     sendAudio,
     isUploading: isImagePending || isAudioPending,
     onLoadEarlier,
-    isLoadingEarlier
+    isLoadingEarlier: isFetchingNextPage
   };
 };
 

@@ -17,9 +17,7 @@ import {
     CustomAudioMessage
 } from 'components/Chat';
 import { LoadingIndicator } from 'components/LoadingIndicator';
-import { useSelector } from 'react-redux';
-import { User } from '@bless/types/user/type';
-import { trpc } from 'modules/common/trpc';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 export default function Chat() {
     const { t } = useTranslation();
@@ -27,15 +25,16 @@ export default function Chat() {
     const params = useLocalSearchParams();
 
     const [isRecording, setIsRecording] = useState(false);
+    const [currentlyPlaying, setCurrentlyPlaying] = useState<string | null>(null);
 
-    const { messages, messageCount, isLoading } = useSelector(
-        state => state.messages
-    );
-    const appUser = trpc.user.getCurrent.useQuery().data as User;
+    const appUser = useCurrentUser();
 
     const { matchId, userId } = params;
 
     const {
+        messages,
+        isLoading,
+        hasNextPage,
         sendMessage,
         typingText,
         sendImage,
@@ -79,9 +78,14 @@ export default function Chat() {
                 )}
                 renderDay={CustomDay}
                 renderLoadEarlier={CustomLoadEarlier}
-                renderMessageAudio={props => <CustomAudioMessage {...props} />}
+                renderMessageAudio={props =>
+                    <CustomAudioMessage {...props}
+                        currentlyPlaying={currentlyPlaying}
+                        setCurrentlyPlaying={setCurrentlyPlaying}
+                    />
+                }
                 onLoadEarlier={onLoadEarlier}
-                loadEarlier={messages?.length < messageCount}
+                loadEarlier={hasNextPage}
                 placeholder={t('chat.inputPlaceholder') as string}
                 renderAvatar={null}
             />

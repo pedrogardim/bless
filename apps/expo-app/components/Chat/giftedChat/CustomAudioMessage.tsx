@@ -1,18 +1,21 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, StyleSheet, Dimensions } from 'react-native';
 import { Audio } from 'expo-av';
-import { useSelector, useDispatch } from 'react-redux';
 import { MessageAudioProps, IMessage } from 'react-native-gifted-chat';
 
-import { setCurrentlyPlaying } from 'store/messagesSlice';
 import { Spinner, Slider, Text, ButtonIcon } from 'uikit';
 import classNames from 'classnames';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
 
-interface CustomAudioMessageProps extends MessageAudioProps<IMessage> { }
+interface CustomAudioMessageProps extends MessageAudioProps<IMessage> {
+    currentlyPlaying: string | null;
+    setCurrentlyPlaying: (id: string | null) => void;
+}
 
 const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
-    currentMessage
+    currentMessage,
+    currentlyPlaying,
+    setCurrentlyPlaying
 }) => {
     const [sound, setSound] = useState<Audio.Sound | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -20,9 +23,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
     const [progress, setProgress] = useState<number>(0);
     const [audioDuration, setAudioDuration] = useState<number>(0);
 
-    const currentlyPlaying = useSelector(state => state.messages.currentlyPlaying);
     const appUser = useCurrentUser();
-    const dispatch = useDispatch();
 
     const isSender = currentMessage?.user._id === appUser._id;
 
@@ -43,7 +44,7 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
                 if (playback.didJustFinish) {
                     newSound.stopAsync();
                     setIsPlaying(false);
-                    dispatch(setCurrentlyPlaying(null));
+                    setCurrentlyPlaying(null);
                 }
                 let prog = playback.didJustFinish
                     ? 0
@@ -54,10 +55,10 @@ const CustomAudioMessage: React.FC<CustomAudioMessageProps> = ({
 
         setSound(newSound);
         setIsLoading(false);
-    }, [currentMessage, dispatch]);
+    }, [currentMessage]);
 
     const onPlaySound = () => {
-        dispatch(setCurrentlyPlaying(currentMessage?._id));
+        setCurrentlyPlaying(currentMessage?._id as string);
         sound?.playAsync();
         setIsPlaying(true);
     };

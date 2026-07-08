@@ -5,6 +5,7 @@ import { relationRouter } from "../modules/relation/router";
 import { storageRouter } from "../modules/storage/router";
 import { authRouter } from "../modules/auth/router";
 import { matchRouter } from "../modules/match/router";
+import { messageRouter } from "../modules/message/router";
 
 export const appRouter = t.router({
   auth: authRouter,
@@ -13,6 +14,7 @@ export const appRouter = t.router({
   relation: relationRouter,
   storage: storageRouter,
   match: matchRouter,
+  message: messageRouter,
 });
 
 export type AppRouter = typeof appRouter;

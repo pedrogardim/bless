@@ -9,15 +9,9 @@ import cors from "@fastify/cors";
 
 import mongoose from "mongoose";
 
-// import { auth } from "./routes/authRoute.js";
-import { message } from "./routes/messageRoute.js";
-import { relation } from "./routes/relationRoute.js";
 import { report } from "./routes/reportRoute.js";
 import { settings } from "./routes/settingsRoute.js";
-// import { user } from './routes/userRoute.js';
 import { rewards } from "./routes/rewardsRoute.js";
-import { test } from "./routes/testRoute.js";
-import { socketHandler } from "./controllers/socketController.js";
 
 import config from "./config/index.js";
 
@@ -38,18 +32,12 @@ export const build = async (opts = {}) => {
   app.register(jwt, { secret: process.env.JWT_SECRET });
   app.register(socketio);
   app.register(multipart, { attachFieldsToBody: true });
-  //   app.register(auth, { prefix: "/api/v1/auth" });
-  app.register(message, { prefix: "/api/v1/messages" });
-  app.register(relation, { prefix: "/api/v1/relations" });
+
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });
-  app.register(storage, { prefix: "/api/v1/storage" });
-  //   app.register(user, { prefix: '/api/v1/users' });
   app.register(rewards, { prefix: "/api/v1/rewards" });
-  app.register(test, { prefix: "/api/v1/test" });
 
   await app.ready();
-  app.io.on("connect", socketHandler);
 
   return app;
 };

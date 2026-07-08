@@ -14,11 +14,10 @@ import { appRouter } from "./trpc/router";
 import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
-import { message } from "./src/routes/messageRoute.js";
 import { report } from "./src/routes/reportRoute.js";
 import { settings } from "./src/routes/settingsRoute.js";
 import { rewards } from "./src/routes/rewardsRoute.js";
-import { socketHandler } from "./src/controllers/socketController.js";
+import { socketHandler } from "./modules/socket/service";
 
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
@@ -27,11 +26,9 @@ export const start = async () => {
 
   app.register(cookie);
   app.register(jwt, { secret: JWT_SECRET });
-
   app.register(socketio);
-
   app.register(multipart, { attachFieldsToBody: true });
-  app.register(message, { prefix: "/api/v1/messages" });
+
   app.register(report, { prefix: "/api/v1/report" });
   app.register(settings, { prefix: "/api/v1/settings" });
   app.register(rewards, { prefix: "/api/v1/rewards" });
