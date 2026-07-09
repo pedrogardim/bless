@@ -66,17 +66,17 @@ const useSubscription = () => {
     try {
       Purchases.setLogLevel('debug');
 
-      if (Platform.OS === 'android') {
-        await Purchases.configure({
-          apiKey: androidRevCatKey,
-          appUserID: appUser._id
-        });
-      } else {
-        await Purchases.configure({
-          apiKey: iosRevCatKey,
-          appUserID: appUser._id
-        });
-      }
+      //   if (Platform.OS === 'android') {
+      //     await Purchases.configure({
+      //       apiKey: androidRevCatKey,
+      //       appUserID: appUser._id
+      //     });
+      //   } else {
+      //     await Purchases.configure({
+      //       apiKey: iosRevCatKey,
+      //       appUserID: appUser._id
+      //     });
+      //   }
 
       const customerInfo = await Purchases.getCustomerInfo();
 

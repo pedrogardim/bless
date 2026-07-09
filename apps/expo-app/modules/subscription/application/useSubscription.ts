@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
 
 export const useSubscription = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { appUser } = useSelector((state: any) => state.appUser);
+  const appUser = useCurrentUser();
 
   const showSubscriptionModal = () => {
     router.push({

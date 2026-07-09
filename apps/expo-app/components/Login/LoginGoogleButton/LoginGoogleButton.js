@@ -45,9 +45,6 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
       setIsLoading(true);
 
       try {
-        const resp = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-          headers: { Authorization: `Bearer ${accessToken}` }
-        });
         const data = await resp.json();
         const referrerId = await getReferrerId();
 
@@ -64,7 +61,7 @@ const LoginGoogleButton = ({ setIsLoading, onLogin, variant = 'primary' }) => {
         });
 
         setIsLoading(false);
-        onLogin('Google');
+        onLogin('Guess');
         return;
       } catch (error) {
         setIsLoading(false);

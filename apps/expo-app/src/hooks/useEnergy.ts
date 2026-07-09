@@ -11,6 +11,7 @@ import { logEvent } from 'utils/analyticsUtils';
 import { isUserGold } from 'utils/planUtils';
 import useModal from './useModal';
 import { energyActions } from '@bless/settings/energy';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 interface UseEnergyArgs {
   claimCheckInterval?: boolean;
@@ -22,8 +23,8 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { t } = useTranslation();
   const [isClaimReady, setIsClaimReady] = useState(false);
   const { nextClaim, lowEnergyFreeModalShown, lowEnergyGoldModalShown } =
-    useSelector(state => state.appStatus.appStatus);
-  const { appUser } = useSelector((state: any) => state.appUser);
+    useSelector((state: any) => state.appStatus.appStatus);
+  const appUser = useCurrentUser();
   const { energyLevel } = appUser;
   const { showModal } = useModal();
   const router = useRouter();

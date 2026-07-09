@@ -21,7 +21,6 @@ import {
 } from "./schema";
 
 import { userSchema } from "@bless/types/user/schema";
-import { getUserIdFromCtx } from "../../utils/jwt";
 
 export const userRouter = t.router({
   get: procedure.input(getUserSchema).query(({ input }) => getUsers(input)),
@@ -33,7 +32,7 @@ export const userRouter = t.router({
   updateEnergy: procedure
     .input(updateEnergySchema)
     .mutation(({ input }) => updateUserEnergy(input)),
-  delete: procedure.mutation(({ ctx }) => deleteUser(getUserIdFromCtx(ctx))),
+  delete: procedure.mutation(({ ctx }) => deleteUser(ctx.user.userId)),
   getRefererLink: procedure.input(z.string()).query(({ input }) => getRefererLink(input)),
-  getCurrent: procedure.query(({ ctx }) => getUserById(getUserIdFromCtx(ctx))),
+  getCurrent: procedure.query(({ ctx }) => getUserById(ctx.user.userId)),
 });

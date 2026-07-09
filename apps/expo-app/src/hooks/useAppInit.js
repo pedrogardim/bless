@@ -6,6 +6,7 @@ import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { clearAppStatus } from 'store/appStatusSlice';
 import { deepEqual } from 'utils/deepEqual';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDispatch } from 'react-redux';
 
 import { getExpoPushToken } from 'utils/notificationsUtils';
 import { getLocation, getDistanceFromLatLonInKm } from 'utils/locationUtils';
@@ -14,6 +15,7 @@ import { updateUserId } from 'utils/analyticsUtils';
 import useNotificationsListeners from './useNotificationListeners';
 import useBadgeCounter from './useBadgeCounter';
 import { trpc } from 'modules/common/trpc';
+import { useCurrentUser } from 'modules/user/useCurrentUser';
 
 const useAppInit = () => {
   const dispatch = useDispatch();

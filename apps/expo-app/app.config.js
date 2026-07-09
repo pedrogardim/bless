@@ -9,6 +9,7 @@ const googleServicesJson = './credentials/google-services.json';
 let Config = {
   apiUrl: `${process.env.API_SERVER_URL}/api/v1`,
   socketUrl: process.env.API_SERVER_URL,
+  trpcUrl: `${process.env.API_SERVER_URL}/trpc`,
   termsUrl: 'https://bless.lightstand.io/terms',
   privacyUrl: 'https://bless.lightstand.io/privacy',
   deepLinkingDomain: 'https://bless.direct',
