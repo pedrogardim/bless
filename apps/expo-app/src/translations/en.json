@@ -133,7 +133,8 @@
       "appleButton": "Continue with Apple",
       "facebookButton": "Continue with Facebook",
       "emailButton": "Continue with Email",
-      "agreeText": "By registering, you agree to our "
+      "agreeText": "By registering, you agree to our ",
+      "guestButton": "Continue as Guest"
     },
     "profiling": {
       "terms": {

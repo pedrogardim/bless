@@ -3,7 +3,6 @@ dotenv.config();
 import fastify from "fastify";
 import socketio from "fastify-socket.io";
 import mongoose from "mongoose";
-import pino from "pino";
 
 import { fastifyTRPCPlugin } from "@trpc/server/adapters/fastify";
 import multipart from "@fastify/multipart";
@@ -15,6 +14,7 @@ import { createContext } from "./trpc/context";
 import { logger } from "./utils/logger";
 
 import { socketHandler } from "./modules/socket/service";
+import { createDemoUser } from "./modules/user/utils";
 
 const { JWT_SECRET, MONGODB_URI, PORT } = process.env as Record<string, string>;
 
@@ -36,6 +36,8 @@ export const start = async () => {
   });
 
   await app.ready();
+
+  await createDemoUser();
 
   app.io.on("connect", socketHandler);
 

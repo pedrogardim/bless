@@ -1,15 +1,15 @@
 import User from "../../modules/user/model";
-import { User as IUser } from "@bless/types/user/type";
+import { LoginSignupUser } from "@bless/types/auth/schema";
 
 export const loginSignup = async (
   key: string,
-  userData: IUser,
+  userData: LoginSignupUser,
   jwtSign: (payload: Record<string, string>, options: Record<string, string>) => string,
 ) => {
   const now = new Date();
 
   const user = await User.findOneAndUpdate(
-    { [key]: userData[key as keyof IUser] },
+    { [key]: userData[key as keyof LoginSignupUser] },
     {
       $set: { ...userData, lastLoginAt: now, lastActivityAt: now },
     },

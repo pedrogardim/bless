@@ -4,11 +4,7 @@ import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { openURL } from 'expo-linking';
 import { useTranslation } from 'react-i18next';
-import {
-  LoginGoogleButton,
-  LoginAppleButton,
-  LoadingIndicator
-} from 'components';
+import { LoadingIndicator, LoginGuestButton } from 'components';
 import { Container, Logo, TextLink } from 'uikit';
 import { logEvent } from 'utils/analyticsUtils';
 
@@ -37,7 +33,7 @@ const LoginScreen = () => {
           height={126}
           className="mb-16"
         />
-        {Platform.OS === 'ios' && (
+        {/* {Platform.OS === 'ios' && (
           <LoginAppleButton
             setIsLoading={setIsLoading}
             onLogin={onLoginHandler}
@@ -48,6 +44,11 @@ const LoginScreen = () => {
           setIsLoading={setIsLoading}
           onLogin={onLoginHandler}
           variant={Platform.OS === 'ios' ? 'secondary' : 'primary'}
+        /> */}
+        <LoginGuestButton
+          setIsLoading={setIsLoading}
+          onLogin={onLoginHandler}
+          variant="primary"
         />
       </View>
       <View className="flex flex-row justify-between mb-6 w-full">
