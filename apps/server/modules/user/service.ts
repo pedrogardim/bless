@@ -88,7 +88,7 @@ export const getUserBy = ({ key, value }: GetUserByInput) => User.findOne({ [key
 
 export const updateUser = async ({ id, data, upsert = false }: UpdateUserInput) => {
   data.lastActivityAt = new Date();
-  return await User.updateOne({ _id: id.toString() }, { $set: data }, { upsert });
+  return await User.findByIdAndUpdate(id.toString(), { $set: data }, { upsert, new: true });
 };
 
 export const updateUserEnergy = ({ id, energy, upsert = false }: UpdateEnergyInput) =>

@@ -9,7 +9,11 @@ export const useUpdateUser = () => {
 
   const updateUserMutation = trpc.user.update.useMutation({
     onSuccess: user => {
-      queryClient.setQueryData(userQueryKey, user);
+      //   if (user && '_id' in user) {
+      //     queryClient.setQueryData(userQueryKey, user);
+      //   } else {
+      queryClient.invalidateQueries({ queryKey: userQueryKey });
+      //   }
     }
   });
 

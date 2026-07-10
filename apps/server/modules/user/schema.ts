@@ -22,7 +22,7 @@ export const getUserProfileSchema = z.object({
 
 export const updateUserSchema = z.object({
   id: z.string(),
-  data: userSchema,
+  data: userSchema.partial(),
   upsert: z.boolean().optional(),
 });
 

@@ -62,7 +62,6 @@ export default function Filter() {
         await updateUser({
             id: appUser._id,
             data: {
-                ...appUser,
                 filter: userFilter,
                 recommendations: []
             }
@@ -77,7 +76,7 @@ export default function Filter() {
             <Container safeArea="android">
                 <View className="gap-y-6">
                     <Text size="h3" bold className="self-center">
-                        Filtros
+                        {t('filters.title')}
                     </Text>
                     <ButtonBar
                         options={orderOptions}

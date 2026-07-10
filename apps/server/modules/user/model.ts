@@ -64,6 +64,8 @@ export const userSchema = new Schema<User>({
   recommendations: Array,
 });
 
+userSchema.index({ location: "2dsphere" });
+
 export default model<User>("User", userSchema);
 
 // Setup schema
@@ -76,4 +78,4 @@ const deletedUserSchema = new Schema({
 });
 
 // Export Contact model
-export const DeletedUser = model('DeletedUser', deletedUserSchema);
+export const DeletedUser = model("DeletedUser", deletedUserSchema);

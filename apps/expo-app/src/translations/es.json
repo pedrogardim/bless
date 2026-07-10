@@ -354,6 +354,7 @@
     },
 
     "filters": {
+      "title": "Filtros",
       "show": "Muéstrame",
       "women": "Mujeres",
       "men": "Hombres",
