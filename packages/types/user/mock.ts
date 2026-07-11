@@ -19,7 +19,10 @@ export const mockUser: User = {
     children: false,
     bio: "I am a software engineer",
     faithDescription: "I am a Christian",
-    images: ["image1.jpg", "image2.jpg"],
+    images: [
+      "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    ],
     interests: ["reading", "traveling", "cooking"],
     church: "First Baptist Church",
     maritalStatus: "single",
