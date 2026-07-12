@@ -15,6 +15,9 @@ services:
       - PORT=${PORT}
       - RESEND_API_KEY=${RESEND_API_KEY}
       - NODE_ENV=development
+      - AWS_ACCESS_KEY=${AWS_ACCESS_KEY}
+      - AWS_SECRET_KEY=${AWS_SECRET_KEY}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET}
     command: corepack pnpm dev
     depends_on:
       - mongo
