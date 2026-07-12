@@ -24,24 +24,24 @@ const useAppInit = () => {
   const appUser = useCurrentUser();
   const { mutateAsync: updateUser } = useUpdateUser();
 
-  const { location: currentLocation, expoPushTokens: currentPushTokens } =
-    appUser;
+  const {
+    location: currentLocation,
+    expoPushTokens: currentPushTokens,
+    _id: userId
+  } = appUser;
+
   useNotificationsListeners();
   useBadgeCounter();
 
-  useEffect(() => {
-    updateUserId(appUser._id);
-  }, [appUser._id]);
-
   const initApp = useCallback(async () => {
-    const [location, token, { data: dbUser }] = await Promise.all([
+    const [location, token] = await Promise.all([
       getLocation(),
-      getExpoPushToken(),
-      trpc.user.getById.query({ id: appUser._id })
+      getExpoPushToken()
     ]);
 
-    if (dbUser === null) {
+    if (!userId) {
       // TODO: dispatch(setUser({}));
+      console.log('deleting token here');
       await AsyncStorage.removeItem('jwtToken');
       dispatch(clearAppStatus());
       router.replace('/login');
@@ -56,7 +56,7 @@ const useAppInit = () => {
       return;
     }
 
-    const hasUserChanged = !deepEqual(dbUser, appUser, ['lastActivityAt']);
+    const hasUserChanged = !deepEqual(appUser, appUser, ['lastActivityAt']);
 
     const needToUpdateLocation =
       location &&
@@ -74,7 +74,6 @@ const useAppInit = () => {
     }
 
     const updatedUser = {
-      ...dbUser,
       ...(needToUpdateLocation && { location: location }),
       ...(needToAddToken && {
         expoPushTokens: currentPushTokens
@@ -83,14 +82,14 @@ const useAppInit = () => {
       })
     };
 
-    updateUser({ id: appUser._id, data: updatedUser });
+    updateUser({ id: userId, data: updatedUser });
     return true;
     //TODO: revisar dependecias
   }, [dispatch]);
 
   useEffect(() => {
     initApp();
-  }, [initApp]);
+  }, [initApp, userId]);
 };
 
 export default useAppInit;

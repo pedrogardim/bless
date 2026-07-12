@@ -331,6 +331,8 @@
       "email-otp": {
         "title": "Qual é o seu email?",
         "description": "Vamos enviar um código de verificação para este email para você entrar com segurança.",
+        "titleCode": "Digite o código de verificação",
+        "descriptionCode": "Enviamos um código para {{email}}.",
         "labelEmail": "Email",
         "placeholderEmail": "Digite seu email",
         "error": "Código inválido ou expirado. Tente novamente.",

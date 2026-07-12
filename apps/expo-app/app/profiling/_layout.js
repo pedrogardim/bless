@@ -7,12 +7,14 @@ import { ButtonIcon } from 'uikit';
 import { logEvent } from 'utils/analyticsUtils';
 import { theme } from '../../tailwind.config';
 import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { useDispatch } from 'react-redux';
 
 const OnboardingStack = () => {
   const router = useRouter();
   const { t } = useTranslation();
   const appUser = useCurrentUser();
   const { colors } = theme.extend;
+  const dispatch = useDispatch();
 
   const loadAppUserData = useCallback(() => {
     //add empty profile and filter to avoid crashing

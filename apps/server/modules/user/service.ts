@@ -61,7 +61,9 @@ export const getUsers = async ({
   return { results, page, limit, count: results.length, total };
 };
 
-export const getUserById = (id: string) => User.findById(id);
+export const getUserById = async (id: string): Promise<UserType | null> => {
+  return await User.findById(new mongoose.Types.ObjectId(id)).lean<UserType>();
+};
 
 export const getUserProfile = async ({ id, targetId }: GetUserProfileInput) => {
   const [user, targetUser] = await Promise.all([User.findById(id), User.findById(targetId)]);

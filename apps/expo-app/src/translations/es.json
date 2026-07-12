@@ -330,6 +330,8 @@
       "email-otp": {
         "title": "¿Cuál es tu email?",
         "description": "Enviaremos un código de verificación a este email para que puedas iniciar sesión de forma segura.",
+        "titleCode": "Ingresa el código de verificación",
+        "descriptionCode": "Enviamos un código a {{email}}.",
         "labelEmail": "Email",
         "placeholderEmail": "Ingresa tu email",
         "error": "Código inválido o expirado. Inténtalo de nuevo.",

@@ -38,8 +38,10 @@ const EmailOTPScreen = () => {
                     placeholder={t(`auth.email-otp.placeholderEmail`)}
                     onChange={text => setEmail(text)}
                     value={email}
+                    keyboardType="email-address"
+                    inputMode="email"
                 />
-                    {error && <Text size="h6" className="text-danger">{t('auth.email-otp.errorEmail')}</Text>}
+                {error && <Text size="h6" className="text-danger">{t('auth.email-otp.errorEmail')}</Text>}
             </View>
             <Button
                 onPress={onSubmit}

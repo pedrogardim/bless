@@ -28,12 +28,18 @@ export default function Index() {
     );
 
     useEffect(() => {
-        const checkUserStatus = async () => {
+        (async () => {
             const jwtToken = await AsyncStorage.getItem('jwtToken');
+
+            if (!jwtToken) {
+                router.replace('/login');
+                return;
+            }
+
             if (jwtToken) {
                 // TODO: Check JWT token
             }
-            if (appUser?._id && !isUserComplete) {
+            if (jwtToken && appUser?._id && !isUserComplete) {
                 purchaseLogin();
                 router.replace('/profiling');
             } else if (appUser?._id && !!jwtToken) {
@@ -45,11 +51,8 @@ export default function Index() {
                 //to avoid redirecting to onboarding if user exists
                 //appStatus.onboardingCompleted is not setting to true
                 router.replace('/onboarding');
-            } else {
-                router.replace('/login');
             }
-        };
-        checkUserStatus();
+        })();
     }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router]);
 
     return <Container />;
