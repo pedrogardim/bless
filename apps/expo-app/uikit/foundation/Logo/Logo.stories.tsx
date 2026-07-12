@@ -13,6 +13,9 @@ export default {
     },
     label: {
       control: { type: 'boolean' }
+    },
+    gradient: {
+      control: { type: 'boolean' }
     }
   }
 } as Meta;
@@ -24,6 +27,6 @@ LogoPrimary.args = {
   color: 'primary',
   label: true,
   width: 113,
-  height: 193
+  height: 156
 };
 LogoPrimary.storyName = 'Logo';
