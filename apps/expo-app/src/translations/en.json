@@ -326,7 +326,15 @@
 
     "auth": {
       "login": "Log In",
-      "logout": "Log Out"
+      "logout": "Log Out",
+      "email-otp": {
+        "title": "What's your email?",
+        "description": "We'll send a verification code to this email so you can sign in securely.",
+        "labelEmail": "Email",
+        "placeholderEmail": "Enter your email",
+        "error": "Invalid or expired code. Please try again.",
+        "errorEmail": "We couldn't send the code. Check your email and try again."
+      }
     },
     "legal": {
       "termsAndConditions": "Terms of Use",

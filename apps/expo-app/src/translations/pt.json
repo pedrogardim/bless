@@ -327,7 +327,15 @@
 
     "auth": {
       "login": "Iniciar Sessão",
-      "logout": "Desconectar"
+      "logout": "Desconectar",
+      "email-otp": {
+        "title": "Qual é o seu email?",
+        "description": "Vamos enviar um código de verificação para este email para você entrar com segurança.",
+        "labelEmail": "Email",
+        "placeholderEmail": "Digite seu email",
+        "error": "Código inválido ou expirado. Tente novamente.",
+        "errorEmail": "Não foi possível enviar o código. Verifique seu email e tente novamente."
+      }
     },
     "legal": {
       "termsAndConditions": "Termos de Uso",
