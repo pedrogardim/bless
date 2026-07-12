@@ -5,8 +5,10 @@ import { pt } from "./pt";
 export const translations: Record<string, typeof en> = {
   es,
   en,
-  pt
-}
+  pt,
+};
 
-// TODO: Improve me, middleware to get the language from the request, bla bla bla
-export const t = (language?: string) => (language && translations[language]) || translations.en;
+export const t = (language?: string) => {
+  const locale = language?.split(/[-_]/)[0]?.toLowerCase();
+  return (locale && translations[locale]) || translations.en;
+};

@@ -1,6 +1,6 @@
 import User from "../../modules/user/model";
 import { LoginSignupUser } from "@bless/types/auth/schema";
-import { sendEmail } from "../email/service";
+import { sendOtpEmail } from "../email/service";
 import redis from "../../utils/redis";
 import { mockUser } from "@bless/types/user/mock";
 
@@ -37,7 +37,7 @@ export const loginSignup = async (
   return { user, jwtToken };
 };
 
-export const sendEmailOTP = async (email: string) => {
+export const sendEmailOTP = async (email: string, locale?: string) => {
   const normalizedEmail = email.toLowerCase().trim();
 
   if (normalizedEmail === MOCK_USER_EMAIL) {
@@ -47,7 +47,7 @@ export const sendEmailOTP = async (email: string) => {
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
   const emailKey = `email_otp:${normalizedEmail}`;
 
-  await sendEmail(normalizedEmail, "Your OTP", otp);
+  await sendOtpEmail(normalizedEmail, otp, locale);
   await redis.set(emailKey, otp, "EX", 60 * 5);
 };
 

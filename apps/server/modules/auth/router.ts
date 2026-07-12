@@ -7,7 +7,9 @@ export const authRouter = t.router({
   loginSignup: noAuthProcedure
     .input(loginSignupInput)
     .mutation(({ ctx, input }) => loginSignup(input.key, input.userData, ctx.req.server.jwt.sign)),
-  sendEmailOTP: noAuthProcedure.input(z.string()).mutation(({ input }) => sendEmailOTP(input)),
+  sendEmailOTP: noAuthProcedure
+    .input(z.string())
+    .mutation(({ ctx, input }) => sendEmailOTP(input, ctx?.locale)),
   authWithEmailOTP: noAuthProcedure
     .input(z.object({ email: z.string(), otp: z.string() }))
     .mutation(({ ctx, input }) =>

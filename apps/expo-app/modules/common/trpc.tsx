@@ -2,16 +2,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { httpBatchLink } from '@trpc/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useState } from 'react';
+import { useLocales } from 'expo-localization';
+import Constants from 'expo-constants';
 import superjson from 'superjson';
 
 import { createTRPCReact } from '@trpc/react-query';
 import type { AppRouter } from '@bless/types/common/type';
-import Constants from 'expo-constants';
-
 
 export const trpc = createTRPCReact<AppRouter>();
 
 export const TRPCContext = ({ children }: { children: React.ReactNode }) => {
+    const [locale] = useLocales();
     const [queryClient] = useState(() => new QueryClient());
     const [trpcClient] = useState(() =>
         trpc.createClient({
@@ -23,6 +24,8 @@ export const TRPCContext = ({ children }: { children: React.ReactNode }) => {
                         const jwtToken = await AsyncStorage.getItem('jwtToken');
                         return {
                             ...(jwtToken ? { Authorization: `Bearer ${jwtToken}` } : {}),
+                            //language
+                            'Accept-Language': locale.languageTag,
                         };
                     },
                     fetch: async (url, options) => {

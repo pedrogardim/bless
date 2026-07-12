@@ -20,17 +20,19 @@ async function decodeAndVerifyJwtToken(token: string): Promise<TokenPayload> {
 }
 
 export async function createContext({ req, res }: CreateFastifyContextOptions) {
+  const locale = (req.headers["accept-language"] as string) ?? "en";
+
   if (req.headers.authorization) {
     try {
       const user = await decodeAndVerifyJwtToken(req.headers.authorization.split(" ")[1]);
       updateUserActivity(user.userId);
-      return { req, res, user };
+      return { req, res, user, locale };
     } catch (err) {
       throw new TRPCError({ message: "Unauthorized", code: "UNAUTHORIZED" });
     }
   }
 
-  return { req, res };
+  return { req, res, locale };
 }
 
 export type Context = inferAsyncReturnType<typeof createContext>;
