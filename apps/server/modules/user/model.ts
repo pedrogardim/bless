@@ -45,7 +45,17 @@ export const userSchema = new Schema<User>({
     firstConnection: Date,
   },
   goldUntil: Date,
-  location: Schema.Types.Mixed,
+  location: {
+    type: {
+      type: String,
+      enum: ["Point"],
+      default: "Point",
+    },
+    coordinates: {
+      type: [Number],
+      default: [0, 0],
+    },
+  },
   plan: String,
   planExpirationDate: Date,
   expoPushTokens: Array,
