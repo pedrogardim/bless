@@ -1,33 +1,41 @@
 import React, { useEffect } from 'react';
-import { AxiosError } from 'axios';
 import { useRouter } from 'expo-router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Container } from 'uikit';
 import useSubscription from 'hooks/useSubscription';
-import { useCurrentUser } from 'modules/user/useCurrentUser';
+import { trpc } from 'modules/common/trpc';
+import { User } from '@bless/types/user/type';
+
+
+export const isUserComplete = (user?: User | null) =>
+    !!(
+        user?.profile &&
+        user?.profile.firstName &&
+        user?.profile.lastName &&
+        user?.profile.birthday &&
+        user?.profile.gender &&
+        user?.profile.faithDescription &&
+        user?.profile.church &&
+        user?.profile.images &&
+        user?.profile.images[0] &&
+        user?.filter &&
+        !isNaN(user.filter.distance)
+    );
+
 
 export default function Index() {
-    const dispatch = useDispatch();
     const router = useRouter();
-    const appUser = useCurrentUser();
+    const { data: user, isLoading, status } = trpc.user.getCurrent.useQuery();
     const { appStatus } = useSelector(state => state.appStatus);
     const { purchaseLogin } = useSubscription();
 
-    const isUserComplete = !!(
-        appUser.profile &&
-        appUser.profile.firstName &&
-        appUser.profile.lastName &&
-        appUser.profile.birthday &&
-        appUser.profile.gender &&
-        appUser.profile.faithDescription &&
-        appUser.profile.church &&
-        appUser.profile.images &&
-        appUser.profile.images[0] &&
-        !isNaN(appUser.filter.distance)
-    );
-
     useEffect(() => {
+        if (!appStatus.onboardingCompleted) {
+            router.replace('/onboarding');
+            return;
+        }
+
         (async () => {
             const jwtToken = await AsyncStorage.getItem('jwtToken');
 
@@ -36,24 +44,19 @@ export default function Index() {
                 return;
             }
 
-            if (jwtToken) {
-                // TODO: Check JWT token
+            if (isLoading) {
+                return;
             }
-            if (jwtToken && appUser?._id && !isUserComplete) {
-                purchaseLogin();
-                router.replace('/profiling');
-            } else if (appUser?._id && !!jwtToken) {
-                purchaseLogin();
-                router.replace('/main/discover');
-            } else if (!appStatus.onboardingCompleted) {
-                //TODO
-                //onboardingCompleted moved to here (see prev commit)
-                //to avoid redirecting to onboarding if user exists
-                //appStatus.onboardingCompleted is not setting to true
-                router.replace('/onboarding');
+
+            if (status === 'success' && user === null) {
+                router.replace('/login');
+                return;
             }
+
+            purchaseLogin();
+            router.replace(isUserComplete(user) ? '/main/discover' : '/profiling');
         })();
-    }, [appUser._id, appStatus, isUserComplete, purchaseLogin, router]);
+    }, [user?._id, isLoading, status, appStatus.onboardingCompleted, router, purchaseLogin]);
 
     return <Container />;
 }
