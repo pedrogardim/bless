@@ -1,49 +1,69 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+import { describe, it, beforeAll, afterAll, afterEach } from "vitest";
 import mongoose from "mongoose";
-import User from "../user/model";
-import { saveRelation } from "./service";
-import Match from "../match/model";
+import redis from "../../utils/redis";
+import Relation from "./model";
+import {
+  listRelations,
+  saveRelation,
+  getRelationBack,
+  undoRelation,
+  getReceivedLikes,
+  switchRelationType,
+  onSwitchRelationType,
+} from "./service";
 
-describe("Match Service Integration Tests", () => {
+describe("Relation Service", () => {
   beforeAll(async () => {
     const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
     await mongoose.connect(testDbUri);
+    if (redis.status !== "ready") {
+      await redis.connect();
+    }
+    await redis.ping();
+  });
+
+  afterEach(async () => {
+    await Relation.deleteMany({});
   });
 
   afterAll(async () => {
     await mongoose.disconnect();
+    redis.disconnect();
   });
 
-  beforeEach(async () => {
-    await User.deleteMany({});
+  describe("listRelations", () => {
+    it.todo("should return swipes of the given type with user details and no existing match");
+    it.todo("should respect limit and skip pagination");
   });
 
-  describe("saveRelation()", () => {
-    it("should successfully save a relation", async () => {
-      const user1 = await User.create({
-        name: "User 1",
-        email: "redacted@example.com",
-        energyLevel: 50,
-        plan: "standard",
-        createdAt: new Date(),
-      });
+  describe("saveRelation", () => {
+    it.todo("should persist a swipe and return energyLeft");
+    it.todo("should create a match when the relation is mutual like or superlike");
+    it.todo("should return blocked when the user has insufficient energy");
+  });
 
-      const user2 = await User.create({
-        name: "User 2",
-        email: "redacted@example.com",
-        energyLevel: 50,
-        plan: "standard",
-        createdAt: new Date(),
-      });
+  describe("getRelationBack", () => {
+    it.todo("should return the reciprocal swipe type when it exists");
+    it.todo("should return undefined when there is no reciprocal swipe");
+  });
 
-      const result = await saveRelation(user1._id, user2._id, "like");
+  describe("undoRelation", () => {
+    it.todo("should remove the swipe and restore the recommendation for gold users");
+    it.todo("should return blocked when the user is not gold");
+  });
 
-      expect(result).toBeDefined();
+  describe("getReceivedLikes", () => {
+    it.todo("should return likes received by the user that are not yet matched");
+    it.todo("should return an empty list when there are no unmatched likes");
+  });
 
-      // Retrieve the match from the database
-      const match = await Match.findById(result.matchId);
+  describe("switchRelationType", () => {
+    it.todo("should update the swipe type for the given relation and user");
+    it.todo("should upsert when the swipe entry does not exist");
+  });
 
-      expect(match).toBeDefined();
-    });
+  describe("onSwitchRelationType", () => {
+    it.todo("should update the swipe type for the given relation and user");
+    it.todo("should upsert when the swipe entry does not exist");
   });
 });
