@@ -298,14 +298,3 @@ export const switchRelationType = async (relationId: string, userId: string, new
   );
   return relation;
 };
-
-export const onSwitchRelationType = async (relationId: string, userId: string, newType: string) => {
-  const relationIdO = new mongoose.Types.ObjectId(relationId);
-  const userIdO = new mongoose.Types.ObjectId(userId);
-  const relation = await Relation.updateOne(
-    { _id: relationIdO, "swipes.uid": userIdO },
-    { $set: { "swipes.$.type": newType } },
-    { upsert: true },
-  );
-  return relation;
-};

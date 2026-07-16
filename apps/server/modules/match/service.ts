@@ -4,7 +4,7 @@ import User from "../user/model";
 import Message from "../message/model";
 import { SaveMatchInput } from "@bless/types/match/schema";
 import { energyActions } from "@bless/settings/energy";
-import { onSwitchRelationType } from "../relation/service";
+import { switchRelationType } from "../relation/service";
 import { deleteFolder } from "../storage/service";
 import { checkAndRewardAffiliate } from "../reward/service";
 
@@ -16,7 +16,7 @@ export const saveMatch = async (userId: string, { itemId, isInstant }: SaveMatch
       text: "",
       createdAt: new Date(),
     },
-    ...(isInstant && { isInstant: true }),
+    isInstant,
   });
 
   await User.updateMany(
@@ -39,15 +39,16 @@ export const resetUserMatches = async (userId: string) => {
     {
       $project: {
         _id: 1,
+        targetUserId: "$match",
       },
     },
   ];
 
   const userMatches = await Match.aggregate(pipeline);
 
-  await Promise.all(userMatches.map((match) => deleteMatch(match._id)));
-
-  // const deletedMatches = await deleteMatch(_id);
+  await Promise.all(
+    userMatches.map((match) => deleteMatch(match._id, userId, match.targetUserId.toString())),
+  );
 
   return userMatches;
 };
@@ -64,9 +65,11 @@ export const deleteMatch = async (
     conversationId: matchId,
   });
   const deletedMatch = await Match.findOneAndDelete({ _id: matchId });
-  const removeFiles = await deleteFolder(`chat/${matchId}/`);
-  await onSwitchRelationType(sourceUserId!, targetUserId!, "dislike");
-  return { deletedMessages, deletedMatch, removeFiles };
+  const removedFiles = await deleteFolder(`chat/${matchId}/`);
+  if (sourceUserId && targetUserId) {
+    await switchRelationType(sourceUserId, targetUserId, "dislike");
+  }
+  return { deletedMessages, deletedMatch, removedFiles };
 };
 
 export const getByUserId = async (userId: string) => {

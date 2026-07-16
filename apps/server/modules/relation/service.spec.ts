@@ -9,7 +9,6 @@ import {
   undoRelation,
   getReceivedLikes,
   switchRelationType,
-  onSwitchRelationType,
 } from "./service";
 
 describe("Relation Service", () => {
@@ -58,11 +57,6 @@ describe("Relation Service", () => {
   });
 
   describe("switchRelationType", () => {
-    it.todo("should update the swipe type for the given relation and user");
-    it.todo("should upsert when the swipe entry does not exist");
-  });
-
-  describe("onSwitchRelationType", () => {
     it.todo("should update the swipe type for the given relation and user");
     it.todo("should upsert when the swipe entry does not exist");
   });

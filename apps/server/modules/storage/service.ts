@@ -52,7 +52,7 @@ export const deleteFolder = async (folderKey: string) => {
 
   if (!listResponse.Contents || listResponse.Contents.length === 0) {
     console.log("Folder is empty or does not exist.");
-    return;
+    return [];
   }
 
   const deleteParams = {
