@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import mongoose from "mongoose";
+import { getTestDbUri } from "../../test/mongodb";
 import User from "../user/model";
 import { checkAndUpdateEnergy } from "./service";
 import type { User as IUser } from "@bless/types/user/type";
@@ -8,8 +9,7 @@ import { EnergyActionKey } from "@bless/types/energy/type";
 
 describe("Energy Service Integration Tests", () => {
   beforeAll(async () => {
-    const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
-    await mongoose.connect(testDbUri);
+    await mongoose.connect(getTestDbUri());
   });
 
   afterAll(async () => {

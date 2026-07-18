@@ -1,5 +1,6 @@
 import { vi, describe, it, beforeAll, afterAll, afterEach, expect } from "vitest";
 import mongoose from "mongoose";
+import { getTestDbUri } from "../../test/mongodb";
 import { faker } from "@faker-js/faker";
 import User, { DeletedUser } from "./model";
 import {
@@ -26,8 +27,7 @@ vi.mock("../storage/service", () => ({
 
 describe("User Service", () => {
   beforeAll(async () => {
-    const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
-    await mongoose.connect(testDbUri);
+    await mongoose.connect(getTestDbUri());
   });
 
   afterEach(async () => {

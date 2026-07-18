@@ -1,5 +1,6 @@
 import { describe, it, beforeAll, afterAll, afterEach, expect } from "vitest";
 import mongoose from "mongoose";
+import { getTestDbUri } from "../../test/mongodb";
 import Message from "./model";
 import Match from "../match/model";
 import User from "../user/model";
@@ -8,8 +9,7 @@ import { faker } from "@faker-js/faker";
 
 describe("Message Service", () => {
   beforeAll(async () => {
-    const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
-    await mongoose.connect(testDbUri);
+    await mongoose.connect(getTestDbUri());
   });
 
   afterEach(async () => {

@@ -1,5 +1,6 @@
 import { describe, it, beforeAll, afterAll, afterEach } from "vitest";
 import mongoose from "mongoose";
+import { getTestDbUri } from "../../test/mongodb";
 import redis from "../../utils/redis";
 import User from "../user/model";
 import Relation from "../relation/model";
@@ -7,8 +8,7 @@ import { getRecommendations, regenerateRecommendations } from "./service";
 
 describe("Recommendation Service", () => {
   beforeAll(async () => {
-    const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
-    await mongoose.connect(testDbUri);
+    await mongoose.connect(getTestDbUri());
     if (redis.status !== "ready") {
       await redis.connect();
     }

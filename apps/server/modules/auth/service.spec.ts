@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi, afterEach } from "vitest";
 import mongoose from "mongoose";
+import { getTestDbUri } from "../../test/mongodb";
 import User from "../user/model";
 import { authWithEmailOTP, loginSignup, sendEmailOTP } from "./service";
 import redis from "../../utils/redis";
@@ -13,8 +14,7 @@ vi.mock("../email/service", () => ({
 
 describe("Auth Service Integration Tests", () => {
   beforeAll(async () => {
-    const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
-    await mongoose.connect(testDbUri);
+    await mongoose.connect(getTestDbUri());
     if (redis.status === "wait") {
       await redis.connect();
     }
