@@ -9,6 +9,7 @@ import { sendExpoPushNotification } from "../notification/service";
 import { checkAndUpdateEnergy } from "../energy/service";
 import { isUserGold } from "../user/service";
 import { t } from "../../assets/translations";
+import { ReceivedLikesItem, RelationItemWithUserDetails } from "@bless/types/relation/type";
 
 export const listRelations = async (
   userId: string,
@@ -22,7 +23,7 @@ export const listRelations = async (
 
   const userIdO = new mongoose.Types.ObjectId(userId);
 
-  const relations = await Relation.aggregate([
+  const relations = await Relation.aggregate<RelationItemWithUserDetails>([
     { $match: { _id: userIdO } },
     { $unwind: "$swipes" },
     { $match: typeQuery },
@@ -73,7 +74,7 @@ export const listRelations = async (
         type: 1,
         matches: 1,
         createdAt: 1,
-        "userData._id": 1,
+        "userData._id": { $toString: "$userData._id" },
         "userData.name": 1,
         "userData.profileImage": { $first: "$userData.profile.images" },
       },
@@ -210,7 +211,9 @@ export const undoRelation = async (userId: string, itemId: string) => {
   await User.updateOne({ _id: userId }, { $push: { recommendations: itemId } });
 
   // Check match existance
-  const match = await Match.findOne({ match: { $all: [userId, itemId] } });
+  const match = await Match.findOne({
+    match: { $all: [new mongoose.Types.ObjectId(userId), new mongoose.Types.ObjectId(itemId)] },
+  });
   if (match) await deleteMatch(match._id.toString(), userId, itemId);
 
   return { ...relation, blocked: false };
@@ -219,7 +222,7 @@ export const undoRelation = async (userId: string, itemId: string) => {
 export const getReceivedLikes = async (userId: string) => {
   const userIdO = new mongoose.Types.ObjectId(userId);
 
-  const likes = await Relation.aggregate([
+  const likes = await Relation.aggregate<ReceivedLikesItem>([
     { $unwind: "$swipes" },
     {
       $match: {
@@ -291,10 +294,12 @@ export const getReceivedLikes = async (userId: string) => {
 export const switchRelationType = async (relationId: string, userId: string, newType: string) => {
   const relationIdO = new mongoose.Types.ObjectId(relationId);
   const userIdO = new mongoose.Types.ObjectId(userId);
+  const relationExists = await Relation.findOne({ _id: relationIdO, "swipes.uid": userIdO });
+  if (!relationExists) return null;
+
   const relation = await Relation.updateOne(
     { _id: relationIdO, "swipes.uid": userIdO },
     { $set: { "swipes.$.type": newType } },
-    { upsert: true },
   );
   return relation;
 };

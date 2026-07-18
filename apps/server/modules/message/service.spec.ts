@@ -119,10 +119,17 @@ describe("Message Service", () => {
 
       await Message.insertMany(messageData);
 
+      // Limit 10
       const messages = await listMessagesByConversation(match._id.toString(), 10, 10);
       expect(messages).toBeDefined();
       expect(messages.messages.length).toBe(10);
       expect(messages.messageCount).toBe(50);
+
+      // Skip to the last 5 messages
+      const messages2 = await listMessagesByConversation(match._id.toString(), 10, 45);
+      expect(messages2).toBeDefined();
+      expect(messages2.messages.length).toBe(5);
+      expect(messages2.messageCount).toBe(50);
     });
   });
 });

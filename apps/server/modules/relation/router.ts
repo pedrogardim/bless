@@ -1,17 +1,12 @@
 import { z } from "zod";
 import { procedure, t } from "../../trpc/trpc";
 
-import {
-  listRelationsInput,
-  saveRelationInput,
-  switchRelationTypeInput,
-} from "@bless/types/relation/schema";
+import { listRelationsInput, saveRelationInput } from "@bless/types/relation/schema";
 import {
   getReceivedLikes,
   getRelationBack,
   listRelations,
   saveRelation,
-  switchRelationType,
   undoRelation,
 } from "./service";
 
@@ -31,9 +26,4 @@ export const relationRouter = t.router({
   undo: procedure
     .input(z.string())
     .mutation(({ input, ctx }) => undoRelation(ctx.user?.userId as string, input)),
-  switchType: procedure
-    .input(switchRelationTypeInput)
-    .mutation(({ input, ctx }) =>
-      switchRelationType(input.relationId, input.userId, input.newType),
-    ),
 });

@@ -15,11 +15,3 @@ export const listRelationsInput = z.object({
 });
 
 export type ListRelationsInput = z.infer<typeof listRelationsInput>;
-
-export const switchRelationTypeInput = z.object({
-  relationId: z.string(),
-  userId: z.string(),
-  newType: z.string(),
-});
-
-export type SwitchRelationTypeInput = z.infer<typeof switchRelationTypeInput>;
