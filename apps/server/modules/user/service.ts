@@ -13,12 +13,7 @@ import type { EnergyRewardKey } from "@bless/types/energy/type";
 
 import type { User as UserType } from "@bless/types/user/type";
 
-import {
-  GetUserProfileInput,
-  GetUserInput,
-  GetUserByInput,
-  UpdateUserInput,
-} from "./schema";
+import { GetUserProfileInput, GetUserInput, GetUserByInput, UpdateUserInput } from "./schema";
 import { deleteFolder } from "../storage/service";
 
 // const branchioClient = branchio({
@@ -184,10 +179,6 @@ export const updateUserActivity = async (id: string) => {
     { $set: { lastActivityAt: new Date() } },
   );
   return result;
-};
-
-export const checkUserPlan = async (id: string) => {
-  return (await User.findOne({ _id: id }).select("plan"))?.plan;
 };
 
 export const getRefererLink = async (id: string) => {

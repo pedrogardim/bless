@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi, afterEach } from "vitest";
 import mongoose from "mongoose";
 import User from "../user/model";
 import { loginSignup } from "./service";
@@ -16,6 +16,10 @@ describe("Auth Service Integration Tests", () => {
 
   beforeEach(async () => {
     await User.deleteMany({});
+  });
+
+  afterEach(async () => {
+    vi.clearAllMocks();
   });
 
   describe("loginSignup()", () => {
@@ -39,7 +43,7 @@ describe("Auth Service Integration Tests", () => {
     it("should successfully login an existing user", async () => {
       const jwtSign = vi.fn().mockReturnValue("mock-jwt-token");
 
-      await User.create(mockUser);
+      await User.create({ ...mockUser, _id: new mongoose.Types.ObjectId() });
 
       const result = await loginSignup("email", mockUser, jwtSign);
 
