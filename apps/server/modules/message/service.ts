@@ -8,7 +8,7 @@ import { updateUserActivity } from "../user/service";
 import { sendExpoPushNotification } from "../notification/service";
 
 export const sendMessage = async (messageInput: SendMessageInput) => {
-  let { text, conversationId, senderId, createdAt, image, location, audio, receiverId, title } =
+  let { text, conversationId, senderId, createdAt, image, location, audio, receiverId } =
     messageInput;
 
   const conversationIdO = new mongoose.Types.ObjectId(conversationId);
@@ -81,6 +81,7 @@ export const listMessagesByConversation = async (
       image: 1,
       createdAt: 1,
       audio: 1,
+      userId: 1,
       "user._id": "$userId",
     },
   )
@@ -88,18 +89,7 @@ export const listMessagesByConversation = async (
     .skip(skip || 0)
     .limit(limit || 20);
 
-  const messageCount = await Message.find(
-    { conversationId: conversationIdO },
-    {
-      _id: 1,
-      text: 1,
-      location: 1,
-      image: 1,
-      createdAt: 1,
-      audio: 1,
-      "user._id": "$userId",
-    },
-  ).count();
+  const messageCount = await Message.countDocuments({ conversationId: conversationIdO });
 
   return { messages, messageCount };
 };

@@ -7,7 +7,7 @@ export const sendMessageInput = z.object({
   location: z.string().optional(),
   audio: z.string().optional(),
   receiverId: z.string(),
-  title: z.string(),
+  title: z.string().optional(),
   createdAt: z.date(),
   senderId: z.string(),
 });
