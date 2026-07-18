@@ -7,7 +7,6 @@ import {
   getUserBy,
   getUserProfile,
   updateUser,
-  updateUserEnergy,
   deleteUser,
   getRefererLink,
 } from "./service";
@@ -16,7 +15,6 @@ import {
   getUserBySchema,
   getUserProfileSchema,
   getUserSchema,
-  updateEnergySchema,
   updateUserSchema,
 } from "./schema";
 
@@ -29,9 +27,6 @@ export const userRouter = t.router({
   getBy: procedure.input(getUserBySchema).query(({ input }) => getUserBy(input)),
   getProfile: procedure.input(getUserProfileSchema).query(({ input }) => getUserProfile(input)),
   update: procedure.input(updateUserSchema).mutation(({ input }) => updateUser(input)),
-  updateEnergy: procedure
-    .input(updateEnergySchema)
-    .mutation(({ input }) => updateUserEnergy(input)),
   delete: procedure.mutation(({ ctx }) => deleteUser(ctx.user.userId)),
   getRefererLink: procedure.input(z.string()).query(({ input }) => getRefererLink(input)),
   getCurrent: procedure.query(({ ctx }) => getUserById(ctx.user.userId)),

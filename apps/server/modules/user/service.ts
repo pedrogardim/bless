@@ -8,13 +8,14 @@ import Match from "../match/model";
 
 import { deleteMatch } from "../match/service";
 import { calculateAffinity, calculateDistance } from "../../utils/affinityScore";
+import { energyActions, energyRewards } from "@bless/settings/energy";
+import type { EnergyRewardKey } from "@bless/types/energy/type";
 
 import type { User as UserType } from "@bless/types/user/type";
 
 import {
   GetUserProfileInput,
   GetUserInput,
-  UpdateEnergyInput,
   GetUserByInput,
   UpdateUserInput,
 } from "./schema";
@@ -88,17 +89,57 @@ export const addUser = async (userData: UserType) => {
 
 export const getUserBy = ({ key, value }: GetUserByInput) => User.findOne({ [key]: value });
 
-export const updateUser = async ({ id, data, upsert = false }: UpdateUserInput) => {
-  data.lastActivityAt = new Date();
-  return await User.findByIdAndUpdate(id.toString(), { $set: data }, { upsert, new: true });
+const computeProfileCompletionRewards = (
+  profile: UserType["profile"],
+  currentRewards: UserType["rewards"] = {} as UserType["rewards"],
+) => {
+  const earnedRewards: Partial<Record<EnergyRewardKey, boolean>> = {};
+  let energyEarned = 0;
+
+  (Object.keys(energyRewards) as EnergyRewardKey[]).forEach((key) => {
+    if (currentRewards?.[key]) return;
+
+    const { value, target, field } = energyRewards[key];
+    const fieldValue = profile?.[field as keyof UserType["profile"]];
+    const earned = target ? Array.isArray(fieldValue) && fieldValue.length >= target : !!fieldValue;
+
+    if (earned) {
+      earnedRewards[key] = true;
+      energyEarned += value;
+    }
+  });
+
+  return { earnedRewards, energyEarned };
 };
 
-export const updateUserEnergy = ({ id, energy, upsert = false }: UpdateEnergyInput) =>
-  User.updateOne(
-    { _id: id.toString() },
-    { $set: { energyLevel: energy, lastActivityAt: new Date() } },
-    { upsert },
-  );
+export const updateUser = async ({ id, data, upsert = false }: UpdateUserInput) => {
+  const currentUser = await User.findById(id).lean<UserType>();
+  const updateData: Record<string, unknown> = {
+    ...data,
+    lastActivityAt: new Date(),
+  };
+
+  if (currentUser && data.profile) {
+    const nextProfile = { ...currentUser.profile, ...data.profile };
+    const { earnedRewards, energyEarned } = computeProfileCompletionRewards(
+      nextProfile,
+      currentUser.rewards,
+    );
+
+    if (Object.keys(earnedRewards).length > 0) {
+      updateData.rewards = { ...currentUser.rewards, ...earnedRewards };
+    }
+
+    if (energyEarned > 0) {
+      updateData.energyLevel = Math.min(
+        energyActions.fullRecharge.value,
+        (currentUser.energyLevel ?? 0) + energyEarned,
+      );
+    }
+  }
+
+  return await User.findByIdAndUpdate(id.toString(), { $set: updateData }, { upsert, new: true });
+};
 
 export const deleteUser = async (id: string) => {
   const userId = new mongoose.Types.ObjectId(id);

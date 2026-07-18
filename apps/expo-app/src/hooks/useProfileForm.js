@@ -23,11 +23,11 @@ const useProfileForm = () => {
   const { checkRewards } = useRewards();
 
   const onSave = async () => {
-    const updatedRewardsAndEnergy = checkRewards(profilingUser);
-    // TODO: THIS IS NOT SAFE
+    checkRewards(profilingUser);
+    const { energyLevel: _energyLevel, rewards: _rewards, ...safeUser } = profilingUser;
     await updateUser({
       id: appUser._id,
-      data: { ...profilingUser, ...updatedRewardsAndEnergy }
+      data: safeUser
     });
 
     isModified.current = false;

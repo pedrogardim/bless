@@ -24,7 +24,7 @@ export type EnergyRewardKey =
   | 'drinkingHabits';
 export interface EnergyReward {
   value: number;
-  target: number;
+  target?: number;
   field: string;
 }
 

@@ -22,13 +22,7 @@ export const getUserProfileSchema = z.object({
 
 export const updateUserSchema = z.object({
   id: z.string(),
-  data: userSchema.partial(),
-  upsert: z.boolean().optional(),
-});
-
-export const updateEnergySchema = z.object({
-  id: z.string(),
-  energy: z.number(),
+  data: userSchema.partial().omit({ energyLevel: true, rewards: true }),
   upsert: z.boolean().optional(),
 });
 
@@ -39,5 +33,3 @@ export type GetUserByInput = z.infer<typeof getUserBySchema>;
 export type GetUserProfileInput = z.infer<typeof getUserProfileSchema>;
 
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
-
-export type UpdateEnergyInput = z.infer<typeof updateEnergySchema>;

@@ -19,7 +19,7 @@ export default function MyPhotos() {
     const [photoSelectorError, setPhotoSelectorError] = useState<boolean>(false);
 
     const onPhotosChanged = async (images: string[]) => {
-        const updatedRewardsAndEnergy = checkRewards({
+        checkRewards({
             ...appUser,
             profile: { ...appUser.profile, images }
         });
@@ -27,11 +27,11 @@ export default function MyPhotos() {
         setPhotoSelectorError(images.length === 0);
 
         //save on photo change to avoid discart changes and having unused photos on GCS
+        const { energyLevel: _energyLevel, rewards: _rewards, ...safeUser } = appUser;
         await updateUser({
             id: appUser._id,
             data: {
-                ...appUser,
-                ...updatedRewardsAndEnergy,
+                ...safeUser,
                 profile: { ...appUser.profile, images }
             }
         });

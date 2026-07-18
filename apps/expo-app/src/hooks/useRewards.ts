@@ -1,25 +1,16 @@
 import { User } from 'types/user';
-import { EnergyRewards, EnergyRewardKey } from 'types/energy';
+import { EnergyRewardKey } from 'types/energy';
 import { useTranslation } from 'react-i18next';
 import useModal from 'hooks/useModal';
-
-export const energyRewards: EnergyRewards = {
-  extraInterests: { value: 30, target: 5, field: 'interests' }, // 5 ou mais
-  extraImages: { value: 30, target: 3, field: 'images' }, //initial 3 ou mais
-  completedBio: { value: 10, field: 'bio' },
-  maritalStatus: { value: 10, field: 'maritalStatus' },
-  drinkingHabits: { value: 10, field: 'drinkingHabits' }
-};
+import { energyRewards } from '@bless/settings/energy';
 
 const useRewards = () => {
   const { showModal } = useModal();
   const { t } = useTranslation();
 
   const checkRewards = (user: User) => {
-    const { energyLevel } = user;
     const userRewards = user.rewards || {};
-    let eneryEarned = 0;
-    const rewardsEarned = {};
+    const rewardsEarned: Partial<Record<EnergyRewardKey, boolean>> = {};
     const newProfile = user.profile;
 
     let allCompleted =
@@ -31,31 +22,27 @@ const useRewards = () => {
 
     if (allCompleted) return;
 
-    Object.keys(energyRewards).forEach((key: EnergyRewardKey) => {
-      //ignore the rewards that are already given
+    (Object.keys(energyRewards) as EnergyRewardKey[]).forEach(key => {
       if (userRewards[key]) return;
 
-      const { value, target, field } = energyRewards[key];
+      const { target, field } = energyRewards[key];
+      const fieldValue = newProfile[field];
 
-      if (
-        (!target && newProfile[field]) ||
-        (target && newProfile[field].length >= target)
-      ) {
+      if ((!target && fieldValue) || (target && fieldValue?.length >= target)) {
         rewardsEarned[key] = true;
-        eneryEarned += value;
       }
     });
 
     const newRewards = { ...userRewards, ...rewardsEarned };
 
     allCompleted =
-      userRewards.maritalStatus &&
-      userRewards.drinkingHabits &&
+      newRewards.maritalStatus &&
+      newRewards.drinkingHabits &&
       newRewards.completedBio &&
       newRewards.extraImages &&
       newRewards.extraInterests;
 
-    if (allCompleted && eneryEarned > 0) {
+    if (allCompleted && Object.keys(rewardsEarned).length > 0) {
       showModal({
         show: true,
         title: t('profile.profileCompleteModal.title'),
@@ -63,16 +50,6 @@ const useRewards = () => {
         ctaSecondary: { label: t('ui.ok') }
       });
     }
-
-    let newEnergyLevel = energyLevel + eneryEarned;
-    if (newEnergyLevel > 100) {
-      newEnergyLevel = 100;
-    }
-
-    return {
-      rewards: newRewards,
-      energyLevel: newEnergyLevel
-    };
   };
 
   return { checkRewards };

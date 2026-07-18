@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { setAppStatusVar } from 'store/appStatusSlice';
-import { useUpdateUser } from 'modules/user/useUpdateUser';
 import { scheduleDailyClaimNotifications } from 'utils/notificationsUtils';
 import { EnergyActionKey, EnergyActions } from 'types/energy';
 
@@ -29,12 +28,10 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
   const { showModal } = useModal();
   const router = useRouter();
   const dispatch = useDispatch();
-  const { mutateAsync: updateUser } = useUpdateUser();
 
   const updateEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let energyLeft = energyLevel;
-    let shouldUpdate = true;
     switch (operation) {
       case 'add':
         energyLeft = energyLevel + value;
@@ -42,8 +39,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
           energyLeft = 100;
         }
         if (energyLeft < 0) {
-          const { shouldBlock, preventUpdate } = handleLowEnergy(action);
-          shouldUpdate = !preventUpdate;
+          const { shouldBlock } = handleLowEnergy(action);
           if (shouldBlock) return energyLeft;
         }
         logEvent(value > 0 ? 'energy_earned' : 'energy_spent', {
@@ -59,18 +55,15 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
         });
     }
 
-    if (shouldUpdate) dispatch(updateUserEnergy(appUser._id, energyLeft));
     return energyLeft;
   };
 
   const handleLowEnergy = (action: EnergyActionKey) => {
     const { operation, value } = energyActions[action as keyof EnergyActions];
     let shouldBlock = false;
-    let preventUpdate = false;
 
     if (isUserGold(appUser)) {
       goldRecharge();
-      preventUpdate = true;
     } else {
       router.push({
         pathname: '/modal/myenergy',
@@ -84,7 +77,7 @@ const useEnergy = ({ claimCheckInterval = false }: UseEnergyArgs = {}) => {
       shouldBlock = true;
     }
 
-    return { shouldBlock, preventUpdate };
+    return { shouldBlock };
   };
 
   //gold

@@ -27,7 +27,7 @@ export type EnergyRewardKey =
 
 export interface EnergyReward {
   value: number;
-  target: number;
+  target?: number;
   field: string;
 }
 
