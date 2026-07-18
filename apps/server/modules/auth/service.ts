@@ -1,8 +1,8 @@
 import User from "../../modules/user/model";
 import { LoginSignupUser } from "@bless/types/auth/schema";
 import { sendOtpEmail } from "../email/service";
-import redis from "../../utils/redis";
 import { mockUser } from "@bless/types/user/mock";
+import Otp from "./otp/model";
 
 const MOCK_USER_EMAIL = mockUser.email;
 const MOCK_USER_OTP = "123456";
@@ -44,11 +44,10 @@ export const sendEmailOTP = async (email: string, locale?: string) => {
     return;
   }
 
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  const emailKey = `email_otp:${normalizedEmail}`;
+  const code = Math.floor(100000 + Math.random() * 900000).toString();
 
-  await sendOtpEmail(normalizedEmail, otp, locale);
-  await redis.set(emailKey, otp, "EX", 60 * 5);
+  await sendOtpEmail(normalizedEmail, code, locale);
+  await Otp.create({ email: normalizedEmail, code });
 };
 
 export const authWithEmailOTP = async (
@@ -62,13 +61,12 @@ export const authWithEmailOTP = async (
     return await loginSignup("email", { email: MOCK_USER_EMAIL }, jwtSign);
   }
 
-  const emailKey = `email_otp:${normalizedEmail}`;
-  const storedOtp = await redis.get(emailKey);
+  const storedOtp = await Otp.findOne({ email: normalizedEmail });
 
-  if (storedOtp !== otp) {
+  if (storedOtp?.code !== otp) {
     throw new Error("Invalid OTP");
   }
-  await redis.del(emailKey);
+  await Otp.deleteOne({ email: normalizedEmail });
 
   return await loginSignup("email", { email: normalizedEmail }, jwtSign);
 };

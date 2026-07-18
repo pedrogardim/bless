@@ -2,8 +2,8 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach, vi, afterEach } 
 import mongoose from "mongoose";
 import { getTestDbUri } from "../../test/mongodb";
 import User from "../user/model";
+import Otp from "./otp/model";
 import { authWithEmailOTP, loginSignup, sendEmailOTP } from "./service";
-import redis from "../../utils/redis";
 import { mockUser } from "@bless/types/user/mock";
 import { sendOtpEmail } from "../email/service";
 import { faker } from "@faker-js/faker";
@@ -15,23 +15,18 @@ vi.mock("../email/service", () => ({
 describe("Auth Service Integration Tests", () => {
   beforeAll(async () => {
     await mongoose.connect(getTestDbUri());
-    if (redis.status === "wait") {
-      await redis.connect();
-    }
-    await redis.ping();
   });
 
   afterAll(async () => {
     await mongoose.disconnect();
-    redis.disconnect();
   });
 
   beforeEach(async () => {
     await User.deleteMany({});
+    await Otp.deleteMany({});
   });
 
   afterEach(async () => {
-    await redis.flushall();
     vi.clearAllMocks();
   });
 
@@ -75,12 +70,10 @@ describe("Auth Service Integration Tests", () => {
       await sendEmailOTP(email, "en");
       expect(sendOtpEmail).toHaveBeenCalledWith(email, expect.any(String), "en");
 
-      const redisKey = `email_otp:${email}`;
-      const redisValue = await redis.get(redisKey);
-
-      expect(redisValue).toBeDefined();
-      expect(redisValue).toBeTypeOf("string");
-      expect(redisValue).toHaveLength(6);
+      const otp = await Otp.findOne({ email });
+      expect(otp).toBeDefined();
+      expect(otp?.code).toBeTypeOf("string");
+      expect(otp?.code).toHaveLength(6);
     });
 
     it("should allow mock user to bypass OTP", async () => {
@@ -93,11 +86,11 @@ describe("Auth Service Integration Tests", () => {
       const jwtSign = vi.fn().mockReturnValue("mock-jwt-token");
 
       const email = faker.internet.email().toLowerCase();
-      const otp = faker.string.numeric(6);
+      const code = faker.string.numeric(6);
 
-      redis.set(`email_otp:${email}`, otp, "EX", 60 * 5);
+      await Otp.create({ email, code });
 
-      const result = await authWithEmailOTP(email, otp, jwtSign);
+      const result = await authWithEmailOTP(email, code, jwtSign);
       expect(result.user).toBeDefined();
       expect(result.user.email).toBe(email);
       expect(result.jwtToken).toBe("mock-jwt-token");
@@ -110,12 +103,12 @@ describe("Auth Service Integration Tests", () => {
       const jwtSign = vi.fn().mockReturnValue("mock-jwt-token");
 
       const email = faker.internet.email().toLowerCase();
-      const otp = faker.string.numeric(6);
-      const incorrectOtp = faker.string.numeric(6);
+      const code = faker.string.numeric(6);
+      const incorrectCode = faker.string.numeric(6);
 
-      redis.set(`email_otp:${email}`, otp, "EX", 60 * 5);
+      await Otp.create({ email, code });
 
-      await expect(authWithEmailOTP(email, incorrectOtp, jwtSign)).rejects.toThrow("Invalid OTP");
+      await expect(authWithEmailOTP(email, incorrectCode, jwtSign)).rejects.toThrow("Invalid OTP");
 
       expect(jwtSign).not.toHaveBeenCalled();
     });
