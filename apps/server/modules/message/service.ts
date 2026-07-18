@@ -30,7 +30,7 @@ export const sendMessage = async (messageInput: SendMessageInput) => {
     },
   );
 
-  const sender = await User.findById(senderId);
+  const sender = await User.findById(senderIdO);
 
   if (!sender) {
     throw new Error("Sender not found");
