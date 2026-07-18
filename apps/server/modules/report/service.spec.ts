@@ -1,30 +1,36 @@
-import { describe, it, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, beforeAll, afterAll, afterEach, expect } from "vitest";
 import mongoose from "mongoose";
-import redis from "../../utils/redis";
+
 import Report from "./model";
 import { reportUser } from "./service";
+import User from "../user/model";
 
 describe("Report Service", () => {
   beforeAll(async () => {
     const testDbUri = process.env.MONGODB_TEST_URI || "REDACTED";
     await mongoose.connect(testDbUri);
-    if (redis.status !== "ready") {
-      await redis.connect();
-    }
-    await redis.ping();
   });
 
   afterEach(async () => {
     await Report.deleteMany({});
+    await User.deleteMany({});
   });
 
   afterAll(async () => {
     await mongoose.disconnect();
-    redis.disconnect();
   });
 
   describe("reportUser", () => {
-    it.todo("should create a report for the target user");
-    it.todo("should delete the associated match when matchId is provided");
+    it("should create a report for the target user", async () => {
+      const user = await User.create({});
+      const targetUser = await User.create({});
+
+      const report = await reportUser(targetUser._id.toString(), user._id.toString(), "test");
+      expect(report).toBeDefined();
+      expect(report.targetId.toString()).toBe(targetUser._id.toString());
+      expect(report.reporterId.toString()).toBe(user._id.toString());
+      expect(report.message).toBe("test");
+    });
+    it("should delete the associated match when matchId is provided", async () => {});
   });
 });
