@@ -1,6 +1,5 @@
 import { vi, describe, it, beforeAll, afterAll, afterEach, expect } from "vitest";
 import mongoose from "mongoose";
-import { getTestDbUri } from "../../test/mongodb";
 import { faker } from "@faker-js/faker";
 import User, { DeletedUser } from "./model";
 import {
@@ -27,7 +26,7 @@ vi.mock("../storage/service", () => ({
 
 describe("User Service", () => {
   beforeAll(async () => {
-    await mongoose.connect(getTestDbUri());
+    await mongoose.connect(process.env.MONGODB_TEST_URI || "REDACTED");
   });
 
   afterEach(async () => {
@@ -216,7 +215,7 @@ describe("User Service", () => {
       });
 
       const profile = await getUserProfile({
-        id: "888888888888888888888888", // Non-existent user id
+        id: new mongoose.Types.ObjectId().toString(), // Non-existent user id
         targetId: viewer._id.toString(),
       });
 
@@ -228,7 +227,7 @@ describe("User Service", () => {
     it("should create a new user with createdAt set", async () => {
       const user = await addUser({
         ...mockUser,
-        _id: new mongoose.Types.ObjectId(),
+        _id: new mongoose.Types.ObjectId().toString(),
       });
       expect(user).toBeDefined();
       expect(user!.profile.firstName).toBe(mockUser.profile.firstName);

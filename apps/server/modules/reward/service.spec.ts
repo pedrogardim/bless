@@ -1,6 +1,5 @@
 import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from "vitest";
 import mongoose from "mongoose";
-import { getTestDbUri } from "../../test/mongodb";
 import User from "../user/model";
 import { getUserReferrals, checkAndRewardAffiliate, incrementDaysOfGold } from "./service";
 import { faker } from "@faker-js/faker";
@@ -12,7 +11,7 @@ vi.mock("../notification/service", () => ({
 
 describe("Reward Service", () => {
   beforeAll(async () => {
-    await mongoose.connect(getTestDbUri());
+    await mongoose.connect(process.env.MONGODB_TEST_URI || "REDACTED");
   });
 
   afterEach(async () => {

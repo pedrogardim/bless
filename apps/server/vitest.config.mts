@@ -4,5 +4,7 @@ export default defineConfig({
   test: {
     include: ["modules/**/*.spec.ts"],
     hookTimeout: 30_000,
+    pool: "forks",
+    fileParallelism: false,
   },
 });

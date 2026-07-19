@@ -6,6 +6,7 @@ import Relation from "../relation/model";
 import { User as IUser } from "@bless/types/user/type";
 import { Relation as IRelation } from "@bless/types/relation/type";
 import { Recommendation } from "@bless/types/recommendation/type";
+import * as recommendationService from "./service";
 
 const recommendationSize = 10;
 
@@ -15,12 +16,19 @@ export const getRecommendations = async (userId: string) => {
   if (!user) throw new Error("User not found");
 
   if (user && user.recommendations?.length === 0) {
-    return await regenerateRecommendations(user);
+    return await recommendationService.regenerateRecommendations(user);
   }
 
-  const pipeline = [
+  const pipeline: PipelineStage[] = [
     {
-      $match: { _id: { $in: user.recommendations?.map((id) => new mongoose.Types.ObjectId(id)) } },
+      $geoNear: {
+        near: user.location as { type: "Point"; coordinates: [number, number] },
+        distanceField: "distance_in_meters",
+        spherical: true,
+        query: {
+          _id: { $in: user.recommendations?.map((id) => new mongoose.Types.ObjectId(id)) || [] },
+        },
+      },
     },
     ...addFieldPipelineStep(user),
     {
@@ -44,7 +52,7 @@ export const regenerateRecommendations = async (user: IUser) => {
   if (relatedUsers !== null) {
     const relatedUsers2 = relatedUsers.toObject();
     swipes = relatedUsers2.swipes.map(
-      (swipe: IRelation["swipes"][number]) => new mongoose.Types.ObjectId(swipe.uid)
+      (swipe: IRelation["swipes"][number]) => new mongoose.Types.ObjectId(swipe.uid),
     );
   }
   swipes = swipes.concat(new mongoose.Types.ObjectId(user._id));
@@ -69,7 +77,6 @@ export const regenerateRecommendations = async (user: IUser) => {
         _id: { $nin: swipes },
         "profile.images": { $exists: true, $type: "array", $ne: [] },
         "preferences.invisibleMode": false,
-        "profile.gender": { $in: [user.filter.showGender, "any"] },
         "profile.birthday": {
           $gte: dateRange1,
           $lte: dateRange0,
@@ -109,7 +116,7 @@ export const regenerateRecommendations = async (user: IUser) => {
 
   await User.updateOne(
     { _id: user._id },
-    { recommendations: recommendations.map((r: Recommendation) => r._id) }
+    { recommendations: recommendations.map((r: Recommendation) => r._id) },
   );
 
   return recommendations;
@@ -123,7 +130,7 @@ const addFieldPipelineStep = (user: IUser) => [
           50,
           {
             $cond: {
-              if: { $eq: ["profile.church", user.profile.church] },
+              if: { $eq: ["$profile.church", user.profile.church] },
               then: 10,
               else: 0,
             },

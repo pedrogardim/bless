@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi, afterEach } from "vitest";
 import mongoose from "mongoose";
-import { getTestDbUri } from "../../test/mongodb";
 import User from "../user/model";
 import Otp from "./otp/model";
 import { authWithEmailOTP, loginSignup, sendEmailOTP } from "./service";
@@ -14,7 +13,7 @@ vi.mock("../email/service", () => ({
 
 describe("Auth Service Integration Tests", () => {
   beforeAll(async () => {
-    await mongoose.connect(getTestDbUri());
+    await mongoose.connect(process.env.MONGODB_TEST_URI || "REDACTED");
   });
 
   afterAll(async () => {

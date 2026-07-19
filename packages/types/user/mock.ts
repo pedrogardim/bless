@@ -8,7 +8,7 @@ export const mockUser: User = {
     distance: 10,
     ageRange: [18, 30],
     relationship: "single",
-    showGender: "male",
+    showGender: "female",
     sortMode: "distance",
   },
   profile: {
@@ -56,4 +56,13 @@ export const mockUser: User = {
   plan: "standard",
   planExpirationDate: new Date(),
   expoPushTokens: [],
+};
+
+export const permissiveFilters: User["filter"] = {
+  children: "any" as const,
+  distance: 9999999999,
+  ageRange: [0, 999],
+  relationship: "any" as const,
+  showGender: "any" as const,
+  sortMode: "affinity" as const,
 };

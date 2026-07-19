@@ -1,6 +1,5 @@
 import { describe, it, beforeAll, afterAll, afterEach, expect } from "vitest";
 import mongoose from "mongoose";
-import { getTestDbUri } from "../../test/mongodb";
 
 import Report from "./model";
 import { reportUser } from "./service";
@@ -8,7 +7,7 @@ import User from "../user/model";
 
 describe("Report Service", () => {
   beforeAll(async () => {
-    await mongoose.connect(getTestDbUri());
+    await mongoose.connect(process.env.MONGODB_TEST_URI || "REDACTED");
   });
 
   afterEach(async () => {
