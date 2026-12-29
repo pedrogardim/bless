@@ -6,7 +6,7 @@
 
 **A Christian community app for discovering people who share your faith, matching on mutual interest, and talking in real time.**
 
-Bless is a TypeScript Turborepo: an Expo / React Native client, a Fastify API, shared Zod types, MongoDB, Socket.io chat, and Twilio video signaling. The product was built as a full mobile + backend system and was never published to the App Store or Google Play.
+Bless is a TypeScript Turborepo: an Expo / React Native client, a Fastify API, shared Zod types, MongoDB, Socket.io chat, and Twilio video signaling. It shipped to the App Store and Google Play and is no longer live.
 
 <p>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
@@ -32,7 +32,7 @@ Bless is a TypeScript Turborepo: an Expo / React Native client, a Fastify API, s
 
 ## Status
 
-Never published to the stores. Built by **Pedro Gardim** as co-founder and full-stack engineer (2022–2024). This repository is the product codebase from that period: Expo app, Fastify server, and shared packages.
+Shipped to the App Store and Google Play (no longer live); reached ~300 users. Co-founded and built by Pedro Gardim (2022–2024). This repository is the product codebase from that period: Expo app, Fastify server, and shared packages.
 
 ---
 
