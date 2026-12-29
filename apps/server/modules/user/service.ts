@@ -21,8 +21,6 @@ import {
 } from "./schema";
 import { deleteFolder } from "../storage/service";
 
-console.log(process.env)
-
 const branchioClient = branchio({
   key: process.env.BRANCHIO_KEY,
   secret: process.env.BRANCHIO_SECRET,

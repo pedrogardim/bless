@@ -53,7 +53,7 @@ const DemoComponent = (args: InputProps) => {
       <Input
         {...args}
         disabled
-        value="redacted@example.com"
+        value="user@example.com"
         label="Email"
         helperText="This field is disabled. Your email cannot be changed once your accounted is created"
         className="mb-2"

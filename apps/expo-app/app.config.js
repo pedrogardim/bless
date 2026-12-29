@@ -124,7 +124,7 @@ const config = () => {
         [
           '@config-plugins/react-native-branch',
           {
-            apiKey: 'REDACTED',
+            apiKey: process.env.BRANCHIO_KEY,
             iosAppDomain: 'aga-p.app.link'
           }
         ]
